@@ -22,11 +22,11 @@ Agents must update task checkboxes (`[x]` / `[ ]`) as work is completed.
 ---
 
 ## Phase 1: Backend Foundation
-- [ ] Mongoose connection caching utility for serverless execution.
-- [ ] Centralized API error handling middleware and `AppError` class.
-- [ ] Zod request validation middleware.
-- [ ] MongoDB Schema Models (User, Admin, Project, JournalPost, Category, Comment, IssueReport).
-- [ ] Backend test suite skeleton.
+- [x] Mongoose connection caching utility for serverless execution.
+- [x] Centralized API error handling middleware and `AppError` class.
+- [x] Zod request validation middleware.
+- [x] MongoDB Schema Models (User, Admin, Project, JournalPost, Category, Comment, IssueReport).
+- [x] Backend test suite skeleton.
 
 ---
 

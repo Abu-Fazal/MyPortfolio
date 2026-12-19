@@ -15,8 +15,13 @@ const __dirname = path.dirname(__filename);
 
 const testFiles = [
   path.join(__dirname, 'unit', 'backend', 'server.test.js'),
+  path.join(__dirname, 'unit', 'backend', 'database.test.js'),
+  path.join(__dirname, 'unit', 'backend', 'errors.test.js'),
+  path.join(__dirname, 'unit', 'backend', 'validate.middleware.test.js'),
+  path.join(__dirname, 'unit', 'backend', 'models.test.js'),
   path.join(__dirname, 'unit', 'frontend', 'app.test.js'),
   path.join(__dirname, 'integration', 'api.test.js'),
+  path.join(__dirname, 'integration', 'backend-foundation.test.js'),
 ];
 
 console.log('[TEST RUNNER] Executing native test suite across', testFiles.length, 'files...\n');
