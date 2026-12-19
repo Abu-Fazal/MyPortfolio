@@ -7,47 +7,44 @@
   --background: #ffffff;
   --foreground: #1c1c1c;
   --border: #dcdcdc;
-  --accent: #e23744;
+  --accent: #1c1c1c;
 
-  /* Sushi Color System Base Tokens (500) */
-  --sushi-red: #e23744;
-  --sushi-yellow: #f8d149;
-  --sushi-blue: #2781e7;
-  --sushi-teal: #009999;
-  --sushi-coal: #1c1c1c;
-  --sushi-grey: #4f4f4f;
+  /* Monochrome Color System Base Tokens (500) */
+  --mono-coal: #1c1c1c;
+  --mono-grey: #4f4f4f;
+  --mono-white: #ffffff;
 
-  /* Sushi Typography Scale (100-900) */
-  --sushi-text-100: 11pt;
-  --sushi-text-200: 12pt;
-  --sushi-text-300: 13pt;
-  --sushi-text-400: 15pt;
-  --sushi-text-500: 17pt;
-  --sushi-text-600: 19pt;
-  --sushi-text-700: 21pt;
-  --sushi-text-800: 24pt;
-  --sushi-text-900: 27pt;
+  /* Monochrome Typography Scale (100-900) */
+  --mono-text-100: 11pt;
+  --mono-text-200: 12pt;
+  --mono-text-300: 13pt;
+  --mono-text-400: 15pt;
+  --mono-text-500: 17pt;
+  --mono-text-600: 19pt;
+  --mono-text-700: 21pt;
+  --mono-text-800: 24pt;
+  --mono-text-900: 27pt;
 
-  /* Sushi Spacing Scale */
-  --sushi-space-nano: 4px;
-  --sushi-space-mini: 6px;
-  --sushi-space-small: 8px;
-  --sushi-space-base: 12px;
-  --sushi-space-loose: 24px;
-  --sushi-space-alone: 32px;
+  /* Monochrome Spacing Scale */
+  --mono-space-nano: 4px;
+  --mono-space-mini: 6px;
+  --mono-space-small: 8px;
+  --mono-space-base: 12px;
+  --mono-space-loose: 24px;
+  --mono-space-alone: 32px;
 
-  /* Sushi Elevation Shadows */
-  --sushi-shadow-1: 0 2px 6px rgba(28, 28, 28, 0.08);
-  --sushi-shadow-2: 0 4px 12px rgba(28, 28, 28, 0.1);
-  --sushi-shadow-3: 0 8px 20px rgba(28, 28, 28, 0.12);
-  --sushi-shadow-4: 0 12px 28px rgba(28, 28, 28, 0.16);
+  /* Monochrome Elevation Shadows */
+  --mono-shadow-1: 0 2px 6px rgba(28, 28, 28, 0.08);
+  --mono-shadow-2: 0 4px 12px rgba(28, 28, 28, 0.1);
+  --mono-shadow-3: 0 8px 20px rgba(28, 28, 28, 0.12);
+  --mono-shadow-4: 0 12px 28px rgba(28, 28, 28, 0.16);
 }
 
 .dark {
   --background: #1c1c1c;
   --foreground: #ffffff;
   --border: #4f4f4f;
-  --accent: #e23744;
+  --accent: #ffffff;
 }
 
 .journal-content {
@@ -89,13 +86,13 @@
 }
 
 .journal-content a {
-  color: var(--sushi-red);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .journal-content a:hover {
-  color: var(--sushi-blue);
+  color: var(--foreground);
 }
 
 .journal-content ul,
@@ -108,7 +105,7 @@
 }
 
 .journal-content blockquote {
-  border-left: 4px solid var(--sushi-yellow);
+  border-left: 4px solid var(--border);
   padding-left: 1rem;
 }
 

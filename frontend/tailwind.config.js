@@ -1,9 +1,9 @@
 import {
-  SUSHI_COLORS,
-  SUSHI_FONT_WEIGHTS,
-  SUSHI_SHADOWS,
-  SUSHI_SPACING,
-  SUSHI_TYPOGRAPHY
+  DESIGN_COLORS,
+  DESIGN_FONT_WEIGHTS,
+  DESIGN_SHADOWS,
+  DESIGN_SPACING,
+  DESIGN_TYPOGRAPHY
 } from "./src/design-system/foundations/tokens.js";
 
 function prefixKeys(prefix, record) {
@@ -21,14 +21,14 @@ export default {
         foreground: "var(--foreground)",
         border: "var(--border)",
         accent: "var(--accent)",
-        sushi: SUSHI_COLORS
+        mono: DESIGN_COLORS
       },
-      fontSize: prefixKeys("sushi", SUSHI_TYPOGRAPHY),
-      fontWeight: prefixKeys("sushi", SUSHI_FONT_WEIGHTS),
-      spacing: prefixKeys("sushi", SUSHI_SPACING),
-      boxShadow: prefixKeys("sushi", SUSHI_SHADOWS),
+      fontSize: prefixKeys("mono", DESIGN_TYPOGRAPHY),
+      fontWeight: prefixKeys("mono", DESIGN_FONT_WEIGHTS),
+      spacing: prefixKeys("mono", DESIGN_SPACING),
+      boxShadow: prefixKeys("mono", DESIGN_SHADOWS),
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"]
       }
     }

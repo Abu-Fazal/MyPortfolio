@@ -1,11 +1,11 @@
 import React from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { SushiFooter, SushiHeader, SushiIssueReportModal } from "../../design-system/organisms/index.js";
+import { Footer, Header, IssueReportModal } from "../../design-system/organisms/index.js";
 import { PublicPageTemplate } from "../../design-system/templates/index.js";
 import { useAuthStore, useThemeStore, useUiStore } from "../../shared/store/index.js";
 
 /**
- * Connected Public Layout binding React Router and Zustand state to Sushi templates and organisms.
+ * Connected Public Layout binding React Router and Zustand state to templates and organisms.
  */
 export function PublicLayout({ children }) {
   const location = useLocation();
@@ -25,7 +25,7 @@ export function PublicLayout({ children }) {
     <>
       <PublicPageTemplate
         header={
-          <SushiHeader
+          <Header
             currentPath={location.pathname}
             theme={theme}
             onToggleTheme={toggleTheme}
@@ -38,11 +38,11 @@ export function PublicLayout({ children }) {
             LinkComponent={Link}
           />
         }
-        footer={<SushiFooter onOpenIssueReport={openIssueModal} LinkComponent={Link} />}
+        footer={<Footer onOpenIssueReport={openIssueModal} LinkComponent={Link} />}
       >
         {children || <Outlet />}
       </PublicPageTemplate>
-      <SushiIssueReportModal open={isIssueModalOpen} onClose={closeIssueModal} />
+      <IssueReportModal open={isIssueModalOpen} onClose={closeIssueModal} />
     </>
   );
 }

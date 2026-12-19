@@ -39,26 +39,26 @@ Agents must update task checkboxes (`[x]` / `[ ]`) as work is completed.
 
 ---
 
-## Phase 3: Frontend Core & Design System (Strict Zomato Sushi Standard — ADR-014)
-- [x] Sushi Design System documentation, Tailwind CSS tokens (`100`–`900` colors & typography), 5-layer Atomic Design directory (`atoms`, `molecules`, `organisms`, `templates`, `pages`), and automated anti-bypass validator.
-- [x] Core Sushi `atoms` & `molecules` UI library implementation (buttons, inputs, labels, search box, tags, image frames, rating badges).
+## Phase 3: Frontend Core & Design System (Monochrome Atomic Design — ADR-014)
+- [x] Monochrome Design System token definitions, Tailwind CSS tokens (`100`–`900` colors & typography), 5-layer Atomic Design directory (`atoms`, `molecules`, `organisms`, `templates`, `pages`), and automated anti-bypass validator.
+- [x] Core Monochrome `atoms` & `molecules` UI library implementation (buttons, inputs, labels, search box, tags, image frames, rating badges).
 - [x] Zustand stores setup (theme, auth, ui).
 - [x] Axios client setup with interceptors and error handlers.
-- [x] Sushi `templates` for Public, Auth, and Admin screen skeletons.
-- [x] Navigation header and footer `organisms` following Sushi Atomic Design & tokens.
+- [x] Monochrome `templates` for Public, Auth, and Admin screen skeletons.
+- [x] Navigation header and footer `organisms` following Monochrome Atomic Design & tokens.
 - [x] React Router v7 routes with route guards (`PublicRoute`, `AdminRoute`).
 
 Phase 3 completed on 2026-12-19. Build, guardrail, design-system, and lint gates pass. One known regression test for `/account` rendering is deferred per owner instruction and tracked in CURRENT_STATE.
 
 ---
 
-## Phase 4: Public Pages UI (Sushi Templates & Organisms)
-- [x] Home Page (`/`) screen composing Sushi `templates`, `organisms`, `molecules`, and `atoms`.
-- [x] About Page (`/about`) screen following Sushi Atomic Design & Typography/Color System.
-- [x] Work / Projects listing (`/work`) and detail page (`/work/:slug`) screens using Sushi components.
-- [x] Journal listing (`/journal`) with search and category filters using Sushi components.
-- [x] Journal detail page (`/journal/:slug`) screen using Sushi components with sanitized rich text.
-- [x] Contact Page (`/contact`) with inquiry form using Sushi molecules/organisms.
+## Phase 4: Public Pages UI (Monochrome Templates & Organisms)
+- [x] Home Page (`/`) screen composing Monochrome `templates`, `organisms`, `molecules`, and `atoms`.
+- [x] About Page (`/about`) screen following Monochrome Atomic Design & Typography/Color System.
+- [x] Work / Projects listing (`/work`) and detail page (`/work/:slug`) screens using Monochrome components.
+- [x] Journal listing (`/journal`) with search and category filters using Monochrome components.
+- [x] Journal detail page (`/journal/:slug`) screen using Monochrome components with sanitized rich text.
+- [x] Contact Page (`/contact`) with inquiry form using Monochrome molecules/organisms.
 - [x] Privacy Policy (`/privacy-policy`) and 404 Not Found (`*`) public screens.
 - [x] Public route wiring, backend public project/journal/category APIs, and enquiry submission integration.
 - [x] DOMPurify-based HTML sanitization for journal content with strict tag/attribute allowlists.
@@ -67,12 +67,12 @@ Phase 4 completed on 2026-12-19. All public pages and route entries are implemen
 
 ---
 
-## Phase 5: Interactive Modules (Sushi Atomic Components)
-- [x] Single-level nested comment system (Google Auth gated, built as Sushi molecules/organisms).
-- [x] Article like counter module (Google Auth gated, built as Sushi atom/molecule).
-- [x] Public Books & Notes reader with free download links (Sushi templates/organisms).
+## Phase 5: Interactive Modules (Monochrome Atomic Components)
+- [x] Single-level nested comment system (Google Auth gated, built as Monochrome molecules/organisms).
+- [x] Article like counter module (Google Auth gated, built as Monochrome atom/molecule).
+- [x] Public Books & Notes reader with free download links (Monochrome templates/organisms).
 - [x] Contact inquiry submission API integration.
-- [x] Issue report submission modal (Sushi modal template/organism).
+- [x] Issue report submission modal (Monochrome modal template/organism).
 - [x] Journal detail integration with like/comment components and count updates.
 - [x] Public Books/Notes pages, routes, header/footer navigation, and login route wiring.
 - [x] Monorepo build, design-system, lint, and full test suite verification after wiring.
@@ -81,12 +81,12 @@ Phase 5 implementation and frontend wiring completed on 2026-12-19. Build, lint,
 
 ---
 
-## Phase 6: Admin Panel & CMS (Sushi Atomic Design)
-- [x] Admin Dashboard overview (`/admin`) screen using Sushi components.
-- [x] Projects CRUD management using Sushi organisms/molecules.
-- [x] Journal CRUD management using Sushi organisms/molecules (plain textarea editor; TipTap not installed).
+## Phase 6: Admin Panel & CMS (Monochrome Atomic Design)
+- [x] Admin Dashboard overview (`/admin`) screen using Monochrome components.
+- [x] Projects CRUD management using Monochrome organisms/molecules.
+- [x] Journal CRUD management using Monochrome organisms/molecules (plain textarea editor; TipTap not installed).
 - [x] Books/Notes CRUD management within Journal & Resources module.
-- [x] Comment moderation (hide / delete / appeal review) using Sushi organisms.
+- [x] Comment moderation (hide / delete / appeal review) using Monochrome organisms.
 - [x] Enquiries management (status workflow and detail view).
 - [x] Issue report management (status, admin notes, detail view).
 - [x] Users management read-only table.
@@ -97,7 +97,7 @@ Phase 5 implementation and frontend wiring completed on 2026-12-19. Build, lint,
 - [x] Admin username/password login page (`/admin/login`) and isolated admin JWT sessions.
 - [x] Backend admin API under `/api/admin` with admin-only verification, validation, pagination, soft-delete, and media aggregation.
 
-Phase 6 implementation completed on 2026-12-19. Full monorepo build, Sushi design-system validation, lint, and native tests pass (64 pass / 1 deferred `/account` failure). Guardrails harness fails only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes. `content.md` remains missing and `/account` remains deferred per owner instruction.
+Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome design-system validation, lint, and native tests pass (64 pass / 1 deferred `/account` failure). Guardrails harness fails only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes. `content.md` remains missing and `/account` remains deferred per owner instruction.
 
 ---
 
@@ -107,3 +107,15 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Sushi desig
 - [ ] Core Web Vitals audit and performance optimization.
 - [ ] Vercel monorepo deployment validation.
 - [ ] Custom domain DNS configuration (abufazal.com).
+
+---
+
+## Design System Migration: Sushi → Monochrome
+- [x] `frontend/src/design-system/foundations/tokens.js`: SUSHI_* → DESIGN_* monochrome tokens (coal/grey/white, typography 100–900 pt, spacing nano/mini/small/base/loose/alone, shadows 1–4).
+- [x] `frontend/tailwind.config.js`: sushi: → mono: prefix; DESIGN_COLORS/DESIGN_TYPOGRAPHY imports.
+- [x] `frontend/src/assets/styles/tailwind.css`: --sushi-* → --mono-* CSS variables.
+- [x] All `Sushi*.jsx` renamed to `*.jsx` with mono-* tokens across atoms/molecules/organisms.
+- [x] All `sushi-*` Tailwind classes replaced with `mono-*` across layouts, pages, and admin UI.
+- [x] `scripts/validate-design-system.js`: Updated to validate DESIGN_* tokens and Monochrome color families.
+- [x] `tests/unit/frontend/sushi-components.test.js`: Renamed to test Monochrome components with mono-* assertions.
+- [x] `tests/integration/sushi-design-system.test.js`: Updated to import DESIGN_* tokens and assert 3-color Monochrome palette.

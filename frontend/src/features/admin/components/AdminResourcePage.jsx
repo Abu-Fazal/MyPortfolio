@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiFormField } from "../../../design-system/molecules/SushiFormField.jsx";
-import { SushiPagination } from "../../../design-system/molecules/SushiPagination.jsx";
-import { SushiModal } from "../../../design-system/molecules/SushiModal.jsx";
-import { SushiSelect } from "../../../design-system/atoms/SushiSelect.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiLabel } from "../../../design-system/atoms/SushiLabel.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { FormField } from "../../../design-system/molecules/FormField.jsx";
+import { Pagination } from "../../../design-system/molecules/Pagination.jsx";
+import { Modal } from "../../../design-system/molecules/Modal.jsx";
+import { Select } from "../../../design-system/atoms/Select.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { Label } from "../../../design-system/atoms/Label.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 
 const ARRAY_FIELDS = new Set(["features", "technologies", "tableOfContents"]);
@@ -62,6 +62,16 @@ function payloadFromForm(fields, form) {
   }
 
   return payload;
+}
+
+function statusTone(status) {
+  if (status === "published") {
+    return "success";
+  }
+  if (status === "draft") {
+    return "warning";
+  }
+  return "neutral";
 }
 
 export function AdminResourcePage({
@@ -186,7 +196,7 @@ export function AdminResourcePage({
         {
           key: "status",
           label: "Status",
-          render: (item) => <SushiTag tone={statusTone(item.status)}>{item.status}</SushiTag>
+          render: (item) => <Tag tone={statusTone(item.status)}>{item.status}</Tag>
         }
       ],
     [columns]
@@ -208,11 +218,11 @@ export function AdminResourcePage({
     if (field.type === "select") {
       const options = field.options || (field.name === "category" || field.name === "categoryId" ? categories : []) || [];
       return (
-        <div key={field.name} className="flex flex-col gap-sushi-nano">
-          <SushiLabel htmlFor={commonProps.id} required={field.required}>
+        <div key={field.name} className="flex flex-col gap-mono-nano">
+          <Label htmlFor={commonProps.id} required={field.required}>
             {field.label || field.name}
-          </SushiLabel>
-          <SushiSelect
+          </Label>
+          <Select
             id={commonProps.id}
             value={form[field.name] ?? ""}
             onChange={(event) => setField(field.name, event.target.value)}
@@ -227,14 +237,14 @@ export function AdminResourcePage({
                 </option>
               );
             })}
-          </SushiSelect>
+          </Select>
         </div>
       );
     }
 
     if (field.type === "textarea") {
       return (
-        <SushiFormField
+        <FormField
           key={field.name}
           id={commonProps.id}
           label={field.label || field.name}
@@ -252,7 +262,7 @@ export function AdminResourcePage({
 
     if (field.type === "checkbox") {
       return (
-        <SushiFormField
+        <FormField
           key={field.name}
           id={commonProps.id}
           label={field.label || field.name}
@@ -266,7 +276,7 @@ export function AdminResourcePage({
     }
 
     return (
-      <SushiFormField
+      <FormField
         key={field.name}
         id={commonProps.id}
         label={field.label || field.name}
@@ -284,29 +294,29 @@ export function AdminResourcePage({
   };
 
   return (
-    <section className="flex flex-col gap-sushi-loose">
+    <section className="flex flex-col gap-mono-loose">
       {showHeader ? (
-        <div className="flex flex-col gap-sushi-base md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-sushi-small">
-            <SushiTag tone="exclusive">{badge}</SushiTag>
-            <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <div className="flex flex-col gap-mono-base md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-mono-small">
+            <Tag tone="exclusive">{badge}</Tag>
+            <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {title}
-            </SushiText>
+            </Text>
             {description ? (
-              <SushiText scale={300} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+              <Text scale={300} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
                 {description}
-              </SushiText>
+              </Text>
             ) : null}
           </div>
-          <SushiButton variant="solid" onClick={openCreate}>
+          <Button variant="solid" onClick={openCreate}>
             Create {title.replace(/s$/, "")}
-          </SushiButton>
+          </Button>
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-sushi-base lg:flex-row lg:items-end lg:justify-between">
-        <div className="grid flex-1 gap-sushi-base md:grid-cols-[1fr_220px]">
-          <SushiFormField
+      <div className="flex flex-col gap-mono-base lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid flex-1 gap-mono-base md:grid-cols-[1fr_220px]">
+          <FormField
             id="admin-search"
             label="Search"
             placeholder="Search records"
@@ -315,9 +325,9 @@ export function AdminResourcePage({
               onChange: (event) => setParams((previous) => ({ ...previous, search: event.target.value, page: 1 }))
             }}
           />
-          <div className="flex flex-col gap-sushi-nano">
-            <SushiLabel htmlFor="admin-status-filter">Status</SushiLabel>
-            <SushiSelect
+          <div className="flex flex-col gap-mono-nano">
+            <Label htmlFor="admin-status-filter">Status</Label>
+            <Select
               id="admin-status-filter"
               value={params.status}
               onChange={(event) => setParams((previous) => ({ ...previous, status: event.target.value, page: 1 }))}
@@ -328,16 +338,16 @@ export function AdminResourcePage({
                   {status}
                 </option>
               ))}
-            </SushiSelect>
+            </Select>
           </div>
         </div>
-        <SushiButton variant="coalOutline" size="sm" onClick={resetFilters}>
+        <Button variant="coalOutline" size="sm" onClick={resetFilters}>
           Reset filters
-        </SushiButton>
+        </Button>
       </div>
 
       {itemsQuery.isLoading ? (
-        <SushiStateCard
+        <StateCard
           state="loading"
           title="Loading records"
           description="Fetching the latest admin data."
@@ -345,7 +355,7 @@ export function AdminResourcePage({
       ) : null}
 
       {itemsQuery.isError ? (
-        <SushiStateCard
+        <StateCard
           state="error"
           title="Unable to load records"
           description="Check your admin session and try again."
@@ -355,7 +365,7 @@ export function AdminResourcePage({
       ) : null}
 
       {itemsQuery.data && items.length === 0 ? (
-        <SushiStateCard
+        <StateCard
           state="empty"
           title={emptyTitle}
           description={emptyDescription}
@@ -365,20 +375,20 @@ export function AdminResourcePage({
       ) : null}
 
       {itemsQuery.data && items.length > 0 ? (
-        <div className="flex flex-col gap-sushi-base">
-          <div className="overflow-x-auto rounded-lg border border-sushi-grey-200 bg-white shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
+        <div className="flex flex-col gap-mono-base">
+          <div className="overflow-x-auto rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
             <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-sushi-grey-200 bg-sushi-grey-50 dark:border-sushi-grey-700 dark:bg-sushi-coal-700">
+                <tr className="border-b border-mono-grey-200 bg-mono-grey-50 dark:border-mono-grey-700 dark:bg-mono-coal-700">
                   {renderedColumns.map((column) => (
                     <th
                       key={column.key}
-                      className="px-sushi-base py-sushi-small text-sushi-100 font-sushi-semibold uppercase tracking-wider text-sushi-grey-500 dark:text-sushi-grey-300"
+                      className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
                     >
                       {column.label}
                     </th>
                   ))}
-                  <th className="px-sushi-base py-sushi-small text-sushi-100 font-sushi-semibold uppercase tracking-wider text-sushi-grey-500 dark:text-sushi-grey-300">
+                  <th className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300">
                     Actions
                   </th>
                 </tr>
@@ -387,19 +397,19 @@ export function AdminResourcePage({
                 {items.map((item) => (
                   <tr
                     key={item._id}
-                    className="border-b border-sushi-grey-100 transition-colors hover:bg-sushi-grey-50 dark:border-sushi-grey-800 dark:hover:bg-sushi-coal-700"
+                    className="border-b border-mono-grey-100 transition-colors hover:bg-mono-grey-50 dark:border-mono-grey-800 dark:hover:bg-mono-coal-700"
                   >
                     {renderedColumns.map((column) => (
                       <td
                         key={column.key}
-                        className="px-sushi-base py-sushi-small align-middle text-sushi-coal-500 dark:text-white"
+                        className="px-mono-base py-mono-small align-middle text-mono-coal-500 dark:text-white"
                       >
                         {column.render ? column.render(item) : item[column.key]}
                       </td>
                     ))}
-                    <td className="px-sushi-base py-sushi-small align-middle">
-                      <div className="flex flex-wrap items-center gap-sushi-nano">
-                        <SushiSelect
+                    <td className="px-mono-base py-mono-small align-middle">
+                      <div className="flex flex-wrap items-center gap-mono-nano">
+                        <Select
                           aria-label={`Status for ${item.title || item.slug || item._id}`}
                           value={item.status}
                           onChange={(event) =>
@@ -413,11 +423,11 @@ export function AdminResourcePage({
                               {status}
                             </option>
                           ))}
-                        </SushiSelect>
-                        <SushiButton variant="outline" size="sm" onClick={() => openEdit(item)}>
+                        </Select>
+                        <Button variant="outline" size="sm" onClick={() => openEdit(item)}>
                           Edit
-                        </SushiButton>
-                        <SushiButton
+                        </Button>
+                        <Button
                           variant="outline"
                           size="sm"
                           onClick={() => {
@@ -427,7 +437,7 @@ export function AdminResourcePage({
                           }}
                         >
                           Delete
-                        </SushiButton>
+                        </Button>
                       </div>
                     </td>
                   </tr>
@@ -436,7 +446,7 @@ export function AdminResourcePage({
             </table>
           </div>
 
-          <SushiPagination
+          <Pagination
             page={meta?.page ?? 1}
             totalPages={meta?.totalPages ?? 1}
             onPageChange={(page) => setParams((previous) => ({ ...previous, page }))}
@@ -444,32 +454,32 @@ export function AdminResourcePage({
         </div>
       ) : null}
 
-      <SushiModal
+      <Modal
         open={editorOpen}
         onClose={closeEditor}
         title={editing ? "Edit item" : "Create item"}
         description="Update the record and publish or archive it when ready."
       >
-        <form className="flex flex-col gap-sushi-base" onSubmit={onSubmit}>
+        <form className="flex flex-col gap-mono-base" onSubmit={onSubmit}>
           {fields.map(renderField)}
           {formError ? (
-            <SushiText role="alert" scale={200} weight="medium" className="text-sushi-red-500">
+            <Text role="alert" scale={200} weight="medium" className="text-mono-red-500">
               {formError}
-            </SushiText>
+            </Text>
           ) : null}
-          <div className="flex flex-wrap justify-end gap-sushi-small">
-            <SushiButton variant="coalOutline" type="button" onClick={closeEditor}>
+          <div className="flex flex-wrap justify-end gap-mono-small">
+            <Button variant="coalOutline" type="button" onClick={closeEditor}>
               Cancel
-            </SushiButton>
-            <SushiButton
+            </Button>
+            <Button
               type="submit"
               loading={createMutation.isPending || updateMutation.isPending}
             >
               {editing ? "Save changes" : "Create"}
-            </SushiButton>
+            </Button>
           </div>
         </form>
-      </SushiModal>
+      </Modal>
     </section>
   );
 }

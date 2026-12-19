@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Zomato Sushi Design System & Atomic Design Anti-Bypass Validator.
- * Enforces docs/DESIGN_SYSTEM_SUSHI.md and ADR-014 across rules, tokens, and component imports.
+ * Monochrome Design System & Atomic Design Anti-Bypass Validator.
+ * Enforces Monochrome token standards across rules, tokens, and component imports.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,7 +14,7 @@ const DEFAULT_ROOT = path.resolve(__dirname, "..");
 const ATOMIC_LAYERS = ["atoms", "molecules", "organisms", "templates", "pages"];
 
 const REQUIRED_RULE_REFERENCES = [
-  { file: "docs/DESIGN_SYSTEM_SUSHI.md", markers: ["https://www.zomato.com/blog/sushi/", "atoms", "molecules", "organisms", "templates", "pages"] },
+  { file: "docs/DESIGN_SYSTEM_SUSHI.md", markers: ["atoms", "molecules", "organisms", "templates", "pages"] },
   { file: "AGENTS.md", markers: ["DESIGN_SYSTEM_SUSHI.md"] },
   { file: ".clinerules", markers: ["DESIGN_SYSTEM_SUSHI.md"] },
   { file: ".qoder/rules.md", markers: ["DESIGN_SYSTEM_SUSHI.md"] },
@@ -27,12 +27,9 @@ const REQUIRED_RULE_REFERENCES = [
 ];
 
 const EXPECTED_BASE_COLORS = {
-  red: "#E23744",
-  yellow: "#F8D149",
-  blue: "#2781E7",
-  teal: "#009999",
   coal: "#1C1C1C",
-  grey: "#4F4F4F"
+  grey: "#4F4F4F",
+  white: "#FFFFFF"
 };
 
 const EXPECTED_TYPOGRAPHY = {
@@ -66,9 +63,6 @@ function collectSourceFiles(dirPath) {
   return results;
 }
 
-/**
- * Validates that a file inside a given atomic layer does not import from a higher atomic layer.
- */
 export function findLayerImportViolations(sourceCode, currentLayer) {
   const layerIndex = ATOMIC_LAYERS.indexOf(currentLayer);
   if (layerIndex === -1) {
@@ -94,17 +88,11 @@ export function findLayerImportViolations(sourceCode, currentLayer) {
   return violations;
 }
 
-/**
- * Detects raw hardcoded hex colors in UI components/pages outside foundations/tokens.
- */
 export function findHardcodedHexViolations(sourceCode) {
   const hexMatches = sourceCode.match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g);
   return hexMatches ? [...new Set(hexMatches)] : [];
 }
 
-/**
- * Runs complete Sushi Design System governance, token, and architecture validation.
- */
 export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
   const errors = [];
 
@@ -132,29 +120,29 @@ export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
   const tokens = await import(pathToFileURL(tokensPath).href);
 
   for (const [colorName, expectedHex] of Object.entries(EXPECTED_BASE_COLORS)) {
-    const palette = tokens.SUSHI_COLORS?.[colorName];
+    const palette = tokens.DESIGN_COLORS?.[colorName];
     if (!palette) {
-      errors.push(`Missing Sushi color family "${colorName}" in SUSHI_COLORS.`);
+      errors.push(`Missing Monochrome color family "${colorName}" in DESIGN_COLORS.`);
       continue;
     }
 
     if (palette[500]?.toUpperCase() !== expectedHex) {
       errors.push(
-        `Sushi color "${colorName}[500]" must be ${expectedHex}, found ${palette[500] || "undefined"}.`
+        `Monochrome color "${colorName}[500]" must be ${expectedHex}, found ${palette[500] || "undefined"}.`
       );
     }
 
     for (const shade of EXPECTED_SHADES) {
       if (!palette[shade]) {
-        errors.push(`Sushi color "${colorName}" is missing shade "${shade}".`);
+        errors.push(`Monochrome color "${colorName}" is missing shade "${shade}".`);
       }
     }
   }
 
   for (const [scale, expectedSize] of Object.entries(EXPECTED_TYPOGRAPHY)) {
-    if (tokens.SUSHI_TYPOGRAPHY?.[scale] !== expectedSize) {
+    if (tokens.DESIGN_TYPOGRAPHY?.[scale] !== expectedSize) {
       errors.push(
-        `Sushi typography scale ${scale} must be "${expectedSize}", found "${tokens.SUSHI_TYPOGRAPHY?.[scale]}".`
+        `Monochrome typography scale ${scale} must be "${expectedSize}", found "${tokens.DESIGN_TYPOGRAPHY?.[scale]}".`
       );
     }
   }
@@ -179,7 +167,7 @@ export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
       const hexColors = findHardcodedHexViolations(code);
       if (hexColors.length > 0) {
         errors.push(
-          `${relPath}: Hardcoded hex color(s) [${hexColors.join(", ")}] bypass Sushi tokens.`
+          `${relPath}: Hardcoded hex color(s) [${hexColors.join(", ")}] bypass Monochrome tokens.`
         );
       }
     }
@@ -192,7 +180,7 @@ export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
     const hexColors = findHardcodedHexViolations(code);
     if (hexColors.length > 0) {
       errors.push(
-        `${relPath}: Hardcoded hex color(s) [${hexColors.join(", ")}] bypass Sushi tokens.`
+        `${relPath}: Hardcoded hex color(s) [${hexColors.join(", ")}] bypass Monochrome tokens.`
       );
     }
   }
@@ -202,8 +190,8 @@ export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
     errors.push("Missing frontend/tailwind.config.js");
   } else {
     const tailwindContent = fs.readFileSync(tailwindConfigPath, "utf8");
-    if (!tailwindContent.includes("SUSHI_COLORS") || !tailwindContent.includes("SUSHI_TYPOGRAPHY")) {
-      errors.push("frontend/tailwind.config.js must import and apply SUSHI_COLORS and SUSHI_TYPOGRAPHY.");
+    if (!tailwindContent.includes("DESIGN_COLORS") || !tailwindContent.includes("DESIGN_TYPOGRAPHY")) {
+      errors.push("frontend/tailwind.config.js must import and apply DESIGN_COLORS and DESIGN_TYPOGRAPHY.");
     }
   }
 
@@ -216,10 +204,10 @@ export async function validateDesignSystem(rootDir = DEFAULT_ROOT) {
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const result = await validateDesignSystem(DEFAULT_ROOT);
   if (result.valid) {
-    console.log("[DESIGN SYSTEM] Zomato Sushi Atomic Design & token rules verified successfully.");
+    console.log("[DESIGN SYSTEM] Monochrome Atomic Design & token rules verified successfully.");
     process.exit(0);
   } else {
-    console.error("[DESIGN SYSTEM VIOLATION] Sushi Design System rules failed:");
+    console.error("[DESIGN SYSTEM VIOLATION] Monochrome Design System rules failed:");
     for (const err of result.errors) {
       console.error(`  - ${err}`);
     }

@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
-import { SushiFilterBar } from "../../../design-system/molecules/SushiFilterBar.jsx";
-import { SushiProjectCard } from "../../../design-system/organisms/SushiProjectCard.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { FilterBar } from "../../../design-system/molecules/FilterBar.jsx";
+import { ProjectCard } from "../../../design-system/organisms/ProjectCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 
 export default function WorkPage() {
@@ -44,18 +44,18 @@ export default function WorkPage() {
   };
 
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
-      <section className="flex flex-col gap-sushi-base">
-        <SushiText as="h1" scale={900} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
+      <section className="flex flex-col gap-mono-base">
+        <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Work and projects
-        </SushiText>
-        <SushiText as="p" scale={500} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+        </Text>
+        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
           Completed projects and development work. Filter by category or search by project name and
           description.
-        </SushiText>
+        </Text>
       </section>
 
-      <SushiFilterBar
+      <FilterBar
         searchValue={search}
         onSearchChange={setSearch}
         categoryValue={category}
@@ -66,9 +66,9 @@ export default function WorkPage() {
       />
 
       {projectsQuery.isLoading ? (
-        <SushiStateCard state="loading" title="Loading projects" description="Fetching the project list." />
+        <StateCard state="loading" title="Loading projects" description="Fetching the project list." />
       ) : projectsQuery.isError ? (
-        <SushiStateCard
+        <StateCard
           state="error"
           title="Unable to load projects"
           description="Please check your connection and try again."
@@ -76,7 +76,7 @@ export default function WorkPage() {
           onAction={() => projectsQuery.refetch()}
         />
       ) : filtered.length === 0 ? (
-        <SushiStateCard
+        <StateCard
           state="empty"
           title={search || category ? "No matching projects" : "No projects yet"}
           description={
@@ -89,12 +89,12 @@ export default function WorkPage() {
         />
       ) : (
         <>
-          <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             {filtered.length} {filtered.length === 1 ? "project" : "projects"}
-          </SushiText>
-          <div className="grid gap-sushi-loose md:grid-cols-2 lg:grid-cols-3">
+          </Text>
+          <div className="grid gap-mono-loose md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project) => (
-              <SushiProjectCard key={project._id} project={project} />
+              <ProjectCard key={project._id} project={project} />
             ))}
           </div>
         </>

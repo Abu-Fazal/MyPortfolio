@@ -1,5 +1,5 @@
 import React from "react";
-import { SushiShellPage } from "../../design-system/pages/index.js";
+import { ShellPage } from "../../design-system/pages/index.js";
 import AdminLoginPage from "../../features/admin/pages/AdminLoginPage.jsx";
 import LoginPage from "../../features/public/pages/LoginPage.jsx";
 
@@ -43,7 +43,7 @@ export function buildAuthRouteElements() {
       ) : route.path === "/admin/login" ? (
         <AdminLoginPage />
       ) : (
-        <SushiShellPage
+        <ShellPage
           title={route.title}
           badge={route.badge}
           subtitle={route.subtitle}

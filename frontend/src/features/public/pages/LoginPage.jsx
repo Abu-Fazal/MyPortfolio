@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
 import { authApi } from "../../../services/api/auth.api.js";
 import { useAuthStore } from "../../../shared/store/auth.store.js";
 
@@ -105,7 +105,7 @@ export default function LoginPage() {
 
   if (status === "unconfigured") {
     return (
-      <SushiStateCard
+      <StateCard
         state="error"
         title="Google sign-in is not configured"
         description="Set VITE_GOOGLE_CLIENT_ID in the frontend environment and rebuild the app to enable Google sign-in."
@@ -114,31 +114,31 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-sushi-base text-center">
-      <SushiText scale={400} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+    <div className="flex flex-col items-center gap-mono-base text-center">
+      <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
         Continue with Google
-      </SushiText>
-      <SushiText scale={300} className="max-w-md text-sushi-grey-500 dark:text-sushi-grey-300">
+      </Text>
+      <Text scale={300} className="max-w-md text-mono-grey-500 dark:text-mono-grey-300">
         Sign in to like and comment on Journal articles. Your Google account is used only for authentication.
-      </SushiText>
+      </Text>
 
       <div ref={buttonRef} className="flex justify-center" />
 
       {status === "loading" ? (
-        <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+        <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
           Signing you in...
-        </SushiText>
+        </Text>
       ) : null}
 
       {status === "error" ? (
-        <SushiText role="alert" scale={200} weight="medium" className="text-sushi-red-500">
+        <Text role="alert" scale={200} weight="medium" className="text-mono-coal-500">
           {error}
-        </SushiText>
+        </Text>
       ) : null}
 
-      <SushiText scale={100} className="text-sushi-grey-400 dark:text-sushi-grey-300">
+      <Text scale={100} className="text-mono-grey-400 dark:text-mono-grey-300">
         By continuing, you agree to the Privacy Policy and agree to receive occasional portfolio updates.
-      </SushiText>
+      </Text>
     </div>
   );
 }

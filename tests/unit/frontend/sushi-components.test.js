@@ -31,29 +31,29 @@ registerHooks({
 });
 
 const {
-  SushiButton,
-  SushiDivider,
-  SushiInput,
-  SushiLabel,
-  SushiSpinner,
-  SushiTag,
-  SushiText,
-  SushiToggle
+  Button,
+  Divider,
+  Input,
+  Label,
+  Spinner,
+  Tag,
+  Text,
+  Toggle
 } = await import("../../../frontend/src/design-system/atoms/index.js");
 
 const {
-  SushiFormField,
-  SushiImageFrame,
-  SushiRatingBadge,
-  SushiSearchBox,
-  SushiStateCard,
-  SushiThemeToggle
+  FormField,
+  ImageFrame,
+  RatingBadge,
+  SearchBox,
+  StateCard,
+  ThemeToggle
 } = await import("../../../frontend/src/design-system/molecules/index.js");
 
 const {
-  SushiAdminSidebar,
-  SushiFooter,
-  SushiHeader
+  AdminSidebar,
+  Footer,
+  Header
 } = await import("../../../frontend/src/design-system/organisms/index.js");
 
 const {
@@ -87,30 +87,30 @@ function renderWithRouter(initialPath) {
   );
 }
 
-describe("Zomato Sushi UI Library, Organisms, Templates & React Router v7 Tests", () => {
+describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", () => {
   beforeEach(() => {
     useAuthStore.getState().logout();
   });
 
-  test("Sushi Atoms render exact Sushi typography, variants, tags, toggles, and labels", () => {
+  test("Monochrome Atoms render exact Monochrome typography, variants, tags, toggles, and labels", () => {
     const html = renderToStaticMarkup(
       React.createElement(
         "div",
         null,
-        React.createElement(SushiText, { as: "h1", scale: 900, weight: "semibold" }, "Heading 900"),
-        React.createElement(SushiButton, { variant: "outline" }, "Explore"),
-        React.createElement(SushiButton, { loading: true }, "Submit"),
-        React.createElement(SushiLabel, { htmlFor: "email", required: true }, "Email"),
-        React.createElement(SushiInput, { id: "email", variant: "underline", hasError: true }),
-        React.createElement(SushiTag, { tone: "exclusive" }, "EXCLUSIVE"),
-        React.createElement(SushiToggle, { checked: true, label: "Enable" }),
-        React.createElement(SushiSpinner, { label: "Loading feed" }),
-        React.createElement(SushiDivider)
+        React.createElement(Text, { as: "h1", scale: 900, weight: "semibold" }, "Heading 900"),
+        React.createElement(Button, { variant: "outline" }, "Explore"),
+        React.createElement(Button, { loading: true }, "Submit"),
+        React.createElement(Label, { htmlFor: "email", required: true }, "Email"),
+        React.createElement(Input, { id: "email", variant: "underline", hasError: true }),
+        React.createElement(Tag, { tone: "exclusive" }, "EXCLUSIVE"),
+        React.createElement(Toggle, { checked: true, label: "Enable" }),
+        React.createElement(Spinner, { label: "Loading feed" }),
+        React.createElement(Divider)
       )
     );
 
-    assert.ok(html.includes("text-sushi-900"));
-    assert.ok(html.includes("font-sushi-semibold"));
+    assert.ok(html.includes("text-mono-900"));
+    assert.ok(html.includes("font-mono-semibold"));
     assert.ok(html.includes("Explore"));
     assert.ok(html.includes("Loading..."));
     assert.ok(html.includes('aria-invalid="true"'));
@@ -119,33 +119,33 @@ describe("Zomato Sushi UI Library, Organisms, Templates & React Router v7 Tests"
     assert.ok(html.includes("Loading feed"));
   });
 
-  test("Sushi Molecules render form fields, search box, rating badge, image frames, and state cards", () => {
+  test("Monochrome Molecules render form fields, search box, rating badge, image frames, and state cards", () => {
     const html = renderToStaticMarkup(
       React.createElement(
         "div",
         null,
-        React.createElement(SushiFormField, {
+        React.createElement(FormField, {
           id: "name",
           label: "Full Name",
           required: true,
           error: "Name is required"
         }),
-        React.createElement(SushiSearchBox, { value: "React", onChange: () => {}, onClear: () => {} }),
-        React.createElement(SushiRatingBadge, { rating: "4.8", reviewCount: "120 Reviews" }),
-        React.createElement(SushiImageFrame, {
+        React.createElement(SearchBox, { value: "React", onChange: () => {}, onClear: () => {} }),
+        React.createElement(RatingBadge, { rating: "4.8", reviewCount: "120 Reviews" }),
+        React.createElement(ImageFrame, {
           src: "https://example.com/cover.webp",
           alt: "Project cover",
           frameType: "info",
           bannerText: "Offer or Info"
         }),
-        React.createElement(SushiImageFrame, { frameType: "noMedia" }),
-        React.createElement(SushiStateCard, {
+        React.createElement(ImageFrame, { frameType: "noMedia" }),
+        React.createElement(StateCard, {
           state: "error",
           title: "Failed to load",
           actionLabel: "Retry",
           onAction: () => {}
         }),
-        React.createElement(SushiThemeToggle, { theme: "light", showLabel: true })
+        React.createElement(ThemeToggle, { theme: "light", showLabel: true })
       )
     );
 
@@ -159,9 +159,9 @@ describe("Zomato Sushi UI Library, Organisms, Templates & React Router v7 Tests"
     assert.ok(html.includes("Retry"));
   });
 
-  test("Sushi Organisms and Templates render accessible navigation, footer, sidebar, and layout shells", () => {
+  test("Monochrome Organisms and Templates render accessible navigation, footer, sidebar, and layout shells", () => {
     const headerHtml = renderToStaticMarkup(
-      React.createElement(SushiHeader, {
+      React.createElement(Header, {
         currentPath: "/work",
         isMobileMenuOpen: true,
         isAuthenticated: true,
@@ -175,14 +175,14 @@ describe("Zomato Sushi UI Library, Organisms, Templates & React Router v7 Tests"
     assert.ok(headerHtml.includes("ADMIN"));
 
     const footerHtml = renderToStaticMarkup(
-      React.createElement(SushiFooter, { onOpenIssueReport: () => {} })
+      React.createElement(Footer, { onOpenIssueReport: () => {} })
     );
     assert.ok(footerHtml.includes("abu fazal all rights reserved"));
     assert.ok(footerHtml.includes("Report a Problem"));
     assert.ok(footerHtml.includes("https://github.com/Abu-Fazal"));
 
     const sidebarHtml = renderToStaticMarkup(
-      React.createElement(SushiAdminSidebar, { currentPath: "/admin/projects" })
+      React.createElement(AdminSidebar, { currentPath: "/admin/projects" })
     );
     assert.ok(sidebarHtml.includes("Content Management"));
     assert.ok(sidebarHtml.includes("Projects"));

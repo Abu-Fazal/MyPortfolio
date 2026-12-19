@@ -1,5 +1,5 @@
 import React from "react";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 import { AdminResourcePage } from "../components/AdminResourcePage.jsx";
 
@@ -46,7 +46,7 @@ const columns = [
     label: "Status",
     render: (item) => {
       const tone = item.status === "published" ? "success" : item.status === "draft" ? "warning" : "neutral";
-      return <SushiTag tone={tone}>{item.status}</SushiTag>;
+      return <Tag tone={tone}>{item.status}</Tag>;
     }
   }
 ];

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 import { AdminPageHeader } from "../components/AdminPageHeader.jsx";
 import { AdminResourcePage } from "../components/AdminResourcePage.jsx";
@@ -34,7 +34,7 @@ const journalColumns = [
   {
     key: "status",
     label: "Status",
-    render: (item) => <SushiText scale={200}>{item.status}</SushiText>
+    render: (item) => <Text scale={200}>{item.status}</Text>
   }
 ];
 
@@ -119,29 +119,29 @@ export default function AdminJournalPage() {
     );
 
   return (
-    <section className="flex flex-col gap-sushi-loose">
+    <section className="flex flex-col gap-mono-loose">
       <AdminPageHeader
         title="Journal & Resources"
         badge="CMS"
         description="Manage journal posts, books, and study notes from one workspace."
       />
 
-      <div className="flex flex-wrap gap-sushi-small">
+      <div className="flex flex-wrap gap-mono-small">
         {tabs.map((item) => (
-          <SushiButton
+          <Button
             key={item.id}
             variant={tab === item.id ? "solid" : "outline"}
             size="sm"
             onClick={() => setTab(item.id)}
           >
             {item.label}
-          </SushiButton>
+          </Button>
         ))}
       </div>
 
-      <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+      <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
         Publishing makes the item publicly visible. Drafts and archived items stay private.
-      </SushiText>
+      </Text>
 
       {content}
     </section>

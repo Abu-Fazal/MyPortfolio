@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
-import { SushiFilterBar } from "../../../design-system/molecules/SushiFilterBar.jsx";
-import { SushiJournalCard } from "../../../design-system/organisms/SushiJournalCard.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { FilterBar } from "../../../design-system/molecules/FilterBar.jsx";
+import { JournalCard } from "../../../design-system/organisms/JournalCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 
 export default function JournalPage() {
@@ -46,18 +46,18 @@ export default function JournalPage() {
   const isFiltering = Boolean(search || category);
 
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
-      <section className="flex flex-col gap-sushi-base">
-        <SushiText as="h1" scale={900} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
+      <section className="flex flex-col gap-mono-base">
+        <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Journal
-        </SushiText>
-        <SushiText as="p" scale={500} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+        </Text>
+        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
           Technical articles, tutorials, books, and Hinglish study notes about web development,
           computer science, and the skills I am learning next.
-        </SushiText>
+        </Text>
       </section>
 
-      <SushiFilterBar
+      <FilterBar
         idPrefix="journal"
         searchValue={search}
         onSearchChange={setSearch}
@@ -69,9 +69,9 @@ export default function JournalPage() {
       />
 
       {postsQuery.isLoading ? (
-        <SushiStateCard state="loading" title="Loading journal" description="Fetching articles and notes." />
+        <StateCard state="loading" title="Loading journal" description="Fetching articles and notes." />
       ) : postsQuery.isError ? (
-        <SushiStateCard
+        <StateCard
           state="error"
           title="Unable to load journal"
           description="Please check your connection and try again."
@@ -79,7 +79,7 @@ export default function JournalPage() {
           onAction={() => postsQuery.refetch()}
         />
       ) : filtered.length === 0 ? (
-        <SushiStateCard
+        <StateCard
           state="empty"
           title={isFiltering ? "No matching journal entries" : "No journal entries yet"}
           description={
@@ -92,12 +92,12 @@ export default function JournalPage() {
         />
       ) : (
         <>
-          <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             {filtered.length} {filtered.length === 1 ? "entry" : "entries"}
-          </SushiText>
-          <div className="grid gap-sushi-loose md:grid-cols-2 lg:grid-cols-3">
+          </Text>
+          <div className="grid gap-mono-loose md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((post) => (
-              <SushiJournalCard key={post._id} post={post} />
+              <JournalCard key={post._id} post={post} />
             ))}
           </div>
         </>

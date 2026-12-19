@@ -1,12 +1,12 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiIcon } from "../../../design-system/atoms/SushiIcon.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiImageFrame } from "../../../design-system/molecules/SushiImageFrame.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 
 export default function BookDetailPage() {
@@ -32,7 +32,7 @@ export default function BookDetailPage() {
 
   if (bookQuery.isLoading) {
     return (
-      <SushiStateCard
+      <StateCard
         state="loading"
         title="Loading book"
         description="Fetching book details and access information."
@@ -44,7 +44,7 @@ export default function BookDetailPage() {
     const isNotFound = bookQuery.error?.statusCode === 404;
 
     return (
-      <SushiStateCard
+      <StateCard
         state="error"
         title={isNotFound ? "Book not found" : "Unable to load book"}
         description={
@@ -59,18 +59,18 @@ export default function BookDetailPage() {
   }
 
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
       <div>
         <Link to="/books">
-          <SushiButton variant="textOnly" size="sm">
-            <SushiIcon name="arrowLeft" size={16} />
+          <Button variant="textOnly" size="sm">
+            <Icon name="arrowLeft" size={16} />
             Back to books
-          </SushiButton>
+          </Button>
         </Link>
       </div>
 
-      <div className="grid gap-sushi-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <SushiImageFrame
+      <div className="grid gap-mono-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <ImageFrame
           src={book.coverImage?.url || ""}
           alt={book.coverImage?.alt || book.title}
           heading={book.title}
@@ -78,78 +78,78 @@ export default function BookDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-col gap-sushi-base">
-          <div className="flex flex-wrap items-center gap-sushi-small">
-            <SushiTag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</SushiTag>
-            {book.category ? <SushiTag tone="neutral">{book.category}</SushiTag> : null}
-            <SushiTag tone="info">PDF</SushiTag>
+        <div className="flex flex-col gap-mono-base">
+          <div className="flex flex-wrap items-center gap-mono-small">
+            <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
+            {book.category ? <Tag tone="neutral">{book.category}</Tag> : null}
+            <Tag tone="info">PDF</Tag>
           </div>
 
-          <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+          <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
             {book.title}
-          </SushiText>
+          </Text>
 
-          <SushiText scale={400} weight="medium" className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={400} weight="medium" className="text-mono-grey-500 dark:text-mono-grey-300">
             By {book.author}
-          </SushiText>
+          </Text>
 
-          <SushiText scale={300} className="text-sushi-coal-500 dark:text-white">
+          <Text scale={300} className="text-mono-coal-500 dark:text-white">
             {book.description}
-          </SushiText>
+          </Text>
 
-          <div className="flex flex-wrap items-center gap-sushi-small">
+          <div className="flex flex-wrap items-center gap-mono-small">
             {isFree ? (
               <>
                 <a href={readUrl} target="_blank" rel="noreferrer">
-                  <SushiButton variant="solid">Read online</SushiButton>
+                  <Button variant="solid">Read online</Button>
                 </a>
                 <a href={readUrl} download>
-                  <SushiButton variant="outline">Download PDF</SushiButton>
+                  <Button variant="outline">Download PDF</Button>
                 </a>
               </>
             ) : (
-              <SushiText scale={300} weight="medium" className="text-sushi-yellow-800 dark:text-sushi-yellow-200">
+              <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
                 Paid resource: details and Table of Contents only. Reading and downloading are disabled.
-              </SushiText>
+              </Text>
             )}
           </div>
         </div>
       </div>
 
-      <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600" aria-labelledby="book-toc">
-        <SushiText as="h2" id="book-toc" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-toc">
+        <Text as="h2" id="book-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Table of Contents
-        </SushiText>
+        </Text>
         {book.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-sushi-small pl-sushi-loose text-sushi-coal-500 dark:text-white">
+          <ol className="flex list-decimal flex-col gap-mono-small pl-mono-loose text-mono-coal-500 dark:text-white">
             {book.tableOfContents.map((item, index) => (
               <li key={`${book._id}-toc-${index}`}>
-                <SushiText scale={300}>{item}</SushiText>
+                <Text scale={300}>{item}</Text>
               </li>
             ))}
           </ol>
         ) : (
-          <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
             No table of contents is provided for this book.
-          </SushiText>
+          </Text>
         )}
       </section>
 
       {isFree && readUrl ? (
-        <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600" aria-labelledby="book-reader">
-          <div className="flex flex-wrap items-center justify-between gap-sushi-small">
-            <SushiText as="h2" id="book-reader" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-reader">
+          <div className="flex flex-wrap items-center justify-between gap-mono-small">
+            <Text as="h2" id="book-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
-            </SushiText>
-            <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
               Free public reading
-            </SushiText>
+            </Text>
           </div>
 
           {readQuery.isLoading ? (
-            <SushiStateCard state="loading" title="Preparing reader" description="Loading the book PDF." />
+            <StateCard state="loading" title="Preparing reader" description="Loading the book PDF." />
           ) : readQuery.isError ? (
-            <SushiStateCard
+            <StateCard
               state="error"
               title="Unable to load the reader"
               description="You can still use the download link above."
@@ -160,7 +160,7 @@ export default function BookDetailPage() {
             <iframe
               src={readUrl}
               title={`${book.title} PDF`}
-              className="h-[600px] w-full rounded-lg border border-sushi-grey-200 dark:border-sushi-grey-700"
+              className="h-[600px] w-full rounded-lg border border-mono-grey-200 dark:border-mono-grey-700"
             />
           )}
         </section>
