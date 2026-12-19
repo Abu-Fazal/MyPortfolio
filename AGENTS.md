@@ -22,10 +22,12 @@ Detailed security policies are defined in [.agents/rules/guardrails.md](.agents/
 4. **Strict Boundary:** Never access or modify anything outside `MyPortfolio`.
 5. **No Unapproved Creation:** Do not create files or folders without an approved plan and explicit user permission.
 6. **No Autonomous Execution:** Never execute scripts or commands without user permission.
+7. **Mandatory Sushi Design System & Atomic Design:** Every UI change MUST strictly follow [docs/DESIGN_SYSTEM_SUSHI.md](docs/DESIGN_SYSTEM_SUSHI.md) (`https://www.zomato.com/blog/sushi/`): 5-layer Atomic Design (`atoms` → `molecules` → `organisms` → `templates` → `pages`/`screens`), Sushi Typography (`100`–`900`, `11pt`–`27pt`, `Regular`/`Medium`/`SemiBold`), and Sushi Color System (`Red`, `Yellow`, `Blue`, `Teal`, `Coal`, `Grey` × 9 shades `100`–`900`). Bypassing atomic layers or introducing off-system colors/typography is strictly prohibited and blocked by `scripts/validate-design-system.js`.
 
 ## Shared Modules
 
-Detailed standards are defined under `.agents/rules/`:
+Detailed standards are defined under `.agents/rules/` and `docs/`:
+- [Sushi Design System Standard](docs/DESIGN_SYSTEM_SUSHI.md)
 - [Strict Guardrails](.agents/rules/guardrails.md)
 - [Core Standards](.agents/rules/core-standards.md)
 - [Architecture & Code Standards](.agents/rules/architecture-and-code.md)

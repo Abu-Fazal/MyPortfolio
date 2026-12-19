@@ -1,6 +1,6 @@
 {
   "name": "myportfolio-monorepo",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "description": "Abu Fazal Portfolio - Monorepo architecture for Frontend and Backend",
@@ -21,6 +21,7 @@
     "test:native": "node tests/run-all-tests.js",
     "validate:env": "node scripts/validate-env.js",
     "validate:guardrails": "python .agents/hooks/guardrail-validator.py",
+    "validate:design-system": "node scripts/validate-design-system.js",
     "docker:dev": "docker compose up --build",
     "docker:down": "docker compose down",
     "docker:prod": "docker compose -f docker-compose.prod.yml up --build",

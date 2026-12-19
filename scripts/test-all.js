@@ -17,6 +17,10 @@ const testSuites = [
     cmd: 'python .agents/hooks/guardrail-validator.py "test runner execution"'
   },
   {
+    name: 'Sushi Design System & Atomic Design Governance',
+    cmd: 'node scripts/validate-design-system.js'
+  },
+  {
     name: 'Unit Tests (Frontend & Backend)',
     cmd: 'node tests/run-all-tests.js'
   }

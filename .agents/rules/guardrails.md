@@ -26,3 +26,14 @@ All AI assistants (Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Google Ant
 
 ## 6. Audit Logging and Validation
 - All critical command checks and validations must pass through `.agents/hooks/` validation scripts before execution.
+
+## 7. Mandatory Sushi Design System & Atomic Design Enforcement (Non-Bypassable)
+- All frontend UI design, tokens, components, and layouts MUST strictly follow `docs/DESIGN_SYSTEM_SUSHI.md` (`https://www.zomato.com/blog/sushi/`) and `ADR-014`.
+- **Mandatory 5-Layer Atomic Hierarchy:** `atoms` → `molecules` → `organisms` → `templates` → `pages`/`screens` under `frontend/src/design-system/`.
+  - `atoms` cannot import `molecules`, `organisms`, `templates`, or `pages`.
+  - `molecules` cannot import `organisms`, `templates`, or `pages`.
+  - `organisms` cannot import `templates` or `pages`.
+  - `templates` cannot import `pages`.
+  - `pages`/`screens` must compose `templates` and `organisms` using Sushi tokens rather than bypassing the design system.
+- **Mandatory Typography & Color System:** Use ONLY the Sushi Typography scale (`100`–`900`: `11pt`–`27pt`; weights `Regular 400`, `Medium 500`, `SemiBold 600`) and Sushi Color System (`Red #E23744`, `Yellow #F8D149`, `Blue #2781E7`, `Teal #009999`, `Coal #1C1C1C`, `Grey #4F4F4F` across `100`–`900` shades).
+- **Zero Bypass Policy:** No AI agent may weaken, ignore, delete, or skip `docs/DESIGN_SYSTEM_SUSHI.md`, `scripts/validate-design-system.js`, or `tests/integration/sushi-design-system.test.js`.
