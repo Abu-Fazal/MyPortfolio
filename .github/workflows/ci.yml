@@ -34,6 +34,9 @@ jobs:
       - name: Run Oxlint Quality Check
         run: npm run lint
 
+      - name: Validate Zomato Sushi Design System
+        run: npm run validate:design-system
+
   test-and-build:
     name: Test & Build Monorepo
     runs-on: ubuntu-latest

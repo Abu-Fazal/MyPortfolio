@@ -122,3 +122,21 @@ This file tracks all core architectural decisions accepted for the project.
 - **Context:** Vercel auto-detected independent frontend and backend workspaces in the monorepo and requested Vercel Services schema configuration.
 - **Decision:** Adopt official `$schema: "https://openapi.vercel.sh/vercel.json"` with top-level `services` (`backend`, `frontend`) and clean top-level rewrites routing `/api/*` to `backend` and `/*` to `frontend`.
 - **Consequences:** Native Vercel deployment button activation and seamless multi-service execution on a single domain.
+
+---
+
+### ADR-014: Mandatory Zomato Sushi Design System & Atomic Design Architecture (Non-Bypassable)
+- **Status:** Accepted (User-Mandated Override & Permanent Standard)
+- **Source Reference:** `https://www.zomato.com/blog/sushi/` & [docs/DESIGN_SYSTEM_SUSHI.md](../../docs/DESIGN_SYSTEM_SUSHI.md)
+- **Context:** All frontend UI design, token architecture, component composition, typography, and colors require a unified, scalable, strictly enforced design system across every AI agent (`Cline`, `Qoder`, `Google Antigravity`). This supersedes any prior ad-hoc color or component-styling convention.
+- **Decision:**
+  - Enforce the **5-Layer Atomic Design Hierarchy** from Zomato's Sushi Design System strictly under `frontend/src/design-system/`:
+    1. `atoms/` (`FOUNDATIONS`: indivisible primitives — text, buttons, inputs, icons, badges, toggles, borders)
+    2. `molecules/` (`COMPONENTS`: cohesive groups of atoms — labeled fields, search bars, rating pills, image frames)
+    3. `organisms/` (`PATTERNS`: reusable sections — navbar, footer, cards, sliders, rating widgets, comment threads, enquiry form)
+    4. `templates/` (`TEMPLATES`: page/modal wireframe skeletons defining layout and slot hierarchy without production data)
+    5. `pages/` (`FEATURES` / `APP`: real screen/page compositions binding templates and organisms to live data)
+  - Enforce the **Sushi Typography System**: 9-level scale `100`–`900` (`11pt`, `12pt`, `13pt`, `15pt`, `17pt`, `19pt`, `21pt`, `24pt`, `27pt`) across 3 weights (`Regular 400`, `Medium 500`, `SemiBold 600`).
+  - Enforce the **Sushi Color System**: 6 core families (`Red #E23744`, `Yellow #F8D149`, `Blue #2781E7`, `Teal #009999`, `Coal #1C1C1C`, `Grey #4F4F4F`) with 9 shades (`100`–`900`) per family, plus Sushi Spacing (`nano 4px`, `Mini 6px`, `Small 8px`, `Base 12px`, `Loose 24px`, `Alone 32px`) and Elevation Shadows (`1`–`4`: `2px`, `4px`, `8px`, `12px`).
+  - Enforce **Automated Anti-Bypass Validation**: Unidirectional imports (`foundations` → `atoms` → `molecules` → `organisms` → `templates` → `pages`) and token integrity are verified automatically via `scripts/validate-design-system.js`, `tests/integration/sushi-design-system.test.js`, `scripts/build.js`, and `.agents/hooks/guardrail-validator.py`.
+- **Consequences:** No AI agent can bypass Atomic Design layering or introduce off-system colors/typography; CI and native tests fail automatically upon violation.

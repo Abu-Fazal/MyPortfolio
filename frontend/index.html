@@ -1,14 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Abu Fazal - Full Stack Developer, MERN Architect, and Tech Educator" />
-    <title>Abu Fazal | Full Stack Developer & MERN Architect</title>
+    <title>Abu Fazal | Full Stack Developer &amp; MERN Architect</title>
   </head>
-  <body class="bg-black text-white antialiased selection:bg-white selection:text-black">
-    <div id="root"></div>
+  <body class="bg-background text-foreground antialiased selection:bg-sushi-red-500 selection:text-white">
+    <div id="root">
+      <div class="flex min-h-screen items-center justify-center bg-white p-sushi-loose dark:bg-sushi-coal-500">
+        <div class="flex max-w-md flex-col items-start gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
+          <p class="text-sushi-400 font-sushi-semibold text-sushi-coal-500 dark:text-white">
+            Loading abu fazal...
+          </p>
+          <p class="text-sushi-200 text-sushi-grey-500 dark:text-sushi-grey-300">
+            The portfolio is starting up.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__PORTFOLIO_MOUNTED__ = false;
+
+      function showPortfolioFatalError(message) {
+        if (window.__PORTFOLIO_MOUNTED__) return;
+
+        var root = document.getElementById("root");
+        if (!root) return;
+
+        var safeMessage = String(message || "Unknown error").replace(/[&<>"]/g, function (character) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[character];
+        });
+
+        root.innerHTML =
+          '<div class="flex min-h-screen items-center justify-center bg-white p-sushi-loose dark:bg-sushi-coal-500">' +
+          '<div class="flex max-w-md flex-col items-start gap-sushi-base rounded-lg border border-sushi-red-500 bg-white p-sushi-loose shadow-sushi-2 dark:border-sushi-red-400 dark:bg-sushi-coal-600">' +
+          '<p class="text-sushi-400 font-sushi-semibold text-sushi-coal-500 dark:text-white">Unable to start the portfolio</p>' +
+          '<p class="text-sushi-200 text-sushi-grey-500 dark:text-sushi-grey-300">' +
+          safeMessage +
+          "</p>" +
+          '<button type="button" class="inline-flex items-center rounded bg-sushi-red-500 px-sushi-base py-sushi-small text-sushi-200 font-sushi-medium text-white" onclick="location.reload()">Reload page</button>' +
+          "</div></div>";
+      }
+
+      window.addEventListener("error", function (event) {
+        if (event.target && event.target !== window) return;
+        showPortfolioFatalError(event.message || "Script error");
+      });
+
+      window.addEventListener("unhandledrejection", function (event) {
+        showPortfolioFatalError((event.reason && event.reason.message) || "Unexpected error");
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

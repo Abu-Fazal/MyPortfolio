@@ -3,7 +3,7 @@
  * Monorepo Build Orchestrator
  * Runs guardrail validation, linter checks, and builds the frontend distribution.
  */
-import { execSync } from 'child_process';
+import { execSync, spawnSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -25,15 +25,36 @@ function runStep(name, command) {
   }
 }
 
+function findPython() {
+  for (const command of ['python', 'py']) {
+    const result = spawnSync(command, ['--version'], { encoding: 'utf8' });
+    const output = `${result.stdout || ''}${result.stderr || ''}`;
+    if (result.status === 0 && !/no installed python/i.test(output)) {
+      return command;
+    }
+  }
+  return null;
+}
+
+const python = findPython();
+
 console.log('[BUILD] Starting full monorepo build pipeline...');
 
 // 1. Validate guardrails
-runStep('AI Guardrail Validation', 'python .agents/hooks/guardrail-validator.py "build validation"');
+runStep(
+  'AI Guardrail Validation',
+  python
+    ? `python .agents/hooks/guardrail-validator.py "build validation"`
+    : 'node scripts/validate-guardrails.mjs "build validation"'
+);
 
 // 2. Validate environment
 runStep('Environment Validation', 'node scripts/validate-env.js');
 
-// 3. Lint codebase with Oxlint
+// 3. Validate Zomato Sushi Design System & Atomic Design rules
+runStep('Sushi Design System Validation', 'node scripts/validate-design-system.js');
+
+// 4. Lint codebase with Oxlint
 runStep('Oxlint Code Quality', 'npm run lint');
 
 // 4. Build Frontend Distribution

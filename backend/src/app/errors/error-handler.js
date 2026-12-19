@@ -93,13 +93,14 @@ export function errorHandler(err, req, res, next) {
   const normalized = normalizeError(err);
 
   if (!config.isTest && (!normalized.isOperational || normalized.statusCode >= 500)) {
+    const safeRoute = typeof req?.originalUrl === "string" ? req.originalUrl.split("?")[0] : null;
     console.error(
       JSON.stringify({
         timestamp: new Date().toISOString(),
         level: "ERROR",
         requestId: req?.id || null,
         method: req?.method || null,
-        route: req?.originalUrl || null,
+        route: safeRoute,
         statusCode: normalized.statusCode,
         code: normalized.code,
         message: err?.message || normalized.message

@@ -31,49 +31,57 @@ Agents must update task checkboxes (`[x]` / `[ ]`) as work is completed.
 ---
 
 ## Phase 2: Authentication & Security Architecture
-- [ ] Google OAuth token verification service.
-- [ ] Admin username/password authentication service with bcrypt.
-- [ ] JWT generation with isolated role claims (`role: admin` vs `role: user`).
-- [ ] Protected route middlewares (`verifyUser`, `verifyAdmin`).
-- [ ] Cloudflare Turnstile token validation middleware.
+- [x] Google OAuth token verification service.
+- [x] Admin username/password authentication service with bcrypt.
+- [x] JWT generation with isolated role claims (`role: admin` vs `role: user`).
+- [x] Protected route middlewares (`verifyUser`, `verifyAdmin`).
+- [x] Cloudflare Turnstile token validation middleware.
 
 ---
 
-## Phase 3: Frontend Core & Design System
-- [ ] Tailwind CSS configuration matching Figma design tokens (monochrome brutalist).
-- [ ] Zustand stores setup (theme, auth, ui).
-- [ ] Axios client setup with interceptors and error handlers.
-- [ ] Public, Auth, and Admin layout components.
-- [ ] Navigation header and footer matching Figma specs.
-- [ ] React Router v7 routes with route guards (`PublicRoute`, `AdminRoute`).
+## Phase 3: Frontend Core & Design System (Strict Zomato Sushi Standard — ADR-014)
+- [x] Sushi Design System documentation, Tailwind CSS tokens (`100`–`900` colors & typography), 5-layer Atomic Design directory (`atoms`, `molecules`, `organisms`, `templates`, `pages`), and automated anti-bypass validator.
+- [x] Core Sushi `atoms` & `molecules` UI library implementation (buttons, inputs, labels, search box, tags, image frames, rating badges).
+- [x] Zustand stores setup (theme, auth, ui).
+- [x] Axios client setup with interceptors and error handlers.
+- [x] Sushi `templates` for Public, Auth, and Admin screen skeletons.
+- [x] Navigation header and footer `organisms` following Sushi Atomic Design & tokens.
+- [x] React Router v7 routes with route guards (`PublicRoute`, `AdminRoute`).
+
+Phase 3 completed on 2026-12-19. Build, guardrail, design-system, and lint gates pass. One known regression test for `/account` rendering is deferred per owner instruction and tracked in CURRENT_STATE.
 
 ---
 
-## Phase 4: Public Pages UI
-- [ ] Home Page (`/`) implementation.
-- [ ] About Page (`/about`) implementation.
-- [ ] Work / Projects listing (`/work`) and detail page (`/work/:slug`).
-- [ ] Journal listing (`/journal`) with search and category filters.
-- [ ] Journal detail page (`/journal/:slug`).
-- [ ] Contact Page (`/contact`) with inquiry form.
+## Phase 4: Public Pages UI (Sushi Templates & Organisms)
+- [x] Home Page (`/`) screen composing Sushi `templates`, `organisms`, `molecules`, and `atoms`.
+- [x] About Page (`/about`) screen following Sushi Atomic Design & Typography/Color System.
+- [x] Work / Projects listing (`/work`) and detail page (`/work/:slug`) screens using Sushi components.
+- [x] Journal listing (`/journal`) with search and category filters using Sushi components.
+- [x] Journal detail page (`/journal/:slug`) screen using Sushi components with sanitized rich text.
+- [x] Contact Page (`/contact`) with inquiry form using Sushi molecules/organisms.
+- [x] Privacy Policy (`/privacy-policy`) and 404 Not Found (`*`) public screens.
+- [x] Public route wiring, backend public project/journal/category APIs, and enquiry submission integration.
+- [x] DOMPurify-based HTML sanitization for journal content with strict tag/attribute allowlists.
+
+Phase 4 completed on 2026-12-19. All public pages and route entries are implemented; public APIs and the enquiry form are wired. `content.md` remains missing and the known `/account` router regression test remains deferred per owner instruction.
 
 ---
 
-## Phase 5: Interactive Modules
-- [ ] Single-level nested comment system (Google Auth gated).
-- [ ] Article like counter module (Google Auth gated).
-- [ ] Public Books & Notes reader with free download links.
+## Phase 5: Interactive Modules (Sushi Atomic Components)
+- [ ] Single-level nested comment system (Google Auth gated, built as Sushi molecules/organisms).
+- [ ] Article like counter module (Google Auth gated, built as Sushi atom/molecule).
+- [ ] Public Books & Notes reader with free download links (Sushi templates/organisms).
 - [ ] Contact inquiry submission API integration.
-- [ ] Issue report submission modal.
+- [ ] Issue report submission modal (Sushi modal template/organism).
 
 ---
 
-## Phase 6: Admin Panel & CMS
-- [ ] Admin Dashboard overview (`/admin`).
-- [ ] Projects CRUD management.
-- [ ] Journal CRUD management with TipTap rich text editor.
-- [ ] Comment moderation (hide / unhide / review appeals).
-- [ ] Cloudinary media upload and management.
+## Phase 6: Admin Panel & CMS (Sushi Atomic Design)
+- [ ] Admin Dashboard overview (`/admin`) screen using Sushi `AdminDashboardTemplate`.
+- [ ] Projects CRUD management using Sushi organisms/molecules.
+- [ ] Journal CRUD management with TipTap rich text editor inside Sushi templates.
+- [ ] Comment moderation (hide / unhide / review appeals) using Sushi organisms.
+- [ ] Cloudinary media upload and management using Sushi image frame molecules.
 
 ---
 

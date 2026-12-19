@@ -22,7 +22,10 @@ BLOCKED_PATTERNS = [
     (r"\b(DROP\s+DATABASE|DROP\s+TABLE|TRUNCATE\s+TABLE|DELETE\s+FROM)\b", "BLOCKED: Destructive database operations are strictly prohibited."),
     
     # 4. Escaping workspace boundary
-    (r"(\.\.[/\\]|[C-Zc-z]:[/\\](?!OneDrive[/\\]Desktop[/\\]MyPortfolio))", "BLOCKED: Actions outside MyPortfolio workspace boundary are prohibited.")
+    (r"(\.\.[/\\]|[C-Zc-z]:[/\\](?!OneDrive[/\\]Desktop[/\\]MyPortfolio))", "BLOCKED: Actions outside MyPortfolio workspace boundary are prohibited."),
+
+    # 5. Tampering with mandatory Sushi Design System governance or anti-bypass validators
+    (r"(>|>>|truncate|Set-Content|Out-File).*?(DESIGN_SYSTEM_SUSHI\.md|validate-design-system\.js|sushi-design-system\.test\.js)", "BLOCKED: Bypassing or overwriting mandatory Sushi Design System rules or validators is strictly prohibited.")
 ]
 
 AUDIT_LOG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit.log")

@@ -5,18 +5,31 @@ import { getDatabaseStatus } from "./database/connection.js";
 import { AppError } from "./errors/AppError.js";
 import { ERROR_CODES } from "./errors/error-codes.js";
 import { errorHandler, notFoundHandler } from "./errors/error-handler.js";
+import { createRateLimiter } from "./middleware/rate-limit.middleware.js";
 import { requestIdMiddleware } from "./middleware/request-id.middleware.js";
+import { securityHeadersMiddleware } from "./middleware/security-headers.middleware.js";
+import { createAdminAuthRouter, createAuthRouter } from "../features/auth/index.js";
+import { createPublicProjectRouter } from "../features/projects/project-public.routes.js";
+import {
+  createPublicCategoryRouter,
+  createPublicJournalRouter
+} from "../features/journal/journal-public.routes.js";
+import { createEnquiryRouter } from "../features/enquiries/enquiries.routes.js";
 
 /**
  * Creates and configures the Express 5 application instance.
  */
-export function createApp() {
+export function createApp(options = {}) {
+  const { authDeps = {} } = options;
   const app = express();
+
+  app.disable("x-powered-by");
 
   // Trust Vercel / reverse-proxy headers for accurate IP and protocol handling.
   app.set("trust proxy", 1);
 
   app.use(requestIdMiddleware);
+  app.use(securityHeadersMiddleware);
   app.use(
     cors({
       origin(origin, callback) {
@@ -25,9 +38,22 @@ export function createApp() {
         }
         return callback(new AppError("Origin not allowed by CORS", 403, ERROR_CODES.FORBIDDEN));
       },
-      credentials: true
+      credentials: true,
+      methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id", "X-Turnstile-Token"]
     })
   );
+
+  app.use(
+    "/api",
+    options.generalRateLimiter ||
+      createRateLimiter({
+        prefix: "api",
+        limit: 300,
+        windowMs: 15 * 60 * 1000
+      })
+  );
+
   app.use(express.json({ limit: "10mb" }));
   app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
@@ -48,6 +74,16 @@ export function createApp() {
       version: "1.0.0"
     });
   });
+
+  // Phase 2 Isolated Authentication Routers
+  app.use("/api/auth", createAuthRouter(authDeps));
+  app.use("/api/admin/auth", createAdminAuthRouter(authDeps));
+
+  // Public content and enquiry endpoints
+  app.use("/api/projects", createPublicProjectRouter());
+  app.use("/api/journal", createPublicJournalRouter());
+  app.use("/api/categories", createPublicCategoryRouter());
+  app.use("/api/enquiries", createEnquiryRouter());
 
   // Fallback 404 handler for unknown API routes (Express 5 compatible)
   app.use("/api", notFoundHandler);
