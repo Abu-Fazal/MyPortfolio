@@ -8,6 +8,8 @@ import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
 import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
 import { SushiImageFrame } from "../../../design-system/molecules/SushiImageFrame.jsx";
 import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
+import { SushiLikeButton } from "../../../design-system/molecules/SushiLikeButton.jsx";
+import { SushiCommentSection } from "../../../design-system/organisms/SushiCommentSection.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { ApiClientError } from "../../../services/api/client.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
@@ -143,6 +145,30 @@ export default function JournalDetailPage() {
         className="journal-content max-w-3xl text-sushi-coal-500 dark:text-white"
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
       />
+
+      <section className="flex flex-col gap-sushi-loose">
+        <div className="flex flex-wrap items-center gap-sushi-small">
+          <SushiLikeButton
+            postId={post._id}
+            initialLikesCount={post.likesCount ?? 0}
+            onChange={(data) =>
+              postQuery.setData((previous) =>
+                previous ? { ...previous, likesCount: data.likesCount } : previous
+              )
+            }
+          />
+        </div>
+
+        <SushiCommentSection
+          postId={post._id}
+          commentsCount={post.commentsCount ?? 0}
+          onCountChange={(count) =>
+            postQuery.setData((previous) =>
+              previous ? { ...previous, commentsCount: count } : previous
+            )
+          }
+        />
+      </section>
 
       <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-sushi-grey-50 p-sushi-loose dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
         <SushiText as="h2" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">

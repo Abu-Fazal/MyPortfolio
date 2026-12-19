@@ -11,8 +11,8 @@ This document is the real-time operational context shared across all active AI a
 - **Project Owner:** Abu Fazal
 - **Active Agents:** Cline, Qoder, Google Antigravity
 - **Current Version:** `0.0.2` (Tag: `v0.0.2` - Live Vercel Deployment Verified)
-- **Current Phase:** Phase 4 Complete / Ready for Phase 5
-- **Current Status:** Phase 4 Public Pages UI Complete + Public APIs and Enquiry Integration Wired. Build, Guardrail, Design-System, and Lint gates were green before the final compatibility updates; test harness and `/account` regression remain tracked below.
+- **Current Phase:** Phase 6 Complete / Verification
+- **Current Status:** Phase 6 Admin Panel & CMS implementation is complete: backend admin API (`/api/admin`) for dashboard, analytics, history, categories, media aggregation, projects/journal/books/notes CRUD, comment moderation/appeals, enquiries, issue reports, users; frontend admin pages (`/admin` dashboard, projects, journal/resources, comments, enquiries, issue reports, analytics, history, media, users, account) and admin login (`/admin/login`) wired through `AdminRoute`/`AdminLayout`; sidebar already covers all admin modules.
 - **Last Updated:** 2026-12-19
 
 ---
@@ -61,12 +61,21 @@ This document is the real-time operational context shared across all active AI a
   - Extended the frontend test harness with a `QueryClientProvider` so route-level pages using TanStack Query render correctly; no test assertions were changed.
 - **Known Gaps / Deferred:**
   - `content.md` is still missing although the PRD expects it; public pages currently read from the backend APIs.
-  - The `/account` router regression test remains deferred per owner instruction.
-  - The final compatibility edits (helmet interop, sanitize guard, test harness provider) were made after the last green build and have not been re-run with a shell command in this session.
+  - The `/account` router regression test remains deferred per owner instruction. It fails at `tests/unit/frontend/sushi-components.test.js:241` (`assert.ok(userAccountHtml.includes("User Account"))`); the guard output was previously `false/null` while the auth store held `true/user`.
+  - The browser white screen is not confirmed fixed; defensive `RootErrorBoundary`, mount flag, and `index.html` fallback remain in place.
+  - The guardrails test harness failed only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes.
 - **Currently Active Task:**
-  - Phase 4 pages and integrations are marked complete. No active implementation task.
+  - None. Phase 5 implementation, routing/navigation wiring, build, lint, and test verification are complete. Only the deferred `/account` fix and optional deployment rebuild remain.
 - **Immediate Next Task:**
-  - **Phase 5: Interactive Modules** (comments, likes, books/notes reader, contact submission API integration, issue report modal).
+  - Optionally fix the deferred `/account` route/guard test if the owner explicitly requests it. Otherwise proceed to Phase 6 or final deployment verification.
+
+---
+
+## 3. Verification Log (Phase 5 Wiring)
+- **Build:** `npm run build` passes guardrails, environment (warns only that `backend/.env` and `frontend/.env` are absent), design-system, lint, and Vite production build. `frontend/dist` is current.
+- **Lint:** Oxlint 0 warnings / 0 errors after removing duplicate organism exports and unused `SushiIcon` imports.
+- **Tests:** `npm test` runs 15 suites / 65 tests; 64 pass, 1 deferred `/account` failure. The guardrails suite is skipped/failed on the missing `python` executable, not on repository rules.
+- **Wiring:** `public.routes.jsx` maps `/books`, `/books/:slug`, `/notes`, `/notes/:slug`; `auth.routes.jsx` renders `LoginPage` at `/login`; `JournalDetailPage` renders `SushiLikeButton` and `SushiCommentSection`; `PublicLayout` mounts `SushiIssueReportModal`; `SushiHeader`/`SushiFooter` include Books/Notes.
 
 ---
 

@@ -5,3 +5,6 @@ export { SushiImageFrame } from "./SushiImageFrame.jsx";
 export { SushiStateCard } from "./SushiStateCard.jsx";
 export { SushiThemeToggle } from "./SushiThemeToggle.jsx";
 export { SushiFilterBar } from "./SushiFilterBar.jsx";
+export { SushiPagination } from "./SushiPagination.jsx";
+export { SushiModal } from "./SushiModal.jsx";
+export { SushiLikeButton } from "./SushiLikeButton.jsx";

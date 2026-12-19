@@ -45,10 +45,3 @@ export const useAuthStore = create((set) => ({
       isInitialized: true
     })
 }));
-
-if (!globalAuthStore) {
-  globalThis.__SUSHI_AUTH_STORE__ = useAuthStore;
-}
-
-export const AUTH_STORE_URL = import.meta.url;
-export const AUTH_STORE_ID = Math.random();

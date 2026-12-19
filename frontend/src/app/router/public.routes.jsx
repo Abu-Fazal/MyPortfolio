@@ -1,11 +1,14 @@
 import React from "react";
-import { SushiShellPage } from "../../design-system/pages/index.js";
 import AboutPage from "../../features/public/pages/AboutPage.jsx";
+import BookDetailPage from "../../features/public/pages/BookDetailPage.jsx";
+import BooksPage from "../../features/public/pages/BooksPage.jsx";
 import ContactPage from "../../features/public/pages/ContactPage.jsx";
 import HomePage from "../../features/public/pages/HomePage.jsx";
 import JournalDetailPage from "../../features/public/pages/JournalDetailPage.jsx";
 import JournalPage from "../../features/public/pages/JournalPage.jsx";
 import NotFoundPage from "../../features/public/pages/NotFoundPage.jsx";
+import NotesDetailPage from "../../features/public/pages/NotesDetailPage.jsx";
+import NotesPage from "../../features/public/pages/NotesPage.jsx";
 import PrivacyPolicyPage from "../../features/public/pages/PrivacyPolicyPage.jsx";
 import ProjectDetailPage from "../../features/public/pages/ProjectDetailPage.jsx";
 import WorkPage from "../../features/public/pages/WorkPage.jsx";
@@ -51,35 +54,35 @@ export const PUBLIC_ROUTE_DEFINITIONS = [
     title: "Journal Article",
     badge: "ARTICLE",
     subtitle: "Long-form reading with clean typography and metadata.",
-    description: "Journal detail view with sanitized rich text content."
+    description: "Journal detail view with sanitized rich text content, likes, and comments."
   },
   {
     path: "/books",
     title: "Books",
     badge: "RESOURCES",
     subtitle: "Educational programming books (Free read/download & Paid previews).",
-    description: "Books catalog and access rules will be implemented in Phase 5."
+    description: "Books catalog with search, access filters, pagination, and free/paid access rules."
   },
   {
     path: "/books/:slug",
     title: "Book Details",
     badge: "BOOK",
     subtitle: "Book overview, Table of Contents, and PDF reader/download.",
-    description: "Book detail view will be implemented in Phase 5."
+    description: "Book detail view with free PDF reading/download or paid details and Table of Contents only."
   },
   {
     path: "/notes",
     title: "Study Notes",
     badge: "RESOURCES",
     subtitle: "Topic-wise Hinglish web development and computer science notes.",
-    description: "Notes catalog will be implemented in Phase 5."
+    description: "Notes catalog with search, access filters, pagination, and free/paid access rules."
   },
   {
     path: "/notes/:slug",
     title: "Notes Details",
     badge: "NOTES",
     subtitle: "Study notes overview, contents, and free PDF access.",
-    description: "Notes detail view will be implemented in Phase 5."
+    description: "Notes detail view with sanitized content/PDF reading or paid details and Table of Contents only."
   },
   {
     path: "/contact",
@@ -97,13 +100,6 @@ export const PUBLIC_ROUTE_DEFINITIONS = [
   }
 ];
 
-const PHASE_5_PLACEHOLDER_ROUTES = [
-  { path: "/books", title: "Books", description: "Phase 5 placeholder." },
-  { path: "/books/:slug", title: "Book Details", description: "Phase 5 placeholder." },
-  { path: "/notes", title: "Study Notes", description: "Phase 5 placeholder." },
-  { path: "/notes/:slug", title: "Notes Details", description: "Phase 5 placeholder." }
-];
-
 const PUBLIC_PAGE_MAP = {
   "/": HomePage,
   "/about": AboutPage,
@@ -111,6 +107,10 @@ const PUBLIC_PAGE_MAP = {
   "/work/:slug": ProjectDetailPage,
   "/journal": JournalPage,
   "/journal/:slug": JournalDetailPage,
+  "/books": BooksPage,
+  "/books/:slug": BookDetailPage,
+  "/notes": NotesPage,
+  "/notes/:slug": NotesDetailPage,
   "/contact": ContactPage,
   "/privacy-policy": PrivacyPolicyPage
 };
@@ -120,17 +120,6 @@ export function buildPublicRouteElements() {
     ...Object.entries(PUBLIC_PAGE_MAP).map(([path, Page]) => ({
       path,
       element: <Page />
-    })),
-    ...PHASE_5_PLACEHOLDER_ROUTES.map((route) => ({
-      path: route.path,
-      element: (
-        <SushiShellPage
-          title={route.title}
-          badge="COMING SOON"
-          subtitle="This section is being built."
-          description={route.description}
-        />
-      )
     })),
     {
       path: "*",

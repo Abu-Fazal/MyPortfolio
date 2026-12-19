@@ -9,8 +9,10 @@ export const DEFAULT_PUBLIC_NAV_ITEMS = Object.freeze([
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Work", to: "/work" },
-  { label: "Contact", to: "/contact" },
-  { label: "Journal", to: "/journal" }
+  { label: "Journal", to: "/journal" },
+  { label: "Books", to: "/books" },
+  { label: "Notes", to: "/notes" },
+  { label: "Contact", to: "/contact" }
 ]);
 
 function NavAnchor({ LinkComponent = "a", to, className = "", onClick, children, ...props }) {

@@ -9,12 +9,17 @@ import { createRateLimiter } from "./middleware/rate-limit.middleware.js";
 import { requestIdMiddleware } from "./middleware/request-id.middleware.js";
 import { securityHeadersMiddleware } from "./middleware/security-headers.middleware.js";
 import { createAdminAuthRouter, createAuthRouter } from "../features/auth/index.js";
+import { createAdminRouter } from "../features/admin/admin.routes.js";
 import { createPublicProjectRouter } from "../features/projects/project-public.routes.js";
 import {
   createPublicCategoryRouter,
   createPublicJournalRouter
 } from "../features/journal/journal-public.routes.js";
 import { createEnquiryRouter } from "../features/enquiries/enquiries.routes.js";
+import { createJournalInteractionsRouter } from "../features/journal/journal-interactions.routes.js";
+import { createIssueReportRouter } from "../features/issue-reports/issue-reports.routes.js";
+import { createBooksPublicRouter } from "../features/books/books-public.routes.js";
+import { createNotesPublicRouter } from "../features/notes/notes-public.routes.js";
 
 /**
  * Creates and configures the Express 5 application instance.
@@ -78,12 +83,17 @@ export function createApp(options = {}) {
   // Phase 2 Isolated Authentication Routers
   app.use("/api/auth", createAuthRouter(authDeps));
   app.use("/api/admin/auth", createAdminAuthRouter(authDeps));
+  app.use("/api/admin", createAdminRouter(authDeps));
 
   // Public content and enquiry endpoints
   app.use("/api/projects", createPublicProjectRouter());
   app.use("/api/journal", createPublicJournalRouter());
+  app.use("/api/journal", createJournalInteractionsRouter());
   app.use("/api/categories", createPublicCategoryRouter());
   app.use("/api/enquiries", createEnquiryRouter());
+  app.use("/api/issue-reports", createIssueReportRouter());
+  app.use("/api/books", createBooksPublicRouter());
+  app.use("/api/notes", createNotesPublicRouter());
 
   // Fallback 404 handler for unknown API routes (Express 5 compatible)
   app.use("/api", notFoundHandler);

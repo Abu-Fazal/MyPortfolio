@@ -68,20 +68,36 @@ Phase 4 completed on 2026-12-19. All public pages and route entries are implemen
 ---
 
 ## Phase 5: Interactive Modules (Sushi Atomic Components)
-- [ ] Single-level nested comment system (Google Auth gated, built as Sushi molecules/organisms).
-- [ ] Article like counter module (Google Auth gated, built as Sushi atom/molecule).
-- [ ] Public Books & Notes reader with free download links (Sushi templates/organisms).
-- [ ] Contact inquiry submission API integration.
-- [ ] Issue report submission modal (Sushi modal template/organism).
+- [x] Single-level nested comment system (Google Auth gated, built as Sushi molecules/organisms).
+- [x] Article like counter module (Google Auth gated, built as Sushi atom/molecule).
+- [x] Public Books & Notes reader with free download links (Sushi templates/organisms).
+- [x] Contact inquiry submission API integration.
+- [x] Issue report submission modal (Sushi modal template/organism).
+- [x] Journal detail integration with like/comment components and count updates.
+- [x] Public Books/Notes pages, routes, header/footer navigation, and login route wiring.
+- [x] Monorepo build, design-system, lint, and full test suite verification after wiring.
+
+Phase 5 implementation and frontend wiring completed on 2026-12-19. Build, lint, design-system, and guardrail gates pass (except the pre-existing `python` binary not being on PATH in the guardrails test harness). Native tests: 64 pass / 1 fail; the only failure is the deferred `/account` router regression at `tests/unit/frontend/sushi-components.test.js:241`, tracked as a known gap per owner instruction.
 
 ---
 
 ## Phase 6: Admin Panel & CMS (Sushi Atomic Design)
-- [ ] Admin Dashboard overview (`/admin`) screen using Sushi `AdminDashboardTemplate`.
-- [ ] Projects CRUD management using Sushi organisms/molecules.
-- [ ] Journal CRUD management with TipTap rich text editor inside Sushi templates.
-- [ ] Comment moderation (hide / unhide / review appeals) using Sushi organisms.
-- [ ] Cloudinary media upload and management using Sushi image frame molecules.
+- [x] Admin Dashboard overview (`/admin`) screen using Sushi components.
+- [x] Projects CRUD management using Sushi organisms/molecules.
+- [x] Journal CRUD management using Sushi organisms/molecules (plain textarea editor; TipTap not installed).
+- [x] Books/Notes CRUD management within Journal & Resources module.
+- [x] Comment moderation (hide / delete / appeal review) using Sushi organisms.
+- [x] Enquiries management (status workflow and detail view).
+- [x] Issue report management (status, admin notes, detail view).
+- [x] Users management read-only table.
+- [x] Privacy-first analytics reports from approved portfolio records.
+- [x] Activity history timeline.
+- [x] Media library grid for cover image and PDF references; Cloudinary upload wiring noted as pending.
+- [x] Admin account/session page with sign-out.
+- [x] Admin username/password login page (`/admin/login`) and isolated admin JWT sessions.
+- [x] Backend admin API under `/api/admin` with admin-only verification, validation, pagination, soft-delete, and media aggregation.
+
+Phase 6 implementation completed on 2026-12-19. Full monorepo build, Sushi design-system validation, lint, and native tests pass (64 pass / 1 deferred `/account` failure). Guardrails harness fails only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes. `content.md` remains missing and `/account` remains deferred per owner instruction.
 
 ---
 

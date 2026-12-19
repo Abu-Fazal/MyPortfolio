@@ -8,3 +8,7 @@ export { DEFAULT_ADMIN_NAV_GROUPS, SushiAdminSidebar } from "./SushiAdminSidebar
 export { SushiProjectCard } from "./SushiProjectCard.jsx";
 export { SushiJournalCard } from "./SushiJournalCard.jsx";
 export { SushiEnquiryForm } from "./SushiEnquiryForm.jsx";
+export { SushiBookCard } from "./SushiBookCard.jsx";
+export { SushiNoteCard } from "./SushiNoteCard.jsx";
+export { SushiCommentSection } from "./SushiCommentSection.jsx";
+export { SushiIssueReportModal } from "./SushiIssueReportModal.jsx";

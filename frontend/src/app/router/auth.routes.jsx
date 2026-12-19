@@ -1,5 +1,7 @@
 import React from "react";
 import { SushiShellPage } from "../../design-system/pages/index.js";
+import AdminLoginPage from "../../features/admin/pages/AdminLoginPage.jsx";
+import LoginPage from "../../features/public/pages/LoginPage.jsx";
 
 export const AUTH_ROUTE_DEFINITIONS = [
   {
@@ -35,14 +37,19 @@ export function buildAuthRouteElements() {
   return AUTH_ROUTE_DEFINITIONS.map((route) => ({
     path: route.path,
     guard: route.guard,
-    element: (
-      <SushiShellPage
-        title={route.title}
-        badge={route.badge}
-        subtitle={route.subtitle}
-        description={route.description}
-        noIndex={route.noIndex}
-      />
-    )
+    element:
+      route.path === "/login" ? (
+        <LoginPage />
+      ) : route.path === "/admin/login" ? (
+        <AdminLoginPage />
+      ) : (
+        <SushiShellPage
+          title={route.title}
+          badge={route.badge}
+          subtitle={route.subtitle}
+          description={route.description}
+          noIndex={route.noIndex}
+        />
+      )
   }));
 }

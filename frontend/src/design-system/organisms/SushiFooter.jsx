@@ -9,6 +9,8 @@ export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
   { label: "About", to: "/about" },
   { label: "Work", to: "/work" },
   { label: "Journal", to: "/journal" },
+  { label: "Books", to: "/books" },
+  { label: "Notes", to: "/notes" },
   { label: "Contact", to: "/contact" },
   { label: "Privacy Policy", to: "/privacy-policy" }
 ]);
