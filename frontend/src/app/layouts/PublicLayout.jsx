@@ -38,7 +38,7 @@ export function PublicLayout({ children }) {
             LinkComponent={Link}
           />
         }
-        footer={<Footer onOpenIssueReport={openIssueModal} LinkComponent={Link} />}
+        footer={<Footer LinkComponent={Link} />}
       >
         {children || <Outlet />}
       </PublicPageTemplate>

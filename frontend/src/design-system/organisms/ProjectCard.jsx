@@ -28,7 +28,7 @@ export function ProjectCard({ project }) {
   const detailsUrl = `/work/${project.slug}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col overflow-hidden rounded-mono-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <Link to={detailsUrl} className="block" aria-label={`View ${project.title}`}>
         <ImageFrame
           src={cover}
@@ -46,7 +46,7 @@ export function ProjectCard({ project }) {
         </div>
 
         <Text as="h3" scale={500} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          <Link to={detailsUrl} className="transition-colors hover:text-mono-coal-500">
+          <Link to={detailsUrl} className="transition-all duration-200 hover:text-mono-coal-500">
             {project.title}
           </Link>
         </Text>

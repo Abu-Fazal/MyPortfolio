@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="font-headline-sm tracking-tight text-primary font-semibold">Abu Fazal</div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary text-on-primary font-semibold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#">Portfolio</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#about">About</a><a aria-current="page" class="transition-colors bg-primary text-on-primary font-semibold" data-path="journal" href="#journal">Journal</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#contact">Contact</a></nav><div class="flex items-center gap-space-sm relative"><button aria-label="Toggle dark mode" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors" onclick="document.documentElement.classList.toggle('dark')"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="relative"><button aria-label="Profile" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary hover:bg-surface-variant hover:text-on-surface transition-colors" onclick="document.getElementById('profile-popover').classList.toggle('hidden')"><span class="material-symbols-outlined text-[18px]">person</span></button><div class="hidden absolute right-0 mt-space-xs w-40 bg-surface border border-outline-variant rounded-lg p-space-sm shadow-md flex flex-col z-50" id="profile-popover"><a class="w-full py-space-xs px-space-sm bg-primary text-on-primary font-headline-sm text-center rounded text-body-sm hover:bg-surface-variant hover:text-on-surface transition-colors uppercase" href="#login">Login</a></div></div><button aria-label="Open menu" class="md:hidden w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" id="mobile-hamburger" onclick="toggleDrawer(true)"><span class="material-symbols-outlined text-[18px]">menu</span></button></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-surface">
+<!-- Reading Progress Bar -->
+<div class="fixed top-16 left-0 w-full h-1 bg-surface-variant z-40">
+<div class="h-full bg-primary w-0 transition-all duration-100" id="reading-progress"></div>
+</div>
+<div class="px-margin py-space-lg flex flex-col gap-space-xl">
+  <!-- Section 02 & 03: Mobile Article Header & Meta -->
+  <header class="flex flex-col gap-space-md">
+    <div class="flex items-center gap-space-sm">
+      <span class="font-code-sm text-on-surface-variant">/</span>
+      <span class="font-code-sm text-on-surface-variant">/</span>
+      <span class="font-code-sm text-on-surface-variant">6 min read</span>
+    </div>
+    <h1 class="text-display-lg text-primary font-headline-lg">Building Scalable MERN Stack Applications in 2025</h1>
+    <p class="text-body-lg text-on-surface-variant">
+      An architectural deep dive into modern microservices, database sharding, and high-performance server-side rendering patterns tailored for enterprise-grade MERN deployments.
+    </p>
+    <div class="flex flex-col gap-space-md py-space-md border-y border-outline-variant">
+      <div class="flex items-center gap-space-md">
+        <div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-headline-sm rounded-full">AF</div>
+        <div>
+          <div class="font-headline-sm text-primary text-sm">Abu Fazal</div>
+          <div class="text-code-sm text-on-surface-variant">Full Stack Developer &amp; Tech Educator</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-sm">
+        <button class="px-space-md py-2 text-code-sm uppercase bg-surface-container hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2 flex-1 justify-center" onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied!');">
+          <span class="material-symbols-outlined text-[16px]">share</span> Share
+        </button>
+        <button class="px-space-md py-2 text-code-sm uppercase bg-surface-container hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2 flex-1 justify-center" onclick="let countSpan = this.querySelector('.like-count'); let isLiked = this.dataset.liked === 'true'; let val = parseInt(countSpan.innerText); if(isLiked) { countSpan.innerText = val - 1; this.dataset.liked = 'false'; this.classList.remove('bg-primary', 'text-on-primary'); this.classList.add('bg-surface-container'); } else { countSpan.innerText = val + 1; this.dataset.liked = 'true'; this.classList.remove('bg-surface-container'); this.classList.add('bg-primary', 'text-on-primary'); }">
+          <span class="material-symbols-outlined text-[16px]">favorite</span> <span class="like-count">142</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 03: Editorial Cover Image -->
+  <div class="w-full h-64 bg-cover bg-center rounded-xl overflow-hidden relative border border-outline-variant" data-alt="A cinematic, high-contrast wide architectural photograph of a futuristic server room with glowing monochrome lines, cold industrial steel structures, minimal editorial lighting, and precise geometric symmetry, styled in stark black and white MERN developer aesthetics." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFVGfSDDYZNhAwOBpA6jmOLfrjEgBmYxulev8LO9oKcxkDvhwuPXrDCEsoJ8kZ3TCkAQRx7ddMz6ac5xuEM8k4FwBYa54Un3QYP76oJtEgAV1Pkvy4PuehhNM3nd-t3kEE3TWeei2CmNTTBdt3Rvjsv0H2ryHfviNIfdkngH_0Q666Y07-X_nQO3jx7ix3nUGlaeMtimJE_oCqSoG-ickm8rzq1PXzxFDLALIt7qw')">
+    <div class="absolute bottom-2 right-2 bg-primary/80 backdrop-blur-md text-on-primary px-space-sm py-1 text-[10px] uppercase font-code-sm">
+      Fig 1.0 — Distributed Node Cluster Architecture
+    </div>
+  </div>
+
+  <!-- Section 04A: Collapsible Table of Contents & Progress -->
+  <div class="flex flex-col gap-space-md">
+    <nav class="bg-surface-container border border-outline-variant p-space-md flex flex-col gap-space-sm">
+      <div class="flex items-center justify-between text-code-sm uppercase tracking-wider text-primary font-bold">
+        <span class="">Table of Contents</span>
+      </div>
+      <div class="flex flex-col gap-space-sm text-body-md pt-2 border-t border-outline-variant">
+        <a class="text-on-surface hover:text-primary transition-colors flex items-center justify-between" href="#sharding">1. Sharding Strategies <span class="text-code-sm text-on-surface-variant">01</span></a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between" href="#eventloop">2. Node.js Event Loop <span class="text-code-sm text-on-surface-variant">02</span></a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between" href="#conclusion">3. Conclusion &amp; Takeaways <span class="text-code-sm text-on-surface-variant">03</span></a>
+      </div>
+    </nav>
+    
+  </div>
+
+  <!-- Section 04B: Article Rich Content -->
+  <article class="flex flex-col gap-space-lg text-body-md text-on-surface leading-relaxed">
+    <p class="text-body-lg">
+      The MERN stack (MongoDB, Express.js, React, Node.js) has evolved dramatically over the past few years. What used to be a straightforward monolithic CRUD setup for rapid prototyping is now capable of powering high-throughput enterprise systems handling millions of concurrent requests.
+    </p>
+
+    <h2 class="text-headline-lg text-primary mt-space-md" id="sharding">1. Sharding Strategies in MongoDB</h2>
+    <p class="text-on-surface-variant">
+      When horizontal scaling becomes necessary, choosing the correct shard key is vital. Ranged sharding vs hashed sharding dictates how your read and write operations distribute across cluster nodes.
+    </p>
+
+    <!-- Code Block -->
+    <div class="bg-primary-container text-surface p-space-md font-code-md text-code-md overflow-x-auto relative rounded">
+      <div class="text-code-sm text-on-primary-container uppercase mb-2">mongodb / index.js</div>
+      <pre><code>// Configuring a hashed shard key for high write throughput collections
+db.adminCommand({
+  shardCollection: "production.users",
+  key: { userId: "hashed" },
+  numInitialChunks: 64
+});
+
+console.log("Cluster successfully re-balanced for concurrent writes.");</code></pre>
+    </div>
+
+    <h2 class="text-headline-lg text-primary mt-space-md" id="eventloop">2. Optimizing Node.js Event Loop Performance</h2>
+    <p class="text-on-surface-variant">
+      Blocking the event loop is the silent killer of Node.js applications. Offloading heavy cryptographic tasks or complex data transformations to Worker Threads ensures your API remains responsive under peak traffic.
+    </p>
+
+    <!-- Quote Component -->
+    <blockquote class="border-l-2 border-primary pl-space-md my-space-md italic text-headline-sm text-primary">
+      "Simplicity is prerequisite for reliability. Never introduce complexity into your architecture without profiling the performance bottleneck first."
+    </blockquote>
+
+    <ul class="list-disc pl-space-md flex flex-col gap-space-sm text-on-surface-variant">
+      <li class="">Leverage Cluster module to utilize multi-core CPU architectures.</li>
+      <li class="">Implement Redis caching layers to mitigate redundant database round-trips.</li>
+      <li class="">Adopt strict TypeScript boundaries for safer runtime domain models.</li>
+    </ul>
+
+    <h3 class="text-headline-md text-primary mt-space-md" id="conclusion">Conclusion</h3>
+    <p class="text-on-surface-variant">
+      Building resilient systems requires deliberate planning around data consistency, caching tiers, and horizontal scaling limits. By sticking to these foundational patterns, your MERN application will scale effortlessly into 2025 and beyond.
+    </p>
+  </article>
+
+  <!-- Section 05: Author Information Box -->
+  <div class="bg-surface-container p-space-md flex flex-col gap-space-md border border-outline-variant">
+    <div class="flex items-center gap-space-md">
+      <div class="w-16 h-16 bg-primary text-on-primary flex items-center justify-center font-headline-md shrink-0 rounded-full">AF</div>
+      <div class="flex flex-col">
+        <h4 class="text-headline-sm text-primary">About the Author</h4>
+        <div class="text-code-sm text-on-surface-variant">Abu Fazal</div>
+      </div>
+    </div>
+    <p class="text-body-md text-on-surface-variant">
+      Abu Fazal is a Senior Full Stack Developer and MERN Architect specializing in high-performance web applications, distributed backend infrastructure, and advanced developer tooling.
+    </p>
+    <div class="flex gap-space-md text-code-sm uppercase">
+      <a class="underline hover:text-primary" href="https://github.com" target="_blank">GitHub</a>
+      <a class="underline hover:text-primary" href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a class="underline hover:text-primary" href="#">Website</a>
+    </div>
+  </div>
+
+  <!-- Section 07: Share Options -->
+  <div class="flex flex-col gap-space-sm py-space-md border-y border-outline-variant">
+    <span class="text-headline-sm text-primary">Share this article</span>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+      <button class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors text-center" onclick="navigator.clipboard.writeText(window.location.href); alert('Copied to clipboard!');">Copy Link</button>
+      <a class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors text-center" href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors text-center" href="https://whatsapp.com" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Newsletter Subscription Widget (Mobile Stacking) -->
+  <div class="p-space-lg bg-primary text-on-primary flex flex-col gap-space-md">
+    <div class="text-headline-sm">Engineering Dispatch</div>
+    <p class="text-body-sm text-inverse-primary">Get weekly deep-dives on full-stack systems delivered straight to your inbox.</p>
+    <input class="p-space-md bg-surface text-on-surface text-body-md outline-none" placeholder="Enter your email" type="email">
+    <button class="w-full py-3 bg-surface text-on-surface text-code-sm uppercase hover:bg-surface-variant transition-colors font-bold" onclick="alert('Subscribed successfully!')">Subscribe</button>
+  </div>
+
+  <!-- Section 09: Discussion Section -->
+  <div class="flex flex-col gap-space-lg" id="comments">
+    <div class="flex items-center justify-between">
+      <h3 class="text-headline-lg text-primary">Discussion (3)</h3>
+      <span class="text-code-sm text-on-surface-variant">Join conversation</span>
+    </div>
+    <!-- Comment Submission Form -->
+    <form class="flex flex-col gap-space-md bg-surface-container-low p-space-md border border-outline-variant" onsubmit="event.preventDefault(); alert('Comment submitted for moderation!'); this.reset();">
+      <div class="text-headline-sm text-primary">Leave a comment</div>
+      <div class="flex flex-col gap-space-sm">
+        <input class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Your Name" required="" type="text">
+        <input class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Your Email" required="" type="email">
+      </div>
+      <textarea class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Write your thoughts..." required="" rows="3"></textarea>
+      <button class="self-start px-space-lg py-3 bg-primary text-on-primary text-code-sm uppercase hover:bg-on-surface hover:text-surface transition-colors" type="submit">Post Comment</button>
+    </form>
+    <!-- Comment List -->
+    <div class="flex flex-col gap-space-md mt-space-sm">
+      <div class="p-space-md bg-surface-container border border-outline-variant flex flex-col gap-space-xs">
+        <div class="flex justify-between items-center">
+          <span class="font-headline-sm text-primary">Sarah Jenkins</span>
+          <span class="text-code-sm text-on-surface-variant">Oct 25, 2024</span>
+        </div>
+        <p class="text-body-md text-on-surface-variant">Incredible deep dive! The section on Node.js worker threads completely solved an async bottleneck we were hitting on our reporting microservice.</p>
+      </div>
+      <div class="p-space-md bg-surface-container border border-outline-variant flex flex-col gap-space-xs">
+        <div class="flex justify-between items-center">
+          <span class="font-headline-sm text-primary">Marcus Vance</span>
+          <span class="text-code-sm text-on-surface-variant">Oct 26, 2024</span>
+        </div>
+        <p class="text-body-md text-on-surface-variant">Clean architectural layout. Have you experimented with Redis Cluster alongside MongoDB sharding for caching session states?</p>
+      </div>
+      <button class="self-center px-space-lg py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors mt-space-sm" onclick="this.previousElementSibling.insertAdjacentHTML('beforeend', '&lt;div class=\'p-space-md bg-surface-container border border-outline-variant flex flex-col gap-space-xs mt-space-md\'&gt;&lt;div class=\'flex justify-between items-center\'&gt;&lt;span class=\'font-headline-sm text-primary\'&gt;Elena Rostova&lt;/span&gt;&lt;span class=\'text-code-sm text-on-surface-variant\'&gt;Oct 27, 2024&lt;/span&gt;&lt;/div&gt;&lt;p class=\'text-body-md text-on-surface-variant\'&gt;Fascinating approach. We implemented something similar last quarter and saw immediate latency improvements.&lt;/p&gt;&lt;/div&gt;'); this.remove();">Load More Comments</button>
+    </div>
+  </div>
+
+  <!-- Section 08: Related Articles -->
+  <div class="flex flex-col gap-space-md pt-space-lg border-t border-outline-variant">
+    <div class="flex justify-between items-end mb-space-xs">
+      <div>
+        <div class="text-code-sm uppercase text-on-surface-variant tracking-wider">Further Reading</div>
+        <h3 class="text-headline-lg text-primary">Related Articles</h3>
+      </div>
+      <a class="text-code-sm uppercase underline hover:text-on-surface-variant transition-colors" href="#journal">View All</a>
+    </div>
+    <div class="flex flex-col gap-space-md">
+      <!-- Card 1 -->
+      <div class="bg-surface border border-outline-variant p-space-md flex flex-col gap-space-md hover:border-primary transition-colors cursor-pointer">
+        <div class="text-code-sm text-on-surface-variant">Systems / Nov 02, 2024</div>
+        <h4 class="text-headline-sm text-primary">Microservices vs Monoliths in Enterprise Scale</h4>
+        <p class="text-body-sm text-on-surface-variant">Evaluating real-world trade-offs when migrating a large legacy codebase into isolated Node.js micro-services.</p>
+        <div class="text-code-sm uppercase underline text-primary mt-space-xs">Read Article →</div>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-surface border border-outline-variant p-space-md flex flex-col gap-space-md hover:border-primary transition-colors cursor-pointer">
+        <div class="text-code-sm text-on-surface-variant">Frontend / Oct 15, 2024</div>
+        <h4 class="text-headline-sm text-primary">Advanced React Server Components Pattern</h4>
+        <p class="text-body-sm text-on-surface-variant">Unlocking zero-bundle-size server components for high-speed dynamic data rendering in Next.js.</p>
+        <div class="text-code-sm uppercase underline text-primary mt-space-xs">Read Article →</div>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-surface border border-outline-variant p-space-md flex flex-col gap-space-md hover:border-primary transition-colors cursor-pointer">
+        <div class="text-code-sm text-on-surface-variant">Database / Sep 28, 2024</div>
+        <h4 class="text-headline-sm text-primary">Indexing Strategies for High-Velocity Queries</h4>
+        <p class="text-body-sm text-on-surface-variant">A comprehensive guide on composite indexes, query execution plans, and memory caching.</p>
+        <div class="text-code-sm uppercase underline text-primary mt-space-xs">Read Article →</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById('reading-progress');
+      if (progressBar) {
+        progressBar.style.width = scrolled + '%';
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-[#FFFFFF] border-t border-[#E5E5E5] text-[#000000] px-margin py-space-xl"><div class="max-w-7xl mx-auto flex flex-col gap-space-lg"><div class="flex flex-col"><div class="font-serif text-[18px] font-bold text-black mb-1">Abu Fazal</div><div class="text-[11px] uppercase tracking-wider font-mono text-[#666666] mb-2">Full Stack Developer | MERN Stack Developer | Tech Educator</div><p class="text-[12px] text-[#666666] leading-relaxed mb-3 max-w-xl">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="text-[10px] font-mono text-[#888888] mb-6 tracking-wide">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg pt-space-sm border-t border-[#E5E5E5]"><div class="flex flex-col"><span class="text-[11px] font-mono font-semibold text-black uppercase mb-3">QUICK LINKS</span><div class="flex flex-col gap-2 text-[12px] text-[#666666]"><a class="hover:text-black transition-colors" href="#hero">Home</a><a class="hover:text-black transition-colors" href="#about">About</a><a class="hover:text-black transition-colors" href="#work">Work / Projects</a><a class="hover:text-black transition-colors" href="#journal">Journal</a><a class="hover:text-black transition-colors" href="#contact">Contact</a></div></div><div class="flex flex-col"><span class="text-[11px] font-mono font-semibold text-black uppercase mb-3">NETWORK &amp; PROFILES</span><div class="flex flex-col gap-2 text-[12px] text-[#666666]"><a class="hover:text-black transition-colors inline-flex items-center gap-2" href="https://github.com" target="_blank"><span class="">GitHub</span></a><a class="hover:text-black transition-colors inline-flex items-center gap-2" href="https://linkedin.com" target="_blank"><span class="">LinkedIn</span></a><a class="hover:text-black transition-colors inline-flex items-center gap-2" href="https://instagram.com" target="_blank"><span class="">Instagram</span></a><a class="hover:text-black transition-colors inline-flex items-center gap-2" href="https://fiverr.com" target="_blank"><span class="">Fiverr</span></a></div></div><div class="flex flex-col"><span class="text-[11px] font-mono font-semibold text-black uppercase mb-3">GET IN TOUCH</span><div class="flex flex-col gap-2 text-[12px] text-[#666666]"><a class="hover:text-black transition-colors" href="mailto:abu.fazal@example.com">abu.fazal@example.com</a><span class="text-[#666666]">+91 [Phone Configured / On Request]</span><a class="hover:text-black transition-colors font-semibold uppercase text-[11px] font-mono pt-1" href="#contact">Contact Me -&gt;</a></div></div></div><div class="border-t border-[#E5E5E5] pt-4 mt-6 flex flex-col sm:flex-row justify-between items-center text-[12px] text-[#666666] gap-2 text-center"><p class="">© Abu Fazal. All rights reserved.</p><a class="hover:text-black font-semibold font-mono text-[11px] uppercase transition-colors" href="#hero">Back to Top ↑</a></div></div></footer>
+
+
+
+
+</body></html>

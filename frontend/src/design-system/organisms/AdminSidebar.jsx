@@ -78,7 +78,7 @@ export function AdminSidebar({
           to="/admin"
           className="flex items-center gap-mono-small text-mono-coal-500 dark:text-white"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-mono-coal-500 text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-mono-md bg-mono-coal-500 text-white">
             <Icon name="shield" size={16} />
           </span>
           {!collapsed ? (
@@ -102,9 +102,9 @@ export function AdminSidebar({
       </div>
 
       <nav className="flex-1 overflow-y-auto p-mono-base">
-        <div className="flex flex-col gap-mono-loose">
+        <div className="flex flex-col gap-mono-alone">
           {groups.map((section) => (
-            <div key={section.group} className="flex flex-col gap-mono-nano">
+            <div key={section.group} className="flex flex-col gap-mono-mini">
               {!collapsed ? (
                 <Text
                   scale={100}
@@ -114,7 +114,7 @@ export function AdminSidebar({
                   {section.group}
                 </Text>
               ) : null}
-              <ul className="flex flex-col gap-mono-nano">
+              <ul className="flex flex-col gap-mono-mini">
                 {section.items.map((item) => {
                   const isActive =
                     item.to === "/admin"
@@ -126,7 +126,7 @@ export function AdminSidebar({
                       <SidebarAnchor
                         LinkComponent={LinkComponent}
                         to={item.to}
-                        className={`flex items-center gap-mono-small rounded px-mono-small py-mono-small transition-colors ${
+                        className={`flex items-center gap-mono-small rounded-mono-md px-mono-small py-mono-small transition-all duration-200 ${
                           isActive
                             ? "bg-mono-coal-500 text-white shadow-mono-1"
                             : "text-mono-grey-500 hover:bg-mono-grey-100 hover:text-mono-coal-500 dark:text-mono-grey-300 dark:hover:bg-mono-grey-800 dark:hover:text-white"

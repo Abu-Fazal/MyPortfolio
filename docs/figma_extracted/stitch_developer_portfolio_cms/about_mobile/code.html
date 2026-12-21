@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="font-headline-sm tracking-tight text-primary font-bold"><a href="#" class="">Abu Fazal</a></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary text-on-primary font-semibold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#">Portfolio</a><a class="text-body-md text-on-surface hover:text-on-surface font-semibold transition-colors" data-path="about" href="#">About</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm"><button aria-label="Toggle dark mode" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="relative"><button aria-label="User account" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center" id="profile-dropdown-btn"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></button><div class="hidden absolute right-0 mt-1 w-32 bg-surface-container-lowest border border-outline-variant shadow-sm py-1 z-50" id="profile-dropdown-menu"><a class="block px-3 py-1.5 text-body-sm text-on-surface hover:bg-surface-variant" href="#login">Login</a></div></div><button aria-label="Open menu" class="md:hidden w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface" id="mobile-hamburger"><span class="material-symbols-outlined text-[18px]">menu</span></button></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<div class="w-full bg-surface-container-low px-margin py-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">ABOUT ARCHITECTURE // ABU FAZAL</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight mt-1">Senior Full-Stack Engineer &amp; Technical Educator.</h1>
+</div>
+<div class="flex flex-col gap-0.5 pt-space-xs bg-surface-container-high/40 p-space-sm rounded">
+<span class="font-code-sm text-code-sm text-on-surface-variant font-medium tracking-tight">[SYS.LOC] NEW DELHI, INDIA</span>
+<span class="font-code-sm text-code-sm text-primary tracking-tight font-medium">[STATUS] AVAILABLE FOR SELECT CONTRACTS</span>
+</div>
+</div>
+</div>
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">01 // PERSONAL INTRODUCTION</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight leading-tight">
+        Building resilient digital infrastructure with meticulous attention to form and function.
+      </h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+      I am Abu Fazal, an engineer bridging the gap between uncompromising software architecture and thoughtful editorial design. My work spans enterprise-grade full-stack applications, high-performance web systems, and mentoring the next generation of developers at Jamia Academy.
+    </p>
+<div>
+<a class="inline-flex items-center justify-center min-h-[48px] px-space-lg bg-primary text-on-primary font-headline-sm text-headline-sm tracking-tight hover:bg-secondary transition-none rounded-none w-full text-center" href="#contact">
+        Get in Touch -&gt;
+      </a>
+</div>
+<div class="flex flex-col gap-space-md pt-space-xs">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Minimalist architectural developer workspace in soft morning light, featuring a clean solid oak desk, ceramic white coffee cup casting subtle shadow, tall industrial window looking over urban geometry, monochromatic brutalist composition with natural tones." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsdEcZnnSJ8wvMIer1hd-ZwVHJFkRObiLt-6_gtD4vzt0ee6wg3qv2z4pYcTHhb9swjZ8uplgdvfA6z--MfFsocyx1WLDIVA63m5sq_H3jX6go6X8457iHC_HALM2tuA5iEGbazE2g6Jynpsf00YD2aWKrefN9KpTB23Lgp3RkH-RSFSD2wippDOFJ2oZ5LBxldkSGyelrHLhLwjpcmAaU6ZRiQFl6z1sUJTpLdNY">
+</div>
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Close perspective of a high performance technical workstation, multi-monitor configuration displaying clean terminal code, matte black mechanical keyboard with custom keycaps, notebook with technical schema sketches, harsh editorial contrast and focused atmosphere." loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD20bZBZI81viXNbdwjBtAu1JZoGHrYD_p68GcxWbPb-XRVi5xogeHxN3fBV0mVDSGTjzmrAi7A1rpw95UxGuFV3VbQ_4V4sddTJR0cXg3OF1L-m4RuvDGLAk6_GREAJuCjMRJHo6wKUoJz1tKAEbGo9ANyVSxJ8u1hmNPRyoHvq0JLdKkg71KL4WimdVEAr2jptPUTTD2zM7Hq25G2a7GXKcB6_bNbsi5pvjtVZh4">
+</div>
+</div>
+</section>
+<section class="w-full bg-surface-container-low px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">02 // CORE PILLARS</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Who I Am &amp; Focus Areas</h2>
+<span class="font-code-sm text-code-sm text-on-surface-variant tracking-wide mt-1">[MANIFESTO] SIMPLICITY IS THE ULTIMATE SOPHISTICATION</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-md">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest font-semibold">PILLAR_01</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Full-Stack Architecture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Architecting robust, scalable web systems from database schema design to pixel-perfect client interfaces. Expertise in React, Next.js, Node.js, and high-throughput PostgreSQL databases.
+        </p>
+<div class="pt-space-xs flex items-center gap-space-xs font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="">&lt;&gt; Scalable Systems</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-md">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest font-semibold">PILLAR_02</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Freelance Builder</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Partnering with ambitious startups and enterprises to ship production-ready products rapidly. Focusing on clean codebases, robust CI/CD pipelines, and exceptional user experiences.
+        </p>
+<div class="pt-space-xs flex items-center gap-space-xs font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span class="">⚡ Rapid Delivery</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-md">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest font-semibold">PILLAR_03</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Technical Educator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Demystifying advanced software concepts for developers globally. Conducting workshops, authoring technical deep-dives, and leading instruction at Jamia Academy.
+        </p>
+<div class="pt-space-xs flex items-center gap-space-xs font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span class="">🎓 Mentorship &amp; Growth</span>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">03 // PEDAGOGY</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Jamia Academy Experience</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-1">
+        Shaping the engineering mindset of aspiring developers through structured curriculum design, live code reviews, and architectural masterclasses.
+      </p>
+</div>
+<div class="bg-surface-container-low p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between gap-space-sm flex-wrap">
+<h3 class="font-headline-md text-headline-md text-on-surface">Lead Technical Instructor</h3>
+<span class="font-code-sm text-code-sm bg-surface-container-highest text-on-surface px-2.5 py-1 rounded">2021 — PRESENT</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary tracking-wider uppercase font-semibold">Jamia Academy // New Delhi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Designed and executed comprehensive full-stack development bootcamps covering modern JavaScript, system design, data structures, and enterprise software engineering practices. Mentored over 300+ students to successful placements in tech roles.
+      </p>
+<div class="flex flex-wrap gap-space-sm pt-space-xs">
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded">Curriculum Design</span>
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded">System Architecture</span>
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded">Code Reviews</span>
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-on-surface px-3 py-1.5 rounded">Live Workshops</span>
+</div>
+</div>
+</section>
+<section class="w-full bg-surface-container-low px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">04 // STACK MATRIX</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Skills &amp; Technologies</h2>
+<span class="font-code-sm text-code-sm text-on-surface-variant tracking-wide mt-1">[TOOLING] TESTED &amp; PRODUCTION-PROVEN</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">Frontend</span>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-md text-body-md text-on-surface">
+<div class="py-1">TypeScript / JavaScript</div>
+<div class="py-1">React &amp; Next.js</div>
+<div class="py-1">Tailwind CSS</div>
+<div class="py-1">HTML5 / Web APIs</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">Backend</span>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-md text-body-md text-on-surface">
+<div class="py-1">Node.js / Express</div>
+<div class="py-1">Python / FastAPI</div>
+<div class="py-1">GraphQL &amp; REST APIs</div>
+<div class="py-1">Microservices</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">Database &amp; Infra</span>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-md text-body-md text-on-surface">
+<div class="py-1">PostgreSQL / Prisma</div>
+<div class="py-1">Redis / Caching</div>
+<div class="py-1">Docker &amp; Kubernetes</div>
+<div class="py-1">AWS / Vercel / CI/CD</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">Methodologies</span>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-md text-body-md text-on-surface">
+<div class="py-1">Clean Architecture</div>
+<div class="py-1">Test-Driven Development</div>
+<div class="py-1">Performance Optimization</div>
+<div class="py-1">Technical Writing</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">05 // ETHOS</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Development Philosophy</h2>
+</div>
+<div class="flex flex-col gap-space-md font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p class="">
+        Great software is not merely about making things work; it is about crafting systems that remain maintainable, understandable, and robust as they scale.
+      </p>
+<p class="">
+        I advocate for strict typing, minimal dependencies, relentless performance auditing, and codebases designed with empathy for the next engineer who reads them.
+      </p>
+</div>
+<div class="bg-primary text-on-primary p-space-lg flex flex-col gap-space-md">
+<span class="font-code-sm text-code-sm text-on-primary-container tracking-widest uppercase font-semibold">QUOTE // ARCHITECTURAL STANCE</span>
+<blockquote class="font-headline-sm text-headline-sm italic text-on-primary leading-snug">
+        “Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.”
+      </blockquote>
+<span class="font-code-sm text-code-sm text-on-primary tracking-widest uppercase font-medium">— Abu Fazal</span>
+</div>
+</section>
+<section class="w-full bg-surface-container-low px-margin py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">06 // CONTINUOUS EVOLUTION</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Learning &amp; Growth</h2>
+<span class="font-code-sm text-code-sm text-on-surface-variant tracking-wide mt-1">[R&amp;D] EXPLORING SYSTEM FRONTIERS</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">CURRENT FOCUS</span>
+<h3 class="font-headline-md text-headline-md text-on-surface pt-1">Distributed Systems</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed pt-space-xs">
+          Deep diving into consensus algorithms, event-driven architectures, and high-availability database replication strategies.
+        </p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">EXPLORATION</span>
+<h3 class="font-headline-md text-headline-md text-on-surface pt-1">Rust &amp; WebAssembly</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed pt-space-xs">
+          Building memory-safe systems components and exploring client-side compute acceleration using Rust compiled to Wasm.
+        </p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg flex flex-col gap-space-xs">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">COMMUNITY</span>
+<h3 class="font-headline-md text-headline-md text-on-surface pt-1">Open Source Mentorship</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed pt-space-xs">
+          Contributing to tooling ecosystems and guiding junior developers through first-time open source pull requests.
+        </p>
+</div>
+</div>
+</section>
+<section class="w-full px-margin py-space-2xl flex flex-col items-center text-center gap-space-md bg-surface">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">07 // INITIATE DIALOGUE</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight max-w-sm">
+      Let's build something exceptional together.
+    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs leading-relaxed">
+      Whether you have a complex engineering challenge, need freelance development leadership, or want to discuss technical education.
+    </p>
+<div class="w-full pt-space-sm flex justify-center">
+<a class="w-full max-w-xs min-h-[52px] inline-flex items-center justify-center gap-space-xs bg-primary text-on-primary font-headline-sm text-headline-sm tracking-tight px-space-lg hover:bg-secondary transition-none rounded-none shadow-sm" href="mailto:abu.fazal@example.com">
+<span class="">abu.fazal@example.com</span>
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</a>
+</div>
+</section>
+
+</div>
+<script>
+  (function() {
+    const navLinks = document.querySelectorAll('header nav a, header a[data-path]');
+    navLinks.forEach(link => {
+      if (link.getAttribute('data-path') === 'about' || link.textContent.trim().toLowerCase() === 'about') {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-on-surface', 'font-semibold');
+      }
+    });
+
+    const mobileBtn = document.getElementById('mobile-hamburger');
+    if (mobileBtn && !document.getElementById('mobile-nav-drawer')) {
+      const drawer = document.createElement('div');
+      drawer.id = 'mobile-nav-drawer';
+      drawer.className = 'fixed top-16 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-space-lg flex flex-col gap-space-md transition-all duration-150 transform -translate-y-full opacity-0 pointer-events-none shadow-md';
+      drawer.innerHTML = `
+        <a href="#" data-path="portfolio" class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface py-2">Portfolio</a>
+        <a href="#" data-path="about" class="font-headline-sm text-headline-sm text-primary font-bold py-2 bg-surface-container-low px-space-sm rounded">About</a>
+        <a href="#" data-path="contact" class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface py-2">Contact</a>
+      `;
+      document.body.appendChild(drawer);
+
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.contains('opacity-100');
+        if (isOpen) {
+          drawer.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          drawer.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        } else {
+          drawer.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+          drawer.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        }
+      });
+    }
+  })();
+</script></main><div id="mobile-nav-drawer" class="fixed top-16 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-space-lg flex flex-col gap-space-md transition-all duration-150 transform -translate-y-full opacity-0 pointer-events-none shadow-md">
+        <a href="#" data-path="portfolio" class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface py-2">Portfolio</a>
+        <a href="#" data-path="about" class="font-headline-sm text-headline-sm text-primary font-bold py-2 bg-surface-container-low px-space-sm rounded">About</a>
+        <a href="#" data-path="contact" class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface py-2">Contact</a>
+      </div><footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-xl px-margin text-left"><div class="max-w-md mx-auto flex flex-col gap-space-lg"><div class="flex flex-col gap-space-xs"><h3 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Abu Fazal</h3><p class="font-code-sm text-code-sm text-secondary tracking-wide uppercase font-medium">FULL STACK DEVELOPER | MERN STACK DEVELOPER | TECH EDUCATOR</p><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed pt-1">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="pt-space-xs"><span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface px-2.5 py-1 rounded inline-flex items-center gap-1.5 font-medium tracking-tight"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span></div></div><div class="flex flex-col gap-space-xs pt-space-xs border-t border-outline-variant"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">QUICK LINKS</span><div class="flex flex-col gap-2 font-body-md text-body-md text-primary pt-1"><a class="hover:text-secondary transition-colors" href="#">Home</a><a class="hover:text-secondary transition-colors" href="#">About</a><a class="hover:text-secondary transition-colors" href="#">Work / Projects</a><a class="hover:text-secondary transition-colors" href="#">Journal</a><a class="hover:text-secondary transition-colors" href="#">Contact</a></div></div><div class="flex flex-col gap-space-xs pt-space-xs border-t border-outline-variant"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">NETWORK &amp; PROFILES</span><div class="flex flex-col gap-2 font-body-md text-body-md text-primary pt-1"><a class="hover:text-secondary transition-colors" href="#">GitHub</a><a class="hover:text-secondary transition-colors" href="#">LinkedIn</a><a class="hover:text-secondary transition-colors" href="#">Instagram</a><a class="hover:text-secondary transition-colors" href="#">Fiverr</a></div></div><div class="flex flex-col gap-space-xs pt-space-xs border-t border-outline-variant"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">GET IN TOUCH</span><div class="flex flex-col gap-2 font-body-md text-body-md text-primary pt-1"><a class="hover:text-secondary transition-colors" href="mailto:abu.fazal@example.com">abu.fazal@example.com</a><span class="text-on-surface-variant font-code-sm text-code-sm">WhatsApp: +91 [Phone Configured / On Request]</span><a class="font-semibold hover:text-secondary transition-colors inline-flex items-center gap-1" href="#contact">Contact Me →</a></div></div><div class="pt-space-md border-t border-outline-variant flex items-center justify-between font-code-sm text-code-sm text-on-surface-variant flex-wrap gap-2"><span class="">© Abu Fazal. All rights reserved.</span><a class="font-semibold text-primary hover:text-secondary transition-colors uppercase" href="#top">BACK TO TOP ↑</a></div></div></footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

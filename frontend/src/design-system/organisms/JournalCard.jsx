@@ -37,7 +37,7 @@ export function JournalCard({ post }) {
   const readTime = post.readingTime ? `${post.readingTime} min read` : "";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col overflow-hidden rounded-mono-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <Link to={`/journal/${post.slug}`} className="block" aria-label={`Read ${post.title}`}>
         <ImageFrame
           src={cover}
@@ -55,7 +55,7 @@ export function JournalCard({ post }) {
         </div>
 
         <Text as="h3" scale={500} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          <Link to={`/journal/${post.slug}`} className="transition-colors hover:text-mono-coal-500">
+          <Link to={`/journal/${post.slug}`} className="transition-all duration-200 hover:text-mono-coal-500">
             {post.title}
           </Link>
         </Text>

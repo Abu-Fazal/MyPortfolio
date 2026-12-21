@@ -29,7 +29,7 @@ export const Textarea = React.forwardRef(function Textarea(
       rows={rows}
       disabled={disabled}
       aria-invalid={hasError ? "true" : undefined}
-      className={`w-full resize-y py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-white dark:placeholder:text-mono-grey-400 border rounded bg-white px-mono-base transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-mono-coal-600 ${stateClass} ${className}`.trim()}
+      className={`w-full resize-y py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 border rounded-mono-md bg-mono-white px-mono-base transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-mono-coal-600 ${stateClass} ${className}`.trim()}
       {...props}
     />
   );

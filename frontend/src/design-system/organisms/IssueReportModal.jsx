@@ -98,7 +98,7 @@ export function IssueReportModal({ open, onClose }) {
     >
       {submitted ? (
         <div className="flex flex-col items-center gap-mono-base py-mono-base text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-mono-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
             <Icon name="check" size={24} />
           </span>
           <Text as="h3" scale={500} weight="semibold" className="text-mono-coal-500 dark:text-white">
@@ -113,7 +113,7 @@ export function IssueReportModal({ open, onClose }) {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-mono-base">
-          <div className="flex flex-col gap-mono-nano">
+          <div className="flex flex-col gap-mono-mini">
             <Label htmlFor="issue-type" required>
               Issue type
             </Label>

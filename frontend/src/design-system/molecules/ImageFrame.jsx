@@ -2,11 +2,6 @@ import React, { useState } from "react";
 import { Icon } from "../atoms/Icon.jsx";
 import { Text } from "../atoms/Text.jsx";
 
-const BANNER_TONES = Object.freeze({
-  info: "bg-mono-coal-500 text-white",
-  error: "bg-mono-coal-500 text-white"
-});
-
 export function ImageFrame({
   src = "",
   alt = "",
@@ -19,11 +14,10 @@ export function ImageFrame({
 }) {
   const [failed, setFailed] = useState(false);
   const showNoMedia = !src || failed || frameType === "noMedia";
-  const bannerClass = BANNER_TONES[frameType];
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg border border-mono-grey-200 bg-mono-grey-100 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${aspectClass} ${className}`.trim()}
+      className={`relative overflow-hidden rounded-mono-lg border border-mono-grey-200 bg-mono-grey-100 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${aspectClass} ${className}`.trim()}
     >
       {showNoMedia ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-mono-small p-mono-base text-mono-grey-400 dark:text-mono-grey-300">
@@ -42,8 +36,8 @@ export function ImageFrame({
         />
       )}
 
-      {bannerText && bannerClass ? (
-        <div className={`absolute inset-x-0 bottom-0 px-mono-base py-mono-mini ${bannerClass}`}>
+      {bannerText ? (
+        <div className="absolute inset-x-0 bottom-0 px-mono-base py-mono-nano bg-mono-coal-500 text-white">
           <Text scale={100} weight="medium">
             {bannerText}
           </Text>

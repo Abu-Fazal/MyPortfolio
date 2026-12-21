@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="font-headline-sm tracking-tight text-primary uppercase font-semibold"><a href="#" class="hover:text-on-surface-variant transition-colors">Abu Fazal</a></div><nav class="hidden md:flex items-center gap-space-lg mx-auto" data-active-classes="bg-primary text-on-primary font-semibold"><a aria-current="page" class="transition-colors bg-primary text-on-primary font-semibold px-space-sm py-1" data-path="home" href="#">Home</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="work" href="#featured-work">Work</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="journal" href="#journal">Journal</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#contact">Contact</a></nav><div class="flex items-center gap-space-md"><button aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="relative group"><button aria-label="User Profile" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-surface-variant hover:text-on-surface border border-primary transition-colors"><span class="material-symbols-outlined text-on-primary text-[18px] group-hover:text-primary">person</span></button><div class="hidden group-hover:block hover:block absolute right-0 top-full pt-2 w-48 z-50"><div class="bg-surface border border-outline-variant p-space-sm shadow-md flex flex-col gap-1"><div class="px-space-sm py-1 text-code-sm text-on-surface-variant uppercase border-b border-outline-variant mb-1">Account</div><a href="#login" class="flex items-center gap-space-sm px-space-sm py-space-sm text-body-md text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">login</span><span class="">Login</span></a></div></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-surface text-on-surface font-body-md">
+<!-- Section 01 — Navbar is handled by shell, but let's make sure our internal layout flows -->
+<!-- Section 02 — Hero -->
+<section class="relative w-full min-h-[90vh] flex flex-col justify-between px-margin py-space-xl border-b border-outline-variant">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-space-sm text-code-sm uppercase tracking-widest text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="">Available for selective freelance &amp; contract roles</span>
+</div>
+<div class="text-code-sm text-on-surface-variant uppercase tracking-wider">
+        Based in New Delhi, IN / Global Remote
+      </div>
+</div>
+<div class="my-auto py-space-2xl">
+<div class="text-code-md text-on-surface-variant uppercase tracking-widest mb-space-sm font-code-md">
+        // Section 02 — Hero / Portfolio Profile
+      </div>
+<h1 class="font-display-xl text-display-xl text-primary tracking-tighter uppercase mb-space-md">
+        Abu Fazal
+      </h1>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant max-w-3xl mb-space-xl">
+        Full Stack Developer, MERN Stack Specialist, Freelance Builder, Tech Educator, and AI-Powered Developer crafting high-performance web architecture.
+      </p>
+<div class="flex flex-wrap items-center gap-space-md">
+<a class="px-space-lg py-space-md bg-primary text-on-primary font-headline-sm uppercase tracking-wider hover:bg-surface-variant hover:text-on-surface transition-colors border border-primary" href="#featured-work">
+          View My Work
+        </a>
+<a class="px-space-lg py-space-md bg-transparent text-primary border border-primary font-headline-sm uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-colors" href="#contact">
+          Contact Me
+        </a>
+<div class="flex items-center gap-space-md ml-auto">
+<a class="text-code-md uppercase tracking-wider underline hover:text-on-surface-variant" href="https://github.com" target="_blank">GitHub</a>
+<span class="text-outline">/</span>
+<a class="text-code-md uppercase tracking-wider underline hover:text-on-surface-variant" href="https://linkedin.com" target="_blank">LinkedIn</a>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg pt-space-lg border-t border-outline-variant text-code-sm uppercase text-on-surface-variant">
+<div class="">[01] Full Stack Architecture</div>
+<div class="">[02] MERN &amp; Next.js Ecosystem</div>
+<div class="">[03] AI-Assisted Engineering</div>
+<div class="">[04] Technical Education</div>
+</div>
+</section>
+<!-- Section 03 — Introduction -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant bg-surface-container-low">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<div class="lg:col-span-4">
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 03 — Introduction</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Engineering digital rigor with absolute clarity.</h2>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-lg font-body-lg text-on-surface-variant">
+<p class="">
+          I am a senior full-stack developer and technical educator who bridges the gap between deep systems architecture and immaculate front-end execution. Specializing in the MERN stack and modern TypeScript ecosystems, I build scalable web applications that prioritize performance, maintainability, and brutalist design clarity.
+        </p>
+<p class="">
+          Whether architecting high-throughput SaaS backends, mentoring aspiring engineers, or integrating state-of-the-art AI workflows, my approach is rooted in uncompromising standards and meticulous craftsmanship.
+        </p>
+<div class="flex gap-space-xl pt-space-md border-t border-outline-variant">
+<div>
+<div class="font-headline-lg text-primary">06+</div>
+<div class="text-code-sm uppercase text-on-surface-variant">Years Experience</div>
+</div>
+<div>
+<div class="font-headline-lg text-primary">40+</div>
+<div class="text-code-sm uppercase text-on-surface-variant">Projects Shipped</div>
+</div>
+<div>
+<div class="font-headline-lg text-primary">15k+</div>
+<div class="text-code-sm uppercase text-on-surface-variant">Students Taught</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 04 — Featured Work -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant" id="featured-work">
+<div class="flex justify-between items-end mb-space-xl">
+<div>
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 04 — Featured Work</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Selected Case Studies</h2>
+</div>
+<span class="text-code-md text-on-surface-variant uppercase hidden md:block">Production Grade Systems</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
+<!-- Project 1: Sabr Studio -->
+<div class="border border-outline-variant p-space-lg bg-surface flex flex-col justify-between group hover:border-primary transition-colors">
+<div>
+<div class="w-full h-80 bg-cover bg-center mb-space-lg border border-outline-variant" data-alt="A minimalist architectural studio web interface showcasing dark mode editorial layouts, high contrast typography, and responsive grid structures for Sabr Studio." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCdgfzM6rhg042LRjqXY0Y3fK7YEbf_rrU8vX_5O1Ir_dchvDaPvLGG3vJAmaKIMV0lyKcTYkv1G5XF4jRNGCLvOET2alarmPumFTegQjHBgEm4W2jdB7BGC3OBE925M94LjCAjSwlNcplKHAMeLCVfFPxawQxoWvNQsl-nBtCstGPoFnyWavwgAiAZDmLVJebb4dHD2HwwUSj8z_0kQsxWUQoKrWOs654QOm_CgyY')"></div>
+<div class="flex justify-between items-center mb-space-sm">
+<span class="text-code-sm uppercase tracking-wider text-on-surface-variant">Sabr Studio</span>
+<span class="text-code-sm font-code-sm uppercase bg-surface-variant px-space-sm py-1">Full Stack / MERN</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-space-sm">Design System &amp; E-Commerce Architecture</h3>
+<p class="font-body-md text-on-surface-variant mb-space-lg">
+            A high-performance digital flagship for an independent architectural practice, featuring custom headless CMS integration, instantaneous page transitions, and an optimized MongoDB backend.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-space-md border-t border-outline-variant">
+<div class="flex gap-space-sm text-code-sm text-on-surface-variant">
+<span class="">React</span><span class="">•</span><span class="">Node.js</span><span class="">•</span><span class="">Tailwind</span>
+</div>
+<a class="text-code-md uppercase font-semibold underline hover:text-on-surface-variant flex items-center gap-1" href="#">
+            Explore Case <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project 2: Jamia Academy -->
+<div class="border border-outline-variant p-space-lg bg-surface flex flex-col justify-between group hover:border-primary transition-colors">
+<div>
+<div class="w-full h-80 bg-cover bg-center mb-space-lg border border-outline-variant" data-alt="An advanced interactive learning management dashboard featuring code editors, video streaming modules, and real-time student progress analytics for Jamia Academy." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBOgLfKefgPMjBgevLBTMqQKzMizYJeUbII9OCKOX9i8sYlrFRBkUjrR4O9DalDqpPIePZpUFe1nIWg921yZjLkXcnVM8aas4xV_W_7Hyi9qkgUUX_1nV_rH-b7UwGAcGIXYaYvRLD3oKAvMde8hz35ALLSS6Drgbu4VgBsuJJD3uCQHgrm8N_HJ6UmHq8pcMD3ciupJSRMwp4zoDTuet7JgokLtkcqXr8YY8Bhqs')"></div>
+<div class="flex justify-between items-center mb-space-sm">
+<span class="text-code-sm uppercase tracking-wider text-on-surface-variant">Jamia Academy</span>
+<span class="text-code-sm font-code-sm uppercase bg-surface-variant px-space-sm py-1">EdTech / AI Platform</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-space-sm">Next-Gen EdTech Learning Ecosystem</h3>
+<p class="font-body-md text-on-surface-variant mb-space-lg">
+            A comprehensive learning platform serving thousands of students globally, integrating automated code evaluation sandboxes, AI-powered tutoring prompts, and ultra-low latency video streaming.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-space-md border-t border-outline-variant">
+<div class="flex gap-space-sm text-code-sm text-on-surface-variant">
+<span class="">Next.js</span><span class="">•</span><span class="">TypeScript</span><span class="">•</span><span class="">GraphQL</span>
+</div>
+<a class="text-code-md uppercase font-semibold underline hover:text-on-surface-variant flex items-center gap-1" href="#">
+            Explore Case <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 05 — Skills & Technologies -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant bg-surface-container-low">
+<div class="mb-space-xl">
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 05 — Skills &amp; Technologies</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Technical Arsenal</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="border border-outline-variant p-space-lg bg-surface">
+<h3 class="font-headline-sm text-primary uppercase mb-space-md pb-space-sm border-b border-outline-variant">01 / Frontend Engineering</h3>
+<div class="flex flex-wrap gap-space-sm">
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">React.js</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Next.js</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">TypeScript</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Tailwind CSS</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">HTML5 / CSS3</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Redux Toolkit</span>
+</div>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface">
+<h3 class="font-headline-sm text-primary uppercase mb-space-md pb-space-sm border-b border-outline-variant">02 / Backend &amp; Databases</h3>
+<div class="flex flex-wrap gap-space-sm">
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Node.js</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Express.js</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">MongoDB</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">PostgreSQL</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">GraphQL</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">REST APIs</span>
+</div>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface">
+<h3 class="font-headline-sm text-primary uppercase mb-space-md pb-space-sm border-b border-outline-variant">03 / Tools, AI &amp; DevOps</h3>
+<div class="flex flex-wrap gap-space-sm">
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Git / GitHub</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Docker</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">AWS / Vercel</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">OpenAI API</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">CI/CD Pipelines</span>
+<span class="px-space-sm py-1 border border-outline-variant text-code-md">Jest / Testing</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 06 — What I Do -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant">
+<div class="mb-space-xl">
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 06 — Core Capabilities</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">What I Do</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<div class="border border-outline-variant p-space-lg bg-surface">
+<span class="text-code-sm text-on-surface-variant block mb-space-md">01</span>
+<h3 class="font-headline-md text-primary mb-space-sm">Full Stack Development</h3>
+<p class="text-body-md text-on-surface-variant">Building resilient, end-to-end web applications using the MERN stack and modern cloud infrastructure.</p>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface">
+<span class="text-code-sm text-on-surface-variant block mb-space-md">02</span>
+<h3 class="font-headline-md text-primary mb-space-sm">Freelance Building</h3>
+<p class="text-body-md text-on-surface-variant">Partnering with ambitious founders and agencies to deliver production-ready MVPs and custom software.</p>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface">
+<span class="text-code-sm text-on-surface-variant block mb-space-md">03</span>
+<h3 class="font-headline-md text-primary mb-space-sm">Tech Education</h3>
+<p class="text-body-md text-on-surface-variant">Authoring technical curricula, conducting live workshops, and mentoring developers to master modern web stacks.</p>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface">
+<span class="text-code-sm text-on-surface-variant block mb-space-md">04</span>
+<h3 class="font-headline-md text-primary mb-space-sm">AI Integration</h3>
+<p class="text-body-md text-on-surface-variant">Leveraging LLMs and AI-driven tooling to accelerate development velocity and build intelligent features.</p>
+</div>
+</div>
+</section>
+<!-- Section 07 — About Preview -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant bg-surface-container-low">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-5">
+<div class="w-full h-96 bg-cover bg-center border border-outline-variant" data-alt="A professional monochrome portrait of Abu Fazal in a modern minimalist workspace surrounded by dual monitors displaying clean code and architectural diagrams." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoQVUMP9Lgcz6tVzl2B1oTXAEglTp0Sa6tu2qIeQ1jbaXGkKAqiT24Zt2vfYut61spgrzxWBPhAUceWiTaR-Rn2gBMQv-DfDCMnFOVrW1DXcyagJyYZLwM2cjH3TC5GBXhjqdovqj_CW62IHz-cVKAYeHzHGHmOHMuTln6Eyw9elWzSc5Ecbj3yTYQyotGS2QSzqYO1sakSpPCzL21-H4eCu3Mu090eBApucWooKM')"></div>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div>
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 07 — About Preview</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Driven by code, grounded in purpose.</h2>
+</div>
+<p class="font-body-lg text-on-surface-variant">
+          My journey in software engineering is defined by continuous curiosity and rigorous discipline. I believe that exceptional code is not merely functional—it is readable, robust, and designed to scale seamlessly.
+        </p>
+<p class="font-body-md text-on-surface-variant">
+          When I'm not writing code or mentoring students, you can find me studying system design patterns, contributing to open-source repositories, or writing about the intersection of AI and web architecture.
+        </p>
+<div>
+<a class="inline-flex items-center gap-space-sm px-space-lg py-space-md bg-primary text-on-primary font-headline-sm uppercase tracking-wider hover:bg-surface-variant hover:text-on-surface transition-colors" href="#">
+            Read Full Bio <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 08 — Latest Journal -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant" id="journal">
+<div class="flex justify-between items-end mb-space-xl">
+<div>
+<span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm">// Section 08 — Latest Journal</span>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Thoughts &amp; Writings</h2>
+</div>
+<a class="text-code-md uppercase underline hover:text-on-surface-variant hidden md:block" href="#">View All Articles</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="border border-outline-variant p-space-lg bg-surface flex flex-col justify-between">
+<div>
+<span class="text-code-sm text-on-surface-variant block mb-space-sm">OCTOBER 14, 2024 / 5 MIN READ</span>
+<h3 class="font-headline-md text-primary mb-space-sm">Scaling Node.js Microservices Under Heavy Load</h3>
+<p class="font-body-md text-on-surface-variant mb-space-lg">Practical strategies for optimizing memory management, event loop performance, and database indexing in production Node environments.</p>
+</div>
+<a class="text-code-sm uppercase font-semibold underline hover:text-on-surface-variant" href="#">Read Article</a>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface flex flex-col justify-between">
+<div>
+<span class="text-code-sm text-on-surface-variant block mb-space-sm">SEPTEMBER 28, 2024 / 7 MIN READ</span>
+<h3 class="font-headline-md text-primary mb-space-sm">The AI-Powered Developer Workflow in 2024</h3>
+<p class="font-body-md text-on-surface-variant mb-space-lg">How integrating LLM copilots and custom prompt pipelines has transformed daily engineering velocity without compromising code quality.</p>
+</div>
+<a class="text-code-sm uppercase font-semibold underline hover:text-on-surface-variant" href="#">Read Article</a>
+</div>
+<div class="border border-outline-variant p-space-lg bg-surface flex flex-col justify-between">
+<div>
+<span class="text-code-sm text-on-surface-variant block mb-space-sm">SEPTEMBER 12, 2024 / 4 MIN READ</span>
+<h3 class="font-headline-md text-primary mb-space-sm">Why Brutalist UI Design Dominates Modern Portfolios</h3>
+<p class="font-body-md text-on-surface-variant mb-space-lg">An exploration of monochromatic contrast, raw typography, and structural whitespace in modern web design systems.</p>
+</div>
+<a class="text-code-sm uppercase font-semibold underline hover:text-on-surface-variant" href="#">Read Article</a>
+</div>
+</div>
+</section>
+<!-- Section 09 — Contact CTA -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant bg-primary text-on-primary" id="contact">
+<div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-space-lg">
+<span class="text-code-sm uppercase tracking-widest text-on-primary-container">// Section 09 — Contact CTA</span>
+<h2 class="font-display-lg text-display-lg uppercase tracking-tight">Let's Build Something Exceptional Together.</h2>
+<p class="font-body-lg text-on-primary-container max-w-2xl">
+        Currently accepting select freelance contracts, engineering advisory roles, and technical workshops. Let's discuss your next project.
+      </p>
+<div class="flex flex-wrap gap-space-md justify-center pt-space-md">
+<a class="px-space-xl py-space-md bg-surface text-primary font-headline-sm uppercase tracking-wider hover:bg-surface-variant transition-colors" href="mailto:abu@example.com">
+          abu@example.com
+        </a>
+<a class="px-space-xl py-space-md border border-outline text-on-primary font-headline-sm uppercase tracking-wider hover:bg-surface hover:text-primary transition-colors" href="https://linkedin.com" target="_blank">
+          Connect on LinkedIn
+        </a>
+</div>
+</div>
+</section><!-- Section 10 — Project Enquiry -->
+<section class="w-full px-margin py-space-2xl border-b border-outline-variant bg-surface" id="enquiry">
+  <div class="max-w-4xl mx-auto flex flex-col gap-space-xl">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-space-md pb-space-lg border-b border-outline-variant">
+      <div>
+        <span class="text-code-sm text-on-surface-variant uppercase tracking-widest block mb-space-sm font-code-md">// Section 10 — Project Enquiry</span>
+        <h2 class="font-headline-lg text-headline-lg text-primary uppercase">Project Transmission</h2>
+      </div>
+      <span class="text-code-sm text-on-surface-variant uppercase tracking-wider hidden md:block">Direct Line // Available Q4 / Q1</span>
+    </div>
+    <form class="flex flex-col gap-space-lg" onsubmit="event.preventDefault();">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+        <div class="flex flex-col gap-1">
+          <label class="text-code-sm uppercase tracking-wider text-on-surface-variant font-code-md" for="enquiry-name">Your Name</label>
+          <input class="w-full bg-surface-container-low border border-outline-variant p-space-md text-body-md text-on-surface focus:border-primary focus:outline-none transition-colors" id="enquiry-name" placeholder="Jane Doe" type="text" required="">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-code-sm uppercase tracking-wider text-on-surface-variant font-code-md" for="enquiry-email">Email Address</label>
+          <input class="w-full bg-surface-container-low border border-outline-variant p-space-md text-body-md text-on-surface focus:border-primary focus:outline-none transition-colors" id="enquiry-email" placeholder="jane@example.com" type="email" required="">
+        </div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-code-sm uppercase tracking-wider text-on-surface-variant font-code-md" for="enquiry-details">Project Details</label>
+        <textarea class="w-full bg-surface-container-low border border-outline-variant p-space-md text-body-md text-on-surface focus:border-primary focus:outline-none transition-colors" id="enquiry-details" placeholder="Tell me about your timeline and technical scope..." rows="5" required=""></textarea>
+      </div>
+      <div class="flex justify-start pt-space-sm">
+        <button class="px-space-xl py-space-md bg-primary text-on-primary font-headline-sm uppercase tracking-wider hover:bg-surface-variant hover:text-on-surface transition-colors border border-primary flex items-center gap-space-sm" type="submit">
+          <span class="">Send Transmission</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- Section 10 — Footer handled by shell, spacing is naturally maintained -->
+</div></main><footer class="w-full bg-[#FFFFFF] text-black border-t border-[#E5E5E5] pt-16 pb-10"><div class="max-w-7xl mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12"><div class="lg:col-span-5 flex flex-col items-start"><div class="font-serif tracking-tight text-xl font-bold text-black mb-2">Abu Fazal</div><div class="text-xs uppercase tracking-wider font-mono text-[#666666] mb-3">Full Stack Developer | MERN Stack Developer | Tech Educator</div><p class="text-sm text-[#666666] leading-relaxed max-w-sm mb-4">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="text-[11px] font-mono text-[#888888] uppercase tracking-wider">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</div></div><div class="lg:col-span-2 flex flex-col"><div class="text-xs font-mono font-semibold tracking-wider text-black uppercase mb-4">QUICK LINKS</div><ul class="space-y-2.5 text-sm text-[#666666]"><li class=""><a href="#" class="hover:text-black transition-colors">Home</a></li><li class=""><a href="#" class="hover:text-black transition-colors">About</a></li><li class=""><a href="#featured-work" class="hover:text-black transition-colors">Work / Projects</a></li><li class=""><a href="#journal" class="hover:text-black transition-colors">Journal</a></li><li class=""><a href="#contact" class="hover:text-black transition-colors">Contact</a></li></ul></div><div class="lg:col-span-3 flex flex-col"><div class="text-xs font-mono font-semibold tracking-wider text-black uppercase mb-4">NETWORK &amp; PROFILES</div><ul class="space-y-2.5 text-sm text-[#666666]"><li class=""><a href="https://github.com/abufazal" target="_blank" class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="">GitHub</span><span class="text-xs text-[#888888]">(github.com/abufazal)</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></li><li class=""><a href="https://linkedin.com/in/abufazal" target="_blank" class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="">LinkedIn</span><span class="text-xs text-[#888888]">(linkedin.com/in/abufazal)</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></li><li class=""><a href="https://instagram.com" target="_blank" class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="">Instagram</span><span class="text-xs text-[#888888]">(@abufazal.dev)</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></li><li class=""><a href="https://fiverr.com" target="_blank" class="flex items-center gap-1.5 hover:text-black transition-colors"><span class="">Fiverr</span><span class="text-xs text-[#888888]">(fiverr.com/abufazal)</span><span class="material-symbols-outlined text-[14px]">north_east</span></a></li></ul></div><div class="lg:col-span-2 flex flex-col"><div class="text-xs font-mono font-semibold tracking-wider text-black uppercase mb-4">GET IN TOUCH</div><div class="space-y-3 text-sm text-[#666666]"><a href="mailto:abu.fazal@example.com" class="flex items-center gap-2 hover:text-black transition-colors"><span class="material-symbols-outlined text-[16px]">mail</span><span class="break-all">abu.fazal@example.com</span></a><a href="https://wa.me/" target="_blank" class="flex items-center gap-2 hover:text-black transition-colors"><span class="material-symbols-outlined text-[16px]">chat</span><span class="">+91 [Phone Configured / On Request]</span></a><div class="pt-2"><a href="#contact" class="inline-flex items-center gap-1 px-4 py-2 border border-black text-black hover:bg-black hover:text-white transition-colors text-xs uppercase tracking-wider font-semibold"><span class="">Contact Me</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div></div></div><div class="border-t border-[#E5E5E5] pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-[#666666] gap-4"><p class="">© Abu Fazal. All rights reserved.</p><div class="flex items-center gap-4"><a href="#" class="hover:text-black transition-colors">Privacy Policy</a><span class="">·</span><a href="#" class="hover:text-black transition-colors">Terms of Service</a><span class="">·</span><a href="#" class="hover:text-black transition-colors font-medium">Back to Top ↑</a></div></div></div></footer>
+
+
+
+
+
+
+
+</body></html>

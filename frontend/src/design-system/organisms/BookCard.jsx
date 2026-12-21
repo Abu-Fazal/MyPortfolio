@@ -9,7 +9,7 @@ export function BookCard({ book }) {
   const isFree = book.accessType === "free";
 
   return (
-    <article className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-base shadow-mono-1 transition-colors hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col gap-mono-base rounded-mono-lg border border-mono-grey-200 bg-white p-mono-base shadow-mono-1 transition-all duration-200 hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <ImageFrame
         src={book.coverImage?.url || ""}
         alt={book.coverImage?.alt || book.title}

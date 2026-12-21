@@ -26,7 +26,7 @@ export const Input = React.forwardRef(function Input(
   const shapeClass =
     variant === "underline"
       ? "border-0 border-b-2 rounded-none px-0 bg-transparent"
-      : "border rounded px-mono-base bg-white dark:bg-mono-coal-600";
+      : "border rounded-mono-md px-mono-base bg-mono-white dark:bg-mono-coal-600";
 
   return (
     <input
@@ -34,7 +34,7 @@ export const Input = React.forwardRef(function Input(
       type={type}
       disabled={disabled}
       aria-invalid={hasError ? "true" : undefined}
-      className={`w-full py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-white dark:placeholder:text-mono-grey-400 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed ${shapeClass} ${stateClass} ${className}`.trim()}
+      className={`w-full py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed ${shapeClass} ${stateClass} ${className}`.trim()}
       {...props}
     />
   );

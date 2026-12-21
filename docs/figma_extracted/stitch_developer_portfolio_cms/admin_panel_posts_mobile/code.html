@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#cms-drawer-toggle:checked ~ #cms-drawer{transform:translateX(0);pointer-events:auto;}#cms-drawer-toggle:checked ~ #cms-backdrop{opacity:1;pointer-events:auto;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-surface": "#303030", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#474747", "primary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "secondary-fixed": "#e4e2e2", "tertiary": "#000000", "on-primary-fixed": "#1b1b1b", "on-secondary-container": "#626262", "outline": "#7e7576", "error-container": "#ffdad6", "surface": "#f9f9f9", "error": "#ba1a1a", "on-secondary-fixed": "#1b1c1c", "on-tertiary-container": "#848484", "primary-container": "#1b1b1b", "background": "#f9f9f9", "secondary": "#5e5e5e", "surface-bright": "#f9f9f9", "on-background": "#1b1b1b", "surface-container-highest": "#e2e2e2", "on-secondary-fixed-variant": "#464747", "on-surface-variant": "#4c4546", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#1b1b1b", "surface-tint": "#5e5e5e", "surface-container": "#eeeeee", "tertiary-fixed-dim": "#c6c6c6", "primary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "surface-dim": "#dadada", "inverse-on-surface": "#f1f1f1", "tertiary-container": "#1b1b1b", "on-primary": "#ffffff", "secondary-fixed-dim": "#c7c6c6", "outline-variant": "#cfc4c5", "surface-container-high": "#e8e8e8", "on-primary-fixed-variant": "#474747", "secondary-container": "#e1dfdf", "primary": "#000000", "surface-variant": "#e2e2e2", "surface-container-low": "#f3f3f3", "on-primary-container": "#848484" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "margin": "32px", "space-2xl": "96px", "space-xl": "48px", "space-md": "16px", "space-lg": "24px", "gutter": "24px", "space-sm": "8px", "space-xs": "4px" }, fontFamily: { "code-sm": ["JetBrains Mono"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "body-sm": ["Inter"], "code-md": ["JetBrains Mono"], "headline-sm": ["Manrope"], "display-lg": ["Manrope"], "body-md": ["Inter"] }, fontSize: { "code-sm": ["11px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }], "display-xl": ["64px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }], "code-md": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col antialiased"><input class="hidden peer" id="cms-drawer-toggle" type="checkbox"/><div class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200" id="cms-backdrop" onclick="document.getElementById('cms-drawer-toggle').checked = false"></div><aside class="fixed top-0 bottom-0 left-0 w-80 max-w-[85vw] z-50 bg-surface-container-lowest -translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.04)]" id="cms-drawer"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-lowest pt-safe"><div class="flex items-center gap-space-sm"><span class="w-2.5 h-2.5 bg-primary rounded-none"></span><span class="font-code-md text-code-md font-semibold tracking-wider uppercase text-on-surface">PORTFOLIO_CMS</span></div><label class="w-11 h-11 flex items-center justify-center cursor-pointer text-on-surface-variant hover:text-on-surface active:scale-95" for="cms-drawer-toggle"><span class="material-symbols-outlined text-[20px]">close</span></label></div><div class="flex-1 overflow-y-auto px-space-md py-space-sm space-y-space-md"><div class="space-y-space-xs"><p class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider px-space-sm py-space-xs">Main</p><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-body-md text-body-md font-medium">Dashboard</span></a></div><div class="space-y-space-xs"><p class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider px-space-sm py-space-xs">Journal Management</p><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="posts" href="#"><span class="material-symbols-outlined text-[20px]">article</span><span class="font-body-md text-body-md">Posts</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">tag</span><span class="font-body-md text-body-md">Categories</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="notes" href="#"><span class="material-symbols-outlined text-[20px]">edit_note</span><span class="font-body-md text-body-md">Notes</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="books" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="font-body-md text-body-md">Books</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="likes" href="#"><span class="material-symbols-outlined text-[20px]">thumb_up</span><span class="font-body-md text-body-md">Likes</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="comments" href="#"><span class="material-symbols-outlined text-[20px]">forum</span><span class="font-body-md text-body-md">Comments</span></a></div><div class="space-y-space-xs"><p class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider px-space-sm py-space-xs">Content</p><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="media-library" href="#"><span class="material-symbols-outlined text-[20px]">photo_library</span><span class="font-body-md text-body-md">Media Library</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="revision-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-body-md text-body-md">History</span></a></div><div class="space-y-space-xs"><p class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider px-space-sm py-space-xs">Audience</p><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="users" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body-md text-body-md">Users</span></a><a class="flex items-center gap-space-sm px-space-sm h-11 text-on-surface-variant hover:text-on-surface rounded-none" data-path="active-sessions" href="#"><span class="material-symbols-outlined text-[20px]">devices</span><span class="font-body-md text-body-md">Active Sessions</span></a></div></div><div class="p-space-md bg-surface-container-low pb-safe flex items-center justify-between"><a class="flex items-center gap-space-sm h-11 text-on-surface-variant hover:text-on-surface" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-sm text-body-sm font-medium">Settings</span></a><a class="flex items-center gap-space-xs h-11 px-space-sm text-error hover:opacity-80" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-code-sm text-code-sm font-semibold uppercase">Exit</span></a></div></aside><header class="fixed top-0 inset-x-0 z-40 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><label class="w-11 h-11 -ml-space-xs flex items-center justify-center cursor-pointer text-on-surface active:scale-95" for="cms-drawer-toggle"><span class="material-symbols-outlined text-[22px]">menu</span></label><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-wider">CMS /</span><span class="font-code-sm text-code-sm text-on-surface uppercase tracking-wider truncate">Posts</span></div><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface truncate">Posts</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary active:scale-95"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Top Command & Action Bar -->
+<section class="px-space-md pt-space-md pb-space-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-baseline gap-space-xs min-w-0">
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface truncate">Posts</h1>
+<span class="font-code-sm text-code-sm px-space-xs py-0.5 bg-surface-container-high text-on-surface-variant font-medium">24</span>
+</div>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-md h-10 bg-primary text-on-primary font-code-sm text-code-sm font-semibold tracking-wider uppercase active:scale-95 transition-transform shrink-0 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Post</span>
+</button>
+</section>
+<!-- Horizontal Status Filter Tabs -->
+<section class="w-full overflow-x-auto no-scrollbar px-space-md py-space-xs flex gap-space-xs items-center">
+<button class="status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary font-code-sm text-code-sm font-semibold whitespace-nowrap" data-status="all" type="button">
+<span>All</span>
+<span class="opacity-80">24</span>
+</button>
+<button class="status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface-variant font-code-sm text-code-sm whitespace-nowrap active:bg-surface-container-high" data-status="published" type="button">
+<span>Published</span>
+<span class="opacity-60">18</span>
+</button>
+<button class="status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface-variant font-code-sm text-code-sm whitespace-nowrap active:bg-surface-container-high" data-status="draft" type="button">
+<span>Drafts</span>
+<span class="opacity-60">4</span>
+</button>
+<button class="status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface-variant font-code-sm text-code-sm whitespace-nowrap active:bg-surface-container-high" data-status="scheduled" type="button">
+<span>Scheduled</span>
+<span class="opacity-60">2</span>
+</button>
+<button class="status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface-variant font-code-sm text-code-sm whitespace-nowrap active:bg-surface-container-high" data-status="archived" type="button">
+<span>Archived</span>
+<span class="opacity-60">3</span>
+</button>
+</section>
+<!-- Search, Filter & Sort Controls -->
+<section class="px-space-md pt-space-sm pb-space-xs flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-1 min-w-0">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-9 pr-8 bg-surface-container-low text-on-surface font-code-sm text-code-sm placeholder:text-on-surface-variant/70 focus:outline-none focus:bg-surface-container transition-colors" placeholder="Search title, slug, tags..." type="text"/>
+<button aria-label="Clear Search" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface flex items-center" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Filter Drawer Trigger Button -->
+<button aria-label="Toggle Filters" class="h-10 px-3 flex items-center justify-center gap-1 bg-surface-container-low text-on-surface active:bg-surface-container-high shrink-0" id="filter-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span class="font-code-sm text-code-sm font-medium">Filter</span>
+</button>
+<!-- Sort Toggle Select -->
+<div class="relative h-10 shrink-0">
+<select aria-label="Sort Posts" class="h-10 pl-2.5 pr-7 appearance-none bg-surface-container-low text-on-surface font-code-sm text-code-sm cursor-pointer focus:outline-none">
+<option value="recent">Newest</option>
+<option value="oldest">Oldest</option>
+<option value="likes">Most Liked</option>
+<option value="title">A to Z</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[16px] text-on-surface-variant">unfold_more</span>
+</div>
+</div>
+<!-- Active Filter Micro Bar -->
+<div class="flex items-center justify-between text-on-surface-variant pt-1 px-1">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span>Showing 24 entries</span>
+</div>
+<button class="font-code-sm text-code-sm text-on-surface hover:underline uppercase tracking-wider font-semibold" id="select-all-btn" type="button">Select All</button>
+</div>
+</section>
+<!-- Posts List -->
+<section class="px-space-md py-space-sm flex flex-col gap-space-sm" id="post-items-container">
+<!-- Post Card 1: Published -->
+<article class="post-item bg-surface-container-lowest p-space-sm flex flex-col gap-space-sm shadow-sm transition-all" data-id="post-1">
+<div class="flex items-start gap-space-sm">
+<div class="pt-0.5">
+<input class="post-checkbox w-4 h-4 accent-primary cursor-pointer mt-1" type="checkbox"/>
+</div>
+<div class="relative w-20 h-20 bg-surface-container shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Monochrome close up of a modern high performance database console terminal displaying glowing structured execution metrics with deep black contrast and sharp typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu9O_OfdfqmhQJkzjXhGfhjrdaDz8rGrKlG7mv0Jwm1ReuzL3mGjQdnGGV1edRYxSaF3YexL-4uHkgC0uki8epQ5jN-PEMib7EvsFWuu8iimHh5On7s2yh7DAF9nNjLEY4aG10N8LXKvK2IHy4CofOOMzhBZKRQkLk-0z41Bxua24SOW1aQMbhYFCly31H6mn15X0Jld-CMwtGrYtDEI_k55PR040-zH9cfQxoHHg"/>
+<span class="absolute bottom-1 right-1 font-code-sm text-[9px] px-1 bg-primary text-on-primary font-mono tracking-tighter">01</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container font-code-sm text-[10px] text-on-surface-variant font-medium tracking-wide">ARCHITECTURE</span>
+<span class="px-1.5 py-0.5 bg-primary text-on-primary font-code-sm text-[10px] uppercase font-bold tracking-wider">Published</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-bold text-on-surface leading-snug line-clamp-2 mt-1">
+            Architecting Zero-Downtime Distributed Micro-Frontends
+          </h2>
+<div class="font-code-sm text-code-sm text-on-surface-variant truncate mt-0.5">
+            /journal/zero-downtime-mfe
+          </div>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-sm py-2 flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">thumb_up</span>
+<span>142</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">forum</span>
+<span>28</span>
+</span>
+<span class="hidden sm:inline-block">·</span>
+<span class="truncate">Oct 24, 2024</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Preview Post" class="w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button aria-label="Edit Post" class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary hover:opacity-90 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<div class="relative">
+<button aria-label="Post Options" class="action-menu-trigger w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">more_vert</span>
+</button>
+<div class="action-menu-dropdown hidden absolute right-0 bottom-full mb-1 z-30 w-36 bg-surface-container-lowest p-1 shadow-md flex-col">
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span> Duplicate
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">archive</span> Archive
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-error hover:bg-error-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">delete</span> Delete
+              </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Post Card 2: Draft -->
+<article class="post-item bg-surface-container-lowest p-space-sm flex flex-col gap-space-sm shadow-sm transition-all" data-id="post-2">
+<div class="flex items-start gap-space-sm">
+<div class="pt-0.5">
+<input class="post-checkbox w-4 h-4 accent-primary cursor-pointer mt-1" type="checkbox"/>
+</div>
+<div class="relative w-20 h-20 bg-surface-container shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Brutalist architectural concrete monolith under sheer direct sunlight with sharp linear diagonal geometric shadows in stark monochrome tonal range" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc3agYKHqSNZixfXtmy0EGxzyCgBEV4KkzQ1g6AzFiPv5wCAUFIJRkXYdjpmEmONEqfhnavPmdpUq8ZdBo2vtc2NMvrirtOqrBi-7zlLIXLNMS-Kz2T5PHF1EYWDzNeqbbj1qFy8aGvSS9uBulf1bvHQuxExDFhUT8PmsguS7aABuBzf8ifgAWWtJQofcm-wLMAO-TssGYBCXUUU-A2DN4eYUoN9OiYRK3Q3qjP4M"/>
+<span class="font-code-sm text-[9px] absolute bottom-1 right-1 px-1 bg-surface-container-high text-on-surface-variant font-mono">02</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container font-code-sm text-[10px] text-on-surface-variant font-medium tracking-wide">COMPILERS</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high text-on-surface font-code-sm text-[10px] uppercase font-bold tracking-wider">Draft</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-bold text-on-surface leading-snug line-clamp-2 mt-1">
+            Writing a WebAssembly AST Optimizer in Rust
+          </h2>
+<div class="font-code-sm text-code-sm text-on-surface-variant truncate mt-0.5">
+            /journal/wasm-ast-optimizer-rust
+          </div>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-sm py-2 flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">thumb_up</span>
+<span>0</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">forum</span>
+<span>0</span>
+</span>
+<span class="hidden sm:inline-block">·</span>
+<span class="truncate">Nov 02, 2024</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Preview Post" class="w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button aria-label="Edit Post" class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary hover:opacity-90 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<div class="relative">
+<button aria-label="Post Options" class="action-menu-trigger w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">more_vert</span>
+</button>
+<div class="action-menu-dropdown hidden absolute right-0 bottom-full mb-1 z-30 w-36 bg-surface-container-lowest p-1 shadow-md flex-col">
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span> Duplicate
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">archive</span> Archive
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-error hover:bg-error-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">delete</span> Delete
+              </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Post Card 3: Scheduled -->
+<article class="post-item bg-surface-container-lowest p-space-sm flex flex-col gap-space-sm shadow-sm transition-all" data-id="post-3">
+<div class="flex items-start gap-space-sm">
+<div class="pt-0.5">
+<input class="post-checkbox w-4 h-4 accent-primary cursor-pointer mt-1" type="checkbox"/>
+</div>
+<div class="relative w-20 h-20 bg-surface-container shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Monochrome minimalist diagram displaying vector arrows network topology interconnected microchips in severe black and white contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNNnFJIi_P6jExJq6XWOZrhjV1TmBAZieivOwkZ_RPRIZGu4hu-RsUtCX3lp8YEGv7bAyuVCthm95aH8Zk6zvL1THqD2a_XbZv5g-qyg3Ggn4BgSbCL8FUNC6ap4qrKkLH0hsSiE5T519qUTOagt_qePNfX4zQuJ3YJbiU9f6DEDej2U_GdD4g-07YUr_-XAt1foAKEEK2jwpSXrv2vFYHgwFIMV2Pt_YXcc4UDD8"/>
+<span class="font-code-sm text-[9px] absolute bottom-1 right-1 px-1 bg-surface-container-high text-on-surface-variant font-mono">03</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container font-code-sm text-[10px] text-on-surface-variant font-medium tracking-wide">TYPESYSTEM</span>
+<span class="px-1.5 py-0.5 bg-surface-container-highest text-on-surface font-code-sm text-[10px] uppercase font-bold tracking-wider">Scheduled</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-bold text-on-surface leading-snug line-clamp-2 mt-1">
+            Advanced Dependent Typing Patterns in TypeScript 5.6
+          </h2>
+<div class="font-code-sm text-code-sm text-on-surface-variant truncate mt-0.5">
+            /journal/ts-dependent-typing
+          </div>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-sm py-2 flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>Nov 15, 09:00</span>
+</span>
+<span class="hidden sm:inline-block">·</span>
+<span>Queued</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Preview Post" class="w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button aria-label="Edit Post" class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary hover:opacity-90 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<div class="relative">
+<button aria-label="Post Options" class="action-menu-trigger w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">more_vert</span>
+</button>
+<div class="action-menu-dropdown hidden absolute right-0 bottom-full mb-1 z-30 w-36 bg-surface-container-lowest p-1 shadow-md flex-col">
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span> Duplicate
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">archive</span> Archive
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-error hover:bg-error-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">delete</span> Delete
+              </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Post Card 4: Published (Editorial Focus) -->
+<article class="post-item bg-surface-container-lowest p-space-sm flex flex-col gap-space-sm shadow-sm transition-all" data-id="post-4">
+<div class="flex items-start gap-space-sm">
+<div class="pt-0.5">
+<input class="post-checkbox w-4 h-4 accent-primary cursor-pointer mt-1" type="checkbox"/>
+</div>
+<div class="relative w-20 h-20 bg-surface-container shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Vintage editorial typography letterpress proof sheet with high contrast sharp black ink lines and stark minimalism" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfKRTk95lVeqHyj0aQ4CZqKPq6hEQLZgwdJd27SLnUL2nn5kkDMY6wNfi9kWW6pk0NeG_1IbTAVCesjpi8fZfuvirbhRY8xDv3s7aAqOVKctRCAxGJIjpJ5RIZg-zbwRcJkV6EJ83eM_itBl7EMcg2EVQj_TmHblKCYLzRXz8XYGwR4sHq0DbbwU5HhKflkgjyBcZMgSLl5tNq7BWNb5Fx1rFznXFzppXTiuWIFn4"/>
+<span class="font-code-sm text-[9px] absolute bottom-1 right-1 px-1 bg-primary text-on-primary font-mono">04</span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container font-code-sm text-[10px] text-on-surface-variant font-medium tracking-wide">ESSAYS</span>
+<span class="px-1.5 py-0.5 bg-primary text-on-primary font-code-sm text-[10px] uppercase font-bold tracking-wider">Published</span>
+</div>
+<h2 class="font-headline-sm text-[15px] font-bold text-on-surface leading-snug line-clamp-2 mt-1">
+            On the Obsolescence of Complexity in Frontend Engineering
+          </h2>
+<div class="font-code-sm text-code-sm text-on-surface-variant truncate mt-0.5">
+            /journal/obsolescence-of-complexity
+          </div>
+</div>
+</div>
+<div class="bg-surface-container-low px-space-sm py-2 flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">thumb_up</span>
+<span>389</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">forum</span>
+<span>64</span>
+</span>
+<span class="hidden sm:inline-block">·</span>
+<span class="truncate">Sep 18, 2024</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Preview Post" class="w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button aria-label="Edit Post" class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary hover:opacity-90 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<div class="relative">
+<button aria-label="Post Options" class="action-menu-trigger w-8 h-8 flex items-center justify-center bg-surface text-on-surface hover:bg-surface-container active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">more_vert</span>
+</button>
+<div class="action-menu-dropdown hidden absolute right-0 bottom-full mb-1 z-30 w-36 bg-surface-container-lowest p-1 shadow-md flex-col">
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span> Duplicate
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-on-surface hover:bg-surface-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">archive</span> Archive
+              </button>
+<button class="w-full px-2 py-1.5 text-left font-code-sm text-code-sm text-error hover:bg-error-container flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[15px]">delete</span> Delete
+              </button>
+</div>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Mobile Pagination Controls -->
+<section class="px-space-md py-space-md flex flex-col gap-space-sm items-center">
+<div class="flex items-center justify-between w-full font-code-sm text-code-sm text-on-surface-variant">
+<span>Page 1 of 6</span>
+<span>Total 24 Posts</span>
+</div>
+<div class="flex items-center gap-1 w-full justify-between">
+<button class="px-3 h-10 bg-surface-container text-on-surface-variant opacity-40 font-code-sm text-code-sm flex items-center gap-1 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+<span>Prev</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-9 h-10 bg-primary text-on-primary font-code-sm text-code-sm font-bold" type="button">1</button>
+<button class="w-9 h-10 bg-surface-container-low text-on-surface font-code-sm text-code-sm hover:bg-surface-container" type="button">2</button>
+<button class="w-9 h-10 bg-surface-container-low text-on-surface font-code-sm text-code-sm hover:bg-surface-container" type="button">3</button>
+<span class="font-code-sm text-code-sm px-1 text-on-surface-variant">...</span>
+<button class="w-9 h-10 bg-surface-container-low text-on-surface font-code-sm text-code-sm hover:bg-surface-container" type="button">6</button>
+</div>
+<button class="px-3 h-10 bg-surface-container-low text-on-surface font-code-sm text-code-sm flex items-center gap-1 active:bg-surface-container" type="button">
+<span>Next</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Filter Bottom Sheet Drawer (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-xs hidden flex-col justify-end" id="filter-drawer">
+<div class="w-full bg-surface-container-lowest p-space-md flex flex-col gap-space-md max-h-[751px] overflow-y-auto shadow-xl" id="filter-drawer-panel">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="font-headline-sm text-headline-sm font-bold">Filter Posts</span>
+</div>
+<button class="w-9 h-9 flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="close-filter-drawer" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant font-semibold">Category</label>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 p-2 bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" type="checkbox"/>
+<span class="font-code-sm text-code-sm">Architecture (11)</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" type="checkbox"/>
+<span class="font-code-sm text-code-sm">Compilers (5)</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" type="checkbox"/>
+<span class="font-code-sm text-code-sm">TypeSystem (4)</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" type="checkbox"/>
+<span class="font-code-sm text-code-sm">Essays (4)</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-code-sm text-code-sm uppercase tracking-wider text-on-surface-variant font-semibold">Publication Period</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 text-left font-code-sm text-code-sm bg-primary text-on-primary" type="button">All Time</button>
+<button class="py-2 px-3 text-left font-code-sm text-code-sm bg-surface-container-low text-on-surface" type="button">Last 30 Days</button>
+<button class="py-2 px-3 text-left font-code-sm text-code-sm bg-surface-container-low text-on-surface" type="button">Year 2024</button>
+<button class="py-2 px-3 text-left font-code-sm text-code-sm bg-surface-container-low text-on-surface" type="button">Year 2023</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-11 bg-surface-container-high text-on-surface font-code-sm text-code-sm uppercase font-semibold" id="reset-filter-btn" type="button">Reset</button>
+<button class="flex-1 h-11 bg-primary text-on-primary font-code-sm text-code-sm uppercase font-semibold" id="apply-filter-btn" type="button">Apply Filters</button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Bulk Selection Bar -->
+<div class="fixed bottom-16 inset-x-0 z-30 px-space-md py-space-sm bg-primary text-on-primary flex items-center justify-between shadow-xl translate-y-28 transition-transform duration-200" id="bulk-bar">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm font-semibold tracking-wider uppercase">
+<span id="bulk-count">0</span> Selected
+      </span>
+<button class="font-code-sm text-code-sm underline opacity-75 hover:opacity-100" id="bulk-cancel-btn" type="button">Deselect</button>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Bulk Archive" class="h-9 px-2.5 bg-surface-container-lowest text-on-surface font-code-sm text-code-sm flex items-center gap-1 active:scale-95" title="Archive" type="button">
+<span class="material-symbols-outlined text-[17px]">archive</span>
+<span class="hidden xs:inline">Archive</span>
+</button>
+<button aria-label="Bulk Delete" class="h-9 px-2.5 bg-error text-on-error font-code-sm text-code-sm flex items-center gap-1 active:scale-95" title="Delete" type="button">
+<span class="material-symbols-outlined text-[17px]">delete</span>
+<span class="hidden xs:inline">Delete</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    // Dropdown Actions Handling
+    const dropdownTriggers = document.querySelectorAll('.action-menu-trigger');
+    dropdownTriggers.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const parent = btn.closest('.relative');
+        const dropdown = parent.querySelector('.action-menu-dropdown');
+        document.querySelectorAll('.action-menu-dropdown').forEach(d => {
+          if (d !== dropdown) d.classList.add('hidden');
+        });
+        dropdown.classList.toggle('hidden');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.action-menu-dropdown').forEach(d => d.classList.add('hidden'));
+    });
+
+    // Bulk selection bar logic
+    const checkboxes = document.querySelectorAll('.post-checkbox');
+    const bulkBar = document.getElementById('bulk-bar');
+    const bulkCount = document.getElementById('bulk-count');
+    const selectAllBtn = document.getElementById('select-all-btn');
+    const bulkCancelBtn = document.getElementById('bulk-cancel-btn');
+
+    function updateBulkState() {
+      const checkedBoxes = Array.from(checkboxes).filter(cb => cb.checked);
+      const count = checkedBoxes.length;
+      bulkCount.textContent = count;
+      if (count > 0) {
+        bulkBar.classList.remove('translate-y-28');
+      } else {
+        bulkBar.classList.add('translate-y-28');
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', updateBulkState);
+    });
+
+    if (selectAllBtn) {
+      selectAllBtn.addEventListener('click', () => {
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => { cb.checked = !allChecked; });
+        selectAllBtn.textContent = !allChecked ? 'Deselect All' : 'Select All';
+        updateBulkState();
+      });
+    }
+
+    if (bulkCancelBtn) {
+      bulkCancelBtn.addEventListener('click', () => {
+        checkboxes.forEach(cb => { cb.checked = false; });
+        if (selectAllBtn) selectAllBtn.textContent = 'Select All';
+        updateBulkState();
+      });
+    }
+
+    // Status Tab Navigation Active Style
+    const statusTabs = document.querySelectorAll('.status-tab-btn');
+    statusTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        statusTabs.forEach(t => {
+          t.className = 'status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-on-surface-variant font-code-sm text-code-sm whitespace-nowrap active:bg-surface-container-high';
+        });
+        tab.className = 'status-tab-btn flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary font-code-sm text-code-sm font-semibold whitespace-nowrap';
+      });
+    });
+
+    // Filter drawer toggle
+    const filterBtn = document.getElementById('filter-btn');
+    const filterDrawer = document.getElementById('filter-drawer');
+    const closeFilterDrawer = document.getElementById('close-filter-drawer');
+    const applyFilterBtn = document.getElementById('apply-filter-btn');
+    const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+    function openDrawer() {
+      filterDrawer.classList.remove('hidden');
+      filterDrawer.classList.add('flex');
+    }
+
+    function closeDrawer() {
+      filterDrawer.classList.add('hidden');
+      filterDrawer.classList.remove('flex');
+    }
+
+    if (filterBtn) filterBtn.addEventListener('click', openDrawer);
+    if (closeFilterDrawer) closeFilterDrawer.addEventListener('click', closeDrawer);
+    if (applyFilterBtn) applyFilterBtn.addEventListener('click', closeDrawer);
+    if (resetFilterBtn) resetFilterBtn.addEventListener('click', closeDrawer);
+    if (filterDrawer) {
+      filterDrawer.addEventListener('click', (e) => {
+        if (e.target === filterDrawer) closeDrawer();
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-on-surface font-semibold bg-surface-container-high"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface px-space-xs rounded-none transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-code-sm text-code-sm tracking-tight">Dash</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-none transition-colors text-on-surface font-semibold bg-surface-container-high" data-path="posts" href="#"><span class="material-symbols-outlined text-[22px]">article</span><span class="font-code-sm text-code-sm tracking-tight">Posts</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface px-space-xs rounded-none transition-colors" data-path="media-library" href="#"><span class="material-symbols-outlined text-[22px]">photo_library</span><span class="font-code-sm text-code-sm tracking-tight">Media</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-on-surface px-space-xs rounded-none transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">settings</span><span class="font-code-sm text-code-sm tracking-tight">Config</span></a></div></nav></body></html>

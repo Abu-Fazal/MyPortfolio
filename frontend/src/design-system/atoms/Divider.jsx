@@ -12,8 +12,6 @@ export function Divider({ orientation = "horizontal", className = "" }) {
   }
 
   return (
-    <hr
-      className={`border-0 border-t border-mono-grey-200 dark:border-mono-grey-700 ${className}`.trim()}
-    />
+    <hr className={`border-0 border-t border-mono-grey-200 dark:border-mono-grey-700 ${className}`.trim()} />
   );
 }

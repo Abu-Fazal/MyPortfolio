@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error":"#ffffff","tertiary-fixed":"#e2e2e2","inverse-surface":"#303030","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#474747","primary-fixed-dim":"#c6c6c6","on-surface":"#1b1b1b","secondary-fixed":"#e4e2e2","tertiary":"#000000","on-primary-fixed":"#1b1b1b","on-secondary-container":"#626262","outline":"#7e7576","error-container":"#ffdad6","surface":"#f9f9f9","error":"#ba1a1a","on-secondary-fixed":"#1b1c1c","on-tertiary-container":"#848484","primary-container":"#1b1b1b","background":"#f9f9f9","secondary":"#5e5e5e","surface-bright":"#f9f9f9","on-background":"#1b1b1b","surface-container-highest":"#e2e2e2","on-secondary-fixed-variant":"#464747","on-surface-variant":"#4c4546","surface-container-lowest":"#ffffff","on-error-container":"#93000a","on-tertiary":"#ffffff","on-tertiary-fixed":"#1b1b1b","surface-tint":"#5e5e5e","surface-container":"#eeeeee","tertiary-fixed-dim":"#c6c6c6","primary-fixed":"#e2e2e2","inverse-primary":"#c6c6c6","surface-dim":"#dadada","inverse-on-surface":"#f1f1f1","tertiary-container":"#1b1b1b","on-primary":"#ffffff","secondary-fixed-dim":"#c7c6c6","outline-variant":"#cfc4c5","surface-container-high":"#e8e8e8","on-primary-fixed-variant":"#474747","secondary-container":"#e1dfdf","primary":"#000000","surface-variant":"#e2e2e2","surface-container-low":"#f3f3f3","on-primary-container":"#848484"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"32px","space-2xl":"96px","space-xl":"48px","space-md":"16px","space-lg":"24px","gutter":"24px","space-sm":"8px","space-xs":"4px"},"fontFamily":{"code-sm":["JetBrains Mono"],"display-xl":["Manrope"],"headline-lg":["Manrope"],"body-lg":["Inter"],"headline-md":["Manrope"],"body-sm":["Inter"],"code-md":["JetBrains Mono"],"headline-sm":["Manrope"],"display-lg":["Manrope"],"body-md":["Inter"]},"fontSize":{"code-sm":["11px",{"lineHeight":"1.4","letterSpacing":"0.02em","fontWeight":"500"}],"display-xl":["64px",{"lineHeight":"1.05","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-lg":["32px",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"1.6","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"1.3","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"1.5","fontWeight":"400"}],"code-md":["13px",{"lineHeight":"1.5","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"1.4","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"1.5","fontWeight":"400"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-md border-b border-outline-variant flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 bg-primary text-on-primary flex items-center justify-center font-display-xl text-body-md font-bold tracking-tight rounded">J</div><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-primary">Journal CMS</span></div><span class="font-code-sm text-code-sm px-1.5 py-0.5 border border-outline-variant text-on-surface-variant rounded">v2.4</span></div><nav class="p-space-sm space-y-space-md" data-active-classes="bg-primary text-on-primary font-body-md font-semibold"><div class="space-y-1"><p class="px-space-sm py-1 font-code-sm text-code-sm uppercase tracking-widest text-outline">Main</p><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded transition-none bg-primary text-on-primary font-body-md font-semibold" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a></div><div class="space-y-1"><p class="px-space-sm py-1 font-code-sm text-code-sm uppercase tracking-widest text-outline">Journal Management</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="posts" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>Posts</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="likes" href="#"><span class="material-symbols-outlined text-[18px]">favorite_border</span><span>Likes</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="comments" href="#"><span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span><span>Comments</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="categories" href="#"><span class="material-symbols-outlined text-[18px]">label</span><span>Categories</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="books" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>Books</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="notes" href="#"><span class="material-symbols-outlined text-[18px]">sticky_note_2</span><span>Notes</span></a></div><div class="space-y-1"><p class="px-space-sm py-1 font-code-sm text-code-sm uppercase tracking-widest text-outline">Content Management</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="history" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span>History</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="media-library" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span><span>Media Library</span></a></div><div class="space-y-1"><p class="px-space-sm py-1 font-code-sm text-code-sm uppercase tracking-widest text-outline">Audience</p><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="users" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span>Users</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="active-sessions" href="#"><span class="material-symbols-outlined text-[18px]">devices</span><span>Active Sessions</span></a></div></nav></div><div class="p-space-sm border-t border-outline-variant space-y-1"><p class="px-space-sm py-1 font-code-sm text-code-sm uppercase tracking-widest text-outline">Account</p><nav data-active-classes="bg-primary text-on-primary font-body-md font-semibold"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="admin-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>Admin Profile</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-none" data-path="logout" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a></nav></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 flex items-center justify-between px-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 font-code-sm text-code-sm text-on-surface-variant"><span class="text-outline">CMS</span><span>/</span><span class="text-primary font-semibold">Console</span></div><button class="flex items-center gap-space-sm px-space-sm py-1.5 border border-outline-variant rounded bg-surface-container-low text-on-surface-variant text-body-sm font-body-sm hover:border-primary transition-none" type="button"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-code-sm text-code-sm">Search archives...</span><kbd class="font-code-sm text-code-sm border border-outline-variant px-1 rounded bg-surface-container-lowest text-outline">⌘K</kbd></button></div><div class="flex items-center gap-space-md"><div class="relative"><button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-primary text-on-primary rounded text-body-sm font-body-sm font-medium hover:bg-secondary transition-none" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Quick Add</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button></div><div class="flex items-center border-l border-r border-outline-variant px-space-sm gap-space-xs"><button class="p-1.5 text-on-surface-variant hover:text-on-surface relative transition-none" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface transition-none" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right"><span class="font-headline-sm text-body-sm font-semibold text-primary leading-tight">Abu Fazal</span><span class="font-code-sm text-code-sm text-outline">Senior Architect</span></div><div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-code-sm text-code-sm font-semibold tracking-wider">AF</div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Context & Global Controller Bar -->
+<div class="w-full bg-surface-container-lowest px-margin py-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-outline uppercase tracking-widest">
+<span>Admin Environment</span>
+<span>•</span>
+<span class="inline-flex items-center gap-1.5 text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Cluster Node: US-East-1
+        </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Welcome back, Abu Fazal. All subsystems operational and telemetry synced.</p>
+</div>
+<!-- Controls Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Selector Dropdown -->
+<div class="relative inline-block text-left" id="dateFilterDropdown">
+<button class="inline-flex items-center gap-space-sm px-space-md py-2 bg-surface-container-low text-on-surface font-code-sm text-code-sm hover:bg-surface-container-high transition-none" id="dateFilterBtn" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+<span id="currentDateLabel">Last 30 Days</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-48 bg-surface-container-lowest shadow-xl z-30" id="dateFilterMenu">
+<div class="py-1">
+<button class="w-full text-left px-space-md py-2 font-code-sm text-code-sm hover:bg-primary hover:text-on-primary" onclick="setDateRange('Last 7 Days')">Last 7 Days</button>
+<button class="w-full text-left px-space-md py-2 font-code-sm text-code-sm hover:bg-primary hover:text-on-primary" onclick="setDateRange('Last 30 Days')">Last 30 Days</button>
+<button class="w-full text-left px-space-md py-2 font-code-sm text-code-sm hover:bg-primary hover:text-on-primary" onclick="setDateRange('Last 90 Days')">Last 90 Days</button>
+<button class="w-full text-left px-space-md py-2 font-code-sm text-code-sm hover:bg-primary hover:text-on-primary" onclick="setDateRange('Custom Range')">Custom Range...</button>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 bg-surface-container-low text-on-surface hover:bg-surface-container-high font-body-sm text-body-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Sync Feeds</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 bg-primary text-on-primary hover:bg-secondary transition-none font-body-sm text-body-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Create New Post</span>
+</button>
+</div>
+</div>
+<div class="p-margin space-y-space-xl">
+<!-- Key Action Fast Bar -->
+<div class="w-full bg-surface-container-lowest p-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-widest text-outline">Action Hub</span>
+<span class="text-outline font-code-sm text-code-sm">/</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">Direct Shortcuts</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-primary hover:text-on-primary font-code-sm text-code-sm text-on-surface" href="#">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+            Create Post
+          </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-primary hover:text-on-primary font-code-sm text-code-sm text-on-surface" href="#">
+<span class="material-symbols-outlined text-[14px]">menu_book</span>
+            Add Book Review
+          </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-primary hover:text-on-primary font-code-sm text-code-sm text-on-surface" href="#">
+<span class="material-symbols-outlined text-[14px]">sticky_note_2</span>
+            Create Notes
+          </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-primary hover:text-on-primary font-code-sm text-code-sm text-on-surface" href="#">
+<span class="material-symbols-outlined text-[14px]">upload_file</span>
+            Upload Media
+          </a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-on-primary font-code-sm text-code-sm font-semibold" href="#">
+<span class="material-symbols-outlined text-[14px]">rate_review</span>
+            Moderate Comments
+            <span class="ml-1 px-1.5 py-0.2 bg-on-primary text-primary font-code-sm text-code-sm rounded-none font-bold">8</span>
+</a>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-low hover:bg-primary hover:text-on-primary font-code-sm text-code-sm text-on-surface" href="#">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+            Active Sessions
+          </a>
+</div>
+</div>
+</div>
+<!-- Section 2: 4x3 High-Contrast Metric Matrix -->
+<div class="space-y-space-sm">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary uppercase tracking-wider">System Telemetry &amp; Content Health</h2>
+<span class="font-code-sm text-code-sm text-outline">Realtime Metrics Grid [12 Parameters]</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-space-sm">
+<!-- 1: Total Posts -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">01. Total Posts</span>
+<span class="material-symbols-outlined text-[18px] text-outline">article</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">24</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="text-primary font-bold">+2</span>
+<span>authored this month</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-full"></div>
+</div>
+</div>
+<!-- 2: Published Posts -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">02. Published</span>
+<span class="material-symbols-outlined text-[18px] text-outline">check_circle</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">18</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="text-primary font-bold">75.0%</span>
+<span>of total catalogue live</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[75%]"></div>
+</div>
+</div>
+<!-- 3: Draft Posts -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">03. Draft Status</span>
+<span class="material-symbols-outlined text-[18px] text-outline">edit_note</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">04</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>Under local iteration</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-outline h-1 w-[16.6%]"></div>
+</div>
+</div>
+<!-- 4: Scheduled Posts -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">04. Scheduled</span>
+<span class="material-symbols-outlined text-[18px] text-outline">schedule</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">02</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>Next drop in 18 hrs</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[8.3%]"></div>
+</div>
+</div>
+<!-- 5: Total Likes -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">05. Total Likes</span>
+<span class="material-symbols-outlined text-[18px] text-outline">favorite</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">1,428</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="text-primary font-bold">↑ 18.2%</span>
+<span>vs prior 30d window</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[68%]"></div>
+</div>
+</div>
+<!-- 6: Total Comments -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">06. Total Comments</span>
+<span class="material-symbols-outlined text-[18px] text-outline">chat_bubble</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">342</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="text-primary font-bold">98%</span>
+<span>historical clearance</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[98%]"></div>
+</div>
+</div>
+<!-- 7: Pending Comments (High Alert) -->
+<div class="bg-primary text-on-primary p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-on-primary uppercase tracking-wider font-semibold">07. Pending Review</span>
+<span class="material-symbols-outlined text-[18px] text-on-primary">warning</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-on-primary tracking-tight">08</div>
+<div class="font-code-sm text-code-sm text-on-primary-container flex items-center gap-1 mt-1">
+<span class="bg-on-primary text-primary px-1 font-bold">Action Needed</span>
+<span>Triage queue</span>
+</div>
+</div>
+<div class="w-full bg-on-surface-variant h-1">
+<div class="bg-on-primary h-1 w-[65%]"></div>
+</div>
+</div>
+<!-- 8: Total Categories -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">08. Categories</span>
+<span class="material-symbols-outlined text-[18px] text-outline">category</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">06</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>All 6 active &amp; mapped</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-full"></div>
+</div>
+</div>
+<!-- 9: Total Books -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">09. Book Reviews</span>
+<span class="material-symbols-outlined text-[18px] text-outline">book</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">12</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>Deep technical briefs</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[50%]"></div>
+</div>
+</div>
+<!-- 10: Total Notes -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">10. Quick Notes</span>
+<span class="material-symbols-outlined text-[18px] text-outline">sticky_note_2</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">38</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>Snips, commands, tips</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[82%]"></div>
+</div>
+</div>
+<!-- 11: Total Users -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">11. Registered Devs</span>
+<span class="material-symbols-outlined text-[18px] text-outline">people</span>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">892</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="text-primary font-bold">+44</span>
+<span>new accounts this week</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[89%]"></div>
+</div>
+</div>
+<!-- 12: Currently Active Users (Online Indicator) -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col justify-between hover:bg-surface-container-low transition-none">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">12. Active Sessions</span>
+<div class="flex items-center gap-1 px-1.5 py-0.5 bg-surface-container-low">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-code-sm text-code-sm text-primary font-bold">LIVE</span>
+</div>
+</div>
+<div class="my-space-md">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">34</div>
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span>Concurrent reads ongoing</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-1 w-[34%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytics & Performance Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Publishing & Engagement Trends Chart (8 Cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-widest">Aggregate Telemetry</span>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Publishing &amp; Engagement Trends</h3>
+</div>
+<!-- Legend Switcher -->
+<div class="flex items-center gap-space-md font-code-sm text-code-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-3 h-3 bg-primary inline-block"></span> Likes (k)
+            </span>
+<span class="flex items-center gap-1.5 text-outline">
+<span class="w-3 h-3 bg-secondary-container inline-block"></span> Comments
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-1 bg-outline inline-block"></span> Posts Published
+            </span>
+</div>
+</div>
+<!-- High-Contrast SVG Data Chart -->
+<div class="w-full h-72 flex flex-col justify-end pt-4 bg-surface-container-low p-space-md relative">
+<!-- Horizontal reference lines -->
+<div class="absolute inset-x-space-md top-10 flex justify-between text-outline font-code-sm text-code-sm pointer-events-none">
+<span>500</span>
+<div class="w-full mx-4 border-b border-dashed border-outline-variant opacity-40"></div>
+</div>
+<div class="absolute inset-x-space-md top-28 flex justify-between text-outline font-code-sm text-code-sm pointer-events-none">
+<span>250</span>
+<div class="w-full mx-4 border-b border-dashed border-outline-variant opacity-40"></div>
+</div>
+<div class="absolute inset-x-space-md bottom-12 flex justify-between text-outline font-code-sm text-code-sm pointer-events-none">
+<span>0</span>
+<div class="w-full mx-4 border-b border-dashed border-outline-variant opacity-40"></div>
+</div>
+<!-- Chart Bars Container -->
+<div class="h-48 w-full flex items-end justify-between gap-2 sm:gap-6 z-10">
+<!-- Week 01 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 45%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 25%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant group-hover:text-primary">W01</span>
+</div>
+<!-- Week 02 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 60%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 38%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant group-hover:text-primary">W02</span>
+</div>
+<!-- Week 03 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 35%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 18%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant group-hover:text-primary">W03</span>
+</div>
+<!-- Week 04 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 80%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 52%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant group-hover:text-primary">W04</span>
+</div>
+<!-- Week 05 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 68%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 44%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant group-hover:text-primary">W05</span>
+</div>
+<!-- Week 06 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
+<div class="w-full flex items-end justify-center gap-1.5 h-full">
+<div class="w-4 bg-primary transition-all duration-300 group-hover:bg-secondary" style="height: 94%;"></div>
+<div class="w-3 bg-secondary-container transition-all duration-300 group-hover:bg-secondary" style="height: 62%;"></div>
+</div>
+<span class="font-code-sm text-code-sm text-primary font-bold">W06 (Curr)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-code-sm text-code-sm pt-space-xs">
+<span>* High performance cache verified (Redis TTL: 120s)</span>
+<a class="text-primary hover:underline font-semibold" href="#">Download Full Telemetry CSV →</a>
+</div>
+</div>
+<!-- Content Distribution & Category Breakdown (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-space-lg flex flex-col justify-between space-y-space-md">
+<div>
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-widest">Taxonomy Balance</span>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Category Breakdown</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Weighted distribution across all 24 posts</p>
+</div>
+<!-- Vertical Proportional Segment Bars -->
+<div class="space-y-space-md my-auto">
+<!-- Systems -->
+<div class="space-y-1">
+<div class="flex justify-between font-code-sm text-code-sm">
+<span class="font-semibold text-primary">01. Systems &amp; Kernels</span>
+<span class="text-on-surface-variant">8 posts (33.3%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2">
+<div class="bg-primary h-2 w-[33.3%]"></div>
+</div>
+</div>
+<!-- Architecture -->
+<div class="space-y-1">
+<div class="flex justify-between font-code-sm text-code-sm">
+<span class="font-semibold text-primary">02. Software Architecture</span>
+<span class="text-on-surface-variant">6 posts (25.0%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2">
+<div class="bg-primary h-2 w-[25.0%]"></div>
+</div>
+</div>
+<!-- Frontend -->
+<div class="space-y-1">
+<div class="flex justify-between font-code-sm text-code-sm">
+<span class="font-semibold text-primary">03. Frontend Engineering</span>
+<span class="text-on-surface-variant">4 posts (16.6%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2">
+<div class="bg-primary h-2 w-[16.6%]"></div>
+</div>
+</div>
+<!-- Database -->
+<div class="space-y-1">
+<div class="flex justify-between font-code-sm text-code-sm">
+<span class="font-semibold text-primary">04. Distributed Databases</span>
+<span class="text-on-surface-variant">3 posts (12.5%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2">
+<div class="bg-primary h-2 w-[12.5%]"></div>
+</div>
+</div>
+<!-- DevOps -->
+<div class="space-y-1">
+<div class="flex justify-between font-code-sm text-code-sm">
+<span class="font-semibold text-primary">05. DevOps &amp; Reliability</span>
+<span class="text-on-surface-variant">3 posts (12.5%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2">
+<div class="bg-primary h-2 w-[12.5%]"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<a class="w-full block text-center py-2 bg-surface-container-low hover:bg-surface-container-high font-code-sm text-code-sm text-on-surface" href="#">
+            Manage All Taxonomies &amp; Tags
+          </a>
+</div>
+</div>
+</div>
+<!-- Dual Layout: Most Popular Articles & Activity Log -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Most Popular & Liked Articles (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-widest">Audience Retention</span>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Most Popular Articles</h3>
+</div>
+<span class="font-code-sm text-code-sm text-outline">Ranked by read velocity</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-outline font-code-sm text-code-sm">
+<th class="py-2.5 px-3">#</th>
+<th class="py-2.5 px-3">Article Title</th>
+<th class="py-2.5 px-3">Category</th>
+<th class="py-2.5 px-3 text-right">Views</th>
+<th class="py-2.5 px-3 text-right">Likes</th>
+<th class="py-2.5 px-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Item 1 -->
+<tr class="hover:bg-surface-container-low transition-none">
+<td class="py-3 px-3 font-code-sm text-code-sm text-outline">01</td>
+<td class="py-3 px-3">
+<div class="font-headline-sm text-body-md font-semibold text-primary">Microservices vs Monoliths: A Practical Audit</div>
+<div class="font-code-sm text-code-sm text-outline">Published Jan 12, 2025 • 14 min read</div>
+</td>
+<td class="py-3 px-3 font-code-sm text-code-sm">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface">Architecture</span>
+</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm font-semibold text-primary">8,412</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">418</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">
+<a class="text-primary hover:underline font-bold" href="#">Edit</a>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-surface-container-low transition-none">
+<td class="py-3 px-3 font-code-sm text-code-sm text-outline">02</td>
+<td class="py-3 px-3">
+<div class="font-headline-sm text-body-md font-semibold text-primary">Designing Zero-Allocation Go Web Handlers</div>
+<div class="font-code-sm text-code-sm text-outline">Published Feb 04, 2025 • 9 min read</div>
+</td>
+<td class="py-3 px-3 font-code-sm text-code-sm">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface">Systems</span>
+</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm font-semibold text-primary">6,920</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">382</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">
+<a class="text-primary hover:underline font-bold" href="#">Edit</a>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-surface-container-low transition-none">
+<td class="py-3 px-3 font-code-sm text-code-sm text-outline">03</td>
+<td class="py-3 px-3">
+<div class="font-headline-sm text-body-md font-semibold text-primary">PostgreSQL WAL &amp; Replication Realities</div>
+<div class="font-code-sm text-code-sm text-outline">Published Feb 18, 2025 • 18 min read</div>
+</td>
+<td class="py-3 px-3 font-code-sm text-code-sm">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface">Database</span>
+</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm font-semibold text-primary">4,550</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">291</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">
+<a class="text-primary hover:underline font-bold" href="#">Edit</a>
+</td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-surface-container-low transition-none">
+<td class="py-3 px-3 font-code-sm text-code-sm text-outline">04</td>
+<td class="py-3 px-3">
+<div class="font-headline-sm text-body-md font-semibold text-primary">Building Scalable MERN Stack Apps in 2025</div>
+<div class="font-code-sm text-code-sm text-outline">Published Feb 26, 2025 • 11 min read</div>
+</td>
+<td class="py-3 px-3 font-code-sm text-code-sm">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface">Frontend</span>
+</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm font-semibold text-primary">3,890</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">194</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">
+<a class="text-primary hover:underline font-bold" href="#">Edit</a>
+</td>
+</tr>
+<!-- Item 5 -->
+<tr class="hover:bg-surface-container-low transition-none">
+<td class="py-3 px-3 font-code-sm text-code-sm text-outline">05</td>
+<td class="py-3 px-3">
+<div class="font-headline-sm text-body-md font-semibold text-primary">Understanding eBPF Observability Pipelines</div>
+<div class="font-code-sm text-code-sm text-outline">Published Mar 01, 2025 • 22 min read</div>
+</td>
+<td class="py-3 px-3 font-code-sm text-code-sm">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface">DevOps</span>
+</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm font-semibold text-primary">2,110</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">143</td>
+<td class="py-3 px-3 text-right font-code-sm text-code-sm">
+<a class="text-primary hover:underline font-bold" href="#">Edit</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Live Recent Activity Stream (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm text-outline uppercase tracking-widest">Audit Trail</span>
+<span class="inline-flex items-center gap-1 font-code-sm text-code-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+              Live Feed
+            </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Recent Activity Stream</h3>
+</div>
+<!-- Activity Timeline Entries -->
+<div class="space-y-space-md">
+<!-- Event 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">chat_bubble</span>
+</div>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-primary">sarah.j@tech.io</span>
+<span class="font-code-sm text-code-sm text-outline">4m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Commented on <span class="font-semibold text-primary">Microservices vs Monoliths</span></p>
+<div class="font-code-sm text-code-sm text-outline truncate">"Excellent breakdown on domain boundaries..."</div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bg-primary text-on-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">publish</span>
+</div>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-primary">Abu Fazal (Admin)</span>
+<span class="font-code-sm text-code-sm text-outline">42m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Published article <span class="font-semibold text-primary">Building Scalable MERN Apps</span></p>
+<div class="font-code-sm text-code-sm text-outline">Status changed: Draft → Production</div>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">person_add</span>
+</div>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-primary">System Auth</span>
+<span class="font-code-sm text-code-sm text-outline">2h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">New reader verification: <span class="font-semibold text-primary">marcus.dev@berlin.de</span></p>
+<div class="font-code-sm text-code-sm text-outline">Role assigned: Subscriber</div>
+</div>
+</div>
+<!-- Event 4 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bg-surface-container-high flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">cloud_upload</span>
+</div>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-primary">Abu Fazal (Admin)</span>
+<span class="font-code-sm text-code-sm text-outline">5h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Asset uploaded: <span class="font-semibold text-primary">server-diagram-v2.png</span></p>
+<div class="font-code-sm text-code-sm text-outline">1.4 MB • WEBP compressed</div>
+</div>
+</div>
+<!-- Event 5 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 bg-primary text-on-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+</div>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-semibold text-primary">Abu Fazal (Admin)</span>
+<span class="font-code-sm text-code-sm text-outline">1d ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Added review: <span class="font-semibold text-primary">Designing Data-Intensive Applications</span></p>
+<div class="font-code-sm text-code-sm text-outline">Rated 5/5 Stars • 4 Notes Attached</div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<a class="w-full block text-center py-2 bg-surface-container-low hover:bg-surface-container-high font-code-sm text-code-sm text-on-surface" href="#">
+            View Complete Security &amp; Audit Log
+          </a>
+</div>
+</div>
+</div>
+<!-- Editorial System Footer -->
+<div class="bg-surface-container-lowest p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-code-sm text-code-sm">
+<div class="flex items-center gap-space-md">
+<span>Journal CMS Core Engine</span>
+<span>•</span>
+<span>Node.js v20.11 LTS</span>
+<span>•</span>
+<span>DB Pool: Healthy</span>
+</div>
+<div>
+<span>Abu Fazal Editorial Engine • Session ID: #AF-9921-X</span>
+</div>
+</div>
+</div>
+<script>
+    const btn = document.getElementById('dateFilterBtn');
+    const menu = document.getElementById('dateFilterMenu');
+    const label = document.getElementById('currentDateLabel');
+
+    if (btn && menu) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', () => {
+        menu.classList.add('hidden');
+      });
+    }
+
+    function setDateRange(range) {
+      if (label) {
+        label.textContent = range;
+      }
+      if (menu) {
+        menu.classList.add('hidden');
+      }
+    }
+  </script>
+</div></main></div></body></html>

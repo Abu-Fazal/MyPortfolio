@@ -15,7 +15,8 @@ const SCALE_CLASSES = Object.freeze({
 const WEIGHT_CLASSES = Object.freeze({
   regular: "font-mono-regular",
   medium: "font-mono-medium",
-  semibold: "font-mono-semibold"
+  semibold: "font-mono-semibold",
+  bold: "font-mono-bold"
 });
 
 export function Text({

@@ -44,7 +44,7 @@ export function AuthTemplate({
       </header>
 
       <main className="flex flex-1 items-center justify-center px-mono-base py-mono-alone">
-        <section className="w-full max-w-md rounded-lg border border-mono-grey-200 bg-white p-mono-alone shadow-mono-2 dark:border-mono-grey-800 dark:bg-mono-coal-600">
+        <section className="w-full max-w-md rounded-mono-lg border border-mono-grey-200 bg-white p-mono-alone shadow-mono-2 dark:border-mono-grey-800 dark:bg-mono-coal-600">
           <div className="mb-mono-loose flex flex-col gap-mono-nano text-center">
             <Text scale={600} weight="semibold" as="h1">
               {title}

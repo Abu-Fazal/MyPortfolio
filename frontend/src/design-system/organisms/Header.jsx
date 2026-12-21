@@ -1,17 +1,12 @@
 import React from "react";
-import { Button } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
-import { Tag } from "../atoms/Tag.jsx";
 import { Text } from "../atoms/Text.jsx";
-import { ThemeToggle } from "../molecules/ThemeToggle.jsx";
 
 export const DEFAULT_PUBLIC_NAV_ITEMS = Object.freeze([
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Work", to: "/work" },
   { label: "Journal", to: "/journal" },
-  { label: "Books", to: "/books" },
-  { label: "Notes", to: "/notes" },
   { label: "Contact", to: "/contact" }
 ]);
 
@@ -23,7 +18,6 @@ function NavAnchor({ LinkComponent = "a", to, className = "", onClick, children,
       </a>
     );
   }
-
   return (
     <LinkComponent to={to} className={className} onClick={onClick} {...props}>
       {children}
@@ -44,124 +38,117 @@ export function Header({
   onCloseMobileMenu,
   LinkComponent = "a"
 }) {
-  const accountPath = isAuthenticated ? (role === "admin" ? "/admin" : "/account") : "/login";
-  const accountLabel = isAuthenticated
-    ? role === "admin"
-      ? "Admin"
-      : userName || "Account"
-    : "Sign in";
+  const isActive = (item) => (item.to === "/" ? currentPath === "/" : currentPath === item.to || currentPath.startsWith(`${item.to}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-mono-grey-200 bg-white/95 backdrop-blur dark:border-mono-grey-800 dark:bg-mono-coal-500/95">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-mono-base px-mono-base py-mono-small md:px-mono-loose">
-        <NavAnchor
-          LinkComponent={LinkComponent}
-          to="/"
-          onClick={onCloseMobileMenu}
-          className="inline-flex items-center gap-mono-small text-mono-coal-500 focus:outline-none focus:ring-2 focus:ring-mono-coal-500 dark:text-white"
+    <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+      <div className="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
+        <div className="font-headline-sm tracking-tight text-primary uppercase font-semibold">
+          <NavAnchor
+            LinkComponent={LinkComponent}
+            to="/"
+            onClick={onCloseMobileMenu}
+            className="hover:text-on-surface-variant transition-colors"
+          >
+            Abu Fazal
+          </NavAnchor>
+        </div>
+
+        {/* Desktop Navigation - always visible on md+ */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-space-lg mx-auto"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-mono-coal-500 text-white shadow-mono-1">
-            <Text scale={200} weight="semibold">
-              af
-            </Text>
-          </span>
-          <Text scale={400} weight="semibold" className="tracking-tight">
-            abu fazal
-          </Text>
-        </NavAnchor>
-
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-mono-loose md:flex">
           {navItems.map((item) => {
-            const isActive =
-              item.to === "/"
-                ? currentPath === "/"
-                : currentPath === item.to || currentPath.startsWith(`${item.to}/`);
-
+            const active = isActive(item);
             return (
               <NavAnchor
                 key={item.to}
                 LinkComponent={LinkComponent}
                 to={item.to}
-                aria-current={isActive ? "page" : undefined}
-                className={`rounded px-mono-small py-mono-nano transition-colors focus:outline-none focus:ring-2 focus:ring-mono-coal-500 ${
-                  isActive
-                    ? "text-mono-coal-500"
-                    : "text-mono-grey-500 hover:text-mono-coal-500 dark:text-mono-grey-300 dark:hover:text-white"
-                }`}
+                aria-current={active ? "page" : undefined}
+                onClick={onCloseMobileMenu}
+                className={`transition-colors ${active ? "bg-primary text-on-primary font-semibold px-space-sm py-1" : "text-body-md text-on-surface-variant hover:text-on-surface"}`}
               >
-                <Text scale={300} weight={isActive ? "semibold" : "medium"}>
-                  {item.label}
-                </Text>
+                {item.label}
               </NavAnchor>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-mono-small">
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-
-          <NavAnchor
-            LinkComponent={LinkComponent}
-            to={accountPath}
-            aria-label={accountLabel}
-            className="inline-flex items-center gap-mono-nano rounded border border-mono-grey-200 px-mono-small py-mono-nano text-mono-coal-500 transition-colors hover:border-mono-coal-500 hover:text-mono-coal-500 focus:outline-none focus:ring-2 focus:ring-mono-coal-500 dark:border-mono-grey-700 dark:text-white"
+        <div className="flex items-center gap-space-md">
+          <button
+            aria-label="Toggle Theme"
+            className="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors"
+            onClick={onToggleTheme}
           >
-            <Icon name={role === "admin" ? "shield" : "user"} size={15} />
-            <Text scale={200} weight="medium" className="hidden sm:inline">
-              {accountLabel}
-            </Text>
-            {isAuthenticated && role === "admin" ? <Tag tone="exclusive">ADMIN</Tag> : null}
-          </NavAnchor>
+            <Icon name={theme === "dark" ? "sun" : "dark_mode"} size={16} className="text-[16px]" />
+          </button>
 
-          <Button
-            variant="coalOutline"
-            size="sm"
-            onClick={onToggleMobileMenu}
+          <div className="relative group">
+            <button
+              aria-label="User Profile"
+              className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-surface-variant hover:text-on-surface border border-primary transition-colors"
+            >
+              <Icon name="person" size={18} className="text-on-primary group-hover:text-primary transition-colors text-[18px]" />
+            </button>
+          </div>
+
+          {/* Hamburger - MOBILE ONLY (hidden on desktop) */}
+          <button
+            className="md:hidden w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors"
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={Boolean(isMobileMenuOpen)}
-            aria-controls="mobile-primary-nav"
-            className="md:hidden"
+            onClick={onToggleMobileMenu}
           >
-            <Icon name={isMobileMenuOpen ? "close" : "menu"} size={18} />
-          </Button>
+            <Icon name={isMobileMenuOpen ? "close" : "menu"} size={16} className="text-[16px]" />
+          </button>
         </div>
       </div>
 
+      {/* Mobile Navigation Drawer - matches Figma home_mobile exactly */}
       {isMobileMenuOpen ? (
         <nav
-          id="mobile-primary-nav"
+          id="mobile-menu-drawer"
           aria-label="Mobile Navigation"
-          className="border-t border-mono-grey-200 bg-white px-mono-base py-mono-base dark:border-mono-grey-800 dark:bg-mono-coal-500 md:hidden"
+          className="fixed inset-0 z-50 bg-surface transform translate-x-full transition-transform duration-300 flex flex-col p-margin md:hidden"
         >
-          <ul className="flex flex-col gap-mono-small">
+          <div className="flex justify-between items-center pb-space-lg border-b border-outline-variant">
+            <span className="font-headline-sm text-primary">NAVIGATION</span>
+            <button
+              id="close-drawer"
+              className="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-on-surface"
+              onClick={onCloseMobileMenu}
+            >
+              <Icon name="close" size={20} className="text-[20px]" />
+            </button>
+          </div>
+          <nav className="flex flex-col gap-space-md py-space-xl">
             {navItems.map((item) => {
-              const isActive =
-                item.to === "/"
-                  ? currentPath === "/"
-                  : currentPath === item.to || currentPath.startsWith(`${item.to}/`);
-
+              const active = isActive(item);
               return (
-                <li key={item.to}>
-                  <NavAnchor
-                    LinkComponent={LinkComponent}
-                    to={item.to}
-                    onClick={onCloseMobileMenu}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center justify-between rounded px-mono-base py-mono-small ${
-                      isActive
-                        ? "bg-mono-coal-100 text-mono-coal-600 dark:bg-mono-coal-900/30 dark:text-mono-coal-300"
-                        : "text-mono-coal-500 hover:bg-mono-grey-100 dark:text-white dark:hover:bg-mono-grey-800"
-                    }`}
-                  >
-                    <Text scale={300} weight={isActive ? "semibold" : "medium"}>
-                      {item.label}
-                    </Text>
-                    <Icon name="arrowRight" size={14} />
-                  </NavAnchor>
-                </li>
+                <NavAnchor
+                  key={item.to}
+                  LinkComponent={LinkComponent}
+                  to={item.to}
+                  onClick={onCloseMobileMenu}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-headline-md font-headline-md ${active ? "text-primary font-semibold" : "text-on-surface hover:text-primary"} transition-colors`}
+                >
+                  {item.label}
+                </NavAnchor>
               );
             })}
-          </ul>
+            <button
+              className="text-left text-headline-md font-headline-md text-on-surface hover:text-primary transition-colors flex items-center justify-between pt-space-md border-t border-outline-variant"
+              onClick={onToggleTheme}
+            >
+              <span>Toggle Theme</span>
+              <Icon name={theme === "dark" ? "sun" : "dark_mode"} size={20} className="text-[20px]" />
+            </button>
+          </nav>
+          <div className="mt-auto pt-space-lg border-t border-outline-variant text-code-md text-on-surface-variant">
+            Abu Fazal — Full Stack Developer &amp; MERN Architect
+          </div>
         </nav>
       ) : null}
     </header>

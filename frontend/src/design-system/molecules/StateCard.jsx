@@ -18,7 +18,7 @@ export function StateCard({
   return (
     <div
       role={isError ? "alert" : "status"}
-      className={`flex flex-col items-center justify-center gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose text-center shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${className}`.trim()}
+      className={`flex flex-col items-center justify-center gap-mono-base rounded-mono-lg border border-mono-grey-200 bg-white p-mono-loose text-center shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${className}`.trim()}
     >
       {isLoading ? (
         <Spinner size={24} label={title || "Loading content"} />

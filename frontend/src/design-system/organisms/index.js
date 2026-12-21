@@ -1,4 +1,5 @@
 export { DEFAULT_PUBLIC_NAV_ITEMS, Header } from "./Header.jsx";
+export { Navbar } from "./Navbar.jsx";
 export {
   DEFAULT_FOOTER_NAV_LINKS,
   DEFAULT_SOCIAL_LINKS,

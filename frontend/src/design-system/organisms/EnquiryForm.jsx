@@ -12,11 +12,7 @@ const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name (minimum 2 characters)").max(100),
   email: z.string().trim().email("Please enter a valid email address").max(254),
   subject: z.string().trim().min(2, "Please enter a subject").max(150),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Message must be at least 10 characters")
-    .max(5000)
+  message: z.string().trim().min(10, "Message must be at least 10 characters").max(5000)
 });
 
 export function EnquiryForm({
@@ -51,7 +47,7 @@ export function EnquiryForm({
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-mono-base rounded-lg border border-mono-coal-200 bg-mono-coal-50 p-mono-loose dark:border-mono-coal-800 dark:bg-mono-coal-900/20">
+      <div className="flex flex-col items-start gap-mono-base rounded-mono-lg border border-mono-coal-200 bg-mono-coal-50 p-mono-loose dark:border-mono-coal-800 dark:bg-mono-coal-900/20">
         <div className="flex items-center gap-mono-small text-mono-coal-700 dark:text-mono-coal-200">
           <Icon name="check" size={20} />
           <Text as="h3" scale={500} weight="semibold">

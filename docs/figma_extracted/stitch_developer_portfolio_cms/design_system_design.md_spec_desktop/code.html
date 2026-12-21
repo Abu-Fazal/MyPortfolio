@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Design System &amp; design.md Specification — DEV.PORTFOLIO // CMS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#f9f9f9",
+            "on-background": "#1b1b1b",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-container-low": "#f3f3f3",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#e2e2e2",
+            "surface-tint": "#5e5e5e",
+            "on-secondary-fixed-variant": "#464747",
+            "on-secondary-fixed": "#1b1c1c",
+            "on-tertiary-fixed-variant": "#474747",
+            "secondary": "#5e5e5e",
+            "on-tertiary-container": "#848484",
+            "surface-container-high": "#e8e8e8",
+            "on-surface-variant": "#4c4546",
+            "on-secondary-container": "#626262",
+            "inverse-surface": "#303030",
+            "background": "#f9f9f9",
+            "tertiary": "#000000",
+            "secondary-fixed": "#e4e2e2",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "outline": "#7e7576",
+            "on-tertiary": "#ffffff",
+            "primary": "#000000",
+            "on-tertiary-fixed": "#1b1b1b",
+            "primary-fixed-dim": "#c6c6c6",
+            "surface-bright": "#f9f9f9",
+            "surface-container": "#eeeeee",
+            "tertiary-container": "#1b1b1b",
+            "outline-variant": "#cfc4c5",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#c7c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "inverse-primary": "#c6c6c6",
+            "on-primary-fixed": "#1b1b1b",
+            "on-primary-fixed-variant": "#474747",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "surface-dim": "#dadada",
+            "surface-container-highest": "#e2e2e2",
+            "secondary-container": "#e1dfdf",
+            "surface-variant": "#e2e2e2",
+            "on-surface": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xs": "4px",
+            "gutter": "24px",
+            "space-2xl": "96px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-xl": "48px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Manrope"
+            ],
+            "code-md": [
+              "JetBrains Mono"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Manrope"
+            ],
+            "code-sm": [
+              "JetBrains Mono"
+            ],
+            "headline-lg": [
+              "Manrope"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "display-xl": [
+              "Manrope"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "1.3",
+                "fontWeight": "600"
+              }
+            ],
+            "code-md": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "1.6",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "600"
+              }
+            ],
+            "code-sm": [
+              "11px",
+              {
+                "lineHeight": "1.4",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "1.1",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-xl": [
+              "64px",
+              {
+                "lineHeight": "1.05",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "800"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-on-secondary-fixed-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin h-16">
+<a class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-inverse-on-surface" href="#">DEV.PORTFOLIO // CMS</a>
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-primary-fixed-dim px-space-sm py-space-xs hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed" href="#">Portfolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-primary-fixed-dim px-space-sm py-space-xs hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-primary-fixed-dim px-space-sm py-space-xs hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed" href="#">CMS Admin</a>
+<a class="font-body-md text-body-md text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 px-space-sm py-space-xs" href="#">Design System</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<button class="bg-primary text-on-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-primary hover:bg-surface hover:text-primary cursor-pointer" id="export-tokens-btn" type="button">
+          Export Tokens
+        </button>
+<button aria-label="Toggle contrast" class="p-space-sm rounded-lg border border-outline-variant text-on-surface hover:bg-primary hover:text-on-primary cursor-pointer flex items-center justify-center" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-7xl mx-auto px-margin py-space-xl space-y-space-2xl">
+<!-- 00 / DESIGN.MD SPECIFICATION -->
+<section class="border-b border-outline-variant pb-space-xl">
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-md">
+        00 / DESIGN.MD SPECIFICATION
+      </div>
+<h1 class="font-display-lg text-display-lg text-primary mb-space-md">
+        Design System &amp; <span class="font-code-md text-headline-lg bg-surface-container-low px-space-sm py-space-xs border border-outline-variant rounded-lg">design.md</span> Specification
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-space-lg">
+        Complete visual token documentation for Developer Portfolio &amp; CMS — Light &amp; Dark modes, color roles, typography scale, spacing, margins, and border geometry.
+      </p>
+<!-- Quick Metadata Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline-variant bg-surface-container-lowest rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+<div class="p-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant mb-space-xs">PRIMARY FONT</div>
+<div class="font-headline-sm text-headline-sm text-primary">Manrope</div>
+</div>
+<div class="p-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant mb-space-xs">MONO FONT</div>
+<div class="font-code-md text-code-md font-medium text-primary">JetBrains Mono</div>
+</div>
+<div class="p-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant mb-space-xs">BASE RADIUS</div>
+<div class="font-code-md text-code-md font-medium text-primary">4px (ROUND_FOUR)</div>
+</div>
+<div class="p-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant mb-space-xs">PALETTE</div>
+<div class="font-headline-sm text-headline-sm text-primary">Monochrome Editorial</div>
+</div>
+</div>
+</section>
+<!-- 01 — COLOR SYSTEM (LIGHT MODE VS DARK MODE SEPARATE) -->
+<section class="space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div>
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-xs">01 / COLOR SYSTEM</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Dual-Mode Monochrome Tokens</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          Strict separation between Light Mode and Dark Mode surfaces. Hierarchy is driven by tonal shifts and 1px hairline borders.
+        </p>
+</div>
+<!-- Part A: LIGHT MODE PALETTE -->
+<div class="bg-surface border border-outline-variant rounded-lg p-space-lg space-y-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 bg-primary rounded-full inline-block"></span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Part A: LIGHT MODE PALETTE</h3>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">CANVAS: #F9F9F9 / #FFFFFF</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Swatch 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-surface border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface-container-lowest px-space-xs border border-outline-variant rounded">#F9F9F9</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Surface / Background</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Page canvas background</div>
+</div>
+</div>
+<!-- Swatch 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-surface-container-lowest border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface px-space-xs border border-outline-variant rounded">#FFFFFF</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Surface Container Lowest</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cards, tables, modals, inputs</div>
+</div>
+</div>
+<!-- Swatch 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-surface-container-low border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface-container-lowest px-space-xs border border-outline-variant rounded">#F3F3F3</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Surface Container Low</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Secondary panels, table headers, hover states</div>
+</div>
+</div>
+<!-- Swatch 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-primary border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-primary-container px-space-xs border border-on-secondary-fixed-variant rounded">#000000</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Primary / Ink</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Primary headings, primary CTA buttons, active nav, icons</div>
+</div>
+</div>
+<!-- Swatch 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-on-surface-variant border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-primary-container px-space-xs border border-on-secondary-fixed-variant rounded">#525252</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">On Surface Variant</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Body copy, secondary descriptions, metadata</div>
+</div>
+</div>
+<!-- Swatch 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-outline-variant border-b border-outline-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface-container-lowest px-space-xs border border-outline-variant rounded">#E5E5E5 / #D4D4D4</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Outline / Border</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">1px card borders, dividers, input borders</div>
+</div>
+</div>
+<!-- Swatch 7 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col md:col-span-2">
+<div class="h-20 grid grid-cols-2 border-b border-outline-variant">
+<div class="bg-error flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-error bg-primary-container px-space-xs rounded">#DC2626</span>
+</div>
+<div class="bg-on-tertiary-fixed flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-primary px-space-xs rounded">#16A34A</span>
+</div>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-primary font-semibold">Status / Alert</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Pending moderation / destructive actions (#DC2626), Published / live status (#16A34A)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Part B: DARK MODE PALETTE -->
+<div class="bg-tertiary text-on-primary border border-on-secondary-fixed-variant rounded-lg p-space-lg space-y-space-md">
+<div class="flex items-center justify-between border-b border-on-secondary-fixed-variant pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 bg-on-primary rounded-full inline-block"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Part B: DARK MODE PALETTE</h3>
+</div>
+<span class="font-code-sm text-code-sm text-primary-fixed-dim">CANVAS: #0A0A0A / #121212</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Dark Swatch 1 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-tertiary border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-primary-container px-space-xs border border-on-secondary-fixed-variant rounded">#0A0A0A</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Inverse Surface / Background</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">Dark page canvas background</div>
+</div>
+</div>
+<!-- Dark Swatch 2 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-primary-container border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-tertiary px-space-xs border border-on-secondary-fixed-variant rounded">#141414</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Dark Surface Card</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">Cards, tables, modals, inputs in dark mode</div>
+</div>
+</div>
+<!-- Dark Swatch 3 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-inverse-surface border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-tertiary px-space-xs border border-on-secondary-fixed-variant rounded">#1F1F1F</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Dark Surface Elevated</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">Secondary panels, hover states, code blocks</div>
+</div>
+</div>
+<!-- Dark Swatch 4 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-on-primary border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface px-space-xs border border-outline-variant rounded">#FFFFFF</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Inverse Primary / Ink</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">Primary headings, primary CTA buttons, active nav</div>
+</div>
+</div>
+<!-- Dark Swatch 5 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-primary-fixed-dim border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-primary bg-surface px-space-xs border border-outline-variant rounded">#A3A3A3</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Dark Muted Text</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">Body copy, metadata, captions</div>
+</div>
+</div>
+<!-- Dark Swatch 6 -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg overflow-hidden flex flex-col">
+<div class="h-20 bg-on-secondary-fixed-variant border-b border-on-secondary-fixed-variant flex items-end p-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary bg-tertiary px-space-xs border border-on-secondary-fixed-variant rounded">#262626</span>
+</div>
+<div class="p-space-md space-y-space-xs flex-1">
+<div class="font-code-sm text-code-sm text-on-primary font-semibold">Dark Outline / Border</div>
+<div class="font-body-sm text-body-sm text-primary-fixed-dim">1px card borders, section dividers</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 — TYPOGRAPHY SCALE & FONT HIERARCHY -->
+<section class="space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div>
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-xs">02 / TYPOGRAPHY SCALE</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Font Hierarchy &amp; Type Specimens</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm bg-surface-container-low border border-outline-variant px-space-sm py-space-xs rounded-lg">Manrope (Sans)</span>
+<span class="font-code-sm text-code-sm bg-surface-container-low border border-outline-variant px-space-sm py-space-xs rounded-lg">JetBrains Mono (Code)</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-space-md font-code-sm text-code-sm text-on-surface-variant uppercase">Role</th>
+<th class="p-space-md font-code-sm text-code-sm text-on-surface-variant uppercase">Font &amp; Weight</th>
+<th class="p-space-md font-code-sm text-code-sm text-on-surface-variant uppercase">Size / Line-Height</th>
+<th class="p-space-md font-code-sm text-code-sm text-on-surface-variant uppercase">Letter Spacing</th>
+<th class="p-space-md font-code-sm text-code-sm text-on-surface-variant uppercase">Usage &amp; Specimen</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Display / Hero H1</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope Bold (700)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">48px–56px / 1.1</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">-0.02em</td>
+<td class="p-space-md">
+<div class="font-display-lg text-display-lg text-primary">Hero headlines</div>
+</td>
+</tr>
+<tr class="bg-surface">
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Page Title H2</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope Bold (700)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">32px–36px / 1.2</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">-0.015em</td>
+<td class="p-space-md">
+<div class="font-headline-lg text-headline-lg text-primary">Section &amp; page headers</div>
+</td>
+</tr>
+<tr>
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Card / Subhead H3</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope SemiBold (600)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">20px–24px / 1.3</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">0em</td>
+<td class="p-space-md">
+<div class="font-headline-md text-headline-md text-primary">Card titles, modal headers</div>
+</td>
+</tr>
+<tr class="bg-surface">
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Body Large</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope Regular (400)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">16px / 1.6</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">0em</td>
+<td class="p-space-md">
+<div class="font-body-lg text-body-lg text-on-surface">Article prose, lead paragraphs</div>
+</td>
+</tr>
+<tr>
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Body Default</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope Regular (400)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">14px / 1.5</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">0em</td>
+<td class="p-space-md">
+<div class="font-body-md text-body-md text-on-surface">UI copy, table cells, descriptions</div>
+</td>
+</tr>
+<tr class="bg-surface">
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Label / Eyebrow</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">JetBrains Mono Medium (500)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">11px–12px / 1.4</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">+0.08em (UPPERCASE)</td>
+<td class="p-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant uppercase tracking-widest">SECTION TAGS, TABLE HEADERS, BADGES, SLUGS</div>
+</td>
+</tr>
+<tr>
+<td class="p-space-md font-code-sm text-code-sm text-primary font-semibold whitespace-nowrap">Caption / Micro</td>
+<td class="p-space-md font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">Manrope Regular (400)</td>
+<td class="p-space-md font-code-sm text-code-sm text-primary whitespace-nowrap">12px / 1.4</td>
+<td class="p-space-md font-code-sm text-code-sm text-on-surface-variant whitespace-nowrap">0em</td>
+<td class="p-space-md">
+<div class="font-body-sm text-body-sm text-on-surface-variant">Timestamps, helper text</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 03 — SPACING, MARGINS, PADDING & BORDER GEOMETRY -->
+<section class="space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div>
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-xs">03 / SPACING &amp; GEOMETRY</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Margins, Padding &amp; Border Rules</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">FLAT EDITORIAL SEPARATION — ZERO DROP SHADOWS</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Specs List -->
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Container Max Width</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">1280px (<code class="text-primary">max-w-7xl</code>)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Article Reading Width</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">720px (<code class="text-primary">max-w-3xl</code>)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Page Outer Margin</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">32px (Desktop) / 16px (Mobile)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Section Vertical Gap</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">64px–80px</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Card Padding</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">24px (Desktop) / 16px (Mobile)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Element / Grid Gap</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">16px (<code class="text-primary">gap-4</code>) / 24px (<code class="text-primary">gap-6</code>)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Border Width &amp; Style</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">1px solid (Zero drop shadows)</span>
+</div>
+<div class="p-space-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary font-medium">Border Radius</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">4px (<code class="text-primary">ROUND_FOUR</code>)</span>
+</div>
+</div>
+<!-- Visual Spacing Ruler -->
+<div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-space-lg flex flex-col justify-between space-y-space-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant">VISUAL SPACING RULER</div>
+<div class="space-y-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">4px</span>
+<div class="h-3 w-1 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-xs</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">8px</span>
+<div class="h-3 w-2 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-sm</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">16px</span>
+<div class="h-3 w-4 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-md (gap-4)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">24px</span>
+<div class="h-3 w-6 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-lg (gap-6)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">32px</span>
+<div class="h-3 w-8 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">margin (desktop)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">48px</span>
+<div class="h-3 w-12 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-xl</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-code-sm text-code-sm w-16 text-on-surface-variant">96px</span>
+<div class="h-3 w-24 bg-primary"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">space-2xl</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-space-sm font-body-sm text-body-sm text-on-surface-variant">
+            All interactive surfaces use <code class="font-code-sm text-primary">4px</code> radius and <code class="font-code-sm text-primary">1px solid</code> borders.
+          </div>
+</div>
+</div>
+</section>
+<!-- 04 — CORE COMPONENT SPECS (LIGHT & DARK SIDE-BY-SIDE) -->
+<section class="space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div>
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-xs">04 / COMPONENT SPECS</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Light &amp; Dark Side-by-Side</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">INSTANT STATE INVERSION ON HOVER</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Light Mode Component Preview -->
+<div class="bg-surface border border-outline-variant rounded-lg p-space-lg space-y-space-lg">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<span class="font-code-sm text-code-sm text-primary font-semibold">LIGHT MODE COMPONENTS</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">#F9F9F9 / #FFFFFF</span>
+</div>
+<!-- Buttons -->
+<div class="space-y-space-xs">
+<div class="font-code-sm text-code-sm text-on-surface-variant">BUTTONS</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="bg-primary text-on-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-primary hover:bg-surface-container-lowest hover:text-primary cursor-pointer" type="button">
+                Primary Action
+              </button>
+<button class="bg-transparent text-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-outline-variant hover:bg-primary hover:text-on-primary cursor-pointer" type="button">
+                Secondary / Outline
+              </button>
+</div>
+</div>
+<!-- Input -->
+<div class="space-y-space-xs">
+<label class="block font-code-sm text-code-sm text-on-surface-variant">INPUT FIELD</label>
+<input class="w-full bg-surface-container-lowest text-primary font-code-md text-code-md px-space-md py-space-sm rounded-lg border border-outline-variant focus:outline-none focus:border-2 focus:border-primary" readonly="" type="text" value="cms-article-slug-v2"/>
+</div>
+<!-- Badges -->
+<div class="space-y-space-xs">
+<div class="font-code-sm text-code-sm text-on-surface-variant">STATUS BADGES</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-outline-variant bg-surface-container-lowest text-primary">PUBLISHED</span>
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant">DRAFT</span>
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-error bg-error-container text-on-error-container">PENDING</span>
+</div>
+</div>
+<!-- Mini Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-space-md space-y-space-xs">
+<div class="font-code-sm text-code-sm text-on-surface-variant">CASE STUDY // 01</div>
+<div class="font-headline-sm text-headline-sm text-primary">Distributed Edge CMS</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sub-millisecond cache invalidation with strict editorial typography.</p>
+</div>
+</div>
+<!-- Dark Mode Component Preview -->
+<div class="bg-tertiary text-on-primary border border-on-secondary-fixed-variant rounded-lg p-space-lg space-y-space-lg">
+<div class="flex items-center justify-between border-b border-on-secondary-fixed-variant pb-space-sm">
+<span class="font-code-sm text-code-sm text-on-primary font-semibold">DARK MODE COMPONENTS</span>
+<span class="font-code-sm text-code-sm text-primary-fixed-dim">#0A0A0A / #141414</span>
+</div>
+<!-- Buttons -->
+<div class="space-y-space-xs">
+<div class="font-code-sm text-code-sm text-primary-fixed-dim">BUTTONS</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="bg-on-primary text-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-on-primary hover:bg-tertiary hover:text-on-primary cursor-pointer" type="button">
+                Primary Action
+              </button>
+<button class="bg-transparent text-on-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-on-secondary-fixed-variant hover:bg-on-primary hover:text-primary cursor-pointer" type="button">
+                Secondary / Outline
+              </button>
+</div>
+</div>
+<!-- Input -->
+<div class="space-y-space-xs">
+<label class="block font-code-sm text-code-sm text-primary-fixed-dim">INPUT FIELD</label>
+<input class="w-full bg-primary-container text-on-primary font-code-md text-code-md px-space-md py-space-sm rounded-lg border border-on-secondary-fixed-variant focus:outline-none focus:border-2 focus:border-on-primary" readonly="" type="text" value="cms-article-slug-v2"/>
+</div>
+<!-- Badges -->
+<div class="space-y-space-xs">
+<div class="font-code-sm text-code-sm text-primary-fixed-dim">STATUS BADGES</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-on-secondary-fixed-variant bg-primary-container text-on-primary">PUBLISHED</span>
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-on-secondary-fixed-variant bg-inverse-surface text-primary-fixed-dim">DRAFT</span>
+<span class="font-code-sm text-code-sm px-space-sm py-space-xs rounded-lg border border-error bg-error text-on-error">PENDING</span>
+</div>
+</div>
+<!-- Mini Card -->
+<div class="bg-primary-container border border-on-secondary-fixed-variant rounded-lg p-space-md space-y-space-xs">
+<div class="font-code-sm text-code-sm text-primary-fixed-dim">CASE STUDY // 01</div>
+<div class="font-headline-sm text-headline-sm text-on-primary">Distributed Edge CMS</div>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Sub-millisecond cache invalidation with strict editorial typography.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 05 — DESIGN.MD RAW SPECIFICATION BLOCK -->
+<section class="space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant pb-space-md">
+<div>
+<div class="font-code-sm text-code-sm text-on-surface-variant tracking-widest mb-space-xs">05 / RAW SPECIFICATION</div>
+<h2 class="font-headline-lg text-headline-lg text-primary"><span class="font-code-md text-headline-lg">design.md</span> Summary</h2>
+</div>
+<button class="bg-surface-container-lowest text-primary font-code-sm text-code-sm px-space-md py-space-sm rounded-lg border border-outline-variant hover:bg-primary hover:text-on-primary cursor-pointer flex items-center gap-space-xs" id="copy-spec-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy design.md</span>
+</button>
+</div>
+<div class="bg-primary-container text-on-primary border border-on-secondary-fixed-variant rounded-lg p-space-lg overflow-x-auto">
+<pre class="font-code-md text-code-md leading-relaxed text-primary-fixed-dim" id="design-md-content"><code># design.md — Developer Portfolio &amp; CMS Specification
+
+## 1. Brand &amp; Aesthetic
+- Style: Strict Minimalist Black &amp; White Editorial
+- Elevation: 0px (Zero drop shadows; flat 1px solid borders)
+- Radius: 4px (ROUND_FOUR) across buttons, cards, inputs, badges
+
+## 2. Color Tokens
+### Light Mode
+- Surface / Background: #F9F9F9
+- Surface Container Lowest: #FFFFFF
+- Surface Container Low: #F3F3F3
+- Primary / Ink: #000000
+- On Surface Variant: #525252
+- Outline / Border: #E5E5E5 / #D4D4D4
+- Status: #DC2626 (Error/Pending), #16A34A (Published)
+
+### Dark Mode
+- Inverse Surface / Background: #0A0A0A
+- Dark Surface Card: #141414
+- Dark Surface Elevated: #1F1F1F
+- Inverse Primary / Ink: #FFFFFF
+- Dark Muted Text: #A3A3A3
+- Dark Outline / Border: #262626
+
+## 3. Typography
+- Primary Sans: Manrope (400, 600, 700, 800)
+- Monospace: JetBrains Mono (400, 500, 600)
+- Display H1: 48px-56px / 1.1 (-0.02em)
+- Page Title H2: 32px-36px / 1.2 (-0.015em)
+- Card H3: 20px-24px / 1.3
+- Body Large: 16px / 1.6 | Body Default: 14px / 1.5
+- Eyebrow / Label: 11px-12px / 1.4 (+0.08em, UPPERCASE)
+
+## 4. Layout &amp; Spacing
+- Max Width: 1280px (max-w-7xl) | Reading Width: 720px (max-w-3xl)
+- Outer Margin: 32px (Desktop) / 16px (Mobile)
+- Section Gap: 64px-80px | Card Padding: 24px (Desktop) / 16px (Mobile)</code></pre>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-on-secondary-fixed-variant mt-space-2xl">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-lg gap-space-md">
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim">
+        © 2025 Senior Full-Stack Developer Portfolio &amp; CMS. All rights reserved.
+      </div>
+<div class="flex items-center gap-space-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed px-space-xs py-space-xs" href="#">GitHub</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed px-space-xs py-space-xs" href="#">Documentation</a>
+<a class="font-body-sm text-body-sm text-primary dark:text-inverse-primary font-bold px-space-xs py-space-xs" href="#">design.md</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-primary-fixed-dim hover:bg-primary hover:text-on-primary dark:hover:bg-inverse-primary dark:hover:text-on-primary-fixed px-space-xs py-space-xs" href="#">RSS</a>
+</div>
+</div>
+</footer>
+<script>
+    const copyBtn = document.getElementById('copy-spec-btn');
+    const specContent = document.getElementById('design-md-content');
+    const exportBtn = document.getElementById('export-tokens-btn');
+
+    if (copyBtn && specContent) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(specContent.innerText).then(() => {
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span><span>Copied</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1500);
+        });
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const original = exportBtn.textContent;
+        exportBtn.textContent = 'Tokens Exported';
+        setTimeout(() => {
+          exportBtn.textContent = original;
+        }, 1500);
+      });
+    }
+  </script>
+</body></html>
