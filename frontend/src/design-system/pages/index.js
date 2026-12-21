@@ -1,1 +1,1 @@
-export { SushiShellPage } from "./SushiShellPage.jsx";
+export { ShellPage } from "./ShellPage.jsx";

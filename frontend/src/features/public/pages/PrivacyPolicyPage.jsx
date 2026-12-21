@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
 
 const sections = [
   {
@@ -36,48 +36,48 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
-      <section className="flex flex-col gap-sushi-base">
-        <SushiText as="h1" scale={900} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
+      <section className="flex flex-col gap-mono-base">
+        <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Privacy Policy
-        </SushiText>
-        <SushiText as="p" scale={500} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+        </Text>
+        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
           This policy explains what information is collected when you use this portfolio, how it is
           used, and the choices available to you.
-        </SushiText>
-        <SushiText scale={200} className="text-sushi-grey-400 dark:text-sushi-grey-300">
+        </Text>
+        <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
           Last updated: December 2026
-        </SushiText>
+        </Text>
       </section>
 
-      <section className="grid gap-sushi-loose md:grid-cols-2">
+      <section className="grid gap-mono-loose md:grid-cols-2">
         {sections.map((section) => (
           <article
             key={section.title}
-            className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600"
+            className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
           >
-            <SushiText as="h2" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+            <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {section.title}
-            </SushiText>
-            <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
               {section.body}
-            </SushiText>
+            </Text>
           </article>
         ))}
       </section>
 
-      <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-sushi-grey-50 p-sushi-loose dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
-        <SushiText as="h2" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-mono-loose dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Contact about privacy
-        </SushiText>
-        <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+        </Text>
+        <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
           For questions, corrections, or deletion requests related to your information, email
           abufazal460@gmail.com with the details needed to identify the request.
-        </SushiText>
+        </Text>
         <Link to="/contact">
-          <SushiButton variant="solid" size="sm">
+          <Button variant="solid" size="sm">
             Go to contact
-          </SushiButton>
+          </Button>
         </Link>
       </section>
     </div>

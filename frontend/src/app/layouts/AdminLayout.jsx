@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { SushiAdminSidebar } from "../../design-system/organisms/index.js";
+import { AdminSidebar } from "../../design-system/organisms/index.js";
 import { AdminDashboardTemplate } from "../../design-system/templates/index.js";
 import { authApi } from "../../services/api/index.js";
 import { useAuthStore, useThemeStore, useUiStore } from "../../shared/store/index.js";
@@ -32,7 +32,7 @@ export function AdminLayout({ children }) {
   return (
     <AdminDashboardTemplate
       sidebar={
-        <SushiAdminSidebar
+        <AdminSidebar
           currentPath={location.pathname}
           collapsed={collapsed}
           onToggleCollapse={toggleSidebar}

@@ -1,5 +1,5 @@
 import React from "react";
-import { SushiShellPage } from "../../design-system/pages/index.js";
+import { ShellPage } from "../../design-system/pages/index.js";
 import AdminAccountPage from "../../features/admin/pages/AdminAccountPage.jsx";
 import AdminAnalyticsPage from "../../features/admin/pages/AdminAnalyticsPage.jsx";
 import AdminCommentsPage from "../../features/admin/pages/AdminCommentsPage.jsx";
@@ -103,11 +103,11 @@ export function buildAdminRouteElements() {
       element: Page ? (
         <Page />
       ) : (
-        <SushiShellPage
+        <ShellPage
           title={route.title}
           badge={route.badge}
           subtitle={route.subtitle}
-          description="Admin CMS module UI will be implemented in Phase 6 using Sushi templates and organisms."
+          description="Admin CMS module UI will be implemented using Monochrome Design System templates and organisms."
           noIndex
         />
       )

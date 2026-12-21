@@ -1,7 +1,7 @@
 import React from "react";
-import { SushiIcon } from "../atoms/SushiIcon.jsx";
-import { SushiText } from "../atoms/SushiText.jsx";
-import { SushiThemeToggle } from "../molecules/SushiThemeToggle.jsx";
+import { Icon } from "../atoms/Icon.jsx";
+import { Text } from "../atoms/Text.jsx";
+import { ThemeToggle } from "../molecules/ThemeToggle.jsx";
 
 function AuthBrandLink({ LinkComponent = "a", to, className = "", children }) {
   if (LinkComponent === "a") {
@@ -18,10 +18,6 @@ function AuthBrandLink({ LinkComponent = "a", to, className = "", children }) {
   );
 }
 
-/**
- * Sushi Auth Template (TEMPLATES layer).
- * Centered authentication wireframe skeleton with isolated user/admin entry card.
- */
 export function AuthTemplate({
   title = "Sign In",
   subtitle = "",
@@ -31,36 +27,36 @@ export function AuthTemplate({
   children
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-sushi-grey-100 text-sushi-coal-500 dark:bg-sushi-coal-500 dark:text-white">
-      <header className="flex items-center justify-between px-sushi-base py-sushi-base md:px-sushi-loose">
+    <div className="flex min-h-screen flex-col bg-mono-grey-100 text-mono-coal-500 dark:bg-mono-coal-500 dark:text-white">
+      <header className="flex items-center justify-between px-mono-base py-mono-base md:px-mono-loose">
         <AuthBrandLink
           LinkComponent={LinkComponent}
           to="/"
-          className="inline-flex items-center gap-sushi-small text-sushi-coal-500 hover:text-sushi-red-500 dark:text-white"
+          className="inline-flex items-center gap-mono-small text-mono-coal-500 hover:text-mono-coal-500 dark:text-white"
         >
-          <SushiIcon name="arrowLeft" size={16} />
-          <SushiText scale={200} weight="medium">
+          <Icon name="arrowLeft" size={16} />
+          <Text scale={200} weight="medium">
             Back to Home
-          </SushiText>
+          </Text>
         </AuthBrandLink>
 
-        <SushiThemeToggle theme={theme} onToggle={onToggleTheme} showLabel />
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} showLabel />
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-sushi-base py-sushi-alone">
-        <section className="w-full max-w-md rounded-lg border border-sushi-grey-200 bg-white p-sushi-alone shadow-sushi-2 dark:border-sushi-grey-800 dark:bg-sushi-coal-600">
-          <div className="mb-sushi-loose flex flex-col gap-sushi-nano text-center">
-            <SushiText scale={600} weight="semibold" as="h1">
+      <main className="flex flex-1 items-center justify-center px-mono-base py-mono-alone">
+        <section className="w-full max-w-md rounded-mono-lg border border-mono-grey-200 bg-white p-mono-alone shadow-mono-2 dark:border-mono-grey-800 dark:bg-mono-coal-600">
+          <div className="mb-mono-loose flex flex-col gap-mono-nano text-center">
+            <Text scale={600} weight="semibold" as="h1">
               {title}
-            </SushiText>
+            </Text>
             {subtitle ? (
-              <SushiText
+              <Text
                 scale={200}
                 as="p"
-                className="text-sushi-grey-400 dark:text-sushi-grey-300"
+                className="text-mono-grey-400 dark:text-mono-grey-300"
               >
                 {subtitle}
-              </SushiText>
+              </Text>
             ) : null}
           </div>
 

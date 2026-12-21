@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><a href="#" class="font-headline-sm tracking-tight text-primary font-bold">Abu Fazal</a><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary text-on-primary font-semibold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#work">Work</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#about">About</a><a class="text-body-md text-primary font-semibold transition-colors" data-path="contact" href="#contact-form">Contact</a></nav><div class="flex items-center gap-space-xs"><button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="relative"><button id="user-menu-btn" onclick="const m = document.getElementById('user-dropdown'); m.classList.toggle('hidden');" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></button><div id="user-dropdown" class="hidden absolute right-0 mt-space-xs w-40 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT shadow-lg py-1 z-50"><a href="#login" class="flex items-center gap-space-xs px-space-md py-space-sm text-body-md text-on-surface hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">login</span><span class="">Login</span></a></div></div><button id="mobile-hamburger" onclick="const d = document.getElementById('mobile-drawer'); d.classList.toggle('hidden');" class="md:hidden w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface"><span class="material-symbols-outlined text-[18px]">menu</span></button></div></div><div id="mobile-drawer" class="hidden md:hidden bg-surface-container-lowest border-b border-outline-variant px-margin py-space-md flex flex-col gap-space-sm shadow-md"><a href="#hero" class="text-body-md font-medium text-on-surface py-space-xs hover:text-primary">Home</a><a href="#about" class="text-body-md font-medium text-on-surface py-space-xs hover:text-primary">About</a><a href="#work" class="text-body-md font-medium text-on-surface py-space-xs hover:text-primary">Work</a><a href="#journal" class="text-body-md font-medium text-on-surface py-space-xs hover:text-primary">Journal</a><a href="#contact-form" class="text-body-md font-medium text-primary font-semibold py-space-xs hover:text-primary">Contact</a></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- SECTION 02 — CONTACT HERO -->
+<section class="flex flex-col w-full px-margin pt-space-xl pb-space-lg">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase">// ARCHIVE 01-24 // DIRECT TRANSMISSION</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight mb-space-md">
+      Let's Work Together.
+    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-space-md leading-relaxed">
+      Have a project idea, business inquiry, collaboration opportunity, or just want to connect? I'd love to hear from you.
+    </p>
+<!-- Location & Status Tag -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-high rounded-full w-fit mb-space-lg shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-code-sm text-code-sm text-primary tracking-wide">[SYS.LOC] NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span>
+</div>
+<!-- CTA -->
+<div class="w-full">
+<a class="inline-flex items-center justify-center gap-space-xs w-full py-space-md px-space-lg bg-primary text-on-primary font-headline-sm text-headline-sm rounded-DEFAULT active:scale-[0.98] transition-transform text-center shadow-md" href="#contact-form">
+<span class="">Send an Enquiry</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+</div>
+</section>
+<!-- SECTION 03 — DIRECT CONTACT INFORMATION -->
+<section class="flex flex-col w-full px-margin py-space-lg">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-code-sm text-code-sm text-secondary uppercase tracking-widest">// CHANNELS // DIRECT ACCESS</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">07 NODES</span>
+</div>
+<div class="flex flex-col gap-space-md w-full">
+<!-- 1. Gmail -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">mail</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">Gmail</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">abu.fazal@example.com</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-on-surface-variant">PRIORITY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Direct email for technical consulting &amp; inquiries.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-primary text-on-primary font-body-md text-body-md rounded-DEFAULT active:bg-inverse-surface transition-colors" href="mailto:abu.fazal@example.com">
+<span class="">Send Email</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 2. WhatsApp -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">chat</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">WhatsApp</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">+91 [Phone Configured / On Request]</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-on-surface-variant">FAST RESPONSE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Start a direct conversation for fast discussions.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="https://wa.me/" rel="noopener noreferrer" target="_blank">
+<span class="">Message on WhatsApp</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 3. LinkedIn -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">group</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">LinkedIn</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">linkedin.com/in/abufazal</p>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Professional networking &amp; career updates.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="https://linkedin.com/in/abufazal" rel="noopener noreferrer" target="_blank">
+<span class="">Visit Profile</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 4. GitHub -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">code</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">GitHub</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">github.com/abufazal</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-on-surface-variant">SOURCE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Open source code, architecture &amp; repositories.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="https://github.com/abufazal" rel="noopener noreferrer" target="_blank">
+<span class="">Explore Repositories</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 5. Instagram -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_camera</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">Instagram</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">@abufazal.dev</p>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Design thoughts &amp; tech updates.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="https://instagram.com/abufazal.dev" rel="noopener noreferrer" target="_blank">
+<span class="">Follow &amp; Connect</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 6. Fiverr -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">storefront</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">Fiverr</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">fiverr.com/abufazal</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-on-surface-variant">VERIFIED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Hire me for freelance architecture &amp; MVP builds.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="https://fiverr.com/abufazal" rel="noopener noreferrer" target="_blank">
+<span class="">Hire Me</span>
+<span class="material-symbols-outlined text-[16px] ml-1">north_east</span>
+</a>
+</div>
+<!-- 7. Portfolio -->
+<div class="flex flex-col p-space-md bg-surface-container-low rounded-DEFAULT shadow-sm">
+<div class="flex items-start justify-between gap-space-sm mb-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">folder_special</span>
+</div>
+<div class="min-w-0">
+<span class="font-code-sm text-code-sm text-secondary uppercase block">Portfolio</span>
+<p class="font-code-md text-code-md text-primary font-medium truncate">/work</p>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-sm text-code-sm text-on-surface-variant">ARCHIVE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-space-sm">
+          Explore deep case studies &amp; architecture.
+        </p>
+<a class="inline-flex items-center justify-center w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-on-surface font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors" href="#work">
+<span class="">Explore My Work</span>
+<span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- SECTION 04 — CONTACT / ENQUIRY FORM -->
+<section class="flex flex-col w-full px-margin py-space-lg" id="contact-form">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex flex-col mb-space-md">
+<span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase mb-space-xs">// SECTION 04 — PROJECT TRANSMISSION</span>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Initiate Transmission</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Fill out the form below with your project scope and specifications.
+        </p>
+</div>
+<!-- Feedback Banner Placeholder -->
+<div class="hidden flex-col p-space-md mb-space-md rounded-DEFAULT bg-surface-container-highest text-primary" id="form-feedback">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-headline-sm text-headline-sm">Transmission Received</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your message has been logged to the pipeline. Expect a response within 24 business hours.</p>
+</div>
+<form class="flex flex-col gap-space-md w-full" id="enquiry-form" onsubmit="event.preventDefault(); document.getElementById('form-feedback').classList.remove('hidden'); this.reset();">
+<!-- Full Name -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="full-name">
+<span class="">Full Name</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:bg-surface-variant transition-colors" id="full-name" name="fullName" placeholder="Ada Lovelace" required="" type="text">
+</div>
+<!-- Email Address -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="email">
+<span class="">Email Address</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:bg-surface-variant transition-colors" id="email" name="email" placeholder="ada@computing.io" required="" type="email">
+</div>
+<!-- Phone Number -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-secondary mb-space-xs uppercase flex items-center justify-between" for="phone">
+<span class="">Phone Number</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">OPTIONAL</span>
+</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-code-md text-code-md rounded-DEFAULT focus:outline-none focus:bg-surface-variant transition-colors" id="phone" name="phone" placeholder="+1 555 019 2834" type="tel">
+</div>
+<!-- Subject -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="subject">
+<span class="">Subject</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<input class="w-full min-h-[44px] px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:bg-surface-variant transition-colors" id="subject" name="subject" placeholder="High-throughput Distributed Architecture MVP" required="" type="text">
+</div>
+<!-- Inquiry Type Dropdown -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="inquiry-type">
+<span class="">Inquiry Type</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<div class="relative w-full">
+<select class="w-full min-h-[44px] px-space-md py-space-sm pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT appearance-none focus:outline-none focus:bg-surface-variant transition-colors" id="inquiry-type" name="inquiryType" required="">
+<option disabled="" selected="" value="">Select Engagement Scope</option>
+<option value="Freelance Project">Freelance Project</option>
+<option value="Website Development">Website Development</option>
+<option value="Collaboration">Collaboration</option>
+<option value="Business Inquiry">Business Inquiry</option>
+<option value="General Query">General Query</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Project Budget Dropdown -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="budget">
+<span class="">Project Budget</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">USD</span>
+</label>
+<div class="relative w-full">
+<select class="w-full min-h-[44px] px-space-md py-space-sm pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT appearance-none focus:outline-none focus:bg-surface-variant transition-colors" id="budget" name="budget">
+<option value="&lt; $5k">&lt; $5,000</option>
+<option selected="" value="$5k - $15k">$5,000 — $15,000</option>
+<option value="$15k - $30k">$15,000 — $30,000</option>
+<option value="$30k+">$30,000+</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Message Textarea -->
+<div class="flex flex-col w-full">
+<label class="font-code-sm text-code-sm text-primary mb-space-xs uppercase flex items-center justify-between" for="message">
+<span class="">Message</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<textarea class="w-full p-space-md bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:bg-surface-variant transition-colors resize-y min-h-[120px]" id="message" name="message" placeholder="Tell me about your architectural goals, timeline, and current system stack..." required="" rows="5"></textarea>
+</div>
+<!-- Privacy Reassurance -->
+<div class="flex items-center gap-space-xs py-space-xs text-on-surface-variant">
+<span class="font-body-sm text-body-sm">🔒 Privacy Notice: Confidential and never shared.</span>
+</div>
+<!-- Submit Button -->
+<button class="w-full min-h-[48px] py-space-md px-space-lg bg-primary text-on-primary font-headline-sm text-headline-sm rounded-DEFAULT flex items-center justify-center gap-space-xs active:scale-[0.99] transition-all shadow-md" type="submit">
+<span class="">Send Message</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+</div>
+</section>
+<!-- SECTION 05 — LOCATION & EMBEDDED MAP -->
+<section class="flex flex-col w-full px-margin py-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-code-sm text-code-sm text-secondary uppercase tracking-widest">// GEO-INDEX // TIME-ZONE</span>
+<span class="font-code-sm text-code-sm text-primary font-bold">NODE 28.6139° N</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight mb-space-md">Find Me Here</h2>
+<!-- Responsive Location & Map Card -->
+<div class="flex flex-col bg-surface-container-low rounded-DEFAULT overflow-hidden shadow-sm">
+<!-- Grayscale Map Card via data-location API -->
+<div class="w-full h-56 bg-cover bg-center relative bg-surface-container-highest" data-location="New Delhi, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdlnAtUv2rPo_O6yKXWJ7mCc5BdIsRJ_Fiw87mhFLWUFwvZVZ73KTFzQDIlJvXfj7DZd-c-AEKN9LkVlc0yyt7UPSIboHfOS-ZQqaH-CJKLZEQVVw4DFJ9agut-9wfj8RR2GZuj6zEMnhcpy0jVFdg9LZ0mzsGYUoqqeP4Eec_xw8c5tc1oRm8WEEES6ltAfs83zLf47LBfrA1E_6RRHfFdzzGyNuOUmTep4RqdZw')">
+<!-- Overlay editorial map crosshairs -->
+<div class="absolute inset-0 bg-primary/10 pointer-events-none flex flex-col justify-between p-space-md">
+<div class="flex justify-between items-center text-primary font-code-sm text-code-sm font-semibold">
+<span class="">+ 28.6139° N, 77.2090° E</span>
+<span class="">GRID: IND-DEL</span>
+</div>
+<div class="flex justify-center items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+<div class="flex justify-between items-center text-primary font-code-sm text-code-sm">
+<span class="">ELEVATION: 216M</span>
+<span class="">SECURE PROXY</span>
+</div>
+</div>
+</div>
+<!-- Metadata & Directions -->
+<div class="flex flex-col p-space-md gap-space-sm bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">New Delhi, India [SYS.LOC]</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-0.5">IST (UTC+5:30) • Active Hours: 09:00 — 19:00</span>
+</div>
+<a class="inline-flex items-center justify-between w-full min-h-[44px] py-space-sm px-space-md bg-surface-container-highest text-primary font-body-md text-body-md rounded-DEFAULT active:bg-surface-variant transition-colors mt-space-xs" href="https://maps.google.com/?q=New+Delhi,+India" rel="noopener noreferrer" target="_blank">
+<span class="font-medium">Get Directions</span>
+<span class="material-symbols-outlined text-[16px]">north_east</span>
+</a>
+</div>
+</div>
+</section>
+<!-- SECTION 06 — AVAILABILITY / COLLABORATION CTA -->
+<section class="flex flex-col w-full px-margin pt-space-lg pb-space-2xl">
+<div class="flex flex-col p-space-lg bg-primary text-on-primary rounded-DEFAULT shadow-xl">
+<!-- Availability Badge -->
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-highest/20 rounded-full w-fit mb-space-md">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-on-primary animate-ping"></span>
+<span class="font-code-sm text-code-sm tracking-widest text-on-primary">ACCEPTING Q3/Q4 ENGAGEMENTS</span>
+</div>
+<h2 class="font-display-lg text-display-lg tracking-tight mb-space-xs">
+        Have Something in Mind?
+      </h2>
+<p class="font-body-lg text-body-lg text-surface-container-highest max-w-md mb-space-lg leading-relaxed">
+        Let's discuss your ideas and turn them into something meaningful.
+      </p>
+<!-- CTAs stacked for comfortable mobile touch -->
+<div class="flex flex-col gap-space-sm w-full">
+<a class="inline-flex items-center justify-center w-full min-h-[48px] py-space-md px-space-lg bg-surface-container-lowest text-primary font-headline-sm text-headline-sm rounded-DEFAULT active:scale-[0.99] transition-transform text-center" href="#contact-form">
+<span class="">Start a Project</span>
+<span class="material-symbols-outlined text-[18px] ml-1">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center w-full min-h-[48px] py-space-md px-space-lg bg-primary-container text-on-primary font-body-md text-body-md rounded-DEFAULT active:bg-surface-tint transition-colors text-center" href="mailto:abu.fazal@example.com">
+<span class="">Contact Me</span>
+<span class="material-symbols-outlined text-[18px] ml-1">mail</span>
+</a>
+</div>
+<div class="mt-space-md pt-space-sm text-center">
+<span class="font-code-sm text-code-sm text-on-primary-container tracking-wider">END TRANSMISSION // ENCRYPTED COMMS ACTIVE</span>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant pt-space-xl pb-space-lg px-margin text-primary"><div class="max-w-7xl mx-auto flex flex-col gap-space-lg"><div class="flex flex-col gap-space-xs"><div class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">Abu Fazal</div><div class="font-code-sm text-code-sm text-secondary uppercase tracking-wider">FULL STACK DEVELOPER | MERN STACK DEVELOPER | TECH EDUCATOR</div><p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-space-xs leading-relaxed">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="inline-flex items-center gap-space-xs mt-space-xs"><span class="w-2 h-2 rounded-full bg-[#10b981] inline-block"></span><span class="font-code-sm text-code-sm text-secondary tracking-wide uppercase">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span></div></div><div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pt-space-md border-t border-outline-variant"><div class="flex flex-col gap-space-sm"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">QUICK LINKS</span><div class="flex flex-col gap-space-xs font-body-md text-body-md"><a href="#hero" class="text-on-surface-variant hover:text-primary transition-colors">Home</a><a href="#about" class="text-on-surface-variant hover:text-primary transition-colors">About</a><a href="#work" class="text-on-surface-variant hover:text-primary transition-colors">Work / Projects</a><a href="#journal" class="text-on-surface-variant hover:text-primary transition-colors">Journal</a><a href="#contact-form" class="text-on-surface-variant hover:text-primary transition-colors">Contact</a></div></div><div class="flex flex-col gap-space-sm"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">NETWORK &amp; PROFILES</span><div class="flex flex-col gap-space-xs font-body-md text-body-md"><a href="https://github.com/abufazal" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between"><span class="">GitHub</span><span class="material-symbols-outlined text-[16px]">north_east</span></a><a href="https://linkedin.com/in/abufazal" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between"><span class="">LinkedIn</span><span class="material-symbols-outlined text-[16px]">north_east</span></a><a href="https://instagram.com/abufazal.dev" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between"><span class="">Instagram</span><span class="material-symbols-outlined text-[16px]">north_east</span></a><a href="https://fiverr.com/abufazal" target="_blank" rel="noopener noreferrer" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between"><span class="">Fiverr</span><span class="material-symbols-outlined text-[16px]">north_east</span></a></div></div><div class="flex flex-col gap-space-sm"><span class="font-code-sm text-code-sm text-secondary tracking-widest uppercase font-semibold">GET IN TOUCH</span><div class="flex flex-col gap-space-xs font-body-md text-body-md"><a href="mailto:abu.fazal@example.com" class="text-on-surface-variant hover:text-primary transition-colors font-code-md text-code-md truncate">abu.fazal@example.com</a><span class="text-on-surface-variant font-code-sm text-code-sm">WhatsApp: +91 [Phone Configured / On Request]</span><a href="#contact-form" class="inline-flex items-center gap-space-xs text-primary font-medium mt-space-xs hover:underline"><span class="">Contact Me</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div></div></div><div class="pt-space-md border-t border-outline-variant flex flex-col md:flex-row items-center justify-between gap-space-sm font-code-sm text-code-sm text-secondary"><p class="">© Abu Fazal. All rights reserved.</p><a href="#" class="font-medium text-primary hover:underline transition-colors flex items-center gap-1"><span class="">BACK TO TOP ↑</span></a></div></div></footer>
+
+
+
+
+
+
+
+
+</body></html>

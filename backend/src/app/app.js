@@ -80,6 +80,16 @@ export function createApp(options = {}) {
     });
   });
 
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      message: "Welcome to Abu Fazal Portfolio API",
+      version: "1.0.0",
+      docs: "/api - API root endpoint",
+      health: "/api/health - Health check endpoint"
+    });
+  });
+
   // Phase 2 Isolated Authentication Routers
   app.use("/api/auth", createAuthRouter(authDeps));
   app.use("/api/admin/auth", createAdminAuthRouter(authDeps));

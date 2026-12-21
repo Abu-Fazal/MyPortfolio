@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="font-headline-sm tracking-tight text-primary">PORTFOLIO</div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary text-on-primary font-semibold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="work" href="#featured-work">Work</a><a aria-current="page" class="transition-colors bg-primary text-on-primary font-semibold" data-path="journal" href="#journal">Journal</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#contact">Contact</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#login">Login</a></nav><div class="flex items-center gap-space-md"><button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-surface text-on-surface">
+<!-- Section 02 & 03: Article Header & Large Editorial Cover Image -->
+<section class="w-full max-w-5xl mx-auto px-margin pt-space-xl pb-space-lg">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="text-code-sm text-on-surface-variant">/</span>
+<span class="text-code-sm text-on-surface-variant">/</span>
+<span class="text-code-sm text-on-surface-variant">6 min read</span>
+</div>
+<h1 class="text-display-lg text-primary mb-space-md font-headline-lg">Building Scalable MERN Stack Applications in 2025</h1>
+<p class="text-body-lg text-on-surface-variant max-w-3xl mb-space-lg">
+      An architectural deep dive into modern microservices, database sharding, and high-performance server-side rendering patterns tailored for enterprise-grade MERN deployments.
+    </p>
+<!-- Author Meta -->
+<div class="flex items-center justify-between py-space-md border-y border-outline-variant mb-space-xl">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 bg-primary text-on-primary flex items-center justify-center font-headline-sm rounded-full">AF</div>
+<div>
+<div class="font-headline-sm text-primary">Abu Fazal</div>
+<div class="text-code-sm text-on-surface-variant">Full Stack Developer &amp; Tech Educator</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 text-code-sm uppercase bg-surface-container hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2" onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied!');">
+<span class="material-symbols-outlined text-[16px]">share</span> Share
+        </button>
+<button class="px-space-md py-2 text-code-sm uppercase bg-surface-container hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2" onclick="let countSpan = this.querySelector('.like-count'); let isLiked = this.dataset.liked === 'true'; let val = parseInt(countSpan.innerText); if(isLiked) { countSpan.innerText = val - 1; this.dataset.liked = 'false'; this.classList.remove('bg-primary', 'text-on-primary'); this.classList.add('bg-surface-container'); } else { countSpan.innerText = val + 1; this.dataset.liked = 'true'; this.classList.remove('bg-surface-container'); this.classList.add('bg-primary', 'text-on-primary'); }"><span class="material-symbols-outlined text-[16px]">favorite</span> <span class="like-count">142</span></button></div>
+</div>
+<!-- Editorial Cover Image -->
+<div class="w-full h-[480px] bg-cover bg-center mb-space-2xl relative overflow-hidden" data-alt="A cinematic, high-contrast wide architectural photograph of a futuristic server room with glowing monochrome lines, cold industrial steel structures, minimal editorial lighting, and precise geometric symmetry, styled in stark black and white MERN developer aesthetics." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFVGfSDDYZNhAwOBpA6jmOLfrjEgBmYxulev8LO9oKcxkDvhwuPXrDCEsoJ8kZ3TCkAQRx7ddMz6ac5xuEM8k4FwBYa54Un3QYP76oJtEgAV1Pkvy4PuehhNM3nd-t3kEE3TWeei2CmNTTBdt3Rvjsv0H2ryHfviNIfdkngH_0Q666Y07-X_nQO3jx7ix3nUGlaeMtimJE_oCqSoG-ickm8rzq1PXzxFDLALIt7qw')">
+<div class="absolute bottom-4 right-4 bg-primary/80 backdrop-blur-md text-on-primary px-space-md py-2 text-code-sm uppercase">
+        Fig 1.0 — Distributed Node Cluster Architecture
+      </div>
+</div>
+</section>
+<!-- Section 04: Two-column Layout -->
+<section class="w-full max-w-7xl mx-auto px-margin pb-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Main Content Column -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="text-body-lg text-on-surface leading-relaxed">
+<p class="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:text-primary">
+            The MERN stack (MongoDB, Express.js, React, Node.js) has evolved dramatically over the past few years. What used to be a straightforward monolithic CRUD setup for rapid prototyping is now capable of powering high-throughput enterprise systems handling millions of concurrent requests.
+          </p>
+</div>
+<h2 class="text-headline-lg text-primary mt-space-md">1. Sharding Strategies in MongoDB</h2>
+<p class="text-body-md text-on-surface-variant">
+          When horizontal scaling becomes necessary, choosing the correct shard key is vital. Ranged sharding vs hashed sharding dictates how your read and write operations distribute across cluster nodes.
+        </p>
+<!-- Code Block -->
+<div class="bg-primary-container text-surface p-space-lg font-code-md text-code-md overflow-x-auto relative rounded">
+<div class="absolute top-2 right-2 text-code-sm text-on-primary-container uppercase">mongodb / index.js</div>
+<pre><code>// Configuring a hashed shard key for high write throughput collections
+db.adminCommand({
+  shardCollection: "production.users",
+  key: { userId: "hashed" },
+  numInitialChunks: 64
+});
+
+console.log("Cluster successfully re-balanced for concurrent writes.");</code></pre>
+</div>
+<h2 class="text-headline-lg text-primary mt-space-md">2. Optimizing Node.js Event Loop Performance</h2>
+<p class="text-body-md text-on-surface-variant">
+          Blocking the event loop is the silent killer of Node.js applications. Offloading heavy cryptographic tasks or complex data transformations to Worker Threads ensures your API remains responsive under peak traffic.
+        </p>
+<!-- Quote Component -->
+<blockquote class="border-l-2 border-primary pl-space-lg my-space-md italic text-headline-sm text-primary">
+          "Simplicity is prerequisite for reliability. Never introduce complexity into your architecture without profiling the performance bottleneck first."
+        </blockquote>
+<ul class="list-disc pl-space-lg flex flex-col gap-space-sm text-body-md text-on-surface-variant">
+<li class="">Leverage Cluster module to utilize multi-core CPU architectures.</li>
+<li class="">Implement Redis caching layers to mitigate redundant database round-trips.</li>
+<li class="">Adopt strict TypeScript boundaries for safer runtime domain models.</li>
+</ul>
+<h3 class="text-headline-md text-primary mt-space-md">Conclusion</h3>
+<p class="text-body-md text-on-surface-variant">
+          Building resilient systems requires deliberate planning around data consistency, caching tiers, and horizontal scaling limits. By sticking to these foundational patterns, your MERN application will scale effortlessly into 2025 and beyond.
+        </p>
+<!-- Section 05: Author Information Box -->
+<div class="bg-surface-container p-space-lg mt-space-xl flex flex-col sm:flex-row gap-space-lg items-center sm:items-start border border-outline-variant">
+<div class="w-20 h-20 bg-primary text-on-primary flex items-center justify-center font-headline-lg shrink-0 rounded-full">AF</div>
+<div class="flex flex-col gap-space-xs text-center sm:text-left">
+<h4 class="text-headline-sm text-primary">About the Author</h4>
+<p class="text-body-md text-on-surface-variant">
+              Abu Fazal is a Senior Full Stack Developer and MERN Architect specializing in high-performance web applications, distributed backend infrastructure, and advanced developer tooling.
+            </p>
+<div class="flex gap-space-md mt-space-sm justify-center sm:justify-start text-code-sm uppercase">
+<a class="underline hover:text-primary" href="https://github.com" target="_blank">GitHub</a>
+<a class="underline hover:text-primary" href="https://linkedin.com" target="_blank">LinkedIn</a>
+<a class="underline hover:text-primary" href="#">Website</a>
+</div>
+</div>
+</div>
+<!-- Section 06: Dynamic Tags -->
+<!-- Section 07: Share Options -->
+<div class="flex items-center justify-between py-space-md border-y border-outline-variant mt-space-lg">
+<span class="text-headline-sm text-primary">Share this article</span>
+<div class="flex gap-space-md">
+<button class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors" onclick="navigator.clipboard.writeText(window.location.href); alert('Copied to clipboard!');">Copy Link</button>
+<a class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors" href="https://linkedin.com" target="_blank">LinkedIn</a>
+<a class="px-space-md py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors" href="https://whatsapp.com" target="_blank">WhatsApp</a>
+</div>
+</div>
+<!-- Section 09: Comments Section -->
+<div class="mt-space-2xl flex flex-col gap-space-lg" id="comments">
+<h3 class="text-headline-lg text-primary">Discussion (3)</h3>
+<!-- Comment Submission Form -->
+<form class="flex flex-col gap-space-md bg-surface-container-low p-space-lg border border-outline-variant" onsubmit="event.preventDefault(); alert('Comment submitted for moderation!'); this.reset();">
+<div class="text-headline-sm text-primary">Leave a comment</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<input class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Your Name" required="" type="text">
+<input class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Your Email" required="" type="email">
+</div>
+<textarea class="p-space-md bg-surface border border-outline text-body-md focus:border-primary outline-none" placeholder="Write your thoughts..." required="" rows="4"></textarea>
+<button class="self-start px-space-lg py-3 bg-primary text-on-primary text-code-sm uppercase hover:bg-on-surface hover:text-surface transition-colors" type="submit">Post Comment</button>
+</form>
+<!-- Comment List -->
+<div class="flex flex-col gap-space-md mt-space-lg">
+<div class="p-space-lg bg-surface-container border border-outline-variant flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-primary">Sarah Jenkins</span>
+<span class="text-code-sm text-on-surface-variant">Oct 25, 2024</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Incredible deep dive! The section on Node.js worker threads completely solved an async bottleneck we were hitting on our reporting microservice.</p>
+</div>
+<div class="p-space-lg bg-surface-container border border-outline-variant flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-primary">Marcus Vance</span>
+<span class="text-code-sm text-on-surface-variant">Oct 26, 2024</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Clean architectural layout. Have you experimented with Redis Cluster alongside MongoDB sharding for caching session states?</p>
+</div>
+<button class="self-center px-space-lg py-2 border border-outline text-code-sm uppercase hover:bg-primary hover:text-on-primary transition-colors mt-space-md" onclick="this.previousElementSibling.insertAdjacentHTML('beforeend', '&lt;div class=\'p-space-lg bg-surface-container border border-outline-variant flex flex-col gap-space-xs\'&gt;&lt;div class=\'flex justify-between items-center\'&gt;&lt;span class=\'font-headline-sm text-primary\'&gt;Elena Rostova&lt;/span&gt;&lt;span class=\'text-code-sm text-on-surface-variant\'&gt;Oct 27, 2024&lt;/span&gt;&lt;/div&gt;&lt;p class=\'text-body-md text-on-surface-variant\'&gt;Fascinating approach. We implemented something similar last quarter and saw immediate latency improvements.&lt;/p&gt;&lt;/div&gt;'); this.remove();">Load More Comments</button></div>
+</div>
+</div>
+<!-- Right Sidebar Column -->
+<div class="lg:col-span-4 flex flex-col gap-space-xl sticky top-24">
+<!-- Table of Contents -->
+<div class="p-space-lg bg-surface-container border border-outline-variant flex flex-col gap-space-md">
+<div class="text-code-sm uppercase tracking-wider text-primary font-bold">Table of Contents</div>
+<nav class="flex flex-col gap-space-sm text-body-md">
+<a class="text-on-surface hover:text-primary transition-colors flex items-center justify-between" href="#">1. Sharding Strategies <span class="text-code-sm text-on-surface-variant">01</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between" href="#">2. Node.js Event Loop <span class="text-code-sm text-on-surface-variant">02</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-between" href="#">3. Conclusion &amp; Takeaways <span class="text-code-sm text-on-surface-variant">03</span></a>
+</nav>
+</div>
+<!-- Reading Progress Indicator -->
+
+<!-- Newsletter Subscription Widget -->
+<div class="p-space-lg bg-primary text-on-primary flex flex-col gap-space-md">
+<div class="text-headline-sm">Engineering Dispatch</div>
+<p class="text-body-sm text-inverse-primary">Get weekly deep-dives on full-stack systems delivered straight to your inbox.</p>
+<input class="p-space-md bg-surface text-on-surface text-body-md outline-none" placeholder="Enter your email" type="email">
+<button class="w-full py-3 bg-surface text-on-surface text-code-sm uppercase hover:bg-surface-variant transition-colors font-bold" onclick="alert('Subscribed successfully!')">Subscribe</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 08: Related Articles Grid -->
+<section class="w-full bg-surface-container-low py-space-2xl border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-xl">
+<div class="flex justify-between items-end">
+<div>
+<div class="text-code-sm uppercase text-on-surface-variant tracking-wider mb-space-xs">Further Reading</div>
+<h3 class="text-headline-lg text-primary">Related Articles</h3>
+</div>
+<a class="text-code-sm uppercase underline hover:text-on-surface-variant transition-colors" href="#">View All Journal</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Article Card 1 -->
+<div class="bg-surface border border-outline-variant p-space-lg flex flex-col justify-between gap-space-lg hover:border-primary transition-colors cursor-pointer">
+<div class="flex flex-col gap-space-md">
+<div class="text-code-sm text-on-surface-variant">Systems / Nov 02, 2024</div>
+<h4 class="text-headline-sm text-primary">Microservices vs Monoliths in Enterprise Scale</h4>
+<p class="text-body-sm text-on-surface-variant">Evaluating real-world trade-offs when migrating a large legacy codebase into isolated Node.js micro-services.</p>
+</div>
+<div class="text-code-sm uppercase underline text-primary">Read Article →</div>
+</div>
+<!-- Article Card 2 -->
+<div class="bg-surface border border-outline-variant p-space-lg flex flex-col justify-between gap-space-lg hover:border-primary transition-colors cursor-pointer">
+<div class="flex flex-col gap-space-md">
+<div class="text-code-sm text-on-surface-variant">Frontend / Oct 15, 2024</div>
+<h4 class="text-headline-sm text-primary">Advanced React Server Components Pattern</h4>
+<p class="text-body-sm text-on-surface-variant">Unlocking zero-bundle-size server components for high-speed dynamic data rendering in Next.js.</p>
+</div>
+<div class="text-code-sm uppercase underline text-primary">Read Article →</div>
+</div>
+<!-- Article Card 3 -->
+<div class="bg-surface border border-outline-variant p-space-lg flex flex-col justify-between gap-space-lg hover:border-primary transition-colors cursor-pointer">
+<div class="flex flex-col gap-space-md">
+<div class="text-code-sm text-on-surface-variant">Database / Sep 28, 2024</div>
+<h4 class="text-headline-sm text-primary">Indexing Strategies for High-Velocity Queries</h4>
+<p class="text-body-sm text-on-surface-variant">A comprehensive guide on composite indexes, query execution plans, and memory caching.</p>
+</div>
+<div class="text-code-sm uppercase underline text-primary">Read Article →</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low border-t border-outline-variant py-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-space-lg border-b border-outline-variant gap-space-md"><div><div class="font-headline-sm tracking-tight text-primary uppercase">Abu Fazal</div><div class="text-code-sm text-on-surface-variant uppercase tracking-wider">Full Stack Developer • MERN Architect • Freelance Builder</div></div><div class="flex flex-wrap gap-space-md text-body-sm"><a class="hover:text-primary transition-colors text-on-surface" href="#">Home</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#">About</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#featured-work">Work</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#journal">Journal</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#contact">Contact</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#login">Login</a></div></div><div class="flex flex-col md:flex-row justify-between items-center text-body-sm text-on-surface-variant gap-space-sm"><span class="">© 2024 Editorial Architecture. All rights reserved.</span><div class="flex gap-space-md text-code-sm uppercase tracking-wider"><a class="hover:text-on-surface underline transition-colors" href="https://github.com" target="_blank">GitHub</a><a class="hover:text-on-surface underline transition-colors" href="https://linkedin.com" target="_blank">LinkedIn</a><a class="hover:text-on-surface underline transition-colors" href="#" target="_blank">Instagram</a><a class="hover:text-on-surface underline transition-colors" href="#">Back to Top</a></div></div></div></footer>
+
+
+</body></html>

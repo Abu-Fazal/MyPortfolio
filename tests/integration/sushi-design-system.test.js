@@ -6,44 +6,41 @@ import {
   validateDesignSystem
 } from "../../scripts/validate-design-system.js";
 import {
-  SUSHI_ATOMIC_LAYERS,
-  SUSHI_BASE_COLORS,
-  SUSHI_COLORS,
-  SUSHI_FONT_WEIGHTS,
-  SUSHI_SHADOWS,
-  SUSHI_SPACING,
-  SUSHI_TYPOGRAPHY
+  DESIGN_ATOMIC_LAYERS,
+  DESIGN_BASE_COLORS,
+  DESIGN_COLORS,
+  DESIGN_FONT_WEIGHTS,
+  DESIGN_SHADOWS,
+  DESIGN_SPACING,
+  DESIGN_TYPOGRAPHY
 } from "../../frontend/src/design-system/foundations/tokens.js";
 
-describe("Zomato Sushi Design System & Anti-Bypass Enforcement Tests", () => {
-  test("Repository governance files, atomic directories, and tokens pass full Sushi validation", async () => {
+describe("Monochrome Design System & Anti-Bypass Enforcement Tests", () => {
+  test("Repository governance files, atomic directories, and tokens pass full Monochrome validation", async () => {
     const result = await validateDesignSystem();
     assert.strictEqual(result.valid, true, `Design system violations:\n${result.errors.join("\n")}`);
   });
 
-  test("Sushi base colors, 9-shade palettes, typography 100-900, spacing, and shadows match specification", () => {
-    assert.deepStrictEqual(SUSHI_ATOMIC_LAYERS, [
+  test("Monochrome base colors, 9-shade palettes, typography 100-900, spacing, and shadows match specification", () => {
+    assert.deepStrictEqual(DESIGN_ATOMIC_LAYERS, [
       "atoms",
       "molecules",
       "organisms",
       "templates",
       "pages"
     ]);
-    assert.deepStrictEqual(SUSHI_BASE_COLORS, {
-      red: "#E23744",
-      yellow: "#F8D149",
-      blue: "#2781E7",
-      teal: "#009999",
+    assert.deepStrictEqual(DESIGN_BASE_COLORS, {
       coal: "#1C1C1C",
-      grey: "#4F4F4F"
+      grey: "#4F4F4F",
+      white: "#FFFFFF"
     });
 
-    for (const [name, baseHex] of Object.entries(SUSHI_BASE_COLORS)) {
-      assert.strictEqual(Object.keys(SUSHI_COLORS[name]).length, 9);
-      assert.strictEqual(SUSHI_COLORS[name][500], baseHex);
+    for (const [name, baseHex] of Object.entries(DESIGN_BASE_COLORS)) {
+      assert.strictEqual(Object.keys(DESIGN_COLORS[name]).length, 9);
+      assert.strictEqual(DESIGN_COLORS[name][500], baseHex);
     }
 
-    assert.deepStrictEqual(SUSHI_TYPOGRAPHY, {
+    assert.deepStrictEqual(DESIGN_TYPOGRAPHY, {
       100: "11pt",
       200: "12pt",
       300: "13pt",
@@ -54,12 +51,12 @@ describe("Zomato Sushi Design System & Anti-Bypass Enforcement Tests", () => {
       800: "24pt",
       900: "27pt"
     });
-    assert.deepStrictEqual(SUSHI_FONT_WEIGHTS, {
+    assert.deepStrictEqual(DESIGN_FONT_WEIGHTS, {
       regular: "400",
       medium: "500",
       semibold: "600"
     });
-    assert.deepStrictEqual(SUSHI_SPACING, {
+    assert.deepStrictEqual(DESIGN_SPACING, {
       nano: "4px",
       mini: "6px",
       small: "8px",
@@ -67,7 +64,7 @@ describe("Zomato Sushi Design System & Anti-Bypass Enforcement Tests", () => {
       loose: "24px",
       alone: "32px"
     });
-    assert.strictEqual(Object.keys(SUSHI_SHADOWS).length, 4);
+    assert.strictEqual(Object.keys(DESIGN_SHADOWS).length, 4);
   });
 
   test("Anti-bypass detector blocks upward atomic imports and raw hardcoded hex colors", () => {
@@ -78,7 +75,7 @@ describe("Zomato Sushi Design System & Anti-Bypass Enforcement Tests", () => {
     assert.strictEqual(upwardViolations.length, 1);
 
     const allowedImports = findLayerImportViolations(
-      'import { SushiButton } from "../atoms/SushiButton.jsx";',
+      'import { Button } from "../atoms/Button.jsx";',
       "molecules"
     );
     assert.strictEqual(allowedImports.length, 0);

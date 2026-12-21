@@ -1,14 +1,10 @@
 import React from "react";
-import { SushiButton } from "../atoms/SushiButton.jsx";
-import { SushiIcon } from "../atoms/SushiIcon.jsx";
-import { SushiTag } from "../atoms/SushiTag.jsx";
-import { SushiText } from "../atoms/SushiText.jsx";
-import { SushiThemeToggle } from "../molecules/SushiThemeToggle.jsx";
+import { Button } from "../atoms/Button.jsx";
+import { Icon } from "../atoms/Icon.jsx";
+import { Tag } from "../atoms/Tag.jsx";
+import { Text } from "../atoms/Text.jsx";
+import { ThemeToggle } from "../molecules/ThemeToggle.jsx";
 
-/**
- * Sushi Admin Dashboard Template (TEMPLATES layer).
- * Defines the responsive sidebar + topbar + admin workspace grid skeleton.
- */
 export function AdminDashboardTemplate({
   sidebar,
   adminName = "Abu Fazal",
@@ -18,30 +14,30 @@ export function AdminDashboardTemplate({
   children
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-sushi-grey-100 text-sushi-coal-500 dark:bg-sushi-coal-500 dark:text-white lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-mono-grey-100 text-mono-coal-500 dark:bg-mono-coal-500 dark:text-white lg:flex-row">
       {sidebar}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-sushi-base border-b border-sushi-grey-200 bg-white px-sushi-base py-sushi-small dark:border-sushi-grey-800 dark:bg-sushi-coal-600 md:px-sushi-loose">
-          <div className="flex items-center gap-sushi-small">
-            <SushiTag tone="exclusive">ADMIN</SushiTag>
-            <SushiText scale={300} weight="semibold">
+        <header className="flex items-center justify-between gap-mono-base border-b border-mono-grey-200 bg-white px-mono-base py-mono-small dark:border-mono-grey-800 dark:bg-mono-coal-600 md:px-mono-loose">
+          <div className="flex items-center gap-mono-small">
+            <Tag tone="exclusive">ADMIN</Tag>
+            <Text scale={300} weight="semibold">
               {adminName}
-            </SushiText>
+            </Text>
           </div>
 
-          <div className="flex items-center gap-sushi-small">
-            <SushiThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <div className="flex items-center gap-mono-small">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             {onLogout ? (
-              <SushiButton variant="outline" size="sm" onClick={onLogout}>
-                <SushiIcon name="logout" size={14} />
+              <Button variant="outline" size="sm" onClick={onLogout}>
+                <Icon name="logout" size={14} />
                 Logout
-              </SushiButton>
+              </Button>
             ) : null}
           </div>
         </header>
 
-        <main className="flex-1 p-sushi-base md:p-sushi-loose">{children}</main>
+        <main className="flex-1 p-mono-base md:p-mono-loose">{children}</main>
       </div>
     </div>
   );

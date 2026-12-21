@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "../../shared/utils/helmet.js";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { SushiStateCard } from "../../design-system/molecules/index.js";
+import { StateCard } from "../../design-system/molecules/index.js";
 import { useThemeStore } from "../../shared/store/index.js";
 
 const queryClient = new QueryClient({
@@ -39,8 +39,8 @@ export class AppErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-white p-sushi-loose dark:bg-sushi-coal-500">
-          <SushiStateCard
+        <div className="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">
+          <StateCard
             state="error"
             title="Something went wrong"
             description="An unexpected interface error occurred. Please reload to continue."

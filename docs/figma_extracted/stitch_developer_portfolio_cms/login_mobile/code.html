@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#e4e2e2", "surface-bright": "#f9f9f9", "surface-container-low": "#f3f3f3", "tertiary-fixed-dim": "#c6c6c6", "secondary": "#5e5e5e", "on-error": "#ffffff", "surface-variant": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#e2e2e2", "on-tertiary-container": "#848484", "surface-container-high": "#e8e8e8", "primary-container": "#1b1b1b", "outline": "#7e7576", "surface-container": "#eeeeee", "on-secondary-fixed": "#1b1c1c", "surface": "#f9f9f9", "primary-fixed-dim": "#c6c6c6", "on-background": "#1b1b1b", "outline-variant": "#cfc4c5", "error-container": "#ffdad6", "primary": "#000000", "on-primary-fixed-variant": "#474747", "secondary-container": "#e1dfdf", "inverse-on-surface": "#f1f1f1", "primary-fixed": "#e2e2e2", "inverse-surface": "#303030", "secondary-fixed-dim": "#c7c6c6", "error": "#ba1a1a", "on-primary-container": "#848484", "on-surface": "#1b1b1b", "on-secondary-container": "#626262", "on-surface-variant": "#4c4546", "tertiary": "#000000", "inverse-primary": "#c6c6c6", "on-tertiary": "#ffffff", "surface-dim": "#dadada", "surface-tint": "#5e5e5e", "on-primary": "#ffffff", "tertiary-container": "#1b1b1b", "on-secondary": "#ffffff", "surface-container-highest": "#e2e2e2", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#474747", "on-tertiary-fixed": "#1b1b1b", "on-secondary-fixed-variant": "#464747", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "24px", "margin": "32px", "space-md": "16px", "gutter": "24px", "space-2xl": "96px", "space-sm": "8px", "space-xl": "48px", "space-xs": "4px" }, "fontFamily": { "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-md": ["JetBrains Mono"], "code-sm": ["JetBrains Mono"], "body-md": ["Inter"], "display-lg": ["Manrope"], "body-sm": ["Inter"], "headline-lg": ["Manrope"], "headline-sm": ["Manrope"], "display-xl": ["Manrope"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }], "code-md": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }], "code-sm": ["11px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }], "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }], "display-xl": ["64px", { "lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary selection:text-on-primary"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-space-md flex items-center justify-between relative"><div class="flex items-center gap-space-xs"><a aria-label="Return to Portfolio" class="min-w-[44px] min-h-[44px] -ml-space-xs flex items-center gap-space-xs text-on-surface hover:text-secondary transition-colors" href="/" onclick="if(window.history.length &gt; 1) { history.back(); return false; }"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-primary font-bold">Abu Fazal</span></a><a class="flex items-center gap-space-xs" href="/"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-primary font-bold">Abu Fazal</span></a></div><div class="flex items-center gap-space-sm"><button aria-label="Toggle theme" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0 cursor-pointer text-on-surface hover:bg-surface-container-high transition-colors" id="theme-toggle-btn" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="material-symbols-outlined text-[18px]">dark_mode</span></button><div class="relative"><button aria-expanded="false" aria-haspopup="true" aria-label="Account menu" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer text-on-primary hover:bg-neutral-800 transition-colors" id="profile-menu-btn" onclick="toggleProfileDropdown()" type="button"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></button><div class="hidden absolute right-0 top-10 mt-1 w-64 bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-xl p-space-sm z-50 flex-col gap-space-xs animate-in fade-in duration-150" id="profile-dropdown"><div class="p-space-xs flex items-center justify-between border-b border-surface-container-high pb-2"><div class="flex flex-col"><span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary">Account Status</span><span class="font-headline-sm text-[14px] font-semibold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span>Guest</span></div><span class="font-code-sm text-[10px] uppercase px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-mono">VISITOR</span></div><p class="font-code-sm text-code-sm text-on-surface-variant px-space-xs py-1 leading-snug">Sign in to access private scopes, project drafts, and client console.</p><a class="w-full min-h-[40px] py-2 px-space-sm rounded-lg bg-primary hover:bg-neutral-800 text-on-primary font-headline-sm text-[13px] font-semibold flex items-center justify-center gap-space-xs transition-colors shadow-sm mt-1" href="#" onclick="closeProfileDropdown(); switchTab('user'); return false;"><span class="material-symbols-outlined text-[16px]">login</span><span class="">Sign In / Login</span></a></div></div><button aria-expanded="false" aria-label="Open navigation menu" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface hover:text-secondary transition-colors" id="menu-drawer-toggle" onclick="toggleMobileNavDrawer()" type="button"><span class="material-symbols-outlined text-[24px]" id="drawer-hamburger-icon">menu</span></button></div></div><div class="hidden fixed inset-0 top-14 bg-surface/95 backdrop-blur-xl z-40 flex-col px-space-md py-space-lg" id="mobile-nav-drawer"><nav class="flex flex-col gap-space-sm"><a class="py-3 border-b border-surface-container-high font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="/" onclick="toggleMobileNavDrawer()">Home</a><a class="py-3 border-b border-surface-container-high font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#about" onclick="toggleMobileNavDrawer()">About</a><a class="py-3 border-b border-surface-container-high font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#work" onclick="toggleMobileNavDrawer()">Work</a><a class="py-3 border-b border-surface-container-high font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#journal" onclick="toggleMobileNavDrawer()">Journal</a><a class="py-3 border-b border-surface-container-high font-headline-sm text-headline-sm text-on-surface hover:text-secondary transition-colors" href="#contact" onclick="toggleMobileNavDrawer()">Contact</a></nav><div class="mt-auto pb-safe pt-space-lg flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm"><span class="">PORTFOLIO v2.4.0</span><span class="uppercase">EDITORIAL CONSOLE</span></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 px-space-md bg-surface"><div class="flex flex-col w-full pb-space-xl">
+<!-- Subtle Editorial Ambient Glow -->
+<div class="relative w-full overflow-hidden">
+<!-- Top Meta & Heading Context -->
+<div class="pt-space-md pb-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<a class="inline-flex items-center gap-space-xs text-on-surface hover:text-secondary transition-colors group" href="/">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-0.5">arrow_back</span>
+<span class="font-code-sm text-code-sm uppercase tracking-wider font-semibold">Return to Portfolio</span>
+</a>
+<span class="font-code-sm text-code-sm text-on-surface-variant bg-surface-container-high px-space-sm py-0.5 rounded uppercase">
+          // SYS AUTH v2.4
+        </span>
+</div>
+<div class="mt-space-sm">
+<span class="font-code-sm text-code-sm uppercase tracking-widest text-secondary block mb-space-xs">Abu Fazal // Studio Console</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Choose how you want to sign in.</p>
+</div>
+</div>
+<!-- Segmented Control Switcher -->
+<div class="w-full bg-surface-container p-1 rounded-xl flex items-center gap-1 shadow-sm mb-space-lg">
+<button aria-selected="true" class="flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm" id="tab-user-btn" onclick="switchTab('user')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="">User Login</span>
+</button>
+<button aria-selected="false" class="flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-transparent text-secondary hover:text-on-surface" id="tab-admin-btn" onclick="switchTab('admin')" role="tab" type="button">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+<span class="">Admin Login</span>
+</button>
+</div>
+<!-- PANEL 01: USER LOGIN (CLIENT ACCESS) -->
+<section class="flex flex-col gap-space-md transition-opacity duration-200" id="panel-user">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Tag Header -->
+<div class="flex items-center justify-between border-b pb-space-sm border-surface-container-high">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-sm text-code-sm uppercase tracking-widest text-on-surface font-semibold">CLIENT ACCESS</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">FAST PASS // OAUTH 2.0</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Client &amp; Reviewer Portal</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sign in securely using your Google account to access private case studies, design drafts, and project deliverables.</p>
+</div>
+<!-- Google Sign-In Action -->
+<div class="pt-space-xs flex flex-col gap-space-sm">
+<button class="w-full min-h-[48px] py-3 px-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-low active:bg-surface-container text-on-surface flex items-center justify-center gap-space-md transition-colors shadow-sm relative group overflow-hidden border border-outline-variant/60" id="google-auth-btn" onclick="triggerUserAuthMock()" type="button">
+<!-- Google "G" standard SVG -->
+<svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span class="font-headline-sm text-body-md font-semibold tracking-tight" id="google-btn-text">Continue with Google</span>
+<span class="hidden material-symbols-outlined text-[20px] animate-spin" id="google-spinner">progress_activity</span>
+</button>
+</div>
+<!-- Simulated Interactive Feedback for User -->
+<div class="hidden rounded-lg p-space-sm bg-surface-container flex items-start gap-space-xs text-on-surface" id="user-status-banner">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-secondary" id="user-status-icon">info</span>
+<p class="font-code-sm text-code-sm" id="user-status-text"></p>
+</div>
+<!-- Strict Info Notice -->
+<div class="rounded-lg bg-surface-container-low p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span class="font-code-sm text-code-sm text-secondary">Encrypted session • OAuth 2.0 strict mode</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface font-semibold">256-BIT</span>
+</div>
+</div>
+<!-- Trust & Verification Footer Tags -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+<div class="flex flex-col min-w-0">
+<span class="font-code-sm text-code-sm font-semibold truncate">Google Verified</span>
+<span class="font-code-sm text-code-sm text-secondary truncate">Single-tap access</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">shield</span>
+<div class="flex flex-col min-w-0">
+<span class="font-code-sm text-code-sm font-semibold truncate">Zero Password</span>
+<span class="font-code-sm text-code-sm text-secondary truncate">No password storage</span>
+</div>
+</div>
+</div>
+</section>
+<!-- PANEL 02: ADMIN LOGIN (RESTRICTED CONSOLE) -->
+<section class="hidden flex-col gap-space-md transition-opacity duration-200" id="panel-admin">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Tag Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-code-sm text-code-sm uppercase tracking-widest text-on-surface font-semibold">RESTRICTED CONSOLE</span>
+</div>
+<span class="font-code-sm text-code-sm text-error bg-error-container/60 px-space-xs py-0.5 rounded font-medium">ADMIN ONLY</span>
+</div>
+<!-- Warning Strip -->
+<div class="rounded-lg bg-surface-container-high p-space-sm flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0">terminal</span>
+<p class="font-code-sm text-code-sm leading-snug">
+            Admin access only. Unauthorized entries logged with IP address and hardware fingerprint.
+          </p>
+</div>
+<!-- Interactive Admin Form -->
+<form class="flex flex-col gap-space-md" id="admin-login-form" onsubmit="handleAdminSubmit(event)">
+<!-- Error Preview Banner -->
+<div class="hidden p-space-sm bg-error-container text-on-error-container rounded-lg flex items-start gap-space-xs" id="admin-error-box">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5 text-error">error</span>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm font-semibold text-error">Authentication Failed</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant" id="admin-error-msg">Invalid master key or unauthorized administrator email.</span>
+</div>
+</div>
+<!-- Email Field -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-code-sm text-code-sm uppercase tracking-wider font-semibold text-on-surface" for="admin-email">Email Address</label>
+<span class="font-code-sm text-code-sm text-on-surface-variant font-mono">root@abufazal.com</span>
+</div>
+<div class="relative flex items-center">
+<input autocomplete="email" class="w-full min-h-[48px] px-space-md py-3 rounded-lg bg-surface-container-low text-on-surface font-code-md text-code-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="admin-email" name="email" placeholder="name@domain.com" required="" type="email">
+<span class="absolute right-3 material-symbols-outlined text-[18px] text-outline pointer-events-none">alternate_email</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-code-sm text-code-sm uppercase tracking-wider font-semibold text-on-surface" for="admin-password">Console Password</label>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Required</span>
+</div>
+<div class="relative flex items-center">
+<input autocomplete="current-password" class="w-full min-h-[48px] pl-space-md pr-12 py-3 rounded-lg bg-surface-container-low text-on-surface font-code-md text-code-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="admin-password" name="password" placeholder="••••••••••••" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute right-0 top-0 bottom-0 px-3 flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-transform" id="toggle-password-btn" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pwd-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Checkbox & Forgot Password Link -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-space-xs cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary cursor-pointer" id="remember-device" name="remember" type="checkbox">
+<span class="font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface">Remember this device</span>
+</label>
+<button class="font-code-sm text-code-sm uppercase font-semibold text-on-surface hover:text-secondary underline underline-offset-2" onclick="showForgotFeedback()" type="button">
+              Forgot?
+            </button>
+</div>
+<!-- Submit Button -->
+<button class="w-full min-h-[48px] py-3.5 px-space-md rounded-lg bg-primary hover:bg-neutral-800 active:bg-neutral-900 text-on-primary font-headline-sm text-body-md font-semibold flex items-center justify-center gap-space-xs transition-colors shadow-sm mt-space-xs" id="admin-submit-btn" type="submit">
+<span id="admin-btn-label" class="">Sign In as Admin</span>
+<span class="material-symbols-outlined text-[18px]" id="admin-btn-arrow">arrow_forward</span>
+<span class="hidden material-symbols-outlined text-[20px] animate-spin" id="admin-spinner">progress_activity</span>
+</button>
+</form>
+</div>
+<!-- Admin Meta Audit Footer -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">security</span>
+<span class="font-code-sm text-code-sm text-secondary font-mono">2FA HARDWARE KEY READY</span>
+</div>
+<span class="font-code-sm text-code-sm font-mono text-on-surface uppercase">STATUS: 200 OK</span>
+</div>
+</section>
+<!-- BOTTOM ACTIONS & SYSTEM TELEMETRY -->
+<div class="mt-space-lg pt-space-md flex flex-col items-center gap-space-md text-center">
+<a class="inline-flex items-center gap-space-xs text-on-surface font-code-sm text-code-sm uppercase tracking-wider font-semibold hover:text-secondary transition-colors py-2" href="/">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span class="">Back to Portfolio Homepage</span>
+</a>
+<!-- Security Telemetry Pill -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-high text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-code-sm text-code-sm tracking-wider uppercase">SSL TLS 1.3 // REPO ID: DEL-01</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchTab(target) {
+    const userBtn = document.getElementById('tab-user-btn');
+    const adminBtn = document.getElementById('tab-admin-btn');
+    const userPanel = document.getElementById('panel-user');
+    const adminPanel = document.getElementById('panel-admin');
+
+    if (target === 'user') {
+      userBtn.className = "flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm";
+      adminBtn.className = "flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-transparent text-secondary hover:text-on-surface";
+      userBtn.setAttribute('aria-selected', 'true');
+      adminBtn.setAttribute('aria-selected', 'false');
+
+      userPanel.classList.remove('hidden');
+      userPanel.classList.add('flex');
+      adminPanel.classList.add('hidden');
+      adminPanel.classList.remove('flex');
+    } else {
+      adminBtn.className = "flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-primary text-on-primary shadow-sm";
+      userBtn.className = "flex-1 min-h-[48px] py-2 px-space-sm rounded-lg flex items-center justify-center gap-space-xs font-headline-sm text-body-md font-semibold transition-all duration-150 bg-transparent text-secondary hover:text-on-surface";
+      adminBtn.setAttribute('aria-selected', 'true');
+      userBtn.setAttribute('aria-selected', 'false');
+
+      adminPanel.classList.remove('hidden');
+      adminPanel.classList.add('flex');
+      userPanel.classList.add('hidden');
+      userPanel.classList.remove('flex');
+    }
+  }
+
+  function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('admin-password');
+    const icon = document.getElementById('pwd-icon');
+    if (pwdInput.type === 'password') {
+      pwdInput.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      pwdInput.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function triggerUserAuthMock() {
+    const btn = document.getElementById('google-auth-btn');
+    const label = document.getElementById('google-btn-text');
+    const spinner = document.getElementById('google-spinner');
+    const banner = document.getElementById('user-status-banner');
+    const bannerText = document.getElementById('user-status-text');
+
+    btn.disabled = true;
+    label.textContent = "Connecting to Google...";
+    spinner.classList.remove('hidden');
+    banner.classList.add('hidden');
+
+    setTimeout(() => {
+      btn.disabled = false;
+      label.textContent = "Continue with Google";
+      spinner.classList.add('hidden');
+      banner.classList.remove('hidden');
+      bannerText.textContent = "Redirecting to Google Identity Provider (accounts.google.com)...";
+    }, 1200);
+  }
+
+  function handleAdminSubmit(event) {
+    event.preventDefault();
+    const btn = document.getElementById('admin-submit-btn');
+    const label = document.getElementById('admin-btn-label');
+    const arrow = document.getElementById('admin-btn-arrow');
+    const spinner = document.getElementById('admin-spinner');
+    const errorBox = document.getElementById('admin-error-box');
+
+    errorBox.classList.add('hidden');
+    btn.disabled = true;
+    label.textContent = "Verifying Credentials...";
+    arrow.classList.add('hidden');
+    spinner.classList.remove('hidden');
+
+    setTimeout(() => {
+      btn.disabled = false;
+      label.textContent = "Sign In as Admin";
+      arrow.classList.remove('hidden');
+      spinner.classList.add('hidden');
+      errorBox.classList.remove('hidden');
+    }, 1400);
+  }
+
+  function showForgotFeedback() {
+    const errorBox = document.getElementById('admin-error-box');
+    const errorMsg = document.getElementById('admin-error-msg');
+    errorBox.classList.remove('hidden');
+    errorMsg.textContent = "Recovery dispatched to verified console YubiKey / backup email.";
+  }
+</script><script class="">function toggleProfileDropdown(){var d=document.getElementById('profile-dropdown');var b=document.getElementById('profile-menu-btn');if(!d)return;if(d.classList.contains('hidden')){d.classList.remove('hidden');d.classList.add('flex');if(b)b.setAttribute('aria-expanded','true');}else{d.classList.add('hidden');d.classList.remove('flex');if(b)b.setAttribute('aria-expanded','false');}}function closeProfileDropdown(){var d=document.getElementById('profile-dropdown');var b=document.getElementById('profile-menu-btn');if(d){d.classList.add('hidden');d.classList.remove('flex');}if(b)b.setAttribute('aria-expanded','false');}function toggleMobileNavDrawer(){var m=document.getElementById('mobile-nav-drawer');var ic=document.getElementById('drawer-hamburger-icon');var btn=document.getElementById('menu-drawer-toggle');if(!m)return;if(m.classList.contains('hidden')){m.classList.remove('hidden');m.classList.add('flex');if(ic)ic.textContent='close';if(btn)btn.setAttribute('aria-expanded','true');}else{m.classList.add('hidden');m.classList.remove('flex');if(ic)ic.textContent='menu';if(btn)btn.setAttribute('aria-expanded','false');}}document.addEventListener('click',function(e){var p=document.getElementById('profile-dropdown');var b=document.getElementById('profile-menu-btn');if(p&&b&&!p.contains(e.target)&&!b.contains(e.target)){closeProfileDropdown();}});</script></main><footer class="w-full border-t border-outline-variant/60 bg-surface-container-lowest text-on-surface py-space-xl px-margin pb-safe flex flex-col gap-space-xl"><div class="flex flex-col gap-space-lg"><div class="flex flex-col gap-space-xs"><span class="font-headline-lg text-[28px] font-extrabold uppercase tracking-tight text-primary">Abu Fazal</span><p class="font-code-sm text-[12px] font-semibold text-secondary uppercase tracking-wider">Full Stack Developer | MERN Stack Developer | Tech Educator</p><p class="font-body-sm text-[13px] text-secondary leading-relaxed max-w-xl mt-1">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="inline-flex items-center gap-2 mt-2"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="font-code-sm text-[11px] font-medium tracking-widest text-secondary uppercase">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-space-lg pt-space-md border-t border-outline-variant/60"><div class="flex flex-col gap-space-sm"><h3 class="font-code-sm text-[11px] font-bold uppercase tracking-widest text-primary">QUICK LINKS</h3><ul class="flex flex-col gap-2 font-code-sm text-[13px]"><li class=""><a href="/" class="text-secondary hover:text-primary transition-colors">Home</a></li><li class=""><a href="/#about" class="text-secondary hover:text-primary transition-colors">About</a></li><li class=""><a href="/#work" class="text-secondary hover:text-primary transition-colors">Work / Projects</a></li><li class=""><a href="/#journal" class="text-secondary hover:text-primary transition-colors">Journal</a></li><li class=""><a href="/#contact" class="text-secondary hover:text-primary transition-colors">Contact</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-code-sm text-[11px] font-bold uppercase tracking-widest text-primary">NETWORK &amp; PROFILES</h3><ul class="flex flex-col gap-2 font-code-sm text-[13px]"><li class=""><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors">GitHub</a></li><li class=""><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors">LinkedIn</a></li><li class=""><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors">Instagram</a></li><li class=""><a href="https://fiverr.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors">Fiverr</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-code-sm text-[11px] font-bold uppercase tracking-widest text-primary">GET IN TOUCH</h3><ul class="flex flex-col gap-2 font-code-sm text-[13px]"><li class=""><a href="mailto:abu.fazal@example.com" class="text-secondary hover:text-primary transition-colors break-all">abu.fazal@example.com</a></li><li class=""><span class="text-secondary">WhatsApp (+91 [Phone Configured / On Request])</span></li><li class=""><a href="/#contact" class="font-semibold text-primary underline underline-offset-4 hover:text-secondary transition-colors">Contact Me →</a></li></ul></div></div></div><div class="pt-space-md border-t border-outline-variant/60 flex flex-col sm:flex-row items-center justify-between gap-space-sm"><p class="font-code-sm text-[11px] text-secondary uppercase tracking-wider text-center sm:text-left">© Abu Fazal. All rights reserved.</p><a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="font-code-sm text-[11px] font-semibold text-primary hover:text-secondary uppercase tracking-wider transition-colors inline-flex items-center gap-1">BACK TO TOP ↑</a></div></footer>
+
+
+
+
+
+</body></html>

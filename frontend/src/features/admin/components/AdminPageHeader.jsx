@@ -1,7 +1,7 @@
 import React from "react";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
 
 export function AdminPageHeader({
   title,
@@ -12,28 +12,28 @@ export function AdminPageHeader({
   onAction
 }) {
   return (
-    <header className="flex flex-col gap-sushi-base md:flex-row md:items-end md:justify-between">
-      <div className="flex flex-col gap-sushi-small">
-        <div className="flex flex-wrap items-center gap-sushi-small">
-          <SushiTag tone="exclusive">{badge}</SushiTag>
+    <header className="flex flex-col gap-mono-base md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-mono-small">
+        <div className="flex flex-wrap items-center gap-mono-small">
+          <Tag tone="exclusive">{badge}</Tag>
         </div>
-        <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
           {title}
-        </SushiText>
+        </Text>
         {description ? (
-          <SushiText scale={300} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={300} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
             {description}
-          </SushiText>
+          </Text>
         ) : null}
       </div>
 
       {actionLabel || children ? (
-        <div className="flex flex-wrap items-center gap-sushi-small">
+        <div className="flex flex-wrap items-center gap-mono-small">
           {children}
           {actionLabel && onAction ? (
-            <SushiButton variant="solid" onClick={onAction}>
+            <Button variant="solid" onClick={onAction}>
               {actionLabel}
-            </SushiButton>
+            </Button>
           ) : null}
         </div>
       ) : null}

@@ -1,14 +1,14 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiIcon } from "../../../design-system/atoms/SushiIcon.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiImageFrame } from "../../../design-system/molecules/SushiImageFrame.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
-import { SushiEnquiryForm } from "../../../design-system/organisms/SushiEnquiryForm.jsx";
-import { SushiProjectCard } from "../../../design-system/organisms/SushiProjectCard.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
+import { ProjectCard } from "../../../design-system/organisms/ProjectCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { ApiClientError } from "../../../services/api/client.js";
 
@@ -32,11 +32,11 @@ export default function ProjectDetailPage() {
 
   if (projectQuery.isLoading) {
     return (
-      <SushiStateCard
+      <StateCard
         state="loading"
         title="Loading project"
         description="Fetching the project details."
-        className="my-sushi-loose"
+        className="my-mono-loose"
       />
     );
   }
@@ -46,30 +46,30 @@ export default function ProjectDetailPage() {
 
     if (notFound) {
       return (
-        <div className="flex flex-col items-start gap-sushi-base py-sushi-loose">
-          <SushiTag tone="exclusive">404</SushiTag>
-          <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <div className="flex flex-col items-start gap-mono-base py-mono-loose">
+          <Tag tone="exclusive">404</Tag>
+          <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Project not found
-          </SushiText>
-          <SushiText scale={400} className="max-w-2xl text-sushi-grey-500 dark:text-sushi-grey-300">
+          </Text>
+          <Text scale={400} className="max-w-2xl text-mono-grey-500 dark:text-mono-grey-300">
             This project may have been removed or the link may be incorrect. Please browse the Work
             page to see available projects.
-          </SushiText>
+          </Text>
           <Link to="/work">
-            <SushiButton variant="solid">Back to work</SushiButton>
+            <Button variant="solid">Back to work</Button>
           </Link>
         </div>
       );
     }
 
     return (
-      <SushiStateCard
+      <StateCard
         state="error"
         title="Unable to load project"
         description="Please check your connection and try again."
         actionLabel="Retry"
         onAction={() => projectQuery.refetch()}
-        className="my-sushi-loose"
+        className="my-mono-loose"
       />
     );
   }
@@ -78,16 +78,16 @@ export default function ProjectDetailPage() {
   const gallery = Array.isArray(project.gallery) ? project.gallery : [];
 
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
       <div>
-        <Link to="/work" className="inline-flex items-center gap-sushi-nano text-sushi-grey-500 transition-colors hover:text-sushi-red-500 dark:text-sushi-grey-300">
-          <SushiIcon name="arrowLeft" size={14} />
+        <Link to="/work" className="inline-flex items-center gap-mono-nano text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
+          <Icon name="arrowLeft" size={14} />
           Back to work
         </Link>
       </div>
 
-      <section className="flex flex-col gap-sushi-base">
-        <SushiImageFrame
+      <section className="flex flex-col gap-mono-base">
+        <ImageFrame
           src={project.coverImage?.url || ""}
           alt={project.coverImage?.alt || project.title}
           heading={project.title}
@@ -95,125 +95,125 @@ export default function ProjectDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-wrap items-center gap-sushi-small">
-          {categoryName ? <SushiTag tone="info">{categoryName}</SushiTag> : null}
-          {project.isFeatured ? <SushiTag tone="exclusive">Featured</SushiTag> : null}
+        <div className="flex flex-wrap items-center gap-mono-small">
+          {categoryName ? <Tag tone="info">{categoryName}</Tag> : null}
+          {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
 
-        <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
           {project.title}
-        </SushiText>
+        </Text>
 
-        <SushiText as="p" scale={500} className="max-w-3xl text-sushi-grey-500 dark:text-sushi-grey-300">
+        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
           {project.shortDescription}
-        </SushiText>
+        </Text>
 
-        <div className="flex flex-wrap gap-sushi-small">
+        <div className="flex flex-wrap gap-mono-small">
           {project.githubUrl ? (
             <ExternalLink href={project.githubUrl}>
-              <SushiButton variant="coalOutline" size="sm">
-                <SushiIcon name="github" size={14} />
+              <Button variant="coalOutline" size="sm">
+                <Icon name="github" size={14} />
                 GitHub
-              </SushiButton>
+              </Button>
             </ExternalLink>
           ) : null}
           {project.liveUrl ? (
             <ExternalLink href={project.liveUrl}>
-              <SushiButton variant="outline" size="sm">
-                <SushiIcon name="externalLink" size={14} />
+              <Button variant="outline" size="sm">
+                <Icon name="externalLink" size={14} />
                 Live website
-              </SushiButton>
+              </Button>
             </ExternalLink>
           ) : null}
           <Link to="/contact">
-            <SushiButton variant="solid" size="sm">
+            <Button variant="solid" size="sm">
               Discuss a similar project
-            </SushiButton>
+            </Button>
           </Link>
         </div>
       </section>
 
-      <section className="grid gap-sushi-loose md:grid-cols-2" aria-labelledby="project-overview">
-        <div className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 p-sushi-loose dark:border-sushi-grey-700">
-          <SushiText as="h2" id="project-overview" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="grid gap-mono-loose md:grid-cols-2" aria-labelledby="project-overview">
+        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+          <Text as="h2" id="project-overview" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Overview
-          </SushiText>
-          <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          </Text>
+          <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
             {project.overview || project.shortDescription}
-          </SushiText>
+          </Text>
         </div>
 
-        <div className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 p-sushi-loose dark:border-sushi-grey-700">
-          <SushiText as="h2" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+          <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Challenge and solution
-          </SushiText>
-          <div className="flex flex-col gap-sushi-small">
-            <SushiText scale={400} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+          </Text>
+          <div className="flex flex-col gap-mono-small">
+            <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Challenge
-            </SushiText>
-            <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
               {project.challenge || "Challenge details were not provided for this project."}
-            </SushiText>
-            <SushiText scale={400} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+            </Text>
+            <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Solution
-            </SushiText>
-            <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
               {project.solution || "Solution details were not provided for this project."}
-            </SushiText>
+            </Text>
           </div>
         </div>
       </section>
 
-      <section className="grid gap-sushi-loose md:grid-cols-2">
-        <div className="flex flex-col gap-sushi-small rounded-lg border border-sushi-grey-200 p-sushi-loose dark:border-sushi-grey-700">
-          <SushiText as="h2" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="grid gap-mono-loose md:grid-cols-2">
+        <div className="flex flex-col gap-mono-small rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+          <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Key features
-          </SushiText>
+          </Text>
           {project.features?.length ? (
-            <ul className="flex flex-col gap-sushi-nano">
+            <ul className="flex flex-col gap-mono-nano">
               {project.features.map((feature) => (
                 <li key={feature}>
-                  <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+                  <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
                     {feature}
-                  </SushiText>
+                  </Text>
                 </li>
               ))}
             </ul>
           ) : (
-            <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
               Feature details were not provided for this project.
-            </SushiText>
+            </Text>
           )}
         </div>
 
-        <div className="flex flex-col gap-sushi-small rounded-lg border border-sushi-grey-200 p-sushi-loose dark:border-sushi-grey-700">
-          <SushiText as="h2" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <div className="flex flex-col gap-mono-small rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+          <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Technologies
-          </SushiText>
-          <div className="flex flex-wrap gap-sushi-nano">
+          </Text>
+          <div className="flex flex-wrap gap-mono-nano">
             {(project.technologies || []).length ? (
               project.technologies.map((tech) => (
-                <SushiTag key={tech} tone="neutral">
+                <Tag key={tech} tone="neutral">
                   {tech}
-                </SushiTag>
+                </Tag>
               ))
             ) : (
-              <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+              <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
                 Technology details were not provided for this project.
-              </SushiText>
+              </Text>
             )}
           </div>
         </div>
       </section>
 
       {gallery.length > 0 ? (
-        <section className="flex flex-col gap-sushi-base" aria-labelledby="project-gallery">
-          <SushiText as="h2" id="project-gallery" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <section className="flex flex-col gap-mono-base" aria-labelledby="project-gallery">
+          <Text as="h2" id="project-gallery" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Screenshots and gallery
-          </SushiText>
-          <div className="grid gap-sushi-loose sm:grid-cols-2 lg:grid-cols-3">
+          </Text>
+          <div className="grid gap-mono-loose sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((item, index) => (
-              <SushiImageFrame
+              <ImageFrame
                 key={item._id || `${item.url}-${index}`}
                 src={item.url}
                 alt={item.alt || `${project.title} screenshot ${index + 1}`}
@@ -224,33 +224,33 @@ export default function ProjectDetailPage() {
         </section>
       ) : null}
 
-      <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-sushi-grey-50 p-sushi-loose dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
-        <SushiText as="h2" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-mono-loose dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Results and learnings
-        </SushiText>
-        <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+        </Text>
+        <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
           {project.results || "Outcome notes were not provided for this project."}
-        </SushiText>
+        </Text>
       </section>
 
       {(project.relatedProjects || []).length > 0 ? (
-        <section className="flex flex-col gap-sushi-base" aria-labelledby="related-projects">
-          <SushiText as="h2" id="related-projects" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <section className="flex flex-col gap-mono-base" aria-labelledby="related-projects">
+          <Text as="h2" id="related-projects" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Related projects
-          </SushiText>
-          <div className="grid gap-sushi-loose md:grid-cols-2 lg:grid-cols-3">
+          </Text>
+          <div className="grid gap-mono-loose md:grid-cols-2 lg:grid-cols-3">
             {project.relatedProjects.map((related) => (
-              <SushiProjectCard key={related._id} project={related} />
+              <ProjectCard key={related._id} project={related} />
             ))}
           </div>
         </section>
       ) : null}
 
-      <section className="flex flex-col gap-sushi-base">
-        <SushiText as="h2" scale={700} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="flex flex-col gap-mono-base">
+        <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Have a similar project?
-        </SushiText>
-        <SushiEnquiryForm source="project" pageUrl={typeof window !== "undefined" ? window.location.href : ""} />
+        </Text>
+        <EnquiryForm source="project" pageUrl={typeof window !== "undefined" ? window.location.href : ""} />
       </section>
     </div>
   );

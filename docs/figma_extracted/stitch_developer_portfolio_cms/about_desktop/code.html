@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><a href="#" class="font-headline-sm tracking-tight text-primary font-semibold">Abu Fazal</a><nav class="hidden md:flex items-center gap-space-lg"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Home</a><a aria-current="page" class="transition-colors bg-primary text-on-primary font-semibold px-space-sm py-space-xs rounded" href="#">About</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Work</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Journal</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#contact">Contact</a></nav><div class="flex items-center gap-space-md"><button aria-label="Toggle Theme" class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="relative"><button id="user-menu-btn" aria-label="User menu" onclick="const menu = document.getElementById('user-dropdown'); menu.classList.toggle('hidden');" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary hover:bg-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">person</span></button><div id="user-dropdown" class="hidden absolute right-0 mt-space-sm w-48 bg-surface-container-lowest border border-outline-variant rounded shadow-lg p-space-sm z-50"><div class="px-space-sm py-space-xs font-code-sm text-on-surface-variant border-b border-outline-variant mb-space-xs">Account</div><a href="#login" class="w-full flex items-center justify-between px-space-sm py-space-xs text-body-md text-on-surface hover:bg-surface-variant rounded transition-colors font-semibold"><span class="">Login</span><span class="material-symbols-outlined text-[16px]">login</span></a></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-surface text-on-surface">
+<!-- About Hero -->
+<section class="w-full px-margin pt-space-xl pb-space-lg max-w-7xl mx-auto border-b border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-space-lg">
+<div class="max-w-3xl">
+<div class="font-code-sm uppercase tracking-widest text-on-surface-variant mb-space-sm">ABOUT ARCHITECTURE // ABU FAZAL</div>
+<h1 class="font-display-xl text-primary tracking-tighter">Senior Full-Stack Engineer &amp; Technical Educator.</h1>
+</div>
+<div class="font-code-md text-on-surface-variant max-w-xs text-right hidden md:block">
+        [SYS.LOC] NEW DELHI, INDIA<br>
+        [STATUS] AVAILABLE FOR SELECT CONTRACTS
+      </div>
+</div>
+</section>
+<!-- Personal Introduction & Photo Mosaic -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-center">
+<div class="md:col-span-5 flex flex-col gap-space-md">
+<div class="font-code-sm text-on-surface-variant">01 // PERSONAL INTRODUCTION</div>
+<h2 class="font-headline-lg text-primary">Building resilient digital infrastructure with meticulous attention to form and function.</h2>
+<p class="font-body-lg text-on-surface-variant">
+          I am Abu Fazal, an engineer bridging the gap between uncompromising software architecture and thoughtful editorial design. My work spans enterprise-grade full-stack applications, high-performance web systems, and mentoring the next generation of developers at Jamia Academy.
+        </p>
+<div class="flex gap-space-md mt-space-sm">
+<a class="bg-primary text-on-primary px-space-lg py-space-md font-headline-sm hover:bg-surface-variant hover:text-on-surface transition-colors inline-flex items-center gap-space-sm" href="#contact">
+<span class="">Get in Touch</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-space-md">
+<div class="aspect-[4/5] bg-cover bg-center rounded-lg border border-outline-variant" data-alt="Portrait of Abu Fazal in a minimalist architectural studio with monochrome lighting, sharp focus, high contrast editorial photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDMEF38V27XM0gnH19g_M5ZEtwOjQpHntSfQ_zPjMV9KfOhmQpYQ-CiPLKUBkOeSco_9iXyVF4TwbxS5RH6NcEglGVY6WXrlOda4MmjmVnUTS4nUcJ0qMoVCilD83So2iz_FX4HSpfHwPk6FTSjZgNSSNXVejX9jgPlHrRK_ZCkQOzqdBb1oaKWMuB3C7pecCvKT24tE65be3BSAFYibAirhbstFdhclvAdQdO4sT8')"></div>
+<div class="aspect-[4/5] bg-cover bg-center rounded-lg border border-outline-variant mt-space-xl" data-alt="Abstract view of clean workspace with mechanical keyboard, dual monitors displaying complex TypeScript code, high contrast black and white photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCV4P3_aOGTGtuXbUm4_w3VOaqTaeUqmPL1JjqnQp-7YRK_ZM-jXwk1p8tyO74UO7qw3xkU_PP-wxwasA2XiPo4-xBAsdYNwp9ekY2ml15swMvIWfOnl7Iux1UdGXc3mtRTi1BR46iiNFd668JDI6AlvuFHSQzCXxiYl5G4i7QzPAoBqQmeHn1dm3kbiXVT_ci7PnaWId1U3wCg8m30bDwCSoPVy1yJrMATEvCuT4c')"></div>
+</div>
+</div>
+</section>
+<!-- Who I Am & Development Focus (Bento Grid) -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-space-xl">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-sm">02 // CORE PILLARS</div>
+<h2 class="font-headline-lg text-primary">Who I Am &amp; Focus Areas</h2>
+</div>
+<div class="font-code-md text-on-surface-variant">
+        [MANIFESTO] SIMPLICITY IS THE ULTIMATE SOPHISTICATION
+      </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="bg-surface-container-low border border-outline-variant p-space-lg flex flex-col justify-between rounded-lg">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-md">PILLAR_01</div>
+<h3 class="font-headline-md text-primary mb-space-sm">Full-Stack Architecture</h3>
+<p class="font-body-md text-on-surface-variant">
+            Architecting robust, scalable web systems from database schema design to pixel-perfect client interfaces. Expertise in React, Next.js, Node.js, and high-throughput PostgreSQL databases.
+          </p>
+</div>
+<div class="mt-space-xl font-code-sm text-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="">Scalable Systems</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-space-lg flex flex-col justify-between rounded-lg">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-md">PILLAR_02</div>
+<h3 class="font-headline-md text-primary mb-space-sm">Freelance Builder</h3>
+<p class="font-body-md text-on-surface-variant">
+            Partnering with ambitious startups and enterprises to ship production-ready products rapidly. Focusing on clean codebases, robust CI/CD pipelines, and exceptional user experiences.
+          </p>
+</div>
+<div class="mt-space-xl font-code-sm text-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span class="">Rapid Delivery</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-space-lg flex flex-col justify-between rounded-lg">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-md">PILLAR_03</div>
+<h3 class="font-headline-md text-primary mb-space-sm">Technical Educator</h3>
+<p class="font-body-md text-on-surface-variant">
+            Demystifying advanced software concepts for developers globally. Conducting workshops, authoring technical deep-dives, and leading instruction at Jamia Academy.
+          </p>
+</div>
+<div class="mt-space-xl font-code-sm text-primary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span class="">Mentorship &amp; Growth</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Teaching Experience — Jamia Academy -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+<div class="md:col-span-4">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">03 // PEDAGOGY</div>
+<h2 class="font-headline-lg text-primary">Jamia Academy Experience</h2>
+<p class="font-body-md text-on-surface-variant mt-space-md">
+          Shaping the engineering mindset of aspiring developers through structured curriculum design, live code reviews, and architectural masterclasses.
+        </p>
+</div>
+<div class="md:col-span-8 flex flex-col gap-space-md">
+<div class="border border-outline-variant p-space-lg bg-surface-container-lowest rounded-lg">
+<div class="flex justify-between items-start mb-space-sm">
+<div>
+<h3 class="font-headline-sm text-primary">Lead Technical Instructor</h3>
+<div class="font-code-sm text-on-surface-variant">Jamia Academy // New Delhi</div>
+</div>
+<div class="font-code-sm bg-surface-variant px-space-sm py-space-xs rounded">2021 — PRESENT</div>
+</div>
+<p class="font-body-md text-on-surface-variant mt-space-md">
+            Designed and executed comprehensive full-stack development bootcamps covering modern JavaScript, system design, data structures, and enterprise software engineering practices. Mentored over 300+ students to successful placements in tech roles.
+          </p>
+<div class="flex flex-wrap gap-space-sm mt-space-lg">
+<span class="font-code-sm border border-outline-variant px-space-sm py-space-xs rounded">Curriculum Design</span>
+<span class="font-code-sm border border-outline-variant px-space-sm py-space-xs rounded">System Architecture</span>
+<span class="font-code-sm border border-outline-variant px-space-sm py-space-xs rounded">Code Reviews</span>
+<span class="font-code-sm border border-outline-variant px-space-sm py-space-xs rounded">Live Workshops</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills & Technologies -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-space-xl">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-sm">04 // STACK MATRIX</div>
+<h2 class="font-headline-lg text-primary">Skills &amp; Technologies</h2>
+</div>
+<div class="font-code-md text-on-surface-variant">
+        [TOOLING] TESTED &amp; PRODUCTION-PROVEN
+      </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg">
+<div class="border border-outline-variant p-space-lg rounded-lg">
+<h3 class="font-headline-sm text-primary mb-space-md pb-space-sm border-b border-outline-variant">Frontend</h3>
+<ul class="flex flex-col gap-space-sm font-code-md text-on-surface-variant">
+<li class="">TypeScript / JavaScript</li>
+<li class="">React &amp; Next.js</li>
+<li class="">Tailwind CSS</li>
+<li class="">HTML5 / Web APIs</li>
+</ul>
+</div>
+<div class="border border-outline-variant p-space-lg rounded-lg">
+<h3 class="font-headline-sm text-primary mb-space-md pb-space-sm border-b border-outline-variant">Backend</h3>
+<ul class="flex flex-col gap-space-sm font-code-md text-on-surface-variant">
+<li class="">Node.js / Express</li>
+<li class="">Python / FastAPI</li>
+<li class="">GraphQL &amp; REST APIs</li>
+<li class="">Microservices</li>
+</ul>
+</div>
+<div class="border border-outline-variant p-space-lg rounded-lg">
+<h3 class="font-headline-sm text-primary mb-space-md pb-space-sm border-b border-outline-variant">Database &amp; Infra</h3>
+<ul class="flex flex-col gap-space-sm font-code-md text-on-surface-variant">
+<li class="">PostgreSQL / Prisma</li>
+<li class="">Redis / Caching</li>
+<li class="">Docker &amp; Kubernetes</li>
+<li class="">AWS / Vercel / CI/CD</li>
+</ul>
+</div>
+<div class="border border-outline-variant p-space-lg rounded-lg">
+<h3 class="font-headline-sm text-primary mb-space-md pb-space-sm border-b border-outline-variant">Methodologies</h3>
+<ul class="flex flex-col gap-space-sm font-code-md text-on-surface-variant">
+<li class="">Clean Architecture</li>
+<li class="">Test-Driven Development</li>
+<li class="">Performance Optimization</li>
+<li class="">Technical Writing</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Development Philosophy -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-center">
+<div class="md:col-span-6">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">05 // ETHOS</div>
+<h2 class="font-headline-lg text-primary mb-space-md">Development Philosophy</h2>
+<p class="font-body-lg text-on-surface-variant mb-space-md">
+          Great software is not merely about making things work; it is about crafting systems that remain maintainable, understandable, and robust as they scale. 
+        </p>
+<p class="font-body-md text-on-surface-variant">
+          I advocate for strict typing, minimal dependencies, relentless performance auditing, and codebases designed with empathy for the next engineer who reads them.
+        </p>
+</div>
+<div class="md:col-span-6 bg-primary text-on-primary p-space-xl rounded-lg flex flex-col justify-between">
+<div class="font-code-sm tracking-widest text-on-primary-container mb-space-lg">QUOTE // ARCHITECTURAL STANCE</div>
+<blockquote class="font-headline-md italic mb-space-xl">
+          “Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.”
+        </blockquote>
+<div class="font-code-sm">— Abu Fazal</div>
+</div>
+</div>
+</section>
+<!-- Learning & Growth -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto border-b border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-space-xl">
+<div>
+<div class="font-code-sm text-on-surface-variant mb-space-sm">06 // CONTINUOUS EVOLUTION</div>
+<h2 class="font-headline-lg text-primary">Learning &amp; Growth</h2>
+</div>
+<div class="font-code-md text-on-surface-variant">
+        [R&amp;D] EXPLORING SYSTEM FRONTIERS
+      </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="border border-outline-variant p-space-lg rounded-lg bg-surface-container-low">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">CURRENT FOCUS</div>
+<h3 class="font-headline-sm text-primary mb-space-sm">Distributed Systems</h3>
+<p class="font-body-md text-on-surface-variant">Deep diving into consensus algorithms, event-driven architectures, and high-availability database replication strategies.</p>
+</div>
+<div class="border border-outline-variant p-space-lg rounded-lg bg-surface-container-low">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">EXPLORATION</div>
+<h3 class="font-headline-sm text-primary mb-space-sm">Rust &amp; WebAssembly</h3>
+<p class="font-body-md text-on-surface-variant">Building memory-safe systems components and exploring client-side compute acceleration using Rust compiled to Wasm.</p>
+</div>
+<div class="border border-outline-variant p-space-lg rounded-lg bg-surface-container-low">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">COMMUNITY</div>
+<h3 class="font-headline-sm text-primary mb-space-sm">Open Source Mentorship</h3>
+<p class="font-body-md text-on-surface-variant">Contributing to tooling ecosystems and guiding junior developers through first-time open source pull requests.</p>
+</div>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="w-full px-margin py-space-2xl max-w-7xl mx-auto text-center" id="contact">
+<div class="max-w-2xl mx-auto flex flex-col items-center">
+<div class="font-code-sm text-on-surface-variant mb-space-sm">07 // INITIATE DIALOGUE</div>
+<h2 class="font-display-lg text-primary mb-space-md">Let's build something exceptional together.</h2>
+<p class="font-body-lg text-on-surface-variant mb-space-xl">
+        Whether you have a complex engineering challenge, need freelance development leadership, or want to discuss technical education.
+      </p>
+<a class="bg-primary text-on-primary px-space-xl py-space-md font-headline-sm hover:bg-surface-variant hover:text-on-surface transition-colors inline-flex items-center gap-space-sm" href="mailto:abu.fazal@example.com">
+<span class="">abu.fazal@example.com</span>
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</a>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-space-xl px-margin"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg mb-space-xl"><div class="md:col-span-5 flex flex-col gap-space-sm"><h3 class="font-headline-lg text-primary font-semibold">Abu Fazal</h3><p class="font-code-sm uppercase tracking-widest text-on-surface-variant">FULL STACK DEVELOPER | MERN STACK DEVELOPER | TECH EDUCATOR</p><p class="font-body-md text-on-surface-variant max-w-sm mt-space-xs">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="flex items-center gap-space-xs font-code-sm text-on-surface-variant mt-space-sm"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span><span class="">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span></div></div><div class="md:col-span-2 flex flex-col gap-space-sm"><h4 class="font-code-sm uppercase tracking-widest text-primary font-semibold mb-space-xs">QUICK LINKS</h4><ul class="flex flex-col gap-space-xs font-body-md text-on-surface-variant"><li class=""><a href="#" class="hover:text-on-surface transition-colors">Home</a></li><li class=""><a href="#" class="hover:text-on-surface transition-colors">About</a></li><li class=""><a href="#work" class="hover:text-on-surface transition-colors">Work / Projects</a></li><li class=""><a href="#journal" class="hover:text-on-surface transition-colors">Journal</a></li><li class=""><a href="#contact" class="hover:text-on-surface transition-colors">Contact</a></li></ul></div><div class="md:col-span-2 flex flex-col gap-space-sm"><h4 class="font-code-sm uppercase tracking-widest text-primary font-semibold mb-space-xs">NETWORK &amp; PROFILES</h4><ul class="flex flex-col gap-space-xs font-body-md text-on-surface-variant"><li class=""><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors inline-flex items-center gap-1">GitHub <span class="">↗</span></a></li><li class=""><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors inline-flex items-center gap-1">LinkedIn <span class="">↗</span></a></li><li class=""><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors inline-flex items-center gap-1">Instagram <span class="">↗</span></a></li><li class=""><a href="https://fiverr.com" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface transition-colors inline-flex items-center gap-1">Fiverr <span class="">↗</span></a></li></ul></div><div class="md:col-span-3 flex flex-col gap-space-sm"><h4 class="font-code-sm uppercase tracking-widest text-primary font-semibold mb-space-xs">GET IN TOUCH</h4><p class="font-body-md text-on-surface-variant"><a href="mailto:abu.fazal@example.com" class="hover:text-on-surface transition-colors">abu.fazal@example.com</a></p><p class="font-body-md text-on-surface-variant">WhatsApp: +91 [Phone Configured / On Request]</p><div class="mt-space-xs"><a href="#contact" class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:text-on-surface-variant transition-colors"><span class="">Contact Me →</span></a></div></div></div><div class="pt-space-lg border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-space-md font-code-sm text-on-surface-variant"><p class="">© Abu Fazal. All rights reserved.</p><div class="flex items-center gap-space-lg"><a href="#privacy" class="hover:text-on-surface transition-colors">Privacy Policy</a><a href="#terms" class="hover:text-on-surface transition-colors">Terms of Service</a><a href="#" class="hover:text-on-surface transition-colors">Back to Top ↑</a></div></div></div></footer><footer class="w-full bg-white border-t border-[#E5E5E5] text-[#000000] py-16"><div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12"><div class="grid grid-cols-1 md:grid-cols-4 gap-10 items-start"><div class="flex flex-col gap-3"><div class="font-headline-sm font-bold text-xl tracking-tight text-black">Abu Fazal</div><div class="font-mono text-xs uppercase tracking-wider text-[#666666]">Full Stack Developer | MERN Stack Developer | Tech Educator</div><p class="text-sm text-[#666666] leading-relaxed mt-1">Building digital experiences through web development, creative problem-solving and technology education.</p><div class="font-mono text-[11px] text-[#888888] uppercase tracking-wider mt-2">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</div></div><div class="flex flex-col gap-3"><div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#000000]">QUICK LINKS</div><nav class="flex flex-col space-y-2 text-sm text-[#666666]"><a href="#" class="hover:text-black transition-colors">Home</a><a href="#" class="hover:text-black transition-colors font-medium text-black">About</a><a href="#" class="hover:text-black transition-colors">Work / Projects</a><a href="#" class="hover:text-black transition-colors">Journal</a><a href="#contact" class="hover:text-black transition-colors">Contact</a></nav></div><div class="flex flex-col gap-3"><div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#000000]">NETWORK &amp; PROFILES</div><div class="flex flex-col space-y-2 text-sm text-[#666666]"><a href="#" class="hover:text-black transition-colors flex items-center justify-between">GitHub <span class="text-xs">↗</span></a><a href="#" class="hover:text-black transition-colors flex items-center justify-between">LinkedIn <span class="text-xs">↗</span></a><a href="#" class="hover:text-black transition-colors flex items-center justify-between">Instagram <span class="text-xs">↗</span></a><a href="#" class="hover:text-black transition-colors flex items-center justify-between">Fiverr <span class="text-xs">↗</span></a></div></div><div class="flex flex-col gap-3"><div class="font-mono text-xs font-semibold uppercase tracking-widest text-[#000000]">GET IN TOUCH</div><div class="flex flex-col space-y-2 text-sm text-[#666666]"><a href="mailto:abu.fazal@example.com" class="hover:text-black transition-colors flex items-center gap-1.5 font-mono text-xs">abu.fazal@example.com</a><span class="text-xs text-[#666666]">WhatsApp (+91 [Phone Configured / On Request])</span><a href="#contact" class="hover:text-black transition-colors text-black font-medium mt-1 inline-flex items-center gap-1">Contact Me →</a></div></div></div><div class="border-t border-[#E5E5E5] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#666666]"><span class="">© Abu Fazal. All rights reserved.</span><div class="flex items-center gap-4"><span class="">Privacy Policy</span><span class="">·</span><span class="">Terms</span><span class="">·</span><a href="#top" class="hover:text-black transition-colors">Back to Top ↑</a></div></div></div></footer>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

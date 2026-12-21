@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"primary-fixed-dim": "#c6c6c6", "error": "#ba1a1a", "inverse-surface": "#303030", "primary-container": "#1b1b1b", "on-tertiary-fixed": "#1b1b1b", "primary": "#000000", "surface-variant": "#e2e2e2", "on-error": "#ffffff", "on-primary-container": "#848484", "outline": "#7e7576", "surface-tint": "#5e5e5e", "primary-fixed": "#e2e2e2", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#c6c6c6", "on-surface": "#1b1b1b", "error-container": "#ffdad6", "surface-container": "#eeeeee", "secondary-fixed-dim": "#c7c6c6", "on-secondary": "#ffffff", "tertiary-container": "#1b1b1b", "on-tertiary-container": "#848484", "surface-bright": "#f9f9f9", "secondary": "#5e5e5e", "inverse-on-surface": "#f1f1f1", "on-secondary-fixed": "#1b1c1c", "secondary-fixed": "#e4e2e2", "on-tertiary": "#ffffff", "tertiary-fixed": "#e2e2e2", "inverse-primary": "#c6c6c6", "on-secondary-fixed-variant": "#464747", "on-primary-fixed-variant": "#474747", "surface-container-high": "#e8e8e8", "on-primary": "#ffffff", "surface-container-low": "#f3f3f3", "secondary-container": "#e1dfdf", "surface-dim": "#dadada", "on-error-container": "#93000a", "tertiary": "#000000", "surface": "#f9f9f9", "on-background": "#1b1b1b", "on-primary-fixed": "#1b1b1b", "background": "#f9f9f9", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#4c4546", "on-tertiary-fixed-variant": "#474747", "on-secondary-container": "#626262", "outline-variant": "#cfc4c5"}, "borderRadius": {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"}, "spacing": {"space-lg": "24px", "space-xl": "48px", "space-md": "16px", "margin": "32px", "gutter": "24px", "space-xs": "4px", "space-sm": "8px", "space-2xl": "96px"}, "fontFamily": {"headline-sm": ["Manrope"], "display-lg": ["Manrope"], "display-xl": ["Manrope"], "headline-lg": ["Manrope"], "body-md": ["Inter"], "code-md": ["JetBrains Mono"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Manrope"], "code-sm": ["JetBrains Mono"]}, "fontSize": {"headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}], "display-xl": ["64px", {"lineHeight": "1.05", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}], "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}], "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}], "code-sm": ["11px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}]}}}};</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Manrope:wght@100..900&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="font-headline-sm tracking-tight text-primary">PORTFOLIO</div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="bg-primary text-on-primary font-semibold"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="work" href="#featured-work">Work</a><a aria-current="page" class="transition-colors bg-primary text-on-primary font-semibold" data-path="journal" href="#journal">Journal</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#contact">Contact</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#login">Login</a></nav><div class="flex items-center gap-space-md"><button class="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full bg-surface text-on-surface">
+<!-- Section 02: Journal Hero -->
+<section class="w-full max-w-7xl mx-auto px-margin pt-space-xl pb-space-lg flex flex-col items-start border-b border-outline-variant">
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="w-2 h-2 bg-primary"></span>
+<span class="font-code-sm uppercase tracking-wider text-on-surface-variant">Journal</span>
+</div>
+<h1 class="font-display-lg text-primary mb-space-md max-w-3xl">Thoughts, Insights &amp; Ideas</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+      A curated collection of technical explorations, architectural deep-dives, developer experiences, and learnings from building production-grade web applications.
+    </p>
+</section>
+<!-- Section 03: Featured Article -->
+<!-- Section 04 & 05: Category Navigation, Search and Filters -->
+<section class="w-full max-w-7xl mx-auto px-margin pb-space-lg">
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-space-md pb-space-lg border-b border-outline-variant">
+<!-- Category Navigation -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-full bg-primary text-on-primary font-code-sm uppercase tracking-wider transition-colors">All Articles</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface font-code-sm uppercase tracking-wider transition-colors">Architecture</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface font-code-sm uppercase tracking-wider transition-colors">React &amp; Node</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface font-code-sm uppercase tracking-wider transition-colors">Career &amp; Freelancing</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface font-code-sm uppercase tracking-wider transition-colors">DevOps</button>
+</div>
+<!-- Search & Sort -->
+<div class="flex items-center gap-space-md w-full lg:w-auto">
+<div class="relative flex-1 lg:w-64">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="w-full pl-10 pr-space-md py-2 bg-surface border border-outline-variant rounded text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="Search articles..." type="text"/>
+</div>
+<select class="px-space-md py-2 bg-surface border border-outline-variant rounded font-code-sm text-on-surface focus:outline-none focus:border-primary">
+<option>Sort: Latest</option>
+<option>Sort: Oldest</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section 06: All Articles Grid (3 columns) -->
+<section class="w-full max-w-7xl mx-auto px-margin py-space-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Article Card 1 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Abstract code blocks floating over dark metallic background, sharp crisp typography, high contrast monochrome editorial design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1SxW3Mvpg7MK645M52pLJwdXlIUK7-4E84w8Osu1qepkdeIX514rsfcXujnEcukVtV9sN6oXl2Im4pKtB4FLmJ1c02otXRF-2oAQZAdm-dvwUA27jH411N2JwPQYli377ry0-Vj-A3kKDHs6j08vEFWfsFLcuOTZVkvKNHCl2KF_sYy9dH8wnIY3CwyAFC5rZso3AGY2JBU5KgqaNPm2omBq-ptwFY3E0YZUDxQU')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">Architecture</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Oct 18, 2024</span>
+<span>•</span>
+<span>5 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">Microservices vs Monolith: Choosing the Right Path in 2025</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              A pragmatic evaluation of when to break down your monolith and when distributed systems introduce unnecessary complexity.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/microservices-vs-monolith">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article Card 2 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist desk setup with mechanical keyboard, wireframe schematics on screen, monochrome high contrast photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOKpqo2XwHBtrTkuNlIaTAQwvRA1vsBTVfCpTeRIppzKKKt1GcQJYyU7rdPdQ7fsKPFE7yhvDg_9sMcjDl9iFBu1_N3mRGs8OrY7zMS6DkSYmTiOO3KAdvC2aDGUDxNb0LUG2benqheJPgvxuWK9KHuAE4tID5kVc34U7MYwRlqEZ-eguugjlOQKRwIYvJOh0uiGMQJX1qcK0oj9u0xchAG7rtu95qFR4gQbbQ_K4')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">React &amp; Node</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Oct 12, 2024</span>
+<span>•</span>
+<span>6 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">Mastering React Server Components &amp; Streaming SSR</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              Deep dive into zero-bundle-size components, suspense boundaries, and streaming data effectively in modern web applications.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/react-server-components">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article Card 3 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Monochrome urban grid map with glowing intersection nodes, abstract data routing, high fashion technical layout." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAX8-9wD--9KUzQhwE7rtFysXakK00D_f6Lpqsls1tOLNcZMqNmVOQ8obRCZPbOAhBcXiRa8-z6Ml9HunWl-KiZAqSKue1ZJg2SrpZz6zOPL8e6xo6eVyxxu1ETqzwhtZQmdvetXKRj6vUs54BJyYqu0AiGja_UQjNy5qiqQsn-QxDNbJUb068E32Fxw8fkum_jlW2sbfm9P50cmTKCMEUshbSr-xfyrQmgkZ8ftD0')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">DevOps</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Sep 29, 2024</span>
+<span>•</span>
+<span>4 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">Zero-Downtime Deployments with Docker and GitHub Actions</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              Automating CI/CD pipelines for Node.js backends with rolling updates and robust health checks.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/zero-downtime-deployments">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article Card 4 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist contract and laptop on dark wood table, harsh architectural lighting, black and white editorial photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiLOuO0-XDmdNDEzKfRZP2qlBi9208UuE_v4Q-jSbPmS9HCvJ-fB83T2xXFDRjhcjFkHeL9gxrmWTmBo1T2OJZqlWzJ6JYutoRD2fCeXxUFQSAh3CKY_JuLz0c3wFJhWd-moDjQV5FMTbadlg3VvkOH80CnTgY0oup9lIo_KOC_1JsVy-m3fglJNQObrDiN1GxmNiLUGp1hm2sMdaij_echZBAVP4BmtumY6nWTpg')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">Career &amp; Freelancing</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Sep 15, 2024</span>
+<span>•</span>
+<span>7 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">Scaling as a Solo Freelance Developer: Systems &amp; Contracts</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              How to transition from hourly billing to value-based pricing, manage client expectations, and automate your workflow.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/scaling-as-solo-freelancer">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article Card 5 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Complex database query plan visualization rendered in monochrome wireframe graph, clean architectural graphic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLTUgAzYJ0t4dNlOV0AFNCvyea_-doFOvd3K5isoa9g7qnBHgHKGnuDtYXrQAyv4cbVjgqOhj8U92g-ohSpgmTTBsNkpAc8zSqTF20n1vh9aBIj_Zx5PNt7TL6adUfYJffpb6QVuBu0en0oE_vzioROY3BEdpQQ0-JzZ0fqGjCfRYPTUWauniod_bmkNfoAfnmrr1C2Upf2dmpHiyR6YrZ8edXoDfdi6SA0p-OpQE')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">Architecture</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Sep 02, 2024</span>
+<span>•</span>
+<span>5 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">Optimizing MongoDB Aggregation Pipelines for High Throughput</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              Techniques for indexing, stage ordering, and memory management to process millions of documents without hitting limits.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/optimizing-mongodb-pipelines">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article Card 6 -->
+<article class="flex flex-col justify-between bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant hover:border-outline transition-colors group">
+<div>
+<div class="h-48 w-full overflow-hidden relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Abstract geometric art representing clean code principles, strict grids, and high contrast typography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZYk9jt8LALz0WcpxEwmJ2K4w4rttMdG44vaX0-C7EkKGatuYA6YeRT14lA_k88tA0nHWWUigdACnqi480OH_T8Zn4doskgVHhANxs0Refr4fwXJpBjXoI4bcJWjXVeHxWWoGdyQDYwPQ6tvclkY34bGIxkdMTuB2fnKVnGqrgNKNnpLabGKnsY4_xPBrfICqwJaYbTWPSQm8WcfdPYlX5jMENgDk2f9EyHGsvLaw')"></div>
+<span class="absolute top-3 left-3 bg-surface text-primary px-space-xs py-0.5 font-code-sm uppercase tracking-wider rounded border border-outline-variant">React &amp; Node</span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
+<span>Aug 21, 2024</span>
+<span>•</span>
+<span>4 min read</span>
+</div>
+<h3 class="font-headline-sm text-primary group-hover:underline">State Management in 2025: Context, Zustand, or Server State?</h3>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">
+              A practical breakdown of when to reach for global client state vs server caches like TanStack Query.
+            </p>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<a class="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline" href="#/journal/state-management-2025">
+            Read Article
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- Section 07: Pagination -->
+<section class="w-full max-w-7xl mx-auto px-margin py-space-lg flex justify-center items-center">
+<nav class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors font-code-sm disabled:opacity-50" disabled="">Previous</button>
+<button class="w-10 h-10 rounded bg-primary text-on-primary font-code-sm flex items-center justify-center font-semibold">1</button>
+<button class="w-10 h-10 rounded border border-outline-variant hover:border-primary text-on-surface font-code-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-10 h-10 rounded border border-outline-variant hover:border-primary text-on-surface font-code-sm flex items-center justify-center transition-colors">3</button>
+<button class="px-space-md py-2 rounded border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-code-sm">Next</button>
+</nav>
+</section>
+<!-- Section 08: Newsletter Subscription Box -->
+<section class="w-full max-w-7xl mx-auto px-margin py-space-xl">
+<div class="bg-primary text-on-primary p-space-2xl rounded-xl flex flex-col md:flex-row justify-between items-center gap-space-xl">
+<div class="space-y-space-sm max-w-xl">
+<div class="font-code-sm uppercase tracking-wider text-on-primary-container">Newsletter</div>
+<h2 class="font-headline-lg text-on-primary">Get engineering insights delivered directly.</h2>
+<p class="font-body-md text-on-primary-container">No spam, just deep technical articles, architectural patterns, and production learnings bi-weekly.</p>
+</div>
+<form class="flex flex-col sm:flex-row gap-space-sm w-full md:w-auto">
+<input class="px-space-md py-3 bg-surface-container text-on-surface rounded font-body-md w-full sm:w-80 focus:outline-none" placeholder="Enter your email address" type="email"/>
+<button class="px-space-lg py-3 bg-surface text-primary font-code-sm uppercase tracking-wider rounded font-semibold hover:bg-surface-variant transition-colors whitespace-nowrap" type="submit">Subscribe</button>
+</form>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low border-t border-outline-variant py-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg"><div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-space-lg border-b border-outline-variant gap-space-md"><div><div class="font-headline-sm tracking-tight text-primary uppercase">Abu Fazal</div><div class="text-code-sm text-on-surface-variant uppercase tracking-wider">Full Stack Developer • MERN Architect • Freelance Builder</div></div><div class="flex flex-wrap gap-space-md text-body-sm"><a class="hover:text-primary transition-colors text-on-surface" href="#">Home</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#">About</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#featured-work">Work</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#journal">Journal</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#contact">Contact</a><a class="hover:text-primary transition-colors text-on-surface-variant" href="#login">Login</a></div></div><div class="flex flex-col md:flex-row justify-between items-center text-body-sm text-on-surface-variant gap-space-sm"><span class="">© 2024 Editorial Architecture. All rights reserved.</span><div class="flex gap-space-md text-code-sm uppercase tracking-wider"><a class="hover:text-on-surface underline transition-colors" href="https://github.com" target="_blank">GitHub</a><a class="hover:text-on-surface underline transition-colors" href="https://linkedin.com" target="_blank">LinkedIn</a><a class="hover:text-on-surface underline transition-colors" href="#" target="_blank">Instagram</a><a class="hover:text-on-surface underline transition-colors" href="#">Back to Top</a></div></div></div></footer>
+</body></html>

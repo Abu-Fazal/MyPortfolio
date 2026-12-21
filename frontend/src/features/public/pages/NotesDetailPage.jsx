@@ -1,12 +1,12 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiIcon } from "../../../design-system/atoms/SushiIcon.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiImageFrame } from "../../../design-system/molecules/SushiImageFrame.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
 
@@ -34,7 +34,7 @@ export default function NotesDetailPage() {
 
   if (noteQuery.isLoading) {
     return (
-      <SushiStateCard
+      <StateCard
         state="loading"
         title="Loading note"
         description="Fetching note details and access information."
@@ -46,7 +46,7 @@ export default function NotesDetailPage() {
     const isNotFound = noteQuery.error?.statusCode === 404;
 
     return (
-      <SushiStateCard
+      <StateCard
         state="error"
         title={isNotFound ? "Note not found" : "Unable to load note"}
         description={
@@ -61,18 +61,18 @@ export default function NotesDetailPage() {
   }
 
   return (
-    <div className="flex flex-col gap-sushi-loose py-sushi-loose">
+    <div className="flex flex-col gap-mono-loose py-mono-loose">
       <div>
         <Link to="/notes">
-          <SushiButton variant="textOnly" size="sm">
-            <SushiIcon name="arrowLeft" size={16} />
+          <Button variant="textOnly" size="sm">
+            <Icon name="arrowLeft" size={16} />
             Back to notes
-          </SushiButton>
+          </Button>
         </Link>
       </div>
 
-      <div className="grid gap-sushi-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <SushiImageFrame
+      <div className="grid gap-mono-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <ImageFrame
           src={note.coverImage?.url || ""}
           alt={note.coverImage?.alt || note.title}
           heading={note.title}
@@ -80,75 +80,75 @@ export default function NotesDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-col gap-sushi-base">
-          <div className="flex flex-wrap items-center gap-sushi-small">
-            <SushiTag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</SushiTag>
-            {note.category ? <SushiTag tone="neutral">{note.category}</SushiTag> : null}
-            {note.topic ? <SushiTag tone="info">{note.topic}</SushiTag> : null}
-            <SushiTag tone="info">PDF</SushiTag>
+        <div className="flex flex-col gap-mono-base">
+          <div className="flex flex-wrap items-center gap-mono-small">
+            <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
+            {note.category ? <Tag tone="neutral">{note.category}</Tag> : null}
+            {note.topic ? <Tag tone="info">{note.topic}</Tag> : null}
+            <Tag tone="info">PDF</Tag>
           </div>
 
-          <SushiText as="h1" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+          <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
             {note.title}
-          </SushiText>
+          </Text>
 
-          <SushiText scale={300} className="text-sushi-coal-500 dark:text-white">
+          <Text scale={300} className="text-mono-coal-500 dark:text-white">
             {note.description}
-          </SushiText>
+          </Text>
 
-          <div className="flex flex-wrap items-center gap-sushi-small">
+          <div className="flex flex-wrap items-center gap-mono-small">
             {isFree ? (
               <>
                 <a href={readUrl} target="_blank" rel="noreferrer">
-                  <SushiButton variant="solid">Read online</SushiButton>
+                  <Button variant="solid">Read online</Button>
                 </a>
                 <a href={readUrl} download>
-                  <SushiButton variant="outline">Download PDF</SushiButton>
+                  <Button variant="outline">Download PDF</Button>
                 </a>
               </>
             ) : (
-              <SushiText scale={300} weight="medium" className="text-sushi-yellow-800 dark:text-sushi-yellow-200">
+              <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
                 Paid resource: details and Table of Contents only. Reading and downloading are disabled.
-              </SushiText>
+              </Text>
             )}
           </div>
         </div>
       </div>
 
-      <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600" aria-labelledby="note-toc">
-        <SushiText as="h2" id="note-toc" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-toc">
+        <Text as="h2" id="note-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Table of Contents
-        </SushiText>
+        </Text>
         {note.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-sushi-small pl-sushi-loose text-sushi-coal-500 dark:text-white">
+          <ol className="flex list-decimal flex-col gap-mono-small pl-mono-loose text-mono-coal-500 dark:text-white">
             {note.tableOfContents.map((item, index) => (
               <li key={`${note._id}-toc-${index}`}>
-                <SushiText scale={300}>{item}</SushiText>
+                <Text scale={300}>{item}</Text>
               </li>
             ))}
           </ol>
         ) : (
-          <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+          <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
             No table of contents is provided for this note.
-          </SushiText>
+          </Text>
         )}
       </section>
 
       {isFree && (readContent || readUrl) ? (
-        <section className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600" aria-labelledby="note-reader">
-          <div className="flex flex-wrap items-center justify-between gap-sushi-small">
-            <SushiText as="h2" id="note-reader" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-reader">
+          <div className="flex flex-wrap items-center justify-between gap-mono-small">
+            <Text as="h2" id="note-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
-            </SushiText>
-            <SushiText scale={200} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
               Free public reading
-            </SushiText>
+            </Text>
           </div>
 
           {readQuery.isLoading ? (
-            <SushiStateCard state="loading" title="Preparing reader" description="Loading the note content." />
+            <StateCard state="loading" title="Preparing reader" description="Loading the note content." />
           ) : readQuery.isError ? (
-            <SushiStateCard
+            <StateCard
               state="error"
               title="Unable to load the reader"
               description="You can still use the download link above."
@@ -167,7 +167,7 @@ export default function NotesDetailPage() {
                 <iframe
                   src={readUrl}
                   title={`${note.title} PDF`}
-                  className="h-[600px] w-full rounded-lg border border-sushi-grey-200 dark:border-sushi-grey-700"
+                  className="h-[600px] w-full rounded-lg border border-mono-grey-200 dark:border-mono-grey-700"
                 />
               ) : null}
             </>

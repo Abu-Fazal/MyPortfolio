@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiFormField } from "../../../design-system/molecules/SushiFormField.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { FormField } from "../../../design-system/molecules/FormField.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
 import { authApi } from "../../../services/api/auth.api.js";
 import { useAuthStore } from "../../../shared/store/auth.store.js";
 
@@ -35,15 +35,15 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <form className="flex flex-col gap-sushi-base" onSubmit={handleSubmit} noValidate>
-      <SushiText scale={400} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+    <form className="flex flex-col gap-mono-base" onSubmit={handleSubmit} noValidate>
+      <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
         Administrator sign in
-      </SushiText>
-      <SushiText scale={300} className="text-sushi-grey-500 dark:text-sushi-grey-300">
+      </Text>
+      <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
         Use the Admin ID/username and password issued for this portfolio.
-      </SushiText>
+      </Text>
 
-      <SushiFormField
+      <FormField
         id="admin-username"
         label="Admin ID / Username"
         required
@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
         onChange={(event) => setUsername(event.target.value)}
       />
 
-      <SushiFormField
+      <FormField
         id="admin-password"
         label="Password"
         required
@@ -63,15 +63,15 @@ export default function AdminLoginPage() {
       />
 
       {error ? (
-        <SushiText role="alert" scale={200} weight="medium" className="text-sushi-red-500">
+        <Text role="alert" scale={200} weight="medium" className="text-mono-coal-500">
           {error}
-        </SushiText>
+        </Text>
       ) : null}
 
       <div>
-        <SushiButton type="submit" size="lg" loading={isSubmitting}>
+        <Button type="submit" size="lg" loading={isSubmitting}>
           Sign in to admin panel
-        </SushiButton>
+        </Button>
       </div>
     </form>
   );

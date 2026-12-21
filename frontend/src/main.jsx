@@ -16,17 +16,17 @@ class RootErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-white p-sushi-loose dark:bg-sushi-coal-500">
-          <div className="flex max-w-md flex-col items-start gap-sushi-base rounded-lg border border-sushi-red-500 bg-white p-sushi-loose shadow-sushi-2 dark:border-sushi-red-400 dark:bg-sushi-coal-600">
-            <p className="text-sushi-400 font-sushi-semibold text-sushi-coal-500 dark:text-white">
+        <div className="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">
+          <div className="flex max-w-md flex-col items-start gap-mono-base rounded-lg border border-mono-coal-500 bg-white p-mono-loose shadow-mono-2 dark:border-mono-coal-400 dark:bg-mono-coal-600">
+            <p className="text-mono-400 font-mono-semibold text-mono-coal-500 dark:text-white">
               Something went wrong
             </p>
-            <p className="text-sushi-200 text-sushi-grey-500 dark:text-sushi-grey-300">
+            <p className="text-mono-200 text-mono-grey-500 dark:text-mono-grey-300">
               The app could not render this screen. Reload to try again.
             </p>
             <button
               type="button"
-              className="inline-flex items-center rounded bg-sushi-red-500 px-sushi-base py-sushi-small text-sushi-200 font-sushi-medium text-white"
+              className="inline-flex items-center rounded bg-mono-coal-500 px-mono-base py-mono-small text-mono-200 font-mono-medium text-white"
               onClick={() => window.location.reload()}
             >
               Reload page

@@ -1,11 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { SushiButton } from "../../../design-system/atoms/SushiButton.jsx";
-import { SushiIcon } from "../../../design-system/atoms/SushiIcon.jsx";
-import { SushiTag } from "../../../design-system/atoms/SushiTag.jsx";
-import { SushiText } from "../../../design-system/atoms/SushiText.jsx";
-import { SushiStateCard } from "../../../design-system/molecules/SushiStateCard.jsx";
+import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { Tag } from "../../../design-system/atoms/Tag.jsx";
+import { Text } from "../../../design-system/atoms/Text.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 import { AdminPageHeader } from "../components/AdminPageHeader.jsx";
 
@@ -41,7 +40,7 @@ export default function AdminDashboardPage() {
 
   if (query.isLoading) {
     return (
-      <SushiStateCard
+      <StateCard
         state="loading"
         title="Loading dashboard"
         description="Preparing your admin overview."
@@ -51,7 +50,7 @@ export default function AdminDashboardPage() {
 
   if (query.isError) {
     return (
-      <SushiStateCard
+      <StateCard
         state="error"
         title="Unable to load dashboard"
         description="Check your admin session and try again."
@@ -66,26 +65,26 @@ export default function AdminDashboardPage() {
   const activity = data.recentActivity || [];
 
   return (
-    <section className="flex flex-col gap-sushi-loose">
+    <section className="flex flex-col gap-mono-loose">
       <AdminPageHeader
         title="Admin Dashboard"
         badge="OVERVIEW"
         description="Site metrics, recent activity, and quick shortcuts for content and moderation."
       />
 
-      <div className="grid gap-sushi-base sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-mono-base sm:grid-cols-2 xl:grid-cols-3">
         {metrics.map((item) => (
           <div
             key={item.key}
-            className="flex flex-col gap-sushi-nano rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600"
+            className="flex flex-col gap-mono-nano rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
           >
-            <SushiText scale={100} weight="medium" className="uppercase tracking-wider text-sushi-grey-400 dark:text-sushi-grey-300">
+            <Text scale={100} weight="medium" className="uppercase tracking-wider text-mono-grey-400 dark:text-mono-grey-300">
               {item.label}
-            </SushiText>
-            <SushiText as="p" scale={800} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+            </Text>
+            <Text as="p" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {values[item.key] ?? 0}
-            </SushiText>
-            <SushiText scale={200} className="text-sushi-grey-400 dark:text-sushi-grey-300">
+            </Text>
+            <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
               {item.key === "projects" ? `Published: ${values.publishedProjects ?? 0}` : null}
               {item.key === "journalPosts"
                 ? `Published: ${values.publishedJournalPosts ?? 0}`
@@ -93,36 +92,36 @@ export default function AdminDashboardPage() {
               {item.key === "comments" ? `Hidden: ${values.hiddenComments ?? 0}` : null}
               {item.key === "enquiries" ? `New: ${values.newEnquiries ?? 0}` : null}
               {item.key === "issueReports" ? `New: ${values.newIssueReports ?? 0}` : null}
-            </SushiText>
+            </Text>
           </div>
         ))}
       </div>
 
-      <div className="grid gap-sushi-base xl:grid-cols-[1fr_320px]">
-        <div className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
-          <SushiText as="h2" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+      <div className="grid gap-mono-base xl:grid-cols-[1fr_320px]">
+        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+          <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Recent activity
-          </SushiText>
-          <div className="flex flex-col gap-sushi-small">
+          </Text>
+          <div className="flex flex-col gap-mono-small">
             {activity.length === 0 ? (
-              <SushiText scale={200} className="text-sushi-grey-400 dark:text-sushi-grey-300">
+              <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
                 No activity recorded yet.
-              </SushiText>
+              </Text>
             ) : (
               activity.map((item) => (
                 <div
                   key={`${item.kind}-${item.id}`}
-                  className="flex flex-wrap items-center justify-between gap-sushi-small border-b border-sushi-grey-100 pb-sushi-small last:border-0 dark:border-sushi-grey-800"
+                  className="flex flex-wrap items-center justify-between gap-mono-small border-b border-mono-grey-100 pb-mono-small last:border-0 dark:border-mono-grey-800"
                 >
-                  <div className="flex flex-wrap items-center gap-sushi-small">
-                    <SushiTag tone="info">{item.kind}</SushiTag>
-                    <SushiText scale={300} weight="medium" className="text-sushi-coal-500 dark:text-white">
+                  <div className="flex flex-wrap items-center gap-mono-small">
+                    <Tag tone="info">{item.kind}</Tag>
+                    <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
                       {item.title}
-                    </SushiText>
+                    </Text>
                   </div>
-                  <div className="flex flex-wrap items-center gap-sushi-small text-sushi-grey-400 dark:text-sushi-grey-300">
-                    <SushiText scale={100}>{item.action}</SushiText>
-                    <SushiText scale={100}>{formatDate(item.at)}</SushiText>
+                  <div className="flex flex-wrap items-center gap-mono-small text-mono-grey-400 dark:text-mono-grey-300">
+                    <Text scale={100}>{item.action}</Text>
+                    <Text scale={100}>{formatDate(item.at)}</Text>
                   </div>
                 </div>
               ))
@@ -130,31 +129,31 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-sushi-base rounded-lg border border-sushi-grey-200 bg-white p-sushi-loose shadow-sushi-1 dark:border-sushi-grey-700 dark:bg-sushi-coal-600">
-          <SushiText as="h2" scale={600} weight="semibold" className="text-sushi-coal-500 dark:text-white">
+        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+          <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Quick actions
-          </SushiText>
-          <div className="flex flex-col gap-sushi-nano">
+          </Text>
+          <div className="flex flex-col gap-mono-nano">
             {quickLinks.map((link) => (
               <Link key={link.to} to={link.to}>
-                <SushiButton variant="outline" className="w-full">
-                  <SushiIcon name="folderOpen" size={16} />
+                <Button variant="outline" className="w-full">
+                  <Icon name="folderOpen" size={16} />
                   {link.label}
-                </SushiButton>
+                </Button>
               </Link>
             ))}
           </div>
           <Link to="/admin/users">
-            <SushiButton variant="coalOutline" className="w-full">
+            <Button variant="coalOutline" className="w-full">
               Manage users
-            </SushiButton>
+            </Button>
           </Link>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-sushi-small">
-        <SushiTag tone="neutral">Built with Sushi Atomic Design</SushiTag>
-        <SushiTag tone="info">Protected admin session</SushiTag>
+      <div className="flex flex-wrap items-center gap-mono-small">
+        <Tag tone="neutral">Built with Monochrome Design System</Tag>
+        <Tag tone="info">Protected admin session</Tag>
       </div>
     </section>
   );
