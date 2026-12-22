@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 
@@ -94,45 +94,6 @@ const ARTICLES = [
 export default function JournalPage() {
   return (
     <div className="flex flex-col min-h-screen bg-surface text-on-surface">
-      <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
-        <div className="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
-          <Link to="/" className="font-headline-sm tracking-tight text-primary">
-            PORTFOLIO
-          </Link>
-          <nav className="hidden md:flex items-center gap-space-lg">
-            <Link to="/" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Home
-            </Link>
-            <Link to="/about" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              About
-            </Link>
-            <Link to="/work" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Work
-            </Link>
-            <Link to="/journal" className="transition-colors bg-primary text-on-primary font-semibold">
-              Journal
-            </Link>
-            <Link to="/contact" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Contact
-            </Link>
-            <Link to="/login" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Login
-            </Link>
-          </nav>
-          <div className="flex items-center gap-space-md">
-            <button
-              aria-label="Toggle Theme"
-              className="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors"
-            >
-              <Icon name="dark_mode" size={16} />
-            </button>
-            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-              <Icon name="person" size={18} className="text-on-primary" />
-            </div>
-          </div>
-        </div>
-      </header>
-
       <main className="pt-16">
         <div className="flex flex-col w-full bg-surface text-on-surface">
           {/* Journal Hero */}
@@ -203,7 +164,7 @@ export default function JournalPage() {
                     <div className="p-space-md space-y-space-sm">
                       <div className="flex items-center gap-space-sm font-code-sm text-on-surface-variant">
                         <span>{article.date}</span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>{article.readTime}</span>
                       </div>
                       <h3 className="font-headline-sm text-primary group-hover:underline">
@@ -215,10 +176,10 @@ export default function JournalPage() {
                     </div>
                   </div>
                   <div className="p-space-md pt-0">
-                    <a href={`/journal/${article.slug}`} className="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline">
+                    <Link to={`/journal/${article.slug}`} className="inline-flex items-center gap-space-xs font-code-sm text-primary font-semibold hover:underline">
                       Read Article
                       <Icon name="arrow_forward" size={14} />
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -270,36 +231,8 @@ export default function JournalPage() {
           </section>
         </div>
       </main>
-
-      <footer className="w-full bg-surface-container-low border-t border-outline-variant py-space-xl">
-        <div className="max-w-7xl mx-auto px-margin flex flex-col gap-space-lg">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center pb-space-lg border-b border-outline-variant gap-space-md">
-            <div>
-              <div className="font-headline-sm tracking-tight text-primary uppercase">Abu Fazal</div>
-              <div className="text-code-sm text-on-surface-variant uppercase tracking-wider">
-                Full Stack Developer • MERN Architect • Freelance Builder
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-space-md text-body-sm">
-              <Link to="/" className="hover:text-primary transition-colors text-on-surface">Home</Link>
-              <Link to="/about" className="hover:text-primary transition-colors text-on-surface-variant">About</Link>
-              <Link to="/work" className="hover:text-primary transition-colors text-on-surface-variant">Work</Link>
-              <Link to="/journal" className="hover:text-primary transition-colors text-on-surface-variant">Journal</Link>
-              <Link to="/contact" className="hover:text-primary transition-colors text-on-surface-variant">Contact</Link>
-              <Link to="/login" className="hover:text-primary transition-colors text-on-surface-variant">Login</Link>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center text-body-sm text-on-surface-variant gap-space-sm">
-            <span>© 2024 Editorial Architecture. All rights reserved.</span>
-            <div className="flex gap-space-md text-code-sm uppercase tracking-wider">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-on-surface underline transition-colors">GitHub</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-on-surface underline transition-colors">LinkedIn</a>
-              <a href="#" target="_blank" className="hover:text-on-surface underline transition-colors">Instagram</a>
-              <a href="#" className="hover:text-on-surface underline transition-colors">Back to Top</a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
+
+

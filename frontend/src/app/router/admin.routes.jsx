@@ -1,16 +1,17 @@
 import React from "react";
-import { ShellPage } from "../../design-system/pages/index.js";
-import AdminAccountPage from "../../features/admin/pages/AdminAccountPage.jsx";
-import AdminAnalyticsPage from "../../features/admin/pages/AdminAnalyticsPage.jsx";
-import AdminCommentsPage from "../../features/admin/pages/AdminCommentsPage.jsx";
-import AdminDashboardPage from "../../features/admin/pages/AdminDashboardPage.jsx";
-import AdminEnquiriesPage from "../../features/admin/pages/AdminEnquiriesPage.jsx";
-import AdminHistoryPage from "../../features/admin/pages/AdminHistoryPage.jsx";
-import AdminIssueReportsPage from "../../features/admin/pages/AdminIssueReportsPage.jsx";
-import AdminJournalPage from "../../features/admin/pages/AdminJournalPage.jsx";
-import AdminMediaPage from "../../features/admin/pages/AdminMediaPage.jsx";
-import AdminProjectsPage from "../../features/admin/pages/AdminProjectsPage.jsx";
-import AdminUsersPage from "../../features/admin/pages/AdminUsersPage.jsx";
+
+const ShellPage = React.lazy(() => import("../../design-system/pages/ShellPage.jsx").then((module) => ({ default: module.ShellPage })));
+const AdminAccountPage = React.lazy(() => import("../../features/admin/pages/AdminAccountPage.jsx"));
+const AdminAnalyticsPage = React.lazy(() => import("../../features/admin/pages/AdminAnalyticsPage.jsx"));
+const AdminCommentsPage = React.lazy(() => import("../../features/admin/pages/AdminCommentsPage.jsx"));
+const AdminDashboardPage = React.lazy(() => import("../../features/admin/pages/AdminDashboardPage.jsx"));
+const AdminEnquiriesPage = React.lazy(() => import("../../features/admin/pages/AdminEnquiriesPage.jsx"));
+const AdminHistoryPage = React.lazy(() => import("../../features/admin/pages/AdminHistoryPage.jsx"));
+const AdminIssueReportsPage = React.lazy(() => import("../../features/admin/pages/AdminIssueReportsPage.jsx"));
+const AdminJournalPage = React.lazy(() => import("../../features/admin/pages/AdminJournalPage.jsx"));
+const AdminMediaPage = React.lazy(() => import("../../features/admin/pages/AdminMediaPage.jsx"));
+const AdminProjectsPage = React.lazy(() => import("../../features/admin/pages/AdminProjectsPage.jsx"));
+const AdminUsersPage = React.lazy(() => import("../../features/admin/pages/AdminUsersPage.jsx"));
 
 export const ADMIN_ROUTE_DEFINITIONS = [
   {

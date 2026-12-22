@@ -1,5 +1,4 @@
-import React from "react";
-import { Link } from "react-router-dom";
+﻿import React from "react";
 import { Icon } from "../atoms/Icon.jsx";
 
 export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
@@ -7,271 +6,98 @@ export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
   { label: "About", to: "/about" },
   { label: "Work / Projects", to: "/work" },
   { label: "Journal", to: "/journal" },
-  { label: "Contact", to: "/contact" },
+  { label: "Contact", to: "/contact" }
 ]);
 
 export const DEFAULT_SOCIAL_LINKS = Object.freeze([
   { label: "GitHub", href: "https://github.com/abufazal", display: "(github.com/abufazal)" },
   { label: "LinkedIn", href: "https://linkedin.com/in/abufazal", display: "(linkedin.com/in/abufazal)" },
-  { label: "Instagram", href: "https://instagram.com", display: "(instagram.com)" },
+  { label: "Instagram", href: "https://instagram.com/abufazal.dev", display: "(@abufazal.dev)" },
+  { label: "Fiverr", href: "https://fiverr.com/abufazal", display: "(fiverr.com/abufazal)" }
 ]);
 
 function FooterNavAnchor({ LinkComponent = "a", to, className = "", children }) {
   if (LinkComponent === "a") {
-    return (
-      <a href={to} className={className}>
-        {children}
-      </a>
-    );
+    return <a href={to} className={className}>{children}</a>;
   }
-  return (
-    <LinkComponent to={to} className={className}>
-      {children}
-    </LinkComponent>
-  );
+  return <LinkComponent to={to} className={className}>{children}</LinkComponent>;
 }
 
 export function Footer({
   navLinks = DEFAULT_FOOTER_NAV_LINKS,
   socialLinks = DEFAULT_SOCIAL_LINKS,
-  LinkComponent = "a",
+  LinkComponent = "a"
 }) {
   return (
-    <footer
-      style={{
-        backgroundColor: "#F9F9F9",
-        color: "#000000",
-        border: "1px solid #E5E5E5",
-        borderRadius: "4px",
-      }}
-    >
-      <div
-          style={{
-            margin: "0 auto",
-            maxWidth: "768px",
-          }}
-        >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12">
-          <div className="lg:col-span-5 flex flex-col items-start">
-            <div
-              style={{
-                fontFamily: "'Manrope', sans-serif",
-                fontWeight: "700",
-                fontSize: "1.25rem",
-                color: "#000000",
-                marginBottom: "0.5rem",
-              }}
-            >
-              Abu Fazal
-            </div>
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6875rem",
-                fontWeight: "500",
-                textTransform: "uppercase",
-                color: "#525252",
-                marginBottom: "0.75rem",
-              }}
-            >
-              FULL STACK DEVELOPER | MERN STACK DEVELOPER | TECH EDUCATOR
-            </div>
-            <p
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.875rem",
-                lineHeight: "1.6",
-                color: "#525252",
-                maxWidth: "18rem",
-                marginBottom: "1rem",
-              }}
-            >
-              Building digital experiences through web development, creative problem-solving and technology education.
-            </p>
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6875rem",
-                fontWeight: "500",
-                textTransform: "uppercase",
-                color: "#525252",
-              }}
-            >
-              NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS
-            </div>
+    <footer className="w-full border-t border-outline-variant bg-background text-on-surface">
+      <div className="grid grid-cols-1 gap-y-8 px-8 pb-12 pt-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.8fr)_minmax(0,1.1fr)_minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-0 lg:pb-24 lg:pt-16">
+        <section aria-label="About Abu Fazal" className="flex flex-col items-start">
+          <h2 className="mb-2 font-serif text-base font-semibold text-on-surface">Abu Fazal</h2>
+          <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
+            FULL STACK DEVELOPER | MERN STACK DEVELOPER | TECH EDUCATOR
+          </p>
+          <p className="mb-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
+            Building digital experiences through web development, creative problem-solving and technology education.
+          </p>
+          <p className="font-mono text-[10px] font-medium uppercase tracking-wide text-on-surface-variant">
+            NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS
+          </p>
+        </section>
+
+        <nav aria-label="Quick links" className="border-t border-outline-variant pt-3 sm:border-t-0 sm:pt-0">
+          <h2 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-on-surface">QUICK LINKS</h2>
+          <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <FooterNavAnchor LinkComponent={LinkComponent} to={link.to} className="transition-colors hover:text-on-surface">
+                  {link.label}
+                </FooterNavAnchor>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <section aria-labelledby="footer-network-title">
+          <h2 id="footer-network-title" className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-on-surface">NETWORK &amp; PROFILES</h2>
+          <ul className="flex flex-col gap-2 text-sm text-on-surface-variant">
+            {socialLinks.map((social) => (
+              <li key={social.label}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-on-surface">
+                  <span>{social.label}</span>
+                  <span className="hidden text-xs text-on-surface-variant lg:inline">{social.display}</span>
+                  <Icon name="arrow_right" size={12} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title" className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-on-surface">GET IN TOUCH</h2>
+          <div className="flex flex-col gap-3 text-sm text-on-surface-variant">
+            <a href="mailto:abufazal460@gmail.com" className="inline-flex items-center gap-2 transition-colors hover:text-on-surface">
+              <Icon name="mail" size={14} />
+              <span>abufazal460@gmail.com</span>
+            </a>
+            <a href="tel:+919718162907" className="inline-flex items-center gap-2 transition-colors hover:text-on-surface">
+              <Icon name="message" size={14} />
+              <span className="hidden lg:inline">+91 9718162907</span>
+              <span className="lg:hidden">+91 [Phone Configured / On Request]</span>
+            </a>
+            <FooterNavAnchor LinkComponent={LinkComponent} to="/contact" className="mt-1 inline-flex w-fit items-center gap-1 border border-on-surface px-4 py-2 text-xs font-medium uppercase text-on-surface transition-colors hover:bg-primary hover:text-on-primary">
+              CONTACT ME <Icon name="arrow_right" size={14} />
+            </FooterNavAnchor>
           </div>
-          <div className="lg:col-span-2 flex flex-col">
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6875rem",
-                fontWeight: "500",
-                textTransform: "uppercase",
-                color: "#000000",
-                marginBottom: "0.75rem",
-              }}
-            >
-              QUICK LINKS
-            </div>
-            <ul
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.875rem",
-                lineHeight: "1.6",
-                color: "#525252",
-                gap: "0.5rem",
-              }}
-            >
-              {navLinks.map((link) => (
-                <li key={link.to}>
-                  <FooterNavAnchor
-                    LinkComponent={LinkComponent}
-                    to={link.to}
-                    className="hover:text-black transition-colors block"
-                  >
-                    {link.label}
-                  </FooterNavAnchor>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-3 flex flex-col">
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6875rem",
-                fontWeight: "500",
-                textTransform: "uppercase",
-                color: "#000000",
-                marginBottom: "0.75rem",
-              }}
-            >
-              NETWORK &amp; PROFILES
-            </div>
-            <ul
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.875rem",
-                lineHeight: "1.6",
-                color: "#525252",
-                gap: "0.75rem",
-              }}
-            >
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      color: "#525252",
-                      '&:hover': {
-                        color: "#000000",
-                        textDecoration: "none",
-                      },
-                    }}
-                  >
-                    <span>{social.label}</span>
-                    <span
-                      style={{fontSize: "0.75rem", color: "#525252"}}
-                    >
-                      {social.display}
-                    </span>
-                    <Icon
-                      name="north_east"
-                      size={10}
-                      style={{color: "#525252", width: "10px", height: "10px"}}
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div
-          style={{
-            marginTop: "2rem",
-            paddingTop: "1.5rem",
-            borderTopWidth: "1px",
-            borderTopColor: "#E5E5E5",
-            borderTopStyle: "solid",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "1.5rem",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.75rem",
-                color: "#525252",
-              }}
-            >
-              © 2024 Editorial Architecture. All rights reserved.
-            </span>
-            <div
-              style={{
-                display: "flex",
-                gap: "1rem",
-              }}
-            >
-              <a
-                href="https://github.com/abufazal"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.75rem",
-                  color: "#000000",
-                  '&:hover': {
-                    color: "#333333",
-                    textDecoration: "underline",
-                  },
-                }}
-              >
-                GitHub
-              </a>
-              <a
-                href="https://linkedin.com/in/abufazal"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.75rem",
-                  color: "#000000",
-                  '&:hover': {
-                    color: "#333333",
-                    textDecoration: "underline",
-                  },
-                }}
-              >
-                LinkedIn
-              </a>
-              <a
-                href="#"
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.75rem",
-                  color: "#000000",
-                  '&:hover': {
-                    color: "#333333",
-                    textDecoration: "underline",
-                  },
-                }}
-              >
-                Back to Top
-              </a>
-            </div>
-          </div>
-        </div>
+        </section>
+      </div>
+
+      <div className="flex flex-col items-center gap-2 border-t border-outline-variant px-8 py-5 text-xs text-on-surface-variant sm:flex-row sm:justify-between sm:gap-4">
+        <span>© Abu Fazal. All rights reserved.</span>
+        <nav aria-label="Legal links" className="flex flex-wrap items-center justify-center gap-4">
+          <FooterNavAnchor LinkComponent={LinkComponent} to="/privacy-policy" className="transition-colors hover:text-on-surface">Privacy Policy</FooterNavAnchor>
+          <FooterNavAnchor LinkComponent={LinkComponent} to="/terms" className="transition-colors hover:text-on-surface">Terms of Service</FooterNavAnchor>
+          <a href="#main-content" className="transition-colors hover:text-on-surface">Back to Top ↑</a>
+        </nav>
       </div>
     </footer>
   );

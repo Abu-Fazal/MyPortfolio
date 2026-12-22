@@ -1,4 +1,4 @@
-import {
+﻿import {
   DESIGN_COLORS,
   DESIGN_TYPOGRAPHY,
   DESIGN_FONT_WEIGHTS,
@@ -19,7 +19,7 @@ function prefixKeys(prefix, record) {
 }
 
 const breakpoints = Object.fromEntries(
-  Object.entries(DESIGN_BREAKPOINTS).map(([key, value]) => [key, value.replace("px", "")])
+  Object.entries(DESIGN_BREAKPOINTS).map(([key, value]) => [key, value])
 );
 
 /** @type {import('tailwindcss').Config} */
@@ -109,3 +109,4 @@ export default {
   },
   plugins: []
 };
+

@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 
@@ -62,60 +62,6 @@ const contactChannels = [
 export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased">
-      <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
-        <div className="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
-          <Link to="/" className="font-headline-sm tracking-tight text-primary font-semibold">
-            Abu Fazal
-          </Link>
-          <nav className="hidden md:flex items-center gap-space-lg">
-            <Link to="/" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Home
-            </Link>
-            <Link to="/about" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              About
-            </Link>
-            <Link to="/work" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Work
-            </Link>
-            <Link to="/journal" className="text-body-md text-on-surface-variant hover:text-primary transition-colors">
-              Journal
-            </Link>
-            <Link to="/contact" className="transition-colors bg-primary text-on-primary font-semibold px-space-sm py-space-xs rounded">
-              Contact
-            </Link>
-          </nav>
-          <div className="flex items-center gap-space-md">
-            <button
-              aria-label="Toggle Theme"
-              className="w-8 h-8 rounded-full border border-outline flex items-center justify-center hover:bg-surface-variant text-on-surface transition-colors"
-            >
-              <Icon name="dark_mode" size={16} />
-            </button>
-            <div className="relative group">
-              <button
-                aria-label="User Profile"
-                className="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:bg-surface-variant hover:text-on-surface transition-colors"
-              >
-                <Icon name="person" size={18} className="text-on-primary" />
-              </button>
-              <div className="hidden group-hover:block hover:block absolute right-0 top-full mt-space-xs w-48 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm z-50">
-                <div className="px-space-sm py-space-xs border-b border-outline-variant mb-space-xs">
-                  <p className="text-code-sm text-on-surface-variant">Profile</p>
-                  <p className="font-code-sm text-on-surface">/login</p>
-                </div>
-                <hr className="border-outline-variant mb-space-xs" />
-                <a href="/admin" className="block px-space-sm py-space-sm text-on-surface-variant hover:bg-surface-variant hover:text-primary rounded-lg font-code-sm">
-                  Admin Dashboard
-                </a>
-                <a href="/login" className="block px-space-sm py-space-sm text-on-surface-variant hover:bg-surface-variant hover:text-primary rounded-lg font-code-sm">
-                  Sign Out
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
       <main className="pt-16">
         {/* Contact Hero */}
         <section className="w-full px-margin py-space-xl bg-surface-container-lowest">
@@ -126,7 +72,7 @@ export default function ContactPage() {
               </span>
               <div className="inline-flex items-center gap-space-xs font-code-sm text-code-sm text-primary bg-surface-container-low px-space-sm py-1 rounded-DEFAULT">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span>[SYS.LOC] NEW DELHI, INDIA • [STATUS] AVAILABLE FOR SELECT CONTRACTS &amp; FREELANCE</span>
+                <span>[SYS.LOC] NEW DELHI, INDIA â€¢ [STATUS] AVAILABLE FOR SELECT CONTRACTS &amp; FREELANCE</span>
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end pt-space-md">
@@ -158,7 +104,7 @@ export default function ContactPage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs pb-space-sm border-b border-surface-container-high">
               <div>
                 <span className="font-code-sm text-code-sm text-secondary uppercase tracking-widest">
-                  // SECTION 03 — DIRECT CHANNELS
+                  // SECTION 03 â€” DIRECT CHANNELS
                 </span>
                 <h2 className="font-headline-lg text-headline-lg text-primary uppercase mt-1">Platform Matrix</h2>
               </div>
@@ -197,10 +143,10 @@ export default function ContactPage() {
                   <div className="font-code-sm text-code-sm text-primary truncate pt-space-xs font-semibold">/work</div>
                 </div>
                 <div className="pt-space-md mt-space-md border-t border-surface-container-high">
-                  <a href="/work" className="inline-flex items-center justify-between w-full font-code-sm text-code-sm text-primary uppercase tracking-wider group-hover:underline">
+                  <Link to="/work" className="inline-flex items-center justify-between w-full font-code-sm text-code-sm text-primary uppercase tracking-wider group-hover:underline">
                     <span>Explore My Work</span>
                     <Icon name="north_east" size={14} />
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div className="bg-primary text-on-primary p-space-md flex flex-col justify-between h-full">
@@ -208,7 +154,7 @@ export default function ContactPage() {
                   <span className="font-code-sm text-code-sm text-primary-fixed-dim uppercase tracking-wider">
                     // RESPONSE SLA
                   </span>
-                  <p className="font-headline-sm text-headline-sm text-on-primary">≤ 24 Business Hours</p>
+                  <p className="font-headline-sm text-headline-sm text-on-primary">â‰¤ 24 Business Hours</p>
                   <p className="font-body-sm text-body-sm text-primary-fixed-dim">
                     All direct queries routed through verified channels receive prioritized response handling.
                   </p>
@@ -227,7 +173,7 @@ export default function ContactPage() {
           <div className="max-w-4xl mx-auto space-y-space-xl">
             <div className="text-center space-y-space-xs">
               <span className="font-code-sm text-code-sm text-secondary uppercase tracking-widest">
-                // SECTION 04 — PROJECT TRANSMISSION &amp; ENQUIRY FORM
+                // SECTION 04 â€” PROJECT TRANSMISSION &amp; ENQUIRY FORM
               </span>
               <h2 className="font-display-lg text-display-lg text-primary tracking-tight uppercase">
                 Initiate Transmission
@@ -299,8 +245,8 @@ export default function ContactPage() {
                   </label>
                   <select id="budget" className="w-full px-space-md py-3 bg-surface text-primary font-body-md text-body-md border-0 focus:outline-none focus:bg-surface-container-low transition-colors appearance-none cursor-pointer">
                     <option value="under5k">&lt; $5,000 USD</option>
-                    <option value="5k-15k">$5,000 — $15,000 USD</option>
-                    <option value="15k-30k">$15,000 — $30,000 USD</option>
+                    <option value="5k-15k">$5,000 â€” $15,000 USD</option>
+                    <option value="15k-30k">$15,000 â€” $30,000 USD</option>
                     <option value="30k+">$30,000+ USD</option>
                   </select>
                 </div>
@@ -332,7 +278,7 @@ export default function ContactPage() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs pb-space-sm border-b border-surface-container-high">
               <div>
                 <span className="font-code-sm text-code-sm text-secondary uppercase tracking-widest">
-                  // SECTION 05 — BASE LOCATION
+                  // SECTION 05 â€” BASE LOCATION
                 </span>
                 <h2 className="font-headline-lg text-headline-lg text-primary uppercase mt-1">Find Me Here</h2>
               </div>
@@ -344,12 +290,12 @@ export default function ContactPage() {
                   <div>
                     <span className="font-code-sm text-code-sm text-secondary uppercase tracking-wider">City &amp; Region</span>
                     <p className="font-headline-sm text-headline-sm text-primary mt-1">New Delhi, India [SYS.LOC]</p>
-                    <p className="font-code-sm text-code-sm text-secondary mt-0.5">28.6139° N, 77.2090° E</p>
+                    <p className="font-code-sm text-code-sm text-secondary mt-0.5">28.6139Â° N, 77.2090Â° E</p>
                   </div>
                   <div className="pt-space-md border-t border-surface-container-high">
                     <span className="font-code-sm text-code-sm text-secondary uppercase tracking-wider">Timezone &amp; Sync</span>
                     <p className="font-body-md text-body-md text-primary mt-1">IST (UTC+5:30)</p>
-                    <p className="font-body-sm text-body-sm text-secondary">Active Collaboration Window: 09:00 — 19:00 IST</p>
+                    <p className="font-body-sm text-body-sm text-secondary">Active Collaboration Window: 09:00 â€” 19:00 IST</p>
                   </div>
                   <div className="pt-space-md border-t border-surface-container-high">
                     <span className="font-code-sm text-code-sm text-secondary uppercase tracking-wider">Operating Scope</span>
@@ -388,11 +334,11 @@ export default function ContactPage() {
                   </div>
                   <div className="mt-space-sm bg-surface-container-lowest px-space-md py-1 shadow-sm text-center">
                     <p className="font-headline-sm text-headline-sm text-primary">NEW DELHI</p>
-                    <p className="font-code-sm text-code-sm text-secondary">28.6139° N, 77.2090° E</p>
+                    <p className="font-code-sm text-code-sm text-secondary">28.6139Â° N, 77.2090Â° E</p>
                   </div>
                 </div>
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-space-sm font-code-sm text-code-sm text-secondary bg-surface-container-lowest/80 backdrop-blur-sm px-space-md py-space-xs">
-                  <span>LAT: 28°36'49.8" N • LON: 77°12'32.4" E</span>
+                  <span>LAT: 28Â°36'49.8" N â€¢ LON: 77Â°12'32.4" E</span>
                   <span className="uppercase">SIGNAL STATUS: ACTIVE 24/7</span>
                 </div>
               </div>
@@ -408,7 +354,7 @@ export default function ContactPage() {
                 <div className="lg:col-span-8 space-y-space-md">
                   <div className="inline-flex items-center gap-space-xs font-code-sm text-code-sm text-primary-fixed-dim uppercase tracking-widest">
                     <span className="w-2 h-2 rounded-full bg-surface-container-lowest" />
-                    <span>// SECTION 06 — COLLABORATION DISPATCH</span>
+                    <span>// SECTION 06 â€” COLLABORATION DISPATCH</span>
                   </div>
                   <h2 className="font-display-xl text-display-xl text-on-primary tracking-tight uppercase">
                     Have Something in Mind?
@@ -417,7 +363,7 @@ export default function ContactPage() {
                     Let's discuss your ideas and turn them into something meaningful.
                   </p>
                   <div className="pt-space-xs font-code-sm text-code-sm text-primary-fixed-dim">
-                    ● CURRENT AVAILABILITY: ACCEPTING Q3/Q4 ENGAGEMENTS
+                    â— CURRENT AVAILABILITY: ACCEPTING Q3/Q4 ENGAGEMENTS
                   </div>
                 </div>
                 <div className="lg:col-span-4 flex flex-col gap-space-sm justify-center">
@@ -435,49 +381,8 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-
-      <footer className="w-full border-t border-surface-container-high bg-surface-container-lowest py-space-xl px-margin text-on-surface">
-        <div className="max-w-7xl mx-auto flex flex-col space-y-space-xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter">
-            <div className="lg:col-span-4 space-y-space-sm">
-              <div className="font-headline-sm text-headline-sm uppercase tracking-tight text-primary font-semibold">Abu Fazal</div>
-              <p className="font-code-sm text-code-sm text-secondary uppercase tracking-wider">Full Stack Developer | MERN Stack Developer | Tech Educator</p>
-              <p className="font-body-sm text-body-sm text-secondary max-w-sm">Building digital experiences through web development, creative problem-solving and technology education.</p>
-              <div className="inline-flex items-center gap-space-xs font-code-sm text-code-sm text-primary pt-space-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                <span className="tracking-wider">NEW DELHI, INDIA • AVAILABLE FOR SELECT CONTRACTS</span>
-              </div>
-            </div>
-            <div className="lg:col-span-2 md:col-span-1 space-y-space-sm">
-              <span className="font-code-sm text-code-sm tracking-widest text-secondary uppercase font-semibold block">QUICK LINKS</span>
-              <ul className="space-y-space-xs font-body-sm text-body-sm text-secondary">
-                <li><Link to="/" className="hover:text-primary transition-colors block">Home</Link></li>
-                <li><Link to="/about" className="hover:text-primary transition-colors block">About</Link></li>
-                <li><Link to="/work" className="hover:text-primary transition-colors block">Work / Projects</Link></li>
-                <li><Link to="/journal" className="hover:text-primary transition-colors block">Journal</Link></li>
-                <li><Link to="/contact" className="hover:text-primary transition-colors block">Contact</Link></li>
-              </ul>
-            </div>
-            <div className="lg:col-span-3 md:col-span-1 space-y-space-sm">
-              <span className="font-code-sm text-code-sm tracking-widest text-secondary uppercase font-semibold block">NETWORK &amp; PROFILES</span>
-              <ul className="space-y-space-xs font-body-sm text-body-sm text-secondary">
-                <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline transition-colors block">GitHub</a></li>
-                <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline transition-colors block">LinkedIn</a></li>
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline transition-colors block">Instagram</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center text-body-sm text-on-surface-variant gap-space-sm pt-space-lg border-t border-outline-variant">
-            <span>© 2024 Editorial Architecture. All rights reserved.</span>
-            <div className="flex gap-space-md text-code-sm uppercase tracking-wider">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline transition-colors">GitHub</a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary underline transition-colors">LinkedIn</a>
-              <a href="#" target="_blank" className="hover:text-primary underline transition-colors">Instagram</a>
-              <a href="#" className="hover:text-primary underline transition-colors">Back to Top</a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
+
+

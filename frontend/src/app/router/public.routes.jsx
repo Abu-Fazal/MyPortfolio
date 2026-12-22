@@ -1,17 +1,18 @@
 import React from "react";
-import AboutPage from "../../features/public/pages/AboutPage.jsx";
-import BookDetailPage from "../../features/public/pages/BookDetailPage.jsx";
-import BooksPage from "../../features/public/pages/BooksPage.jsx";
-import ContactPage from "../../features/public/pages/ContactPage.jsx";
-import HomePage from "../../features/public/pages/HomePage.jsx";
-import JournalDetailPage from "../../features/public/pages/JournalDetailPage.jsx";
-import JournalPage from "../../features/public/pages/JournalPage.jsx";
-import NotFoundPage from "../../features/public/pages/NotFoundPage.jsx";
-import NotesDetailPage from "../../features/public/pages/NotesDetailPage.jsx";
-import NotesPage from "../../features/public/pages/NotesPage.jsx";
-import PrivacyPolicyPage from "../../features/public/pages/PrivacyPolicyPage.jsx";
-import ProjectDetailPage from "../../features/public/pages/ProjectDetailPage.jsx";
-import WorkPage from "../../features/public/pages/WorkPage.jsx";
+
+const AboutPage = React.lazy(() => import("../../features/public/pages/AboutPage.jsx"));
+const BookDetailPage = React.lazy(() => import("../../features/public/pages/BookDetailPage.jsx"));
+const BooksPage = React.lazy(() => import("../../features/public/pages/BooksPage.jsx"));
+const ContactPage = React.lazy(() => import("../../features/public/pages/ContactPage.jsx"));
+const HomePage = React.lazy(() => import("../../features/public/pages/HomePage.jsx"));
+const JournalDetailPage = React.lazy(() => import("../../features/public/pages/JournalDetailPage.jsx"));
+const JournalPage = React.lazy(() => import("../../features/public/pages/JournalPage.jsx"));
+const NotFoundPage = React.lazy(() => import("../../features/public/pages/NotFoundPage.jsx"));
+const NotesDetailPage = React.lazy(() => import("../../features/public/pages/NotesDetailPage.jsx"));
+const NotesPage = React.lazy(() => import("../../features/public/pages/NotesPage.jsx"));
+const PrivacyPolicyPage = React.lazy(() => import("../../features/public/pages/PrivacyPolicyPage.jsx"));
+const ProjectDetailPage = React.lazy(() => import("../../features/public/pages/ProjectDetailPage.jsx"));
+const WorkPage = React.lazy(() => import("../../features/public/pages/WorkPage.jsx"));
 
 export const PUBLIC_ROUTE_DEFINITIONS = [
   {

@@ -17,7 +17,14 @@ const enquirySchema = z.object({
 
 export function EnquiryForm({
   source = "contact",
-  pageUrl = ""
+  pageUrl = "",
+  showSubject = true,
+  subjectDefaultValue = "",
+  labels = {},
+  messagePlaceholder = "Share the details about your project or enquiry...",
+  submitLabel = "Send enquiry",
+  formClassName = "",
+  submitButtonClassName = ""
 }) {
   const {
     register,
@@ -26,7 +33,7 @@ export function EnquiryForm({
     formState: { errors, isSubmitting }
   } = useForm({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { name: "", email: "", subject: "", message: "" }
+    defaultValues: { name: "", email: "", subject: subjectDefaultValue, message: "" }
   });
 
   const [submitted, setSubmitted] = React.useState(false);
@@ -66,18 +73,18 @@ export function EnquiryForm({
   }
 
   return (
-    <form className="flex flex-col gap-mono-base" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className={`flex flex-col gap-mono-base ${formClassName}`.trim()} onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="grid gap-mono-base md:grid-cols-2">
         <FormField
           id="enquiry-name"
-          label="Name"
+          label={labels.name || "Name"}
           required
           error={errors.name?.message}
           inputProps={register("name")}
         />
         <FormField
           id="enquiry-email"
-          label="Email"
+          label={labels.email || "Email"}
           required
           type="email"
           error={errors.email?.message}
@@ -85,22 +92,26 @@ export function EnquiryForm({
         />
       </div>
 
-      <FormField
-        id="enquiry-subject"
-        label="Subject"
-        required
-        placeholder="Project type, role, or topic"
-        error={errors.subject?.message}
-        inputProps={register("subject")}
-      />
+      {showSubject ? (
+        <FormField
+          id="enquiry-subject"
+          label={labels.subject || "Subject"}
+          required
+          placeholder="Project type, role, or topic"
+          error={errors.subject?.message}
+          inputProps={register("subject")}
+        />
+      ) : (
+        <input type="hidden" {...register("subject")} />
+      )}
 
       <FormField
         id="enquiry-message"
-        label="Message"
+        label={labels.message || "Message"}
         required
         multiline
         rows={5}
-        placeholder="Share the details about your project or enquiry..."
+        placeholder={messagePlaceholder}
         error={errors.message?.message}
         inputProps={register("message")}
       />
@@ -118,8 +129,8 @@ export function EnquiryForm({
       ) : null}
 
       <div>
-        <Button type="submit" size="lg" loading={isSubmitting}>
-          Send enquiry
+          <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>
+          {submitLabel}
         </Button>
       </div>
     </form>

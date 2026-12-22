@@ -1,7 +1,8 @@
 import React from "react";
-import { ShellPage } from "../../design-system/pages/index.js";
-import AdminLoginPage from "../../features/admin/pages/AdminLoginPage.jsx";
-import LoginPage from "../../features/public/pages/LoginPage.jsx";
+
+const ShellPage = React.lazy(() => import("../../design-system/pages/ShellPage.jsx").then((module) => ({ default: module.ShellPage })));
+const AdminLoginPage = React.lazy(() => import("../../features/admin/pages/AdminLoginPage.jsx"));
+const LoginPage = React.lazy(() => import("../../features/public/pages/LoginPage.jsx"));
 
 export const AUTH_ROUTE_DEFINITIONS = [
   {
