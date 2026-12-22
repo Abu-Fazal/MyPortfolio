@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <form className="flex flex-col gap-mono-base" onSubmit={handleSubmit} noValidate>
+    <form className="admin-login-form flex flex-col gap-mono-base" onSubmit={handleSubmit} noValidate>
       <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
         Administrator sign in
       </Text>
@@ -48,6 +48,8 @@ export default function AdminLoginPage() {
         label="Admin ID / Username"
         required
         autoComplete="username"
+        placeholder="Enter your admin ID or username"
+        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
@@ -58,6 +60,8 @@ export default function AdminLoginPage() {
         required
         type="password"
         autoComplete="current-password"
+        placeholder="Enter your password"
+        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
@@ -68,8 +72,8 @@ export default function AdminLoginPage() {
         </Text>
       ) : null}
 
-      <div>
-        <Button type="submit" size="lg" loading={isSubmitting}>
+      <div className="pt-mono-small">
+        <Button type="submit" size="lg" loading={isSubmitting} className="w-full rounded-lg bg-mono-coal-500 py-3 text-mono-white shadow-mono-1 hover:bg-mono-coal-600">
           Sign in to admin panel
         </Button>
       </div>

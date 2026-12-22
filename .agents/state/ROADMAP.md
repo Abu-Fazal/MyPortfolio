@@ -119,3 +119,58 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] `scripts/validate-design-system.js`: Updated to validate DESIGN_* tokens and Monochrome color families.
 - [x] `tests/unit/frontend/sushi-components.test.js`: Renamed to test Monochrome components with mono-* assertions.
 - [x] `tests/integration/sushi-design-system.test.js`: Updated to import DESIGN_* tokens and assert 3-color Monochrome palette.
+
+## Figma Navbar Polish
+- [x] Match desktop and mobile navbar controls to supplied Figma PNGs.
+- [x] Add responsive mobile side drawer with backdrop, Escape, close button, active route, and theme toggle.
+
+
+## Home Page Footer Cleanup
+- [x] Remove the extra Home page footer and retain the shared final footer.
+
+
+## Public Footer Cleanup
+- [x] Remove duplicate page-level footers from About, Contact, and Journal while retaining the shared public footer.
+
+
+## Figma Footer Spacing
+- [x] Match shared footer columns, gutters, mobile stacking, and legal row to supplied footer PNGs.
+
+
+## Public Navbar Route Fix
+- [x] Remove overlaying page-local headers and use the shared responsive Header across public pages.
+
+
+## Frontend Route Lazy Loading
+- [x] Lazy-load public, auth, admin, and fallback route pages with a shared Suspense state.
+- [x] Convert Journal article and Contact-to-Work internal route links to React Router navigation.
+
+
+## Figma Home Page Redesign
+- [x] Rebuild desktop and mobile HomePage sections with responsive grids and Figma content.
+- [x] Wire home enquiry submission through the existing API form.
+- [x] Build frontend; record existing design validator blockers in CURRENT_STATE.md.
+- [x] Fix mobile hero visibility and spacing, remove numbered section eyebrow labels, show the bio photo and black CTA on mobile, and improve the Project Transmission submit button styling.
+- [x] Match Project Transmission form spacing, field sizing, grayscale colors, and submit button proportions to the Figma desktop/mobile exports; frontend Vite build passes.
+
+## Figma About Page Redesign
+- [x] Rebuild About hero layout for desktop and mobile Figma exports, including separate responsive image sources.
+- [x] Match responsive card surfaces and typography across focus areas, skills, experience, philosophy, and growth sections.
+- [x] Frontend Vite production build passes.
+- [x] Repair the mismatched desktop hero image URL and remove the requested About section labels.
+
+## Figma Work Page Redesign
+- [x] Rebuild Work page hero, filters, featured project, responsive project cards, and contact sections to match desktop/mobile PNGs.
+- [x] Add responsive Figma image sources and working filter plus grid/list controls; remove duplicate page-level header/footer.
+- [x] Frontend Vite production build passes.
+
+## Figma Journal Listing Redesign
+- [x] Rebuild journal listing hero, filters/search/sort, responsive article cards, pagination, and newsletter panel to match desktop/mobile PNGs.
+- [x] Use dedicated mobile article imagery and keep journal detail pages unchanged.
+- [x] Frontend Vite production build passes.
+
+## Figma Journal Detail Redesign
+- [x] Rebuild journal slug page for desktop sidebar and mobile stacked layout with cover, author/share/likes, generated TOC, newsletter, comments, and related posts.
+- [x] Fix detail lookup to use the existing `contentApi.getJournal` method.
+- [x] Frontend Vite production build passes.
+

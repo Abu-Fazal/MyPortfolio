@@ -13,7 +13,7 @@ This document is the real-time operational context shared across all active AI a
 - **Current Version:** `0.0.2` (Tag: `v0.0.2` - Live Vercel Deployment Verified)
 - **Current Phase:** Phase 6 Complete / Monochrome Migration Complete
 - **Current Status:** Phase 6 Admin Panel & CMS implementation is complete with full Monochrome design system migration: backend admin API (`/api/admin`) for dashboard, analytics, history, categories, media aggregation, projects/journal/books/notes CRUD, comment moderation/appeals, enquiries, issue reports, users; frontend admin pages (`/admin` dashboard, projects, journal/resources, comments, enquiries, issue reports, analytics, history, media, users, account) and admin login (`/admin/login`) wired through `AdminRoute`/`AdminLayout`; sidebar already covers all admin modules. All frontend source migrated from Sushi to Monochrome design system tokens.
-- **Last Updated:** 2026-12-19
+- **Last Updated:** 2026-12-21
 
 ---
 
@@ -70,7 +70,7 @@ This document is the real-time operational context shared across all active AI a
   - The browser white screen is not confirmed fixed; defensive `RootErrorBoundary`, mount flag, and `index.html` fallback remain in place.
   - The guardrails test harness failed only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes.
 - **Currently Active Task:**
-  - Monochrome design system migration complete across all frontend source (atoms, molecules, organisms, layouts, pages, admin UI). Build, lint, design-system validation, and tests all pass (64 pass / 1 deferred `/account` failure).
+  - Figma public page work: Home responsive corrections and Project Transmission styling are complete. About page follows its desktop/mobile exports; desktop hero image URL was fixed and requested labels removed. Work page rebuilt with responsive imagery, filters and grid/list controls. Journal listing and slug detail pages now follow their desktop/mobile exports; detail content includes generated TOC, share actions, author info, likes/comments, newsletter and related posts. Fixed detail page to call the existing `getJournal` API method. Frontend Vite build passes. Full root build is blocked by existing design-system validator findings (missing `docs/DESIGN_SYSTEM_SUSHI.md` and hardcoded colors in Navbar/LoginPage).
 - **Immediate Next Task:**
   - Optionally fix the deferred `/account` route/guard test if the owner explicitly requests it. Otherwise proceed to Phase 7 or final deployment verification.
 
@@ -89,3 +89,21 @@ This document is the real-time operational context shared across all active AI a
 2. **Never repeat user instructions:** Inherit ongoing context from this file.
 3. **Guardrails reminder:** Zero Git commands by AI agents. Zero file/folder deletions. Zero database deletions. Workspace boundary locked to `MyPortfolio`. No file creation without approved plan. All UI work MUST strictly obey Monochrome Atomic Design (`atoms` → `molecules` → `organisms` → `templates` → `pages`/`screens`), Monochrome Typography (`100`–`900`, `11pt`–`27pt`, `Regular`/`Medium`/`SemiBold`), and Monochrome Color System (`Coal`, `Grey`, `White` × 9 shades `100`–`900`) with zero bypasses.
 4. **After any work:** Mark tasks in `ROADMAP.md`, log current progress in this file, and pass `npm run validate:design-system` alongside lint/tests.
+
+- **Navbar update:** Updated public Header organism to match Figma desktop/mobile controls and added a working accessible right-side mobile drawer. Source change: frontend/src/design-system/organisms/Header.jsx.
+
+- **Navbar responsive fix:** Tailwind breakpoints had their px units stripped, producing invalid @media(min-width:768) rules. Kept valid breakpoint units and aligned the header to the Figma 32px viewport gutters.
+
+- **Home footer cleanup:** Removed only the extra page-level footer from HomePage. The shared final Footer in PublicLayout remains.
+
+- **Public page footer cleanup:** Removed duplicate embedded footer blocks from About, Contact, and Journal pages. Shared final Footer remains in PublicLayout. Login's standalone footer remains because it uses AuthLayout.
+
+- **Figma footer spacing:** Reworked the shared footer to use full-width desktop columns, Figma-aligned 32px gutters, mobile vertical stacking, contact details, and a separated legal row.
+
+- **About page recovery:** Restored the About page component from the in-repo extracted Figma About design after a footer edit write failed and left the source empty. Frontend build now passes.
+
+- **Public navbar route fix:** Removed page-local fixed headers and the nonfunctional Home drawer from Home, Contact, and Journal. PublicLayout's shared Header now owns navigation and mobile menu across public routes.
+
+- **Route lazy loading:** Public, authentication, admin, and fallback route pages now load through React.lazy under a Suspense boundary. Journal article and Contact-to-Work internal links use React Router Link to avoid full document reloads. Frontend production build passes.
+
+- **Home page redesign:** Rebuilt HomePage to match the exported desktop/mobile Figma sections with responsive project, skills, services, bio, writing, CTA, and enquiry layouts. Home enquiry now posts through EnquiryForm. Frontend build passes. Design validation is blocked by missing docs/DESIGN_SYSTEM_SUSHI.md and pre-existing hardcoded colors in Navbar.jsx and LoginPage.jsx; no violations were reported for HomePage or EnquiryForm.

@@ -1,59 +1,60 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
-import { Header } from "../../../design-system/organisms/Header.jsx";
-import { Footer } from "../../../design-system/organisms/Footer.jsx";
+
+const FEATURE_IMAGE_DESKTOP = "https://lh3.googleusercontent.com/aida-public/AB6AXuCSM7Q-oiVcjst1g2Ay6B_W92eWQOiXveFLiluoOFBMYF92yzB4uqPwAveNH3jq0RlYHN-ciYYaeN7ebO1XWvVVELEKIuUVTXuL0Ah4DqP_Kp5Sv9k72ChTagt_3gVvozM7WwxhR7Tl3_iXbO3iBYeq0PtRe1jMuTDbUi8Qqf8UyuHUSpB5B0ZV11s31A8cCAKm9_tfe6khISYA9bZUxFLaj6sS4benAWGsOMxZCwA";
+const FEATURE_IMAGE_MOBILE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCV9H7DhOT2-kKRjMHptT_4RPcpVZwwBxabvUrupIqnXRHeeIphwreOdgqOZUaRlKo66drJ99xDMrhu0EA2juaUSkWEfk_EaE84l_Q-D0JNodP-478UlbGw3t85Uqa6-UpAlnZvEnw1aYvHgz5C2jH3GOOG9e7ooMlBOC6WMv-cv-6ggNnT7aGuCRFl_pGWGn4e9LdYzVnM0qOcQmODiSrwg6asDvRg8iYEoIr4euE";
 
 const projects = [
   {
-    _id: "sabr-studio",
+    id: "sabr-studio",
     title: "Sabr Studio",
     year: "2024",
     category: "sabr-studio",
-    description:
-      "Headless e-commerce platform with custom design system and lightning-fast edge rendering.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCcvt6A0PEjxcObUjilyjJU4cVZ9fX5-0jyO2r-8iBPxFqsmJxVj1J4geGvCJCbgi8KDh5vQPtNMmYFS9fut0TxTa3ZL6mphKPu-dpiXb6ToYEWeH-cVpyjIFXVvjE09sFNdsj2o0_pkAKQ8HanAqyjzIoAiQoxHMKMmOp9UeswDNyGl6oQLIESsb0gXaUs33jjFlmLWpfZ7LlDb_ok95QxbFn7FqXZC5oChLUIzTI"
+    badge: "FEATURED",
+    description: "Headless e-commerce platform with custom design system and lightning-fast edge rendering.",
+    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuCcvt6A0PEjxcObUjilyjJU4cVZ9fX5-0jyO2r-8iBPxFqsmJxVj1J4geGvCJCbgi8KDh5vQPtNMmYFS9fut0TxTa3ZL6mphKPu-dpiXb6ToYEWeH-cVpyjIFXVvjE09sFNdsj2o0_pkAKQ8HanAqyjzIoAiQoxHMKMmOp9UeswDNyGl6oQLIESsb0gXaUs33jjFlmLWpfZ7LlDb_ok95QxbFn7FqXZC5oChLUIzTI",
+    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcZIUlqRZDMl_CR8t1oMY4iNhbGWlWHyGWa8f6Ye1JMj16o2mogrYYw7w2sDjJLhqOjyVQHDR8hnB3XmiRIdcjmffxm4p6K0alIn7IgREQb9jev1E3fLTjFhPvKLzQyxc9kIE5NJYk7J8WhDtlCTc0FTGdLVuyrCA4-BNxDiZbn_Rh4lyhinnI9hFBTcFnBq8uiWGaGKMUGp25KyY5c0uazai0WqZu5VsWV5ABMcc"
   },
   {
-    _id: "jamia-academy",
+    id: "jamia-academy",
     title: "Jamia Academy",
     year: "2023",
     category: "jamia-academy",
-    description:
-      "Scalable learning management system built for high-throughput course delivery and interactive student portals.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAFIGYlJrXwCPFwYku3MLm0p2YON4y8aIGRydtaz-runhkGcpC0GSrK28Y_byt1YipHKcliiMEXGdsZl7D59QRPB08wzXsClT_M4p17zALodWFQW70VMYIHeZjKjG7uHyjrjktkWIbwUs__W_SMG5xJhNmQ_-k1GulUcK7VsQME0Q9UNeeBNstbmLmnvR-OCx2uU61DOFZCNimvzrEls6oXiIrPxKGxD5lWKU6rxRw"
+    badge: "LMS SYSTEM",
+    description: "Scalable learning management system built for high-throughput course delivery and interactive student portals.",
+    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuAFIGYlJrXwCPFwYku3MLm0p2YON4y8aIGRydtaz-runhkGcpC0GSrK28Y_byt1YipHKcliiMEXGdsZl7D59QRPB08wzXsClT_M4p17zALodWFQW70VMYIHeZjKjG7uHyjrjktkWIbwUs__W_SMG5xJhNmQ_-k1GulUcK7VsQME0Q9UNeeBNstbmLmnvR-OCx2uU61DOFZCNimvzrEls6oXiIrPxKGxD5lWKU6rxRw",
+    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuAEPztn0ujKiIHGrNbyZwqcvrBWYyqmGqcjLjK8BPPNIEC9B13ViYHO3ggAiVTrcb8Sf64j69IU6k8VhHu2J8b0qcYKvMBzb8bTRSnIZ2ckNLc36pllTpHNA08QIUhUBnYkcACy7yRKDvK5Snqf75Wfd0NqHQ7gi6dgGKVyjMaRo8osODpHn-f9ecAq41OSDzllPJXRX96YkkomLIOdSxhwDg4vS2VG18y7ssJ48KA"
   },
   {
-    _id: "vostok-protocol",
+    id: "vostok-protocol",
     title: "Vostok Protocol",
     year: "2023",
     category: "fullstack",
-    description:
-      "Decentralized finance liquidity pool manager with real-time websocket order book integration.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs"
+    badge: "FINTECH",
+    description: "Decentralized finance liquidity pool manager with real-time websocket order book integration.",
+    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs",
+    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuC4-iBhUv4OwFwmSH_YjZ4SSrupEfmLwj-nvSH6AKsEucJq7X0HCnU3AXaRpv5q8FrHXP7Ex8M8fA7dmFc3nDkh97c3T6Axu1xDnS0ac4CgEZZyBoX7sHpMWZduKmeMMB2JriqYsXvc8gjow0rS-UrrDV8Y2fQoAFRstrOZzLhh7FOpc2hDsN5lkzaqzWcaNfPeQoyefiK99esNBhAfL5zdUmWiP-69rZXLcU0oE-o"
   },
   {
-    _id: "kairo-headless-cms",
+    id: "kairo-headless-cms",
     title: "Kairo Headless CMS",
     year: "2022",
-    category: "brand react",
-    description:
-      "Blazing fast editorial content management system designed for multi-channel publishing.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDKNWR5W-ZSbDsK32PNOEl3ZlI8S7GoimWnJHftWppqSBZg2o0NRDXs5z5s6oNE_Srl33QWls1EvxzcwKgbNoQiS7Br4wLdIUd_Er7iz0vOjnHul-S6yf-vxl_oKNko0F7wejf1l9GfukErUmThLqsJY0nv7S2q6FdPvj4ZvEQ3Ar3PU01WR9R3Pr6sPwcUP0LeusKJmwh_iwsjw3cC9HQW9bhveslErn5JDMaN0qg"
+    category: "brand-react",
+    badge: "TOOLING",
+    description: "Blazing fast editorial content management system designed for multi-channel publishing.",
+    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDKNWR5W-ZSbDsK32PNOEl3ZlI8S7GoimWnJHftWppqSBZg2o0NRDXs5z5s6oNE_Srl33QWls1EvxzcwKgbNoQiS7Br4wLdIUd_Er7iz0vOjnHul-S6yf-vxl_oKNko0F7wejf1l9GfukErUmThLqsJY0nv7S2q6FdPvj4ZvEQ3Ar3PU01WR9R3Pr6sPwcUP0LeusKJmwh_iwsjw3cC9HQW9bhveslErn5JDMaN0qg",
+    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuB_iTUKDlslFoNaFsTl_LWxENvIqUITqsxp4IxjjT7sNPIqJcD3MgiWLgDbTpp_bXDJRxDC2FyoIv5zjg0GMltQfgndIbrMtxsRXLGwGpY5caU6VTdBiE6qoh3Dz_K73twuPYiZtgtYe-0ir8u_5wgNhcsHgoEZ1GM8qOqMsnI0oxYfd51PLYPOf3t7W4rqMJ2DLevxzVDfNIUg5dMozPcncRE_fI2dtwBiUAJnuvk"
   },
   {
-    _id: "unite-for-nation",
+    id: "unite-for-nation",
     title: "Unite for Nation",
     year: "2024",
     category: "unite-for-nation",
-    description:
-      "Nationwide civil community initiative platform featuring distributed dispatch and verified civic engagement networks.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs"
+    badge: "CIVIC TECH",
+    description: "Nationwide civic mobilization and digital engagement infrastructure engineered for resilience, accessibility, and high concurrent throughput.",
+    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs",
+    mobileImage: FEATURE_IMAGE_MOBILE
   }
 ];
 
@@ -64,270 +65,165 @@ const filterOptions = [
   { value: "unite-for-nation", label: "Unite for Nation" }
 ];
 
+function ProjectImage({ project }) {
+  return (
+    <picture className="block h-full w-full">
+      <source media="(max-width: 767px)" srcSet={project.mobileImage} />
+      <img src={project.desktopImage} alt={`${project.title} project preview`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+    </picture>
+  );
+}
+
 export default function WorkPage() {
   const [filter, setFilter] = useState("all");
+  const [viewMode, setViewMode] = useState("grid");
+  const [showAll, setShowAll] = useState(false);
+  const visibleProjects = useMemo(
+    () => projects.filter((project) => filter === "all" || project.category === filter),
+    [filter]
+  );
 
-  const filtered = projects.filter((p) => filter === "all" || p.category === filter);
+  function handleContactSubmit(event) {
+    event.preventDefault();
+    const email = new FormData(event.currentTarget).get("email");
+    if (typeof email !== "string" || !email.trim()) return;
+    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(`Please contact me at ${email.trim()} about a project.`)}`;
+  }
 
   return (
-    <main className="w-full bg-surface text-on-surface">
-      <Header currentPath="/work" />
-
-      {/* Projects Hero */}
-      <section className="relative px-margin pt-space-xl pb-space-2xl border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto flex flex-col items-start gap-space-md">
-          <div className="flex items-center gap-space-sm text-code-sm uppercase tracking-widest text-on-surface-variant">
-            <span>// ARCHIVE 01—24</span>
-            <span>/</span>
-            <span>WORKS &amp; SYSTEMS</span>
-          </div>
-          <h1 className="font-heading text-display-xl text-primary max-w-4xl tracking-tighter">
-            SELECTED WORKS &amp; DIGITAL ARCHITECTURE
+    <main className="w-full bg-surface pt-16 text-on-surface">
+      <section className="border-b border-outline-variant px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="font-sans text-[30px] font-semibold uppercase leading-tight text-primary md:font-serif md:text-base md:font-normal md:leading-normal">
+            Selected Works &amp; Digital Architecture
           </h1>
-          <p className="font-body-lg text-on-surface-variant max-w-2xl mt-space-sm">
-            A curated collection of full-stack systems, high-performance web applications, and editorial brand
-            identities engineered with uncompromising precision.
+          <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-on-surface-variant md:mt-6 md:text-base">
+            A curated collection of full-stack systems, high-performance web applications, and editorial brand identities engineered with uncompromising precision.
           </p>
         </div>
       </section>
 
-      {/* Projects Introduction & Filter Controls */}
-      <section className="px-margin py-space-xl border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
-          <div className="flex flex-col gap-space-xs max-w-xl">
-            <span className="text-code-sm text-on-surface-variant uppercase tracking-wider">
-              FILTER BY STACK
-            </span>
-            <div className="flex flex-wrap gap-space-sm mt-space-sm" id="filter-controls">
-              {filterOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  onClick={() => setFilter(opt.value)}
-                  className={`px-space-md py-space-sm rounded-lg font-semibold text-body-md transition-all ${
-                    filter === opt.value
-                      ? "bg-primary text-on-primary"
-                      : "border border-outline hover:bg-surface-variant text-on-surface hover:text-on-surface-variant"
-                  }`}
-                >
-                  {opt.label}
+      <section className="border-b border-outline-variant px-6 py-6 sm:px-8 md:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row md:items-center md:gap-8">
+          <div className="min-w-0 md:flex-1">
+            <p className="mb-3 hidden font-code-sm uppercase tracking-wider text-on-surface-variant md:block">Filter by stack</p>
+            <div className="flex gap-1.5 overflow-x-auto pb-1 md:flex-wrap md:gap-2" role="group" aria-label="Filter projects">
+              {filterOptions.map((option) => (
+                <button key={option.value} type="button" onClick={() => setFilter(option.value)} aria-pressed={filter === option.value} className={`shrink-0 px-3 py-2 font-code-sm uppercase transition-colors md:rounded md:px-4 md:font-sans md:text-sm md:font-semibold md:normal-case ${filter === option.value ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface hover:bg-surface-variant md:border md:border-outline md:bg-transparent"}`}>
+                  {option.label}
                 </button>
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-space-md">
-            <span className="text-code-sm text-on-surface-variant">VIEW MODE:</span>
-            <div className="flex border border-outline rounded-lg p-space-xs gap-space-xs bg-surface-container-low">
-              <button className="p-space-sm bg-primary text-on-primary rounded flex items-center justify-center">
-                <Icon name="grid" size={16} />
-              </button>
-              <button className="p-space-sm text-on-surface-variant hover:text-on-surface rounded flex items-center justify-center">
-                <Icon name="list" size={16} />
-              </button>
+          <div className="hidden shrink-0 items-center gap-3 md:flex">
+            <span className="font-code-sm text-on-surface-variant">View mode:</span>
+            <div className="flex gap-1 rounded border border-outline bg-surface-container-low p-1">
+              <button type="button" aria-label="Grid view" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className={`flex h-8 w-8 items-center justify-center rounded ${viewMode === "grid" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}><Icon name="grid" size={16} /></button>
+              <button type="button" aria-label="List view" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")} className={`flex h-8 w-8 items-center justify-center rounded ${viewMode === "list" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}><Icon name="list" size={16} /></button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Project */}
-      <section className="px-margin py-space-2xl border-b border-outline-variant bg-surface-container-lowest">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
-          <div className="lg:col-span-7 flex flex-col gap-space-md">
-            <div className="flex items-center gap-space-sm">
-              <span className="px-space-sm py-space-xs border border-outline text-code-sm rounded">
-                FEATURED CASE STUDY
-              </span>
-              <span className="text-code-sm text-on-surface-variant">// 2024</span>
-            </div>
-            <h2 className="font-heading text-headline-lg text-primary text-4xl">
+      <section className="border-b border-outline-variant bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
+          <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
+            <h2 className="font-sans text-2xl font-semibold leading-tight text-primary md:font-serif md:text-4xl md:font-normal">
               Sabr Studio — E-Commerce &amp; Editorial Platform
             </h2>
-            <p className="font-body-lg text-on-surface-variant">
-              An ultra-minimalist digital flagship built for a contemporary design house. Features headless Shopify
-              architecture, custom WebGL product viewers, and blazing-fast edge rendering via Next.js.
+            <p className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
+              An ultra-minimalist digital flagship built for a contemporary design house. Features headless Shopify architecture, custom WebGL product viewers, and blazing-fast edge rendering via Next.js.
             </p>
-            <div className="flex flex-wrap gap-space-sm my-space-sm">
-              <span className="px-space-sm py-space-xs border border-outline-variant rounded font-code-sm text-on-surface-variant">
-                Next.js
-              </span>
-              <span className="px-space-sm py-space-xs border border-outline-variant rounded font-code-sm text-on-surface-variant">
-                GraphQL
-              </span>
-              <span className="px-space-sm py-space-xs border border-outline-variant rounded font-code-sm text-on-surface-variant">
-                Tailwind CSS
-              </span>
-              <span className="px-space-sm py-space-xs border border-outline-variant rounded font-code-sm text-on-surface-variant">
-                Shopify Storefront API
-              </span>
+            <div className="hidden flex-wrap gap-2 md:flex">
+              {["Next.js", "GraphQL", "Tailwind CSS", "Shopify Storefront API"].map((tag) => <span key={tag} className="border border-outline-variant px-2 py-1 font-code-sm text-on-surface-variant">{tag}</span>)}
             </div>
-            <div className="flex items-center gap-space-md pt-space-md">
-              <Link
-                to="/work/sabr-studio"
-                className="px-space-lg py-space-md bg-primary text-on-primary font-semibold rounded-lg flex items-center gap-space-sm hover:bg-surface-variant transition-colors"
-              >
-                <span>Explore Case Study</span>
-                <Icon name="arrowRight" size={16} />
-              </Link>
-              <Link
-                to="/work/sabr-studio"
-                className="px-space-lg py-space-md border border-outline text-on-surface font-semibold rounded-lg flex items-center gap-space-sm hover:bg-surface-variant transition-colors"
-              >
-                <span>Live Preview</span>
-                <Icon name="externalLink" size={16} />
-              </Link>
+            <div className="hidden items-center gap-3 pt-2 md:flex">
+              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 bg-primary px-5 py-3 font-semibold text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Explore Case Study <Icon name="arrow_forward" size={16} /></Link>
+              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 border border-outline px-5 py-3 font-semibold text-on-surface transition-colors hover:bg-surface-variant">Live Preview <Icon name="externalLink" size={16} /></Link>
+            </div>
+            <div className="mt-1 flex items-center justify-between bg-surface-container-low px-3 py-2 font-code-sm uppercase tracking-wide text-on-surface md:hidden">
+              <span>Performance</span><span className="font-semibold">100/100 | Lighthouse optimized</span>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-1.5 md:hidden">
+              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</Link>
+              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</Link>
+              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-primary font-code-sm text-on-primary"><Icon name="arrow_forward" size={14} /> View Project</Link>
             </div>
           </div>
-          <div className="lg:col-span-5 relative group overflow-hidden rounded-xl border border-outline-variant">
-            <div
-              className="w-full h-[400px] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{
-                backgroundImage:
-                  "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSM7Q-oiVcjst1g2Ay6B_W92eWQOiXveFLiluoOFBMYF92yzB4uqPwAveNH3jq0RlYHN-ciYYaeN7ebO1XWvVVELEKIuUVTXuL0Ah4DqP_Kp5Sv9k72ChTagt_3gVvozM7WwxhR7Tl3_iXbO3iBYeq0PtRe1jMuTDbUi8Qqf8UyuHUSpB5B0ZV11s31A8cCAKm9_tfe6khISYA9bZUxFLaj6sS4benAWGsOMxZCwA')"
-              }}
-            />
-            <div className="absolute bottom-4 left-4 right-4 p-space-md bg-surface/90 backdrop-blur-md border border-outline-variant flex justify-between items-center">
-              <span className="font-code-md text-on-surface">PERFORMANCE: 100/100</span>
-              <span className="font-code-md text-on-surface-variant">LIGHTHOUSE OPTIMIZED</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* All Projects Grid */}
-      <section className="px-margin py-space-2xl border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto flex flex-col gap-space-xl">
-          <div className="flex justify-between items-end">
-            <div>
-              <span className="text-code-sm uppercase tracking-widest text-on-surface-variant">
-                // COMPLETE ARCHIVE
-              </span>
-              <h2 className="font-heading text-headline-lg text-primary mt-space-xs">
-                All Systems &amp; Works
-              </h2>
-            </div>
-            <span className="font-code-md text-on-surface-variant">
-              Showing 1–8 of 8 entries
-            </span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-            {filtered.map((project) => (
-              <div
-                key={project._id}
-                className="border border-outline-variant rounded-xl overflow-hidden bg-surface-container-lowest flex flex-col group hover:border-primary transition-colors"
-                data-category={project.category}
-              >
-                <a
-                  to={`/work/${project._id}`}
-                  className="relative overflow-hidden aspect-[16/10] block"
-                  style={{ backgroundImage: `url(${project.image})` }}
-                >
-                  <div className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute top-4 left-4 px-space-sm py-space-xs bg-primary text-on-primary font-code-sm rounded">
-                    FEATURED
-                  </div>
-                </a>
-                <div className="p-space-lg flex flex-col flex-1 justify-between gap-space-md">
-                  <div>
-                    <div className="flex justify-between items-start mb-space-xs">
-                      <h3 className="font-heading text-headline-sm text-primary text-xl">
-                        <Link to={`/work/${project._id}`} className="hover:underline">
-                          {project.title}
-                        </Link>
-                      </h3>
-                      <span className="font-code-md text-on-surface-variant">{project.year}</span>
-                    </div>
-                    <p className="font-body-md text-on-surface-variant">
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-space-sm pt-space-md border-t border-outline-variant text-body-sm">
-                    <a
-                      href="#"
-                      className="px-space-md py-space-xs border border-outline hover:bg-surface-variant text-on-surface font-semibold rounded flex items-center gap-space-xs transition-colors"
-                    >
-                      <span>GitHub</span>
-                      <Icon name="externalLink" size={16} />
-                    </a>
-                    <a
-                      href="#"
-                      className="px-space-md py-space-xs border border-outline hover:bg-surface-variant text-on-surface font-semibold rounded flex items-center gap-space-xs transition-colors"
-                    >
-                      <span>Live URL</span>
-                      <Icon name="externalLink" size={16} />
-                    </a>
-                    <Link
-                      to={`/work/${project._id}`}
-                      className="px-space-md py-space-xs bg-primary text-on-primary font-semibold rounded flex items-center gap-space-xs hover:bg-surface-variant transition-colors ml-auto"
-                    >
-                      <span>View Project</span>
-                      <Icon name="arrowRight" size={16} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-center mt-space-lg">
-            <button
-              className="px-space-xl py-space-md border border-outline hover:bg-primary hover:text-on-primary font-semibold rounded-lg transition-colors text-body-md flex items-center gap-space-sm"
-            >
-              <span>Load More Projects</span>
-              <Icon name="expand" size={16} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Project Details CTA */}
-      <section className="px-margin py-space-2xl border-b border-outline-variant bg-surface-container-low">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-space-xl text-center md:text-left">
-          <div className="flex flex-col gap-space-sm max-w-2xl">
-            <span className="text-code-sm uppercase tracking-widest text-on-surface-variant">
-              // SYSTEM ARCHITECTURE
-            </span>
-            <h2 className="font-heading text-headline-lg text-primary">
-              Need a custom technical breakdown or architectural consultation?
-            </h2>
-            <p className="font-body-lg text-on-surface-variant">
-              Every repository comes with complete documentation, stress-test logs, and scalable CI/CD configuration pipelines.
-            </p>
-          </div>
-          <Link
-            to="/contact"
-            className="px-space-xl py-space-lg bg-primary text-on-primary font-semibold rounded-lg hover:bg-surface-variant transition-colors whitespace-nowrap"
-          >
-            Request System Audit
+          <Link to="/work/sabr-studio" className="group relative order-1 block aspect-[2/1] overflow-hidden rounded-xl border border-outline-variant md:order-2 md:col-span-5 md:aspect-[1.16/1]">
+            <picture className="block h-full w-full">
+              <source media="(max-width: 767px)" srcSet={FEATURE_IMAGE_MOBILE} />
+              <img src={FEATURE_IMAGE_DESKTOP} alt="Minimal architectural interior featured by Sabr Studio" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" fetchPriority="high" />
+            </picture>
+            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between bg-primary/85 px-2 py-1.5 font-code-sm uppercase tracking-widest text-on-primary md:hidden"><span>Flagship core</span><span>2024.01</span></div>
+            <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between border border-outline-variant bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-on-surface">Performance: 100/100</span><span className="font-code-sm text-on-surface-variant">Lighthouse optimized</span></div>
           </Link>
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section className="px-margin py-space-2xl border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto flex flex-col items-center text-center gap-space-lg">
-          <span className="text-code-sm uppercase tracking-widest text-on-surface-variant">
-            // GET IN TOUCH
-          </span>
-          <h2 className="font-heading text-display-lg text-primary max-w-3xl">
-            Let's build resilient software together.
-          </h2>
-          <p className="font-body-lg text-on-surface-variant max-w-xl">
-            Currently booking select engineering contracts and technical advisory roles for Q3/Q4.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-space-md mt-space-md w-full max-w-md justify-center">
-            <input
-              className="px-space-md py-space-md rounded-lg border border-outline bg-transparent text-on-surface placeholder:text-outline outline-none focus:border-primary flex-1"
-              placeholder="Enter your email address"
-              type="email"
-            />
-            <button
-              className="px-space-xl py-space-md bg-primary text-on-primary font-semibold rounded-lg hover:bg-surface-variant transition-colors"
-            >
-              Initialize Contact
+      <section className="border-b border-outline-variant px-6 py-12 sm:px-8 md:py-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">All Systems &amp; Works</h2>
+            <span className="font-code-sm text-on-surface-variant">Showing {visibleProjects.length} of {projects.length} entries</span>
+          </div>
+          <div className={viewMode === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6" : "flex flex-col gap-4"}>
+            {visibleProjects.map((project) => (
+              <article key={project.id} className={`group overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-colors hover:border-primary ${viewMode === "list" ? "md:flex md:items-stretch" : "flex flex-col"}`}>
+                <Link to={`/work/${project.id}`} className={`relative block overflow-hidden ${viewMode === "list" ? "aspect-[16/9] md:aspect-auto md:w-2/5" : "aspect-[16/10]"}`}>
+                  <ProjectImage project={project} />
+                  <span className="absolute left-3 top-3 bg-primary px-2 py-1 font-code-sm uppercase text-on-primary">{project.year} <span className="mx-1 md:hidden">|</span><span className="hidden md:inline">· </span>{project.badge}</span>
+                </Link>
+                <div className="flex flex-1 flex-col gap-3 p-4 md:gap-4 md:p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-sans text-lg font-semibold text-primary md:font-serif md:text-xl md:font-normal"><Link to={`/work/${project.id}`} className="hover:underline">{project.title}</Link></h3>
+                    <span className="hidden font-code-sm text-on-surface-variant md:inline">{project.year}</span>
+                  </div>
+                  <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">{project.description}</p>
+                  <div className="grid grid-cols-3 gap-1.5 border-t border-outline-variant pt-3">
+                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</Link>
+                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</Link>
+                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-primary font-code-sm text-on-primary"><Icon name="arrow_forward" size={14} /> View Project</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          {filter === "all" && (
+            <button type="button" onClick={() => setShowAll(true)} disabled={showAll} className="mx-auto mt-1 flex min-h-12 w-full items-center justify-center gap-2 bg-surface-container-low px-6 font-code-sm uppercase tracking-widest text-on-surface transition-colors hover:bg-surface-variant disabled:cursor-default md:w-auto md:border md:border-outline md:bg-transparent md:font-sans md:font-semibold md:normal-case md:tracking-normal">
+              {showAll ? "All Projects Loaded" : "Load More Projects"} <Icon name="expand" size={16} />
             </button>
+          )}
+        </div>
+      </section>
+
+      <section className="border-b border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div className="flex flex-col gap-2 md:max-w-2xl">
+            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">Engineered for Production Scale</h2>
+            <p className="font-body-md leading-relaxed text-on-surface-variant">Need a custom technical breakdown or architectural consultation? Every repository comes with complete documentation, stress-test logs, and scalable CI/CD configuration pipelines.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:flex md:items-center">
+            <div className="flex flex-col gap-2 bg-surface-container-lowest p-3 font-code-sm text-on-surface md:min-w-64">
+              <div className="flex justify-between"><span>Average build SLA</span><span className="font-semibold">38.4s / Edge</span></div><div className="h-1.5 bg-surface-variant"><div className="h-full w-[92%] bg-primary" /></div>
+              <div className="flex justify-between"><span>Unit &amp; E2E coverage</span><span className="font-semibold">98.2% Strict</span></div><div className="h-1.5 bg-surface-variant"><div className="h-full w-[98%] bg-primary" /></div>
+            </div>
+            <Link to="/contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:whitespace-nowrap"><Icon name="settings" size={17} /> Request System Audit</Link>
           </div>
         </div>
       </section>
 
-      <Footer />
+      <section className="px-6 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5">
+          <h2 className="font-sans text-2xl font-semibold uppercase leading-tight text-primary md:max-w-3xl md:text-3xl">Let's build resilient software together.</h2>
+          <p className="max-w-3xl font-body-md leading-relaxed text-on-surface-variant">Currently booking select engineering contracts and technical advisory roles for Q3/Q4.</p>
+          <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
+            <label htmlFor="work-contact-email" className="sr-only">Your email address</label>
+            <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 border border-outline bg-surface-container-lowest px-4 text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none" placeholder="Enter your email address" type="email" required />
+            <button type="submit" className="min-h-12 bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Initialize Contact</button>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }

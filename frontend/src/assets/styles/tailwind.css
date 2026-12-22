@@ -146,6 +146,21 @@
   --inverse-primary: #0A0A0A;
 }
 
+/* Figma login exports use a fixed light palette on both viewport sizes. */
+.login-screen {
+  --surface: #F9F9F9;
+  --on-surface: #1B1B1B;
+  --on-surface-variant: #4C4546;
+  --primary: #000000;
+  --on-primary: #FFFFFF;
+  --outline-variant: #CFC4C5;
+  --surface-container: #EEEEEE;
+  --surface-container-high: #E8E8E8;
+  --surface-container-lowest: #FFFFFF;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

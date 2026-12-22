@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AdminLayout, AuthLayout, PublicLayout } from "../layouts/index.js";
 import { ADMIN_ROUTE_DEFINITIONS, buildAdminRouteElements } from "./admin.routes.jsx";
@@ -27,7 +27,8 @@ export function AppRoutes() {
   const userProtectedRoutes = authElements.filter((item) => item.guard === "userOnly");
 
   return (
-    <Routes>
+    <Suspense fallback={<div className="flex min-h-[40vh] items-center justify-center text-on-surface-variant" role="status">Loading page...</div>}>
+      <Routes>
       {/* Protected Administrator Routes */}
       <Route element={<AdminRoute />}>
         <Route element={<AdminLayout />}>
@@ -63,7 +64,8 @@ export function AppRoutes() {
           ))}
         </Route>
       </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 
