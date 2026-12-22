@@ -1,10 +1,201 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.jsx";
 
 const EMAIL = "abu.fazal@example.com";
 const MAP_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuAdlnAtUv2rPo_O6yKXWJ7mCc5BdIsRJ_Fiw87mhFLWUFwvZVZ73KTFzQDIlJvXfj7DZd-c-AEKN9LkVlc0yyt7UPSIboHfOS-ZQqaH-CJKLZEQVVw4DFJ9agut-9wfj8RR2GZuj6zEMnhcpy0jVFdg9LZ0mzsGYUoqqeP4Eec_xw8c5tc1oRm8WEEES6ltAfs83zLf47LBfrA1E_6RRHfFdzzGyNuOUmTep4RqdZw";
+
+function ParticleHeading({ children }) {
+  const headingRef = useRef(null);
+  const canvasRef = useRef(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!heading || !context || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const padding = 40;
+    let particles = [];
+    let width = 0;
+    let height = 0;
+    let color = "";
+    let frame = 0;
+    let lastTime = 0;
+    let started = 0;
+    let visible = true;
+    const pointer = { x: -1000, y: -1000, active: false };
+
+    function draw(time) {
+      frame = 0;
+      if (!visible) return;
+      const dt = Math.min(2, Math.max(0.25, (time - (lastTime || time - 16)) / 16));
+      lastTime = time;
+      const intro = Math.min(1, (time - started) / 1100);
+      let moving = intro < 1 || pointer.active;
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = color;
+      for (const particle of particles) {
+        const dx = particle.x - pointer.x;
+        const dy = particle.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (pointer.active && distance < 85) {
+          const force = (1 - distance / 85) * 3;
+          particle.vx += (dx / (distance || 1)) * force;
+          particle.vy += (dy / (distance || 1)) * force;
+        }
+        particle.vx += (particle.tx - particle.x) * 0.055 * dt;
+        particle.vy += (particle.ty - particle.y) * 0.055 * dt;
+        particle.vx *= Math.pow(0.76, dt);
+        particle.vy *= Math.pow(0.76, dt);
+        particle.x += particle.vx * dt;
+        particle.y += particle.vy * dt;
+        if (Math.abs(particle.tx - particle.x) + Math.abs(particle.ty - particle.y) > 0.15) moving = true;
+        context.globalAlpha = Math.min(1, Math.max(0.15, intro * 1.5));
+        context.beginPath();
+        context.arc(particle.x, particle.y, 1.25, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+      if (moving) frame = requestAnimationFrame(draw);
+    }
+
+    function wake() {
+      if (!frame && visible) frame = requestAnimationFrame(draw);
+    }
+
+    function rebuild() {
+      const rect = heading.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const style = getComputedStyle(heading);
+      color = style.color;
+      width = Math.ceil(rect.width + padding * 2);
+      height = Math.ceil(rect.height + padding * 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.ceil(width * ratio);
+      canvas.height = Math.ceil(height * ratio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const mask = document.createElement("canvas");
+      mask.width = width;
+      mask.height = height;
+      const ink = mask.getContext("2d", { willReadFrequently: true });
+      if (!ink) return;
+      ink.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      ink.textBaseline = "alphabetic";
+      if ("letterSpacing" in ink) ink.letterSpacing = style.letterSpacing;
+      const text = style.textTransform === "uppercase" ? String(children).toUpperCase() : String(children);
+      const lines = [];
+      let line = "";
+      for (const word of text.split(" ")) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (line && ink.measureText(candidate).width > rect.width) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = candidate;
+        }
+      }
+      if (line) lines.push(line);
+      const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.25;
+      const metrics = ink.measureText("Mg");
+      const ascent = metrics.fontBoundingBoxAscent || parseFloat(style.fontSize) * 0.9;
+      const descent = metrics.fontBoundingBoxDescent || parseFloat(style.fontSize) * 0.2;
+      const baseline = padding + (lineHeight - ascent - descent) / 2 + ascent;
+      lines.forEach((item, index) => ink.fillText(item, padding, baseline + index * lineHeight));
+      const pixels = ink.getImageData(0, 0, width, height).data;
+      particles = [];
+      const step = Math.max(2, Math.ceil(Math.sqrt(rect.width * rect.height / 12000)));
+      for (let y = 0; y < height; y += step) {
+        for (let x = 0; x < width; x += step) {
+          if (pixels[(y * width + x) * 4 + 3] < 100) continue;
+          particles.push({
+            tx: x, ty: y,
+            x: x + (Math.random() - 0.5) * 100,
+            y: y + (Math.random() - 0.5) * 80,
+            vx: 0, vy: 0
+          });
+        }
+      }
+      started = performance.now();
+      setReady(particles.length > 0);
+      wake();
+    }
+
+    function move(event) {
+      const rect = heading.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left + padding;
+      pointer.y = event.clientY - rect.top + padding;
+      pointer.active = true;
+      wake();
+    }
+    function leave() {
+      pointer.active = false;
+      wake();
+    }
+    function scatter(event) {
+      const rect = heading.getBoundingClientRect();
+      const x = event.clientX - rect.left + padding;
+      const y = event.clientY - rect.top + padding;
+      for (const particle of particles) {
+        const dx = particle.x - x;
+        const dy = particle.y - y;
+        const distance = Math.hypot(dx, dy) || 1;
+        if (distance < 110) {
+          const force = (1 - distance / 110) * 12;
+          particle.vx += (dx / distance) * force;
+          particle.vy += (dy / distance) * force;
+        }
+      }
+      wake();
+    }
+
+    const resize = new ResizeObserver(rebuild);
+    resize.observe(heading);
+    const theme = new MutationObserver(rebuild);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    theme.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      if (visible) {
+        lastTime = 0;
+        wake();
+      }
+    });
+    intersection.observe(heading);
+    heading.addEventListener("pointermove", move);
+    heading.addEventListener("pointerleave", leave);
+    heading.addEventListener("pointerdown", scatter);
+    rebuild();
+    let mounted = true;
+    document.fonts?.ready.then(() => { if (mounted) rebuild(); });
+    return () => {
+      mounted = false;
+      resize.disconnect();
+      theme.disconnect();
+      intersection.disconnect();
+      heading.removeEventListener("pointermove", move);
+      heading.removeEventListener("pointerleave", leave);
+      heading.removeEventListener("pointerdown", scatter);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [children]);
+
+  return (
+    <h1 ref={headingRef} className="relative font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:font-sans md:text-6xl md:font-semibold md:uppercase">
+      <span className={ready ? "opacity-0" : ""}>{children}</span>
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10" style={{ visibility: ready ? "visible" : "hidden" }} />
+    </h1>
+  );
+}
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -24,7 +215,7 @@ export default function ContactPage() {
       <section className="bg-surface-container-lowest px-6 py-12 sm:px-8 md:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
-            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:font-sans md:text-6xl md:font-semibold md:uppercase">Let's Work Together.</h1>
+            <ParticleHeading>Let's Work Together.</ParticleHeading>
             <p className="mt-5 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant">Have a project idea, business inquiry, collaboration opportunity, or just want to connect? I'd love to hear from you.</p>
           </div>
           <div className="flex flex-col gap-3 md:col-span-4 md:items-end">

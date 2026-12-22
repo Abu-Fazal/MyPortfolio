@@ -36,7 +36,6 @@ export default function ProjectDetailPage() {
         state="loading"
         title="Loading project"
         description="Fetching the project details."
-        className="my-space-6"
       />
     );
   }

@@ -119,7 +119,7 @@ export default function JournalDetailPage() {
   const preparedContent = useMemo(() => prepareArticleContent(post?.content), [post?.content]);
 
   if (postQuery.isLoading) {
-    return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
+    return <main className="w-full bg-surface px-6 pb-16 pt-16 text-on-surface sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
   }
   if (postQuery.isError) {
     return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="error" title="Unable to load article" description="Please check your connection and try again." actionLabel="Retry" onAction={() => postQuery.refetch()} /></main>;

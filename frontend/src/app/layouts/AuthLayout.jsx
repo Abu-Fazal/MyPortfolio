@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { AnimatedRouteContent } from "../../design-system/templates/PublicPageTemplate.jsx";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { AuthTemplate } from "../../design-system/templates/index.js";
 import { useThemeStore } from "../../shared/store/index.js";
@@ -15,9 +15,9 @@ export function AuthLayout({ children }) {
   const isAdminLogin = location.pathname.startsWith("/admin/login");
   if (!isAdminLogin) {
     return (
-      <motion.div key={location.pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+      <AnimatedRouteContent routeKey={location.pathname}>
         {children || <Outlet />}
-      </motion.div>
+      </AnimatedRouteContent>
     );
   }
   const title = isAdminLogin ? "Administrator Sign In" : "Sign In";
@@ -26,6 +26,7 @@ export function AuthLayout({ children }) {
     : "Continue with Google to like and comment on Journal articles";
 
   return (
+    <AnimatedRouteContent routeKey={location.pathname}>
     <AuthTemplate
       title={title}
       subtitle={subtitle}
@@ -35,5 +36,6 @@ export function AuthLayout({ children }) {
     >
       {children || <Outlet />}
     </AuthTemplate>
+    </AnimatedRouteContent>
   );
 }

@@ -351,6 +351,8 @@ export function AdminResourcePage({
           state="loading"
           title="Loading records"
           description="Fetching the latest admin data."
+          skeletonVariant="table"
+          skeletonColumns={renderedColumns.length + 1}
         />
       ) : null}
 
