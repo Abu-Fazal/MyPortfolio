@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 
 const PROJECTS = [
@@ -74,8 +75,49 @@ export default function HomePage() {
     <div className="w-full bg-background text-on-surface">
       <section id="hero" className="mx-auto w-full max-w-[1600px] px-6 pb-8 pt-16 sm:px-8 md:pb-0 md:pt-48">
         <div className="max-w-[850px]">
-          <h1 className="font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-primary sm:text-4xl md:text-[clamp(2.5rem,4.6vw,4rem)] md:leading-[1.02]">
-            <span className="block md:inline">ABU</span>{" "}<span className="block md:inline">FAZAL.</span>
+          <h1 aria-label="Abu Fazal" className="font-heading text-primary">
+            <span aria-hidden="true" className="flex flex-col md:hidden">
+              {['ABU', 'FAZAL.'].map((word) => (
+                <span key={word} className="block h-[1.15em] w-full">
+                  <TechText
+                    text={word}
+                    fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
+                    fontWeight={700}
+                    fontSize={112}
+                    letterSpacing={-0.02}
+                    strokeWidth={1.1}
+                    align="left"
+                    color="currentColor"
+                    accentColor="var(--color-secondary)"
+                    reveal="letter"
+                    selection={false}
+                    labels={false}
+                    guides={false}
+                    draggable
+                    clickKick
+                  />
+                </span>
+              ))}
+            </span>
+            <span aria-hidden="true" className="hidden h-[1.15em] w-full md:block">
+              <TechText
+                text="ABU FAZAL."
+                fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
+                fontWeight={700}
+                fontSize={112}
+                letterSpacing={-0.02}
+                strokeWidth={1.1}
+                align="left"
+                color="currentColor"
+                accentColor="var(--color-secondary)"
+                reveal="letter"
+                selection={false}
+                labels={false}
+                guides={false}
+                draggable
+                clickKick
+              />
+            </span>
           </h1>
           <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
             Full Stack Developer, MERN Stack Specialist, Freelance Builder, Tech Educator, and AI-Powered Developer crafting high-performance web architecture.

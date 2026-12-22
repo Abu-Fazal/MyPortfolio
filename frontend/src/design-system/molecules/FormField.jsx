@@ -28,7 +28,7 @@ export const FormField = React.forwardRef(function FormField(
   const describedById = hasError ? `${id}-error` : helperText ? `${id}-helper` : undefined;
 
   return (
-    <div className={`flex flex-col gap-mono-mini ${className}`.trim()}>
+    <div className={`flex flex-col gap-space-1 ${className}`.trim()}>
       {label ? (
         <Label htmlFor={id} required={required}>
           {label}

@@ -9,7 +9,7 @@ export function BookCard({ book }) {
   const isFree = book.accessType === "free";
 
   return (
-    <article className="flex flex-col gap-mono-base rounded-mono-lg border border-mono-grey-200 bg-white p-mono-base shadow-mono-1 transition-all duration-200 hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col gap-space-3 rounded-md border border-mono-grey-200 bg-white p-card-sm shadow-mono-1 transition-all duration-200 hover:border-primary dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <ImageFrame
         src={book.coverImage?.url || ""}
         alt={book.coverImage?.alt || book.title}
@@ -18,7 +18,7 @@ export function BookCard({ book }) {
         aspectClass="aspect-video"
       />
 
-      <div className="flex flex-wrap items-center gap-mono-small">
+      <div className="flex flex-wrap items-center gap-space-2">
         <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
         {book.category ? <Tag tone="neutral">{book.category}</Tag> : null}
       </div>
@@ -31,7 +31,7 @@ export function BookCard({ book }) {
         {book.description}
       </Text>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-mono-small">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-space-2">
         <Link to={`/books/${book.slug}`}>
           <Button variant="solid" size="sm">
             View details

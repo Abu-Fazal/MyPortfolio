@@ -42,7 +42,7 @@ export function Header({
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-outline-variant bg-background">
-        <div className="flex h-16 w-full items-center justify-between px-8">
+        <div className="flex h-nav-height-mobile w-full items-center justify-between px-margin md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
           <NavAnchor
             LinkComponent={LinkComponent}
             to="/"
@@ -106,7 +106,7 @@ export function Header({
 
       <div
         aria-hidden={!isMobileMenuOpen}
-        className={`fixed inset-0 z-[60] bg-black/30 transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] bg-mono-coal-500/30 transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={onCloseMobileMenu}
       />
       <nav
@@ -116,7 +116,7 @@ export function Header({
         className={`fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-outline-variant bg-background px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex h-11 items-center justify-between border-b border-outline-variant pb-4">
-          <span className="font-serif text-base font-semibold text-on-surface">Abu Fazal</span>
+          <span className="font-body text-base font-semibold text-on-surface">Abu Fazal</span>
           <button
             type="button"
             aria-label="Close navigation menu"

@@ -125,10 +125,10 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
 
   return (
     <section
-      className="flex flex-col gap-mono-base rounded-mono-lg border border-mono-grey-200 bg-white p-mono-loose dark:border-mono-grey-700 dark:bg-mono-coal-600"
+      className="flex flex-col gap-space-3 rounded-md border border-mono-grey-200 bg-white p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600"
       aria-labelledby="comments-title"
     >
-      <div className="flex flex-wrap items-center justify-between gap-mono-small">
+      <div className="flex flex-wrap items-center justify-between gap-space-2">
         <Text as="h2" id="comments-title" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Comments ({total})
         </Text>
@@ -146,7 +146,7 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
       </div>
 
       {isAuthenticated ? (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-mono-small rounded-mono-lg bg-mono-grey-50 p-mono-base dark:bg-mono-coal-700">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-2 rounded-md bg-mono-grey-50 p-space-3 dark:bg-mono-coal-700">
           <Text scale={300} weight="semibold" className="text-mono-coal-500 dark:text-white">
             {replyingTo ? `Reply to ${replyingTo.userId?.name ?? "user"}` : "Add a comment"}
           </Text>
@@ -175,7 +175,7 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
           </Button>
         </form>
       ) : (
-        <div className="flex flex-col items-start gap-mono-small rounded-mono-lg bg-mono-grey-50 p-mono-base dark:bg-mono-coal-700">
+        <div className="flex flex-col items-start gap-space-2 rounded-md bg-mono-grey-50 p-space-3 dark:bg-mono-coal-700">
           <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
             Join the discussion
           </Text>
@@ -210,11 +210,11 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
         </Text>
       ) : null}
 
-      <div className="flex flex-col gap-mono-alone">
+      <div className="flex flex-col gap-space-8">
         {topComments.map((comment) => (
-          <article key={comment._id} className="flex flex-col gap-mono-small border-l-2 border-mono-grey-200 pl-mono-base dark:border-mono-grey-700">
-            <div className="flex flex-wrap items-center gap-mono-small">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-mono-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
+          <article key={comment._id} className="flex flex-col gap-space-2 border-l-2 border-mono-grey-200 pl-space-3 dark:border-mono-grey-700">
+            <div className="flex flex-wrap items-center gap-space-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
                 <Text scale={200} weight="semibold">
                   {getInitials(comment.userId?.name)}
                 </Text>
@@ -231,14 +231,14 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
               {comment.content}
             </Text>
 
-            <div className="flex flex-col gap-mono-small">
+            <div className="flex flex-col gap-space-2">
               <Button variant="textOnly" size="sm" onClick={() => startReply(comment)}>
                 Reply
               </Button>
 
               {(repliesByParent.get(comment._id) ?? []).map((reply) => (
-                <div key={reply._id} className="flex flex-col gap-mono-small border-l-2 border-mono-grey-200 pl-mono-base dark:border-mono-grey-700">
-                  <div className="flex flex-wrap items-center gap-mono-small">
+                <div key={reply._id} className="flex flex-col gap-space-2 border-l-2 border-mono-grey-200 pl-space-3 dark:border-mono-grey-700">
+                  <div className="flex flex-wrap items-center gap-space-2">
                     <Text scale={200} weight="semibold" className="text-mono-coal-500 dark:text-white">
                       {reply.userId?.name || "User"}
                     </Text>

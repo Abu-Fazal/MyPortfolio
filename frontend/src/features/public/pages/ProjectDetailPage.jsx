@@ -36,7 +36,7 @@ export default function ProjectDetailPage() {
         state="loading"
         title="Loading project"
         description="Fetching the project details."
-        className="my-mono-loose"
+        className="my-space-6"
       />
     );
   }
@@ -46,7 +46,7 @@ export default function ProjectDetailPage() {
 
     if (notFound) {
       return (
-        <div className="flex flex-col items-start gap-mono-base py-mono-loose">
+        <div className="flex flex-col items-start gap-space-3 py-space-6">
           <Tag tone="exclusive">404</Tag>
           <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Project not found
@@ -69,7 +69,7 @@ export default function ProjectDetailPage() {
         description="Please check your connection and try again."
         actionLabel="Retry"
         onAction={() => projectQuery.refetch()}
-        className="my-mono-loose"
+        className="my-space-6"
       />
     );
   }
@@ -78,15 +78,15 @@ export default function ProjectDetailPage() {
   const gallery = Array.isArray(project.gallery) ? project.gallery : [];
 
   return (
-    <div className="flex flex-col gap-mono-loose py-mono-loose">
+    <div className="flex flex-col gap-space-6 py-space-6">
       <div>
-        <Link to="/work" className="inline-flex items-center gap-mono-nano text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
+        <Link to="/work" className="inline-flex items-center gap-space-1 text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
           <Icon name="arrowLeft" size={14} />
           Back to work
         </Link>
       </div>
 
-      <section className="flex flex-col gap-mono-base">
+      <section className="flex flex-col gap-space-3">
         <ImageFrame
           src={project.coverImage?.url || ""}
           alt={project.coverImage?.alt || project.title}
@@ -95,7 +95,7 @@ export default function ProjectDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-wrap items-center gap-mono-small">
+        <div className="flex flex-wrap items-center gap-space-2">
           {categoryName ? <Tag tone="info">{categoryName}</Tag> : null}
           {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
@@ -108,7 +108,7 @@ export default function ProjectDetailPage() {
           {project.shortDescription}
         </Text>
 
-        <div className="flex flex-wrap gap-mono-small">
+        <div className="flex flex-wrap gap-space-2">
           {project.githubUrl ? (
             <ExternalLink href={project.githubUrl}>
               <Button variant="coalOutline" size="sm">
@@ -133,8 +133,8 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      <section className="grid gap-mono-loose md:grid-cols-2" aria-labelledby="project-overview">
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+      <section className="grid gap-space-6 md:grid-cols-2" aria-labelledby="project-overview">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700">
           <Text as="h2" id="project-overview" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Overview
           </Text>
@@ -143,11 +143,11 @@ export default function ProjectDetailPage() {
           </Text>
         </div>
 
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700">
           <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Challenge and solution
           </Text>
-          <div className="flex flex-col gap-mono-small">
+          <div className="flex flex-col gap-space-2">
             <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Challenge
             </Text>
@@ -164,13 +164,13 @@ export default function ProjectDetailPage() {
         </div>
       </section>
 
-      <section className="grid gap-mono-loose md:grid-cols-2">
-        <div className="flex flex-col gap-mono-small rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+      <section className="grid gap-space-6 md:grid-cols-2">
+        <div className="flex flex-col gap-space-2 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700">
           <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Key features
           </Text>
           {project.features?.length ? (
-            <ul className="flex flex-col gap-mono-nano">
+            <ul className="flex flex-col gap-space-1">
               {project.features.map((feature) => (
                 <li key={feature}>
                   <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
@@ -186,11 +186,11 @@ export default function ProjectDetailPage() {
           )}
         </div>
 
-        <div className="flex flex-col gap-mono-small rounded-lg border border-mono-grey-200 p-mono-loose dark:border-mono-grey-700">
+        <div className="flex flex-col gap-space-2 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700">
           <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Technologies
           </Text>
-          <div className="flex flex-wrap gap-mono-nano">
+          <div className="flex flex-wrap gap-space-1">
             {(project.technologies || []).length ? (
               project.technologies.map((tech) => (
                 <Tag key={tech} tone="neutral">
@@ -207,11 +207,11 @@ export default function ProjectDetailPage() {
       </section>
 
       {gallery.length > 0 ? (
-        <section className="flex flex-col gap-mono-base" aria-labelledby="project-gallery">
+        <section className="flex flex-col gap-space-3" aria-labelledby="project-gallery">
           <Text as="h2" id="project-gallery" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Screenshots and gallery
           </Text>
-          <div className="grid gap-mono-loose sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-space-6 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((item, index) => (
               <ImageFrame
                 key={item._id || `${item.url}-${index}`}
@@ -224,7 +224,7 @@ export default function ProjectDetailPage() {
         </section>
       ) : null}
 
-      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-mono-loose dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600">
         <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Results and learnings
         </Text>
@@ -234,11 +234,11 @@ export default function ProjectDetailPage() {
       </section>
 
       {(project.relatedProjects || []).length > 0 ? (
-        <section className="flex flex-col gap-mono-base" aria-labelledby="related-projects">
+        <section className="flex flex-col gap-space-3" aria-labelledby="related-projects">
           <Text as="h2" id="related-projects" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Related projects
           </Text>
-          <div className="grid gap-mono-loose md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-space-6 md:grid-cols-2 lg:grid-cols-3">
             {project.relatedProjects.map((related) => (
               <ProjectCard key={related._id} project={related} />
             ))}
@@ -246,7 +246,7 @@ export default function ProjectDetailPage() {
         </section>
       ) : null}
 
-      <section className="flex flex-col gap-mono-base">
+      <section className="flex flex-col gap-space-3">
         <Text as="h2" scale={700} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Have a similar project?
         </Text>

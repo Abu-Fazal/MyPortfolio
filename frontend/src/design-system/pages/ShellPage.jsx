@@ -20,8 +20,8 @@ export function ShellPage({
         {noIndex ? <meta name="robots" content="noindex, nofollow" /> : null}
       </Helmet>
 
-      <section className="flex flex-col gap-mono-alone">
-        <div className="flex flex-col items-start gap-mono-small">
+      <section className="flex flex-col gap-space-8">
+        <div className="flex flex-col items-start gap-space-2">
           {badge ? <Tag tone="info">{badge}</Tag> : null}
           <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
             {title}

@@ -69,8 +69,8 @@ export function EnquiryForm({
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-mono-base rounded-mono-lg border border-mono-coal-200 bg-mono-coal-50 p-mono-loose dark:border-mono-coal-800 dark:bg-mono-coal-900/20">
-        <div className="flex items-center gap-mono-small text-mono-coal-700 dark:text-mono-coal-200">
+      <div className="flex flex-col items-start gap-space-3 rounded-md border border-mono-coal-200 bg-mono-coal-50 p-space-6 dark:border-mono-coal-800 dark:bg-mono-coal-900/20">
+        <div className="flex items-center gap-space-2 text-mono-coal-700 dark:text-mono-coal-200">
           <Icon name="check" size={20} />
           <Text as="h3" scale={500} weight="semibold">
             Enquiry received
@@ -88,8 +88,8 @@ export function EnquiryForm({
   }
 
   return (
-    <form className={`flex flex-col gap-mono-base ${formClassName}`.trim()} onSubmit={handleSubmit(onSubmit)} noValidate>
-      <div className="grid gap-mono-base md:grid-cols-2">
+    <form className={`flex flex-col gap-space-3 ${formClassName}`.trim()} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className="grid gap-space-3 md:grid-cols-2">
         <FormField
           id="enquiry-name"
           label={labels.name || "Name"}
@@ -111,18 +111,18 @@ export function EnquiryForm({
 
       {includeProjectDetails ? (
         <>
-          <div className="grid gap-mono-base md:grid-cols-2">
+          <div className="grid gap-space-3 md:grid-cols-2">
             <FormField id="enquiry-phone" label={labels.phone || "Phone Number"} inputProps={register("phone")} placeholder={labels.phonePlaceholder || "+1 (555) 000-0000"} />
             <FormField id="enquiry-subject" label={labels.subject || "Subject"} required error={errors.subject?.message} inputProps={register("subject")} placeholder={labels.subjectPlaceholder || "New SaaS Architecture / Freelance Inquiry"} />
           </div>
-          <div className="grid gap-mono-base md:grid-cols-2">
-            <div className="flex flex-col gap-mono-mini">
+          <div className="grid gap-space-3 md:grid-cols-2">
+            <div className="flex flex-col gap-space-1">
               <label htmlFor="enquiry-inquiry-type" className="font-serif text-[11px] uppercase tracking-wide text-on-surface">{labels.inquiryType || "Inquiry Type"}</label>
               <select id="enquiry-inquiry-type" {...register("inquiryType")} className="h-12 w-full border border-outline-variant bg-surface px-4 font-body-md text-on-surface focus:border-primary focus:outline-none">
                 <option>Freelance Project</option><option>Technical Consultation</option><option>Business Inquiry</option><option>Workshop / Education</option>
               </select>
             </div>
-            <div className="flex flex-col gap-mono-mini">
+            <div className="flex flex-col gap-space-1">
               <label htmlFor="enquiry-budget" className="font-serif text-[11px] uppercase tracking-wide text-on-surface">{labels.budget || "Project Budget"}</label>
               <select id="enquiry-budget" {...register("budget")} className="h-12 w-full border border-outline-variant bg-surface px-4 font-body-md text-on-surface focus:border-primary focus:outline-none">
                 <option value="under5k">&lt; $5,000 USD</option><option value="5k-15k">$5,000 — $15,000 USD</option><option value="15k-30k">$15,000 — $30,000 USD</option><option value="30k+">$30,000+ USD</option>
@@ -167,7 +167,7 @@ export function EnquiryForm({
       ) : null}
 
       {privacyNotice ? (
-        <div className="flex flex-col items-start gap-mono-base pt-mono-small md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col items-start gap-space-3 pt-space-2 md:flex-row md:items-center md:justify-between">
           <p className="flex-1 font-body-sm text-on-surface-variant">{privacyNotice}</p>
           <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>{submitLabel}</Button>
         </div>

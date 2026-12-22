@@ -43,8 +43,8 @@ export default function NotesPage() {
   };
 
   return (
-    <div className="flex flex-col gap-mono-loose py-mono-loose">
-      <section className="flex flex-col gap-mono-base">
+    <div className="flex flex-col gap-space-6 py-space-6">
+      <section className="flex flex-col gap-space-3">
         <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Study Notes
         </Text>
@@ -54,8 +54,8 @@ export default function NotesPage() {
         </Text>
       </section>
 
-      <div className="grid gap-mono-base md:grid-cols-[1fr_220px]">
-        <div className="flex flex-col gap-mono-nano">
+      <div className="grid gap-space-3 md:grid-cols-[1fr_220px]">
+        <div className="flex flex-col gap-space-1">
           <Text as="label" scale={200} weight="medium" htmlFor="notes-search">
             Search
           </Text>
@@ -66,7 +66,7 @@ export default function NotesPage() {
             placeholder="Search notes by title, subject, or category"
           />
         </div>
-        <div className="flex flex-col gap-mono-nano">
+        <div className="flex flex-col gap-space-1">
           <Text as="label" scale={200} weight="medium" htmlFor="notes-access">
             Access type
           </Text>
@@ -81,7 +81,7 @@ export default function NotesPage() {
             <option value="paid">Paid</option>
           </Select>
         </div>
-        <div className="flex flex-col gap-mono-nano">
+        <div className="flex flex-col gap-space-1">
           <Text as="label" scale={200} weight="medium" htmlFor="notes-category">
             Category
           </Text>
@@ -128,7 +128,7 @@ export default function NotesPage() {
           <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             {items.length} {items.length === 1 ? "note" : "notes"}
           </Text>
-          <div className="grid gap-mono-loose md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-space-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((note) => (
               <NoteCard key={note._id} note={note} />
             ))}

@@ -39,26 +39,26 @@ export default function AdminHistoryPage() {
   const items = query.data?.items ?? [];
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Activity History"
         badge="AUDIT"
         description="Recent create and update activity across content, comments, enquiries, and issue reports."
       />
 
-      <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
         {items.length === 0 ? (
           <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
             No activity recorded yet.
           </Text>
         ) : (
-          <ol className="flex flex-col gap-mono-small">
+          <ol className="flex flex-col gap-space-2">
             {items.map((item) => (
               <li
                 key={`${item.kind}-${item.id}`}
-                className="flex flex-wrap items-center justify-between gap-mono-small border-b border-mono-grey-100 pb-mono-small last:border-0 dark:border-mono-grey-800"
+                className="flex flex-wrap items-center justify-between gap-space-2 border-b border-mono-grey-100 pb-space-2 last:border-0 dark:border-mono-grey-800"
               >
-                <div className="flex flex-wrap items-center gap-mono-small">
+                <div className="flex flex-wrap items-center gap-space-2">
                   <Tag tone="info">{item.kind}</Tag>
                   <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
                     {item.title}

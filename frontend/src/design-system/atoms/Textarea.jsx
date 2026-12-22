@@ -2,11 +2,11 @@ import React from "react";
 
 const STATE_CLASSES = Object.freeze({
   default:
-    "border-mono-grey-200 focus:border-mono-coal-500 dark:border-mono-grey-700 dark:focus:border-mono-coal-400",
+    "border-mono-grey-200 focus:border-primary dark:border-mono-grey-700 dark:focus:border-primary",
   active:
-    "border-mono-coal-500 focus:border-mono-coal-600 dark:border-mono-coal-400",
+    "border-primary focus:border-primary dark:border-primary",
   error:
-    "border-mono-coal-500 focus:border-mono-coal-600 dark:border-mono-coal-400"
+    "border-error focus:border-error dark:border-error"
 });
 
 export const Textarea = React.forwardRef(function Textarea(
@@ -29,7 +29,7 @@ export const Textarea = React.forwardRef(function Textarea(
       rows={rows}
       disabled={disabled}
       aria-invalid={hasError ? "true" : undefined}
-      className={`w-full resize-y py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 border rounded-mono-md bg-mono-white px-mono-base transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-mono-coal-600 ${stateClass} ${className}`.trim()}
+      className={`w-full resize-y py-space-2 text-body-sm font-primary font-normal text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 border rounded-sm bg-mono-white px-space-3 transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-mono-coal-600 ${stateClass} ${className}`.trim()}
       {...props}
     />
   );

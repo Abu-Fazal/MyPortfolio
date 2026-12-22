@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <form className="admin-login-form flex flex-col gap-mono-base" onSubmit={handleSubmit} noValidate>
+    <form className="admin-login-form flex flex-col gap-space-3" onSubmit={handleSubmit} noValidate>
       <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
         Administrator sign in
       </Text>
@@ -72,8 +72,8 @@ export default function AdminLoginPage() {
         </Text>
       ) : null}
 
-      <div className="pt-mono-small">
-        <Button type="submit" size="lg" loading={isSubmitting} className="w-full rounded-lg bg-mono-coal-500 py-3 text-mono-white shadow-mono-1 hover:bg-mono-coal-600">
+      <div className="pt-space-2">
+        <Button type="submit" size="lg" loading={isSubmitting} className="w-full rounded-lg py-3 shadow-mono-1">
           Sign in to admin panel
         </Button>
       </div>

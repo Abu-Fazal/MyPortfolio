@@ -15,9 +15,9 @@ export function FilterBar({
   idPrefix = "filter"
 }) {
   return (
-    <div className={`flex flex-col gap-mono-base md:flex-row md:items-end ${className}`.trim()}>
+    <div className={`flex flex-col gap-space-3 md:flex-row md:items-end ${className}`.trim()}>
       <div className="flex-1">
-        <Text as="label" htmlFor={`${idPrefix}-search`} scale={200} weight="medium" className="mb-mono-nano block text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="label" htmlFor={`${idPrefix}-search`} scale={200} weight="medium" className="mb-space-1 block text-mono-grey-500 dark:text-mono-grey-300">
           Search
         </Text>
         <SearchBox
@@ -31,7 +31,7 @@ export function FilterBar({
       </div>
 
       <div className="w-full md:w-64">
-        <Text as="label" htmlFor={`${idPrefix}-category`} scale={200} weight="medium" className="mb-mono-nano block text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="label" htmlFor={`${idPrefix}-category`} scale={200} weight="medium" className="mb-space-1 block text-mono-grey-500 dark:text-mono-grey-300">
           Category
         </Text>
         <Select

@@ -97,8 +97,8 @@ export function IssueReportModal({ open, onClose }) {
       description="Let me know what is broken, confusing, or needs attention. Your report helps me improve the portfolio."
     >
       {submitted ? (
-        <div className="flex flex-col items-center gap-mono-base py-mono-base text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-mono-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
+        <div className="flex flex-col items-center gap-space-3 py-space-3 text-center">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
             <Icon name="check" size={24} />
           </span>
           <Text as="h3" scale={500} weight="semibold" className="text-mono-coal-500 dark:text-white">
@@ -112,8 +112,8 @@ export function IssueReportModal({ open, onClose }) {
           </Button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-mono-base">
-          <div className="flex flex-col gap-mono-mini">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-3">
+          <div className="flex flex-col gap-space-1">
             <Label htmlFor="issue-type" required>
               Issue type
             </Label>
@@ -185,7 +185,7 @@ export function IssueReportModal({ open, onClose }) {
             </Text>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-end gap-mono-small">
+          <div className="flex flex-wrap items-center justify-end gap-space-2">
             <Button variant="coalOutline" size="sm" type="button" onClick={onClose}>
               Cancel
             </Button>

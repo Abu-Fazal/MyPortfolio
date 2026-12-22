@@ -39,7 +39,7 @@ export class AppErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">
+        <div className="flex min-h-screen items-center justify-center bg-background p-space-6">
           <StateCard
             state="error"
             title="Something went wrong"

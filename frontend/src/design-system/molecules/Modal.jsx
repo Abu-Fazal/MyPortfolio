@@ -40,11 +40,11 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`flex max-h-[90vh] w-full max-w-2xl flex-col rounded-mono-lg border border-mono-grey-200 bg-white shadow-mono-2 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${className}`.trim()}
+        className={`flex max-h-[90vh] w-full max-w-2xl flex-col rounded-md border border-mono-grey-200 bg-white shadow-mono-2 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${className}`.trim()}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-mono-base border-b border-mono-grey-200 px-mono-loose py-mono-base dark:border-mono-grey-700">
-          <div className="flex flex-col gap-mono-nano">
+        <div className="flex items-start justify-between gap-space-3 border-b border-mono-grey-200 px-space-6 py-space-3 dark:border-mono-grey-700">
+          <div className="flex flex-col gap-space-1">
             <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {title}
             </Text>
@@ -59,7 +59,7 @@ export function Modal({
           </Button>
         </div>
 
-        <div className="flex flex-col gap-mono-base overflow-y-auto px-mono-loose py-mono-loose">
+        <div className="flex flex-col gap-space-3 overflow-y-auto px-space-6 py-space-6">
           {children}
         </div>
       </div>

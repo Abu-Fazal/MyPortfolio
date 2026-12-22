@@ -34,7 +34,7 @@ export function Pagination({ page, totalPages, onPageChange, className = "" }) {
   const numbers = buildPageNumbers(page, totalPages);
 
   return (
-    <nav aria-label="Pagination" className={`flex flex-wrap items-center justify-center gap-mono-small ${className}`.trim()}>
+    <nav aria-label="Pagination" className={`flex flex-wrap items-center justify-center gap-space-2 ${className}`.trim()}>
       <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         Previous
       </Button>
@@ -51,7 +51,7 @@ export function Pagination({ page, totalPages, onPageChange, className = "" }) {
             {item}
           </Button>
         ) : (
-          <Text key={`${item}-${index}`} scale={200} className="px-mono-nano text-mono-grey-400 dark:text-mono-grey-300">
+          <Text key={`${item}-${index}`} scale={200} className="px-space-1 text-mono-grey-400 dark:text-mono-grey-300">
             …
           </Text>
         )

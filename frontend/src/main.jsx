@@ -16,17 +16,17 @@ class RootErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">
-          <div className="flex max-w-md flex-col items-start gap-mono-base rounded-lg border border-mono-coal-500 bg-white p-mono-loose shadow-mono-2 dark:border-mono-coal-400 dark:bg-mono-coal-600">
-            <p className="text-mono-400 font-mono-semibold text-mono-coal-500 dark:text-white">
+        <div className="flex min-h-screen items-center justify-center bg-background p-space-6">
+          <div className="flex max-w-md flex-col items-start gap-space-3 rounded-lg border border-border bg-surface-container-lowest p-space-6 shadow-mono-2">
+            <p className="text-body-lg font-semibold text-mono-coal-500 dark:text-white">
               Something went wrong
             </p>
-            <p className="text-mono-200 text-mono-grey-500 dark:text-mono-grey-300">
+            <p className="text-body-sm text-mono-grey-500 dark:text-mono-grey-300">
               The app could not render this screen. Reload to try again.
             </p>
             <button
               type="button"
-              className="inline-flex items-center rounded bg-mono-coal-500 px-mono-base py-mono-small text-mono-200 font-mono-medium text-white"
+              className="inline-flex items-center rounded bg-primary px-space-3 py-space-2 text-body-sm font-medium text-on-primary"
               onClick={() => window.location.reload()}
             >
               Reload page

@@ -36,8 +36,8 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="flex flex-col gap-mono-loose py-mono-loose">
-      <section className="flex flex-col gap-mono-base">
+    <div className="flex flex-col gap-space-6 py-space-6">
+      <section className="flex flex-col gap-space-3">
         <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Privacy Policy
         </Text>
@@ -50,11 +50,11 @@ export default function PrivacyPolicyPage() {
         </Text>
       </section>
 
-      <section className="grid gap-mono-loose md:grid-cols-2">
+      <section className="grid gap-space-6 md:grid-cols-2">
         {sections.map((section) => (
           <article
             key={section.title}
-            className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+            className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
           >
             <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {section.title}
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
         ))}
       </section>
 
-      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-mono-loose dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600">
         <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Contact about privacy
         </Text>

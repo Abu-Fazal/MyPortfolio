@@ -65,18 +65,18 @@ export default function AdminDashboardPage() {
   const activity = data.recentActivity || [];
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Admin Dashboard"
         badge="OVERVIEW"
         description="Site metrics, recent activity, and quick shortcuts for content and moderation."
       />
 
-      <div className="grid gap-mono-base sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-space-3 sm:grid-cols-2 xl:grid-cols-3">
         {metrics.map((item) => (
           <div
             key={item.key}
-            className="flex flex-col gap-mono-nano rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+            className="flex flex-col gap-space-1 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
           >
             <Text scale={100} weight="medium" className="uppercase tracking-wider text-mono-grey-400 dark:text-mono-grey-300">
               {item.label}
@@ -97,12 +97,12 @@ export default function AdminDashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-mono-base xl:grid-cols-[1fr_320px]">
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <div className="grid gap-space-3 xl:grid-cols-[1fr_320px]">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
           <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Recent activity
           </Text>
-          <div className="flex flex-col gap-mono-small">
+          <div className="flex flex-col gap-space-2">
             {activity.length === 0 ? (
               <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
                 No activity recorded yet.
@@ -111,15 +111,15 @@ export default function AdminDashboardPage() {
               activity.map((item) => (
                 <div
                   key={`${item.kind}-${item.id}`}
-                  className="flex flex-wrap items-center justify-between gap-mono-small border-b border-mono-grey-100 pb-mono-small last:border-0 dark:border-mono-grey-800"
+                  className="flex flex-wrap items-center justify-between gap-space-2 border-b border-mono-grey-100 pb-space-2 last:border-0 dark:border-mono-grey-800"
                 >
-                  <div className="flex flex-wrap items-center gap-mono-small">
+                  <div className="flex flex-wrap items-center gap-space-2">
                     <Tag tone="info">{item.kind}</Tag>
                     <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
                       {item.title}
                     </Text>
                   </div>
-                  <div className="flex flex-wrap items-center gap-mono-small text-mono-grey-400 dark:text-mono-grey-300">
+                  <div className="flex flex-wrap items-center gap-space-2 text-mono-grey-400 dark:text-mono-grey-300">
                     <Text scale={100}>{item.action}</Text>
                     <Text scale={100}>{formatDate(item.at)}</Text>
                   </div>
@@ -129,11 +129,11 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
           <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Quick actions
           </Text>
-          <div className="flex flex-col gap-mono-nano">
+          <div className="flex flex-col gap-space-1">
             {quickLinks.map((link) => (
               <Link key={link.to} to={link.to}>
                 <Button variant="outline" className="w-full">
@@ -151,7 +151,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-mono-small">
+      <div className="flex flex-wrap items-center gap-space-2">
         <Tag tone="neutral">Built with Monochrome Design System</Tag>
         <Tag tone="info">Protected admin session</Tag>
       </div>

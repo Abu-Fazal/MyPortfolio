@@ -55,7 +55,7 @@ export function LikeButton({ postId, initialLikesCount = 0, onChange }) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-mono-nano">
+    <div className="flex flex-col items-start gap-space-1">
       <Button
         variant={liked ? "solid" : "outline"}
         size="sm"

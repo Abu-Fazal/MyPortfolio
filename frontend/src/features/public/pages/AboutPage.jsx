@@ -145,7 +145,7 @@ export default function AboutPage() {
           </div>
           <blockquote className="flex flex-col justify-between rounded-lg bg-primary p-space-xl text-on-primary md:col-span-6">
             <div className="mb-space-lg font-code-sm tracking-widest">QUOTE // ARCHITECTURAL STANCE</div>
-            <p className="mb-space-xl font-headline-md italic">“Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.”</p>
+            <p className="editorial-accent mb-space-xl font-headline-md">“Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.”</p>
             <footer className="font-code-sm">— Abu Fazal</footer>
           </blockquote>
         </div>

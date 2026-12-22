@@ -61,7 +61,7 @@ export default function NotesDetailPage() {
   }
 
   return (
-    <div className="flex flex-col gap-mono-loose py-mono-loose">
+    <div className="flex flex-col gap-space-6 py-space-6">
       <div>
         <Link to="/notes">
           <Button variant="textOnly" size="sm">
@@ -71,7 +71,7 @@ export default function NotesDetailPage() {
         </Link>
       </div>
 
-      <div className="grid gap-mono-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid gap-space-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <ImageFrame
           src={note.coverImage?.url || ""}
           alt={note.coverImage?.alt || note.title}
@@ -80,8 +80,8 @@ export default function NotesDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-col gap-mono-base">
-          <div className="flex flex-wrap items-center gap-mono-small">
+        <div className="flex flex-col gap-space-3">
+          <div className="flex flex-wrap items-center gap-space-2">
             <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
             {note.category ? <Tag tone="neutral">{note.category}</Tag> : null}
             {note.topic ? <Tag tone="info">{note.topic}</Tag> : null}
@@ -96,7 +96,7 @@ export default function NotesDetailPage() {
             {note.description}
           </Text>
 
-          <div className="flex flex-wrap items-center gap-mono-small">
+          <div className="flex flex-wrap items-center gap-space-2">
             {isFree ? (
               <>
                 <a href={readUrl} target="_blank" rel="noreferrer">
@@ -115,12 +115,12 @@ export default function NotesDetailPage() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-toc">
+      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-toc">
         <Text as="h2" id="note-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Table of Contents
         </Text>
         {note.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-mono-small pl-mono-loose text-mono-coal-500 dark:text-white">
+          <ol className="flex list-decimal flex-col gap-space-2 pl-space-6 text-mono-coal-500 dark:text-white">
             {note.tableOfContents.map((item, index) => (
               <li key={`${note._id}-toc-${index}`}>
                 <Text scale={300}>{item}</Text>
@@ -135,8 +135,8 @@ export default function NotesDetailPage() {
       </section>
 
       {isFree && (readContent || readUrl) ? (
-        <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-reader">
-          <div className="flex flex-wrap items-center justify-between gap-mono-small">
+        <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-reader">
+          <div className="flex flex-wrap items-center justify-between gap-space-2">
             <Text as="h2" id="note-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
             </Text>

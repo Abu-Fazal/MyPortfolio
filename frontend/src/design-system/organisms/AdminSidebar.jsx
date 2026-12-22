@@ -72,13 +72,13 @@ export function AdminSidebar({
         collapsed ? "lg:w-20" : "lg:w-64"
       }`.trim()}
     >
-      <div className="flex items-center justify-between border-b border-mono-grey-200 px-mono-base py-mono-base dark:border-mono-grey-800">
+      <div className="flex items-center justify-between border-b border-mono-grey-200 px-space-3 py-space-3 dark:border-mono-grey-800">
         <SidebarAnchor
           LinkComponent={LinkComponent}
           to="/admin"
-          className="flex items-center gap-mono-small text-mono-coal-500 dark:text-white"
+          className="flex items-center gap-space-2 text-mono-coal-500 dark:text-white"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-mono-md bg-mono-coal-500 text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-primary text-on-primary">
             <Icon name="shield" size={16} />
           </span>
           {!collapsed ? (
@@ -101,20 +101,20 @@ export function AdminSidebar({
         ) : null}
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-mono-base">
-        <div className="flex flex-col gap-mono-alone">
+      <nav className="flex-1 overflow-y-auto p-space-3">
+        <div className="flex flex-col gap-space-8">
           {groups.map((section) => (
-            <div key={section.group} className="flex flex-col gap-mono-mini">
+            <div key={section.group} className="flex flex-col gap-space-1">
               {!collapsed ? (
                 <Text
                   scale={100}
                   weight="semibold"
-                  className="px-mono-small uppercase tracking-wider text-mono-grey-400 dark:text-mono-grey-300"
+                  className="px-space-2 uppercase tracking-wider text-mono-grey-400 dark:text-mono-grey-300"
                 >
                   {section.group}
                 </Text>
               ) : null}
-              <ul className="flex flex-col gap-mono-mini">
+              <ul className="flex flex-col gap-space-1">
                 {section.items.map((item) => {
                   const isActive =
                     item.to === "/admin"
@@ -126,9 +126,9 @@ export function AdminSidebar({
                       <SidebarAnchor
                         LinkComponent={LinkComponent}
                         to={item.to}
-                        className={`flex items-center gap-mono-small rounded-mono-md px-mono-small py-mono-small transition-all duration-200 ${
+                        className={`flex items-center gap-space-2 rounded-sm px-space-2 py-space-2 transition-all duration-200 ${
                           isActive
-                            ? "bg-mono-coal-500 text-white shadow-mono-1"
+                            ? "bg-primary text-on-primary shadow-mono-1"
                             : "text-mono-grey-500 hover:bg-mono-grey-100 hover:text-mono-coal-500 dark:text-mono-grey-300 dark:hover:bg-mono-grey-800 dark:hover:text-white"
                         }`}
                       >

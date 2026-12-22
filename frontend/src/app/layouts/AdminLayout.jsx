@@ -43,6 +43,7 @@ export function AdminLayout({ children }) {
       theme={theme}
       onToggleTheme={toggleTheme}
       onLogout={handleAdminLogout}
+      routeKey={location.pathname}
     >
       {children || <Outlet />}
     </AdminDashboardTemplate>
