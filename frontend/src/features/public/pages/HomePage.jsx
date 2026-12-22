@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
+import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
 
 const PROJECTS = [
   {
@@ -57,6 +58,8 @@ const JOURNAL_ARTICLES = [
 ];
 
 const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuBoQVUMP9Lgcz6tVzl2B1oTXAEglTp0Sa6tu2qIeQ1jbaXGkKAqiT24Zt2vfYut61spgrzxWBPhAUceWiTaR-Rn2gBMQv-DfDCMnFOVrW1DXcyagJyYZLwM2cjH3TC5GBXhjqdovqj_CW62IHz-cVKAYeHzHGHmOHMuTln6Eyw9elWzSc5Ecbj3yTYQyotGS2QSzqYO1sakSpPCzL21-H4eCu3Mu090eBApucWooKM";
+const HERO_GARDEN_IMAGE = "https://assets.aceternity.com/components/garden.webp";
+const HERO_GARDEN_POSTER = "https://assets.aceternity.com/components/garden-still.webp";
 
 function SectionHeading({ eyebrow, title, action }) {
   return (
@@ -73,8 +76,25 @@ function SectionHeading({ eyebrow, title, action }) {
 export default function HomePage() {
   return (
     <div className="w-full bg-background text-on-surface">
-      <section id="hero" className="mx-auto w-full max-w-[1600px] px-6 pb-8 pt-16 sm:px-8 md:pb-0 md:pt-48">
-        <div className="max-w-[850px]">
+      <section id="hero" className="relative isolate mx-auto w-full max-w-[1600px] overflow-hidden px-6 pb-8 pt-16 sm:px-8 md:pb-0 md:pt-48">
+        <RaindropShader
+          src={HERO_GARDEN_IMAGE}
+          poster={HERO_GARDEN_POSTER}
+          density={0.7}
+          dropSize={1.6}
+          fallSpeed={0.8}
+          trailLength={0.5}
+          refraction={1}
+          highlight={0.6}
+          frostBlur={22}
+          frostHaze={0.12}
+          tintColor={{ r: 0.02, g: 0.03, b: 0.06 }}
+          tintAmount={0.28}
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/55 via-background/20 to-transparent dark:from-black/40 dark:via-black/15 dark:to-transparent" />
+        </RaindropShader>
+        <div className="relative z-10 max-w-[850px]">
           <h1 aria-label="Abu Fazal" className="font-heading text-primary">
             <span aria-hidden="true" className="flex flex-col md:hidden">
               {['ABU', 'FAZAL.'].map((word) => (
@@ -131,7 +151,7 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-2 border-y border-outline-variant py-4 font-code-sm uppercase text-on-surface-variant md:mt-28 md:grid-cols-4 md:gap-4 md:py-5">
+        <div className="relative z-10 mt-8 grid grid-cols-1 gap-2 border-y border-outline-variant py-4 font-code-sm uppercase text-on-surface-variant md:mt-28 md:grid-cols-4 md:gap-4 md:py-5">
           <div>[01] Full Stack Architecture</div>
           <div>[02] MERN &amp; Next.js Ecosystem</div>
           <div>[03] AI-Assisted Engineering</div>
