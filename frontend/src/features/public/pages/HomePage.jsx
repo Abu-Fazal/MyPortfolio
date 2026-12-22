@@ -1,9 +1,119 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
+
+gsap.registerPlugin(ScrollTrigger);
+
+let mistId = 0;
+
+function createMistReveal(target) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.position = "absolute";
+  svg.style.pointerEvents = "none";
+
+  function add(parent, tag, attributes) {
+    const node = document.createElementNS(ns, tag);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    parent.appendChild(node);
+    return node;
+  }
+
+  const id = `home-mist-${++mistId}`;
+  const filter = add(svg, "filter", {
+    id, x: "-10%", y: "-10%", width: "120%", height: "120%",
+    "color-interpolation-filters": "sRGB"
+  });
+  const box = target.getBoundingClientRect();
+  const frequency = Math.min(0.02, Math.max(0.004, 4 / Math.sqrt(Math.max(box.width * box.height, 1))));
+  add(filter, "feTurbulence", {
+    type: "fractalNoise", baseFrequency: frequency, numOctaves: 3,
+    seed: Math.floor(Math.random() * 1000)
+  });
+  add(filter, "feColorMatrix", {
+    type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.43 0 -0.21",
+    result: "density"
+  });
+  const transfer = add(filter, "feComponentTransfer", { in: "density", result: "mask" });
+  const alpha = add(transfer, "feFuncA", { type: "table" });
+  add(filter, "feComposite", { in: "SourceGraphic", in2: "mask", operator: "in" });
+  document.body.appendChild(svg);
+
+  const original = { filter: target.style.filter, visibility: target.style.visibility };
+  const progress = { value: 0 };
+  let last = -1;
+  function draw() {
+    const value = progress.value;
+    if (value === last) return;
+    last = value;
+    if (value >= 1) {
+      target.style.filter = original.filter;
+      target.style.visibility = original.visibility || "visible";
+      return;
+    }
+    const front = value * 1.7 - 0.35;
+    const levels = Array.from({ length: 33 }, (_, index) => {
+      const level = 1 / (1 + Math.exp(-10.8 * (index / 32 - 0.5)));
+      const t = Math.min(1, Math.max(0, (level - front + 0.35) / 0.7));
+      return (1 - t * t * (3 - 2 * t)).toFixed(3);
+    });
+    alpha.setAttribute("tableValues", levels.join(" "));
+    target.style.filter = `url(#${id}) blur(${(10 * (1 - value)).toFixed(2)}px)`;
+    target.style.visibility = value <= 0 ? "hidden" : "visible";
+  }
+  draw();
+  return {
+    progress,
+    draw,
+    dispose() {
+      target.style.filter = original.filter;
+      target.style.visibility = original.visibility;
+      svg.remove();
+    }
+  };
+}
+
+function FadeContent({ children }) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const content = element.firstElementChild?.firstElementChild;
+    if (!content) return undefined;
+    const targets = Array.from(content.children).flatMap((child) =>
+      child.classList.contains("grid") ? Array.from(child.children) : [child]
+    );
+    const masks = targets.map(createMistReveal);
+    const context = gsap.context(() => {
+      gsap.to(masks.map((mask) => mask.progress), {
+        value: 1,
+        duration: 1.8,
+        ease: "power2.out",
+        stagger: 0.1,
+        onUpdate: () => masks.forEach((mask) => mask.draw()),
+        scrollTrigger: { trigger: element, start: "top 90%", once: true }
+      });
+    }, element);
+
+    return () => {
+      context.revert();
+      masks.forEach((mask) => mask.dispose());
+    };
+  }, []);
+
+  return <div ref={ref}>{children}</div>;
+}
 
 const PROJECTS = [
   {
@@ -187,6 +297,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FadeContent>
       <section id="work" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Selected Case Studies" />
@@ -214,6 +325,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="skills" className="border-y border-outline-variant bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Technical Arsenal" />
@@ -230,6 +343,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="services" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="What I Do" />
@@ -245,6 +360,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="about" className="border-y border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
           <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="aspect-[2/1] w-full border border-outline-variant object-cover grayscale md:col-span-5 md:aspect-[3/2]" />
@@ -263,6 +380,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="journal" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
@@ -282,6 +401,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section className="bg-primary px-6 py-12 text-on-primary md:px-8 md:py-20">
         <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center text-center">
           <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-on-primary md:text-5xl">
@@ -301,6 +422,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="enquiry" className="px-6 py-8 sm:px-8 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
           <div className="mb-5 border-b border-outline-variant pb-4 md:mb-8 md:pb-5">
@@ -319,6 +442,7 @@ export default function HomePage() {
           />
         </div>
       </section>
+      </FadeContent>
     </div>
   );
 }

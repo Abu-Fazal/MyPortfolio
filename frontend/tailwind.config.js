@@ -25,7 +25,7 @@ const breakpoints = Object.fromEntries(
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   darkMode: "class",
   theme: {
     extend: {

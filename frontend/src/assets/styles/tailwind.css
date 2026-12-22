@@ -612,6 +612,33 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
   backdrop-filter: blur(20px);
 }
 
+.contact-card-highlight {
+  background: color-mix(in srgb, var(--primary) 24%, var(--surface-container-lowest));
+  border: 1px solid color-mix(in srgb, var(--primary) 48%, var(--outline-variant));
+}
+
+.raindrop-backdrop {
+  background:
+    radial-gradient(ellipse at 78% 24%, color-mix(in srgb, var(--secondary) 38%, transparent), transparent 58%),
+    radial-gradient(ellipse at 20% 85%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 55%),
+    var(--background);
+}
+
+.raindrop-fallback {
+  background:
+    radial-gradient(ellipse 2px 7px at 20% 30%, color-mix(in srgb, var(--on-surface) 20%, transparent) 15%, transparent 75%) 0 0 / 43px 67px,
+    radial-gradient(ellipse 3px 10px at 65% 55%, color-mix(in srgb, var(--on-surface) 16%, transparent) 15%, transparent 75%) 0 0 / 79px 113px;
+  animation: raindrop-fall 5s linear infinite;
+}
+
+@keyframes raindrop-fall {
+  to { background-position: 0 67px, 0 113px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raindrop-fallback { animation: none; }
+}
+
 .glow-violet {
   box-shadow: 0 0 72px var(--glow-violet);
 }

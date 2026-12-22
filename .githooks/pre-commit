@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
 
+# Check the required JavaScript stack before the shared checks.
+node scripts/validate-guardrails.mjs || exit 1
+
 # Run shared hook
 if [ -f ".agents/hooks/pre-commit.sh" ]; then
     sh .agents/hooks/pre-commit.sh

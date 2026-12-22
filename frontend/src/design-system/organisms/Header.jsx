@@ -1,5 +1,6 @@
-﻿import React, { useEffect } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "../atoms/Icon.jsx";
+import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 
 export const DEFAULT_PUBLIC_NAV_ITEMS = Object.freeze([
   { label: "Home", to: "/" },
@@ -16,6 +17,117 @@ function NavAnchor({ LinkComponent = "a", to, className = "", onClick, children,
   return <LinkComponent to={to} className={className} onClick={onClick} {...props}>{children}</LinkComponent>;
 }
 
+function isCurrentPath(path, target) {
+  return target === "/" ? path === "/" : path === target || path.startsWith(`${target}/`);
+}
+
+function RubberLinks({ currentPath, navItems, LinkComponent, vertical = false, onNavigate }) {
+  const trackRef = useRef(null);
+  const animations = useRef([]);
+  const initialized = useRef(false);
+  const position = useMotionValue(0);
+  const length = useMotionValue(0);
+  const reducedMotion = useReducedMotion();
+  const currentItem = navItems.find((item) => isCurrentPath(currentPath, item.to));
+  const [highlighted, setHighlighted] = useState(currentItem?.to);
+
+  function moveTo(link, immediate = false) {
+    if (!link) return;
+    const start = vertical ? link.offsetTop : link.offsetLeft;
+    const size = vertical ? link.offsetHeight : link.offsetWidth;
+    if (!size) return;
+    animations.current.forEach((animation) => animation.stop());
+    if (immediate || reducedMotion || !initialized.current) {
+      position.set(start);
+      length.set(size);
+      initialized.current = true;
+      return;
+    }
+    const previous = position.get();
+    const previousSize = length.get();
+    const direction = start >= previous ? 1 : -1;
+    const stretchStart = direction > 0 ? previous + (start - previous) * 0.2 : start - 3;
+    const stretchEnd = direction > 0 ? start + size + 3 : previous + previousSize;
+    const timing = { duration: 0.48, times: [0, 0.42, 0.78, 1], ease: "easeInOut" };
+    animations.current = [
+      animate(position, [previous, stretchStart, start + size * 0.035, start], timing),
+      animate(length, [previousSize, stretchEnd - stretchStart, size * 0.93, size], timing)
+    ];
+  }
+
+  function activate(link, target) {
+    setHighlighted(target);
+    moveTo(link);
+  }
+
+  function restore() {
+    setHighlighted(currentItem?.to);
+    moveTo(trackRef.current?.querySelector('[aria-current="page"]'));
+  }
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    setHighlighted(currentItem?.to);
+    moveTo(track.querySelector('[aria-current="page"]'));
+    return undefined;
+  }, [currentPath, currentItem?.to, vertical, reducedMotion]);
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => {
+      moveTo(track.querySelector('[aria-current="page"]'), true);
+    });
+    observer?.observe(track);
+    return () => {
+      observer?.disconnect();
+      animations.current.forEach((animation) => animation.stop());
+    };
+  }, [vertical, reducedMotion]);
+
+  return (
+    <div
+      ref={trackRef}
+      className={vertical
+        ? "relative flex flex-col gap-1 rounded-2xl bg-surface-container p-1"
+        : "relative flex items-center gap-1 rounded-full border border-outline-variant bg-surface-container p-1"}
+      onPointerLeave={restore}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) restore();
+      }}
+    >
+      <motion.span
+        aria-hidden="true"
+        className={vertical
+          ? "pointer-events-none absolute left-1 right-1 top-0 rounded-xl bg-primary"
+          : "pointer-events-none absolute bottom-1 left-0 top-1 rounded-full bg-primary"}
+        style={vertical
+          ? { y: position, height: length, opacity: highlighted ? 1 : 0 }
+          : { x: position, width: length, opacity: highlighted ? 1 : 0 }}
+      />
+      {navItems.map((item) => (
+        <NavAnchor
+          key={item.to}
+          LinkComponent={LinkComponent}
+          to={item.to}
+          aria-current={isCurrentPath(currentPath, item.to) ? "page" : undefined}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch") activate(event.currentTarget, item.to);
+          }}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(":focus-visible")) activate(event.currentTarget, item.to);
+          }}
+          onClick={onNavigate}
+          className={`relative z-10 rounded-full font-medium transition-colors duration-200 ${vertical ? "px-3 py-3 text-base" : "px-3 py-1.5 text-sm"} ${highlighted === item.to ? "text-on-primary" : "text-on-surface-variant"}`}
+        >
+          {item.label}
+        </NavAnchor>
+      ))}
+    </div>
+  );
+}
+
 export function Header({
   currentPath = "/",
   navItems = DEFAULT_PUBLIC_NAV_ITEMS,
@@ -26,10 +138,6 @@ export function Header({
   onCloseMobileMenu,
   LinkComponent = "a"
 }) {
-  const isActive = (item) => item.to === "/"
-    ? currentPath === "/"
-    : currentPath === item.to || currentPath.startsWith(`${item.to}/`);
-
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
     const onKeyDown = (event) => {
@@ -52,21 +160,8 @@ export function Header({
             Abu Fazal
           </NavAnchor>
 
-          <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
-            {navItems.map((item) => {
-              const active = isActive(item);
-              return (
-                <NavAnchor
-                  key={item.to}
-                  LinkComponent={LinkComponent}
-                  to={item.to}
-                  aria-current={active ? "page" : undefined}
-                  className={`px-2 py-1.5 text-sm transition-colors lg:px-2.5 ${active ? "bg-primary font-medium text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}
-                >
-                  {item.label}
-                </NavAnchor>
-              );
-            })}
+          <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+            <RubberLinks currentPath={currentPath} navItems={navItems} LinkComponent={LinkComponent} />
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -113,6 +208,7 @@ export function Header({
         id="mobile-menu-drawer"
         aria-label="Mobile navigation"
         aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
         className={`fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-outline-variant bg-background px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex h-11 items-center justify-between border-b border-outline-variant pb-4">
@@ -126,22 +222,8 @@ export function Header({
             <Icon name="close" size={17} />
           </button>
         </div>
-        <div className="flex flex-col gap-1 py-6">
-          {navItems.map((item) => {
-            const active = isActive(item);
-            return (
-              <NavAnchor
-                key={item.to}
-                LinkComponent={LinkComponent}
-                to={item.to}
-                aria-current={active ? "page" : undefined}
-                onClick={onCloseMobileMenu}
-                className={`px-3 py-3 text-base transition-colors ${active ? "bg-primary font-medium text-on-primary" : "text-on-surface hover:bg-surface-variant"}`}
-              >
-                {item.label}
-              </NavAnchor>
-            );
-          })}
+        <div className="py-6">
+          <RubberLinks currentPath={currentPath} navItems={navItems} LinkComponent={LinkComponent} vertical onNavigate={onCloseMobileMenu} />
         </div>
         <button
           type="button"

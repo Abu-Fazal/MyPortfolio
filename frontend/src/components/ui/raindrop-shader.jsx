@@ -1,6 +1,7 @@
 "use client";;
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAnimationFrame, useInView, useReducedMotion } from "motion/react";
+import { twMerge } from "tailwind-merge";
 
 export const RaindropShader = ({
   src,
@@ -24,6 +25,13 @@ export const RaindropShader = ({
   const reduced = useReducedMotion();
   const draw = useRef(null);
   const params = useRef({});
+  const [posterFailed, setPosterFailed] = useState(false);
+  const [gpuReady, setGpuReady] = useState(false);
+
+  useEffect(() => {
+    setPosterFailed(false);
+    setGpuReady(false);
+  }, [poster, src]);
 
   useEffect(() => {
     params.current = {
@@ -63,11 +71,13 @@ export const RaindropShader = ({
       const device = await adapter.requestDevice();
       if (disposed) return device.destroy();
       const context = canvas.getContext("webgpu");
+      if (!context) return device.destroy();
       const observer = new ResizeObserver(resize);
       release = () => {
         observer.disconnect();
         draw.current = null;
         canvas.style.visibility = "hidden";
+        if (!disposed) setGpuReady(false);
         context?.unconfigure();
         device.destroy();
       };
@@ -124,6 +134,7 @@ export const RaindropShader = ({
         };
         draw.current(0);
         canvas.style.visibility = "visible";
+        setGpuReady(true);
       }
       resize();
       observer.observe(canvas);
@@ -138,11 +149,15 @@ export const RaindropShader = ({
 
   return (
     <div
-      className={`relative isolate overflow-hidden bg-[#05080f] ${className ?? ""}`}>
-      <img
-        alt=""
-        src={poster ?? src}
-        className="pointer-events-none absolute inset-0 -z-20 size-full object-cover" />
+      className={twMerge("raindrop-backdrop relative isolate overflow-hidden", className)}>
+      {!posterFailed && (
+        <img
+          alt=""
+          src={poster ?? src}
+          onError={() => setPosterFailed(true)}
+          className="pointer-events-none absolute inset-0 -z-20 size-full object-cover" />
+      )}
+      {!gpuReady && <span aria-hidden="true" className="raindrop-fallback pointer-events-none absolute inset-0 -z-10" />}
       <canvas
         ref={canvas}
         aria-hidden="true"
@@ -735,7 +750,7 @@ fn mist(p: vec2f, t: f32, aaP: f32, dens: f32, trail: f32) -> vec2f {
 }
 function render(device, frame) {
   const { GPUTextureUsage } = window;
-  if (frame.input == null) {
+  if (!frame.input) {
     return;
   }
   var st = frame.state;
@@ -926,7 +941,7 @@ function render(device, frame) {
   tpass.setVertexBuffer(1, next);
   tpass.draw(6, st.NMAX);
   tpass.end();
-  if (st.compPipe == null || st.compFormat !== out.format) {
+  if (!st.compPipe || st.compFormat !== out.format) {
     st.compPipe = device.createRenderPipeline({
       layout: "auto",
       vertex: {
