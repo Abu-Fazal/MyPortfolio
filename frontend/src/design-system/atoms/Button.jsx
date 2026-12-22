@@ -37,10 +37,16 @@ export function Button({
     <button
       type={type}
       disabled={isDisabled}
+      aria-busy={loading || undefined}
       className={`inline-flex items-center justify-center gap-space-2 rounded-sm font-primary font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed ${sizeClass} ${variantClass} ${className}`.trim()}
       {...props}
     >
-      {loading ? "Loading..." : children}
+      {loading ? (
+        <>
+          <span aria-hidden="true" className="skeleton-block h-4 w-20 rounded-md" />
+          <span className="sr-only">Loading</span>
+        </>
+      ) : children}
     </button>
   );
 }

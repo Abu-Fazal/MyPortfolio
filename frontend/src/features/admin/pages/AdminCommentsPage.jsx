@@ -87,7 +87,7 @@ export default function AdminCommentsPage() {
       </div>
 
       {query.isLoading ? (
-        <StateCard state="loading" title="Loading comments" description="Fetching moderation queue." />
+        <StateCard state="loading" title="Loading comments" description="Fetching moderation queue." skeletonVariant="table" skeletonColumns={7} />
       ) : null}
 
       {query.isError ? (

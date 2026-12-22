@@ -1,62 +1,85 @@
-import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocation } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const revealSelector = "h1, h2, h3, h4, h5, h6, p, a, button, label, img, span, [data-home-reveal]";
+
+export function useAnimatedContent(contentRef, footerRef, routeKey) {
+  useBrowserLayoutEffect(() => {
+    const roots = [contentRef.current, footerRef?.current].filter(Boolean);
+    if (!roots.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const seen = new WeakSet();
+    const context = gsap.context(() => {});
+
+    function reveal(node, root) {
+      if (!(node instanceof Element)) return;
+      const targets = [
+        ...(node.matches(revealSelector) ? [node] : []),
+        ...node.querySelectorAll(revealSelector)
+      ];
+      context.add(() => {
+        targets.forEach((target) => {
+          if (seen.has(target) || target.closest('[aria-hidden="true"], [role="status"], .sr-only')) return;
+          if (target.tagName === "SPAN" && (target.children.length || !target.textContent.trim())) return;
+          const parent = target.parentElement?.closest(revealSelector);
+          if (parent && root.contains(parent)) return;
+          seen.add(target);
+          if (window.getComputedStyle(target).display === "inline") {
+            gsap.set(target, { display: "inline-block" });
+          }
+          gsap.fromTo(target, { y: 100, opacity: 0 }, {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: target, start: "top 90%", once: true }
+          });
+        });
+      });
+    }
+
+    const observers = roots.map((root) => {
+      reveal(root, root);
+      const observer = new MutationObserver((records) => {
+        records.forEach((record) => record.addedNodes.forEach((node) => reveal(node, root)));
+      });
+      observer.observe(root, { childList: true, subtree: true });
+      return observer;
+    });
+
+    function showFocused(event) {
+      let target = event.target;
+      while (target instanceof Element) {
+        if (seen.has(target)) gsap.getTweensOf(target).forEach((tween) => tween.progress(1));
+        target = target.parentElement;
+      }
+    }
+    roots.forEach((root) => root.addEventListener("focusin", showFocused));
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+      roots.forEach((root) => root.removeEventListener("focusin", showFocused));
+      context.revert();
+    };
+  }, [contentRef, footerRef, routeKey]);
+}
+
+export function AnimatedRouteContent({ children, routeKey }) {
+  const contentRef = useRef(null);
+  useAnimatedContent(contentRef, null, routeKey);
+  return <div key={routeKey} ref={contentRef}>{children}</div>;
+}
+
 export function PublicPageTemplate({ header, footer, children, mainClassName = "" }) {
   const location = useLocation();
   const contentRef = useRef(null);
-
-  useEffect(() => {
-    const root = contentRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const context = gsap.context(() => {
-      const sections = gsap.utils.toArray("section", root);
-      sections.forEach((section, index) => {
-        const targets = section.querySelectorAll(":scope > div, :scope > h1, :scope > p, :scope > article");
-        if (!targets.length) return;
-        gsap.fromTo(targets,
-          { autoAlpha: 0, y: 34 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: section,
-              start: index === 0 ? "top 90%" : "top 82%",
-              once: true
-            }
-          }
-        );
-      });
-
-      const cards = gsap.utils.toArray("[data-scroll-card]", root);
-      cards.forEach((card, index) => {
-        gsap.fromTo(card,
-          { y: 42, autoAlpha: 0, rotateX: 2 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            rotateX: 0,
-            duration: 0.85,
-            delay: Math.min(index * 0.07, 0.28),
-            ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 88%", once: true }
-          }
-        );
-      });
-
-      ScrollTrigger.refresh();
-    }, root);
-
-    return () => context.revert();
-  }, [location.pathname]);
+  const footerRef = useRef(null);
+  useAnimatedContent(contentRef, footerRef, location.pathname);
 
   return (
     <div className="flex min-h-screen flex-col bg-surface text-on-surface">
@@ -66,26 +89,13 @@ export function PublicPageTemplate({ header, footer, children, mainClassName = "
       >
         Skip to main content
       </a>
-
       {header}
-
-      <main
-        id="main-content"
-        className={`w-full flex-1 ${mainClassName}`.trim()}
-      >
-          <motion.div
-            key={location.pathname}
-            ref={contentRef}
-            className="min-h-full"
-            initial={{ opacity: 0, y: 12, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {children}
-          </motion.div>
+      <main id="main-content" className={`w-full flex-1 ${mainClassName}`.trim()}>
+        <div key={location.pathname} ref={contentRef} className="min-h-full">
+          {children}
+        </div>
       </main>
-
-      {footer}
+      <div ref={footerRef}>{footer}</div>
     </div>
   );
 }

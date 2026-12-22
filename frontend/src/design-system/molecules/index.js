@@ -2,7 +2,7 @@ export { FormField } from "./FormField.jsx";
 export { SearchBox } from "./SearchBox.jsx";
 export { RatingBadge } from "./RatingBadge.jsx";
 export { ImageFrame } from "./ImageFrame.jsx";
-export { StateCard } from "./StateCard.jsx";
+export { StateCard, LoadingSkeleton, getPageSkeletonVariant } from "./StateCard.jsx";
 export { ThemeToggle } from "./ThemeToggle.jsx";
 export { FilterBar } from "./FilterBar.jsx";
 export { Pagination } from "./Pagination.jsx";

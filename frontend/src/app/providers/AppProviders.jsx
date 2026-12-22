@@ -65,6 +65,44 @@ function ThemeInitializer() {
   return null;
 }
 
+function ImageLoadingObserver() {
+  useEffect(() => {
+    function updateImage(image) {
+      if (!(image instanceof HTMLImageElement)) return;
+      const hasSource = image.hasAttribute("src") || image.hasAttribute("srcset");
+      image.toggleAttribute("data-loading-image", hasSource && !image.complete);
+    }
+
+    function scan(node) {
+      if (node instanceof HTMLImageElement) updateImage(node);
+      if (node instanceof Element) node.querySelectorAll("img").forEach(updateImage);
+    }
+
+    const onSettled = (event) => updateImage(event.target);
+    const observer = new MutationObserver((records) => {
+      for (const record of records) {
+        if (record.type === "attributes") updateImage(record.target);
+        else record.addedNodes.forEach(scan);
+      }
+    });
+    scan(document.body);
+    document.addEventListener("load", onSettled, true);
+    document.addEventListener("error", onSettled, true);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["src", "srcset"]
+    });
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("load", onSettled, true);
+      document.removeEventListener("error", onSettled, true);
+    };
+  }, []);
+  return null;
+}
+
 /**
  * Root application providers wrapping Helmet SEO, TanStack Query, Theme sync, Toast, and ErrorBoundary.
  */
@@ -76,6 +114,7 @@ export function AppProviders({ children }) {
       <HelmetProvider>
         <QueryClientProvider client={queryClient}>
           <ThemeInitializer />
+          <ImageLoadingObserver />
           {children}
           <ToastContainer
             position="bottom-right"

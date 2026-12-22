@@ -9,20 +9,84 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Abu Fazal | Full Stack Developer &amp; MERN Architect</title>
+    <style>
+      .boot-skeleton { box-sizing: border-box; min-height: 100vh; padding: 6rem max(1.5rem, 5vw) 3rem; background: Canvas; color: CanvasText; }
+      .boot-block { display: block; border-radius: .5rem; background: linear-gradient(90deg, color-mix(in srgb, CanvasText 9%, Canvas) 25%, color-mix(in srgb, CanvasText 4%, Canvas) 50%, color-mix(in srgb, CanvasText 9%, Canvas) 75%); background-size: 200% 100%; animation: boot-shimmer 1.6s ease-in-out infinite; }
+      .boot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem; margin-top: 3rem; }
+      .boot-skeleton { padding: 4rem 0 0; }
+      .boot-section { padding: 3rem max(1.5rem, calc((100vw - 90rem) / 2)); border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, Canvas); }
+      .boot-section .boot-cards { margin-top: 1.5rem; }
+      .boot-line { margin-top: .85rem; }
+      .boot-card { padding: 1rem; border: 1px solid color-mix(in srgb, CanvasText 12%, Canvas); border-radius: .5rem; }
+      .boot-split { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+      @media (min-width: 768px) {
+        .boot-split { grid-template-columns: 7fr 5fr; align-items: center; }
+        .boot-contact .boot-cards { grid-template-columns: repeat(4, 1fr); }
+      }
+      @keyframes boot-shimmer { to { background-position: -200% 0; } }
+      @media (prefers-reduced-motion: reduce) { .boot-block { animation: none; } }
+    </style>
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary selection:text-on-primary">
     <div id="root">
-      <div class="flex min-h-screen items-center justify-center bg-background p-space-6">
-        <div class="flex max-w-md flex-col items-start gap-space-3 rounded-lg border border-border bg-surface-container-lowest p-space-6 shadow-mono-1">
-            <p class="text-body-lg font-semibold text-on-surface">
-            Loading abu fazal...
-          </p>
-          <p class="text-body-sm text-on-surface-variant">
-            The portfolio is starting up.
-          </p>
+      <div class="boot-skeleton" role="status" aria-label="Loading portfolio" aria-busy="true">
+        <div aria-hidden="true" id="boot-layout">
+          <span class="boot-block" style="height:clamp(3rem, 8vw, 7rem);width:60%"></span>
+          <span class="boot-block" style="height:1rem;width:72%;margin-top:1.5rem"></span>
+          <span class="boot-block" style="height:1rem;width:48%;margin-top:.75rem"></span>
+          <span class="boot-block" style="height:3rem;width:10rem;margin-top:2rem"></span>
+          <div class="boot-cards">
+            <span class="boot-block" style="aspect-ratio:16/9"></span>
+            <span class="boot-block" style="aspect-ratio:16/9"></span>
+            <span class="boot-block" style="aspect-ratio:16/9"></span>
+          </div>
         </div>
       </div>
     </div>
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/$/, "") || "/";
+        if (path === "/") return;
+        var root = document.getElementById("boot-layout");
+        function block(height, width, extra) {
+          return '<span class="boot-block boot-line" style="height:' + height + ';width:' + width + ';' + (extra || "") + '"></span>';
+        }
+        function lines() { return block("1rem", "90%") + block("1rem", "68%"); }
+        function section(content) { return '<section class="boot-section">' + content + '</section>'; }
+        function cards(count, ratio) {
+          var result = '<div class="boot-cards">';
+          for (var i = 0; i < count; i++) {
+            result += '<div class="boot-card">' + (ratio ? block("auto", "100%", "aspect-ratio:" + ratio) : "") +
+              block("1.5rem", "65%") + lines() + '</div>';
+          }
+          return result + '</div>';
+        }
+        var heading = block("clamp(3rem, 6vw, 5rem)", "60%") + lines();
+        var filters = block("2.75rem", "min(16rem, 100%)");
+        var html;
+        if (path === "/work" || path === "/journal") {
+          html = section(heading) + section(filters);
+          if (path === "/work") html += section('<div class="boot-split"><div>' + heading + '</div>' + block("auto", "100%", "aspect-ratio:1.16") + '</div>');
+          html += section(cards(3, "16/9"));
+        } else if (/^\/(books|notes)$/.test(path)) {
+          html = section(heading) + section(filters + cards(3, "16/9"));
+        } else if (/^\/(work|journal|books|notes)\//.test(path)) {
+          html = section(block("1rem", "7rem") + block("auto", "100%", "aspect-ratio:16/9") + heading + lines());
+        } else if (path === "/contact") {
+          root.className = "boot-contact";
+          html = section(heading) + section(block("2rem", "12rem") + cards(8)) + section(block("2rem", "40%") + Array(7).join(block("3rem", "100%")));
+        } else if (path === "/about") {
+          html = section('<div class="boot-split"><div>' + heading + '</div>' + block("auto", "100%", "aspect-ratio:3/2") + '</div>') + section(cards(3));
+        } else if (/^\/admin/.test(path)) {
+          html = section(heading + cards(4)) + section(block("2rem", "35%") + Array(7).join(block("3rem", "100%")));
+        } else if (/^\/(login|account)/.test(path)) {
+          html = section(heading + Array(5).join(block("3rem", "100%")));
+        } else {
+          html = section(heading + lines());
+        }
+        root.innerHTML = html;
+      })();
+    </script>
     <script>
       window.__PORTFOLIO_MOUNTED__ = false;
 

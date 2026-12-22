@@ -83,7 +83,7 @@ export default function AdminEnquiriesPage() {
       </div>
 
       {query.isLoading ? (
-        <StateCard state="loading" title="Loading enquiries" description="Fetching the inbox." />
+        <StateCard state="loading" title="Loading enquiries" description="Fetching the inbox." skeletonVariant="table" skeletonColumns={6} />
       ) : null}
 
       {query.isError ? (

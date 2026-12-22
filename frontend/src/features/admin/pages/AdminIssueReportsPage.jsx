@@ -60,7 +60,7 @@ export default function AdminIssueReportsPage() {
       />
 
       {query.isLoading ? (
-        <StateCard state="loading" title="Loading issue reports" description="Fetching support reports." />
+        <StateCard state="loading" title="Loading issue reports" description="Fetching support reports." skeletonVariant="table" skeletonColumns={6} />
       ) : null}
 
       {query.isError ? (

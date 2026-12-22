@@ -617,6 +617,47 @@ h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
   border: 1px solid color-mix(in srgb, var(--primary) 48%, var(--outline-variant));
 }
 
+.skeleton-block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--on-surface) 10%, var(--surface-container-lowest));
+}
+
+.skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--on-surface) 7%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+img[data-loading-image] {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--on-surface) 10%, var(--surface-container-lowest)) 25%,
+    color-mix(in srgb, var(--on-surface) 5%, var(--surface-container-lowest)) 50%,
+    color-mix(in srgb, var(--on-surface) 10%, var(--surface-container-lowest)) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-image-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes skeleton-image-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block::after,
+  img[data-loading-image] { animation: none; }
+}
+
 .raindrop-backdrop {
   background:
     radial-gradient(ellipse at 78% 24%, color-mix(in srgb, var(--secondary) 38%, transparent), transparent 58%),

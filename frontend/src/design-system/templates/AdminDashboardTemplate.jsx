@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { AnimatedRouteContent } from "./PublicPageTemplate.jsx";
 import { Button } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Tag } from "../atoms/Tag.jsx";
@@ -40,9 +40,9 @@ export function AdminDashboardTemplate({
         </header>
 
         <main className="flex-1 p-space-3 md:p-space-6">
-          <motion.div key={routeKey} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+          <AnimatedRouteContent routeKey={routeKey}>
             {children}
-          </motion.div>
+          </AnimatedRouteContent>
         </main>
       </div>
     </div>

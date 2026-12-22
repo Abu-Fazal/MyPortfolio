@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 export const RaindropShader = ({
   src,
   poster,
+  imageFit = "cover",
   children,
   className,
   paused = false,
@@ -91,7 +92,7 @@ export const RaindropShader = ({
       let time = 0;
       let input;
 
-      // Upload a cover-cropped image only when the surface size changes.
+      // Upload the fitted image only when the surface size changes.
       function resize() {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
@@ -107,10 +108,14 @@ export const RaindropShader = ({
         surface.height = height;
         const ctx = surface.getContext("2d");
         const pad = backdropBlur * scale * 4;
-        const zoom = Math.max((width + pad * 2) / image.width, (height + pad * 2) / image.height);
+        const zoom = (imageFit === "contain" ? Math.min : Math.max)((width + pad * 2) / image.width, (height + pad * 2) / image.height);
         const dw = image.width * zoom;
         const dh = image.height * zoom;
         ctx.filter = `blur(${backdropBlur * scale}px)`;
+        if (imageFit === "contain") {
+          ctx.fillStyle = getComputedStyle(canvas.parentElement).backgroundColor;
+          ctx.fillRect(0, 0, width, height);
+        }
         ctx.drawImage(image, (width - dw) / 2, (height - dh) / 2, dw, dh);
         input?.destroy();
         const usage = (window).GPUTextureUsage;
@@ -145,7 +150,7 @@ export const RaindropShader = ({
       disposed = true;
       release?.();
     };
-  }, [src, visible, backdropBlur]);
+  }, [src, visible, backdropBlur, imageFit]);
 
   return (
     <div
@@ -155,7 +160,7 @@ export const RaindropShader = ({
           alt=""
           src={poster ?? src}
           onError={() => setPosterFailed(true)}
-          className="pointer-events-none absolute inset-0 -z-20 size-full object-cover" />
+          className={twMerge("pointer-events-none absolute inset-0 -z-20 size-full", imageFit === "contain" ? "object-contain" : "object-cover")} />
       )}
       {!gpuReady && <span aria-hidden="true" className="raindrop-fallback pointer-events-none absolute inset-0 -z-10" />}
       <canvas
