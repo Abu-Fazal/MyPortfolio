@@ -2,11 +2,11 @@ import React from "react";
 
 const STATE_CLASSES = Object.freeze({
   default:
-    "border-mono-grey-200 focus:border-mono-coal-500 dark:border-mono-grey-700 dark:focus:border-mono-coal-400",
+    "border-mono-grey-200 focus:border-primary dark:border-mono-grey-700 dark:focus:border-primary",
   active:
-    "border-mono-coal-500 focus:border-mono-coal-600 dark:border-mono-coal-400",
+    "border-primary focus:border-primary dark:border-primary",
   error:
-    "border-mono-coal-500 focus:border-mono-coal-600 dark:border-mono-coal-400"
+    "border-error focus:border-error dark:border-error"
 });
 
 export const Input = React.forwardRef(function Input(
@@ -26,7 +26,7 @@ export const Input = React.forwardRef(function Input(
   const shapeClass =
     variant === "underline"
       ? "border-0 border-b-2 rounded-none px-0 bg-transparent"
-      : "border rounded-mono-md px-mono-base bg-mono-white dark:bg-mono-coal-600";
+      : "border rounded-sm px-space-3 bg-mono-white dark:bg-mono-coal-600";
 
   return (
     <input
@@ -34,7 +34,7 @@ export const Input = React.forwardRef(function Input(
       type={type}
       disabled={disabled}
       aria-invalid={hasError ? "true" : undefined}
-      className={`w-full py-mono-small text-mono-300 font-mono-regular text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed ${shapeClass} ${stateClass} ${className}`.trim()}
+      className={`w-full py-space-2 text-body-sm font-primary font-normal text-mono-coal-500 placeholder:text-mono-grey-300 dark:text-mono-white dark:placeholder:text-mono-grey-400 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed ${shapeClass} ${stateClass} ${className}`.trim()}
       {...props}
     />
   );

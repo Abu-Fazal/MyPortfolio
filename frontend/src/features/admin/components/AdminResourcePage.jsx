@@ -218,7 +218,7 @@ export function AdminResourcePage({
     if (field.type === "select") {
       const options = field.options || (field.name === "category" || field.name === "categoryId" ? categories : []) || [];
       return (
-        <div key={field.name} className="flex flex-col gap-mono-nano">
+        <div key={field.name} className="flex flex-col gap-space-1">
           <Label htmlFor={commonProps.id} required={field.required}>
             {field.label || field.name}
           </Label>
@@ -294,10 +294,10 @@ export function AdminResourcePage({
   };
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       {showHeader ? (
-        <div className="flex flex-col gap-mono-base md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-col gap-mono-small">
+        <div className="flex flex-col gap-space-3 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-space-2">
             <Tag tone="exclusive">{badge}</Tag>
             <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {title}
@@ -314,8 +314,8 @@ export function AdminResourcePage({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-mono-base lg:flex-row lg:items-end lg:justify-between">
-        <div className="grid flex-1 gap-mono-base md:grid-cols-[1fr_220px]">
+      <div className="flex flex-col gap-space-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid flex-1 gap-space-3 md:grid-cols-[1fr_220px]">
           <FormField
             id="admin-search"
             label="Search"
@@ -325,7 +325,7 @@ export function AdminResourcePage({
               onChange: (event) => setParams((previous) => ({ ...previous, search: event.target.value, page: 1 }))
             }}
           />
-          <div className="flex flex-col gap-mono-nano">
+          <div className="flex flex-col gap-space-1">
             <Label htmlFor="admin-status-filter">Status</Label>
             <Select
               id="admin-status-filter"
@@ -375,7 +375,7 @@ export function AdminResourcePage({
       ) : null}
 
       {itemsQuery.data && items.length > 0 ? (
-        <div className="flex flex-col gap-mono-base">
+        <div className="flex flex-col gap-space-3">
           <div className="overflow-x-auto rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
             <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
@@ -383,12 +383,12 @@ export function AdminResourcePage({
                   {renderedColumns.map((column) => (
                     <th
                       key={column.key}
-                      className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
+                      className="px-space-3 py-space-2 text-overline technical-label font-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
                     >
                       {column.label}
                     </th>
                   ))}
-                  <th className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300">
+                  <th className="px-space-3 py-space-2 text-overline technical-label font-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300">
                     Actions
                   </th>
                 </tr>
@@ -402,13 +402,13 @@ export function AdminResourcePage({
                     {renderedColumns.map((column) => (
                       <td
                         key={column.key}
-                        className="px-mono-base py-mono-small align-middle text-mono-coal-500 dark:text-white"
+                        className="px-space-3 py-space-2 align-middle text-mono-coal-500 dark:text-white"
                       >
                         {column.render ? column.render(item) : item[column.key]}
                       </td>
                     ))}
-                    <td className="px-mono-base py-mono-small align-middle">
-                      <div className="flex flex-wrap items-center gap-mono-nano">
+                    <td className="px-space-3 py-space-2 align-middle">
+                      <div className="flex flex-wrap items-center gap-space-1">
                         <Select
                           aria-label={`Status for ${item.title || item.slug || item._id}`}
                           value={item.status}
@@ -460,14 +460,14 @@ export function AdminResourcePage({
         title={editing ? "Edit item" : "Create item"}
         description="Update the record and publish or archive it when ready."
       >
-        <form className="flex flex-col gap-mono-base" onSubmit={onSubmit}>
+        <form className="flex flex-col gap-space-3" onSubmit={onSubmit}>
           {fields.map(renderField)}
           {formError ? (
             <Text role="alert" scale={200} weight="medium" className="text-mono-red-500">
               {formError}
             </Text>
           ) : null}
-          <div className="flex flex-wrap justify-end gap-mono-small">
+          <div className="flex flex-wrap justify-end gap-space-2">
             <Button variant="coalOutline" type="button" onClick={closeEditor}>
               Cancel
             </Button>

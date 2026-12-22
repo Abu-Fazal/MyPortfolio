@@ -59,7 +59,7 @@ export default function BookDetailPage() {
   }
 
   return (
-    <div className="flex flex-col gap-mono-loose py-mono-loose">
+    <div className="flex flex-col gap-space-6 py-space-6">
       <div>
         <Link to="/books">
           <Button variant="textOnly" size="sm">
@@ -69,7 +69,7 @@ export default function BookDetailPage() {
         </Link>
       </div>
 
-      <div className="grid gap-mono-loose lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid gap-space-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <ImageFrame
           src={book.coverImage?.url || ""}
           alt={book.coverImage?.alt || book.title}
@@ -78,8 +78,8 @@ export default function BookDetailPage() {
           aspectClass="aspect-video"
         />
 
-        <div className="flex flex-col gap-mono-base">
-          <div className="flex flex-wrap items-center gap-mono-small">
+        <div className="flex flex-col gap-space-3">
+          <div className="flex flex-wrap items-center gap-space-2">
             <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
             {book.category ? <Tag tone="neutral">{book.category}</Tag> : null}
             <Tag tone="info">PDF</Tag>
@@ -97,7 +97,7 @@ export default function BookDetailPage() {
             {book.description}
           </Text>
 
-          <div className="flex flex-wrap items-center gap-mono-small">
+          <div className="flex flex-wrap items-center gap-space-2">
             {isFree ? (
               <>
                 <a href={readUrl} target="_blank" rel="noreferrer">
@@ -116,12 +116,12 @@ export default function BookDetailPage() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-toc">
+      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-toc">
         <Text as="h2" id="book-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Table of Contents
         </Text>
         {book.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-mono-small pl-mono-loose text-mono-coal-500 dark:text-white">
+          <ol className="flex list-decimal flex-col gap-space-2 pl-space-6 text-mono-coal-500 dark:text-white">
             {book.tableOfContents.map((item, index) => (
               <li key={`${book._id}-toc-${index}`}>
                 <Text scale={300}>{item}</Text>
@@ -136,8 +136,8 @@ export default function BookDetailPage() {
       </section>
 
       {isFree && readUrl ? (
-        <section className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-reader">
-          <div className="flex flex-wrap items-center justify-between gap-mono-small">
+        <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-reader">
+          <div className="flex flex-wrap items-center justify-between gap-space-2">
             <Text as="h2" id="book-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
             </Text>

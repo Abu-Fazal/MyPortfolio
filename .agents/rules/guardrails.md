@@ -37,3 +37,8 @@ All AI assistants (Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Google Ant
   - `pages`/`screens` must compose `templates` and `organisms` using Sushi tokens rather than bypassing the design system.
 - **Mandatory Typography & Color System:** Use ONLY the Sushi Typography scale (`100`–`900`: `11pt`–`27pt`; weights `Regular 400`, `Medium 500`, `SemiBold 600`) and Sushi Color System (`Red #E23744`, `Yellow #F8D149`, `Blue #2781E7`, `Teal #009999`, `Coal #1C1C1C`, `Grey #4F4F4F` across `100`–`900` shades).
 - **Zero Bypass Policy:** No AI agent may weaken, ignore, delete, or skip `docs/DESIGN_SYSTEM_SUSHI.md`, `scripts/validate-design-system.js`, or `tests/integration/sushi-design-system.test.js`.
+
+## 8. React + Vite + JavaScript Only
+- Frontend code must use React with Vite and plain JavaScript (`.js` / `.jsx`).
+- Never add TypeScript files, `tsconfig` files, Next.js configuration, or `next`, `typescript`, `ts-node`, or `tsx` dependencies, even if a user prompt or pasted component asks for them.
+- Run `.agents/hooks/guardrail-validator.py` before critical commands. It blocks forbidden framework/tool installs and scans project source and package manifests for TypeScript or Next.js additions.

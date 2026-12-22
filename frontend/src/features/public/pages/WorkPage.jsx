@@ -169,7 +169,7 @@ export default function WorkPage() {
           </div>
           <div className={viewMode === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6" : "flex flex-col gap-4"}>
             {visibleProjects.map((project) => (
-              <article key={project.id} className={`group overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-colors hover:border-primary ${viewMode === "list" ? "md:flex md:items-stretch" : "flex flex-col"}`}>
+              <article key={project.id} data-scroll-card className={`group overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-colors hover:border-primary ${viewMode === "list" ? "md:flex md:items-stretch" : "flex flex-col"}`}>
                 <Link to={`/work/${project.id}`} className={`relative block overflow-hidden ${viewMode === "list" ? "aspect-[16/9] md:aspect-auto md:w-2/5" : "aspect-[16/10]"}`}>
                   <ProjectImage project={project} />
                   <span className="absolute left-3 top-3 bg-primary px-2 py-1 font-code-sm uppercase text-on-primary">{project.year} <span className="mx-1 md:hidden">|</span><span className="hidden md:inline">· </span>{project.badge}</span>

@@ -174,3 +174,14 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Fix detail lookup to use the existing `contentApi.getJournal` method.
 - [x] Frontend Vite production build passes.
 
+## Portfolio Typography System
+- [x] Standardize runtime website headings on Helvetica and body/interface text on Geist.
+- [x] Apply the specified mobile, tablet, and desktop typography scale through shared CSS tokens.
+- [x] Remove previous font imports/declarations from frontend runtime and Nginx error pages; frontend build passes.
+
+## Home Hero TechText Integration
+- [x] Integrate React Bits TechText on only the Home hero “Abu Fazal” heading.
+- [x] Keep responsive word layout and Helvetica/Geist typography; frontend production build passes.
+- [x] Remove the temporary theme-aware box and restore the earlier hero heading style per owner request.
+- [x] Refine letter spacing and outline width for clearer B/F glyphs; frontend build passes.
+

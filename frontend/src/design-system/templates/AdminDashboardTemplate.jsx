@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { Button } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Tag } from "../atoms/Tag.jsx";
@@ -11,6 +12,7 @@ export function AdminDashboardTemplate({
   theme = "light",
   onToggleTheme,
   onLogout,
+  routeKey = "admin",
   children
 }) {
   return (
@@ -18,15 +20,15 @@ export function AdminDashboardTemplate({
       {sidebar}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-mono-base border-b border-mono-grey-200 bg-white px-mono-base py-mono-small dark:border-mono-grey-800 dark:bg-mono-coal-600 md:px-mono-loose">
-          <div className="flex items-center gap-mono-small">
+        <header className="flex items-center justify-between gap-space-3 border-b border-mono-grey-200 bg-white px-space-3 py-space-2 dark:border-mono-grey-800 dark:bg-mono-coal-600 md:px-space-6">
+          <div className="flex items-center gap-space-2">
             <Tag tone="exclusive">ADMIN</Tag>
             <Text scale={300} weight="semibold">
               {adminName}
             </Text>
           </div>
 
-          <div className="flex items-center gap-mono-small">
+          <div className="flex items-center gap-space-2">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             {onLogout ? (
               <Button variant="outline" size="sm" onClick={onLogout}>
@@ -37,7 +39,11 @@ export function AdminDashboardTemplate({
           </div>
         </header>
 
-        <main className="flex-1 p-mono-base md:p-mono-loose">{children}</main>
+        <main className="flex-1 p-space-3 md:p-space-6">
+          <motion.div key={routeKey} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+            {children}
+          </motion.div>
+        </main>
       </div>
     </div>
   );

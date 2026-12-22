@@ -9,8 +9,8 @@ export function RatingBadge({
   ...props
 }) {
   return (
-    <div className={`inline-flex items-center gap-mono-small ${className}`.trim()} {...props}>
-      <span className="inline-flex items-center gap-mono-nano rounded-mono-md bg-mono-coal-500 px-mono-small py-mono-nano text-white">
+    <div className={`inline-flex items-center gap-space-2 ${className}`.trim()} {...props}>
+      <span className="inline-flex items-center gap-space-1 rounded-sm bg-primary px-space-2 py-space-1 text-on-primary">
         <Text scale={100} weight="semibold">
           {rating}
         </Text>

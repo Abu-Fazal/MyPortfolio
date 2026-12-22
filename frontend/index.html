@@ -5,16 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Abu Fazal - Full Stack Developer, MERN Architect, and Tech Educator" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Abu Fazal | Full Stack Developer &amp; MERN Architect</title>
   </head>
-  <body class="bg-background text-foreground antialiased selection:bg-mono-coal-500 selection:text-white">
+  <body class="bg-background text-foreground antialiased selection:bg-primary selection:text-on-primary">
     <div id="root">
-      <div class="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">
-        <div class="flex max-w-md flex-col items-start gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
-          <p class="text-mono-400 font-mono-semibold text-mono-coal-500 dark:text-white">
+      <div class="flex min-h-screen items-center justify-center bg-background p-space-6">
+        <div class="flex max-w-md flex-col items-start gap-space-3 rounded-lg border border-border bg-surface-container-lowest p-space-6 shadow-mono-1">
+            <p class="text-body-lg font-semibold text-on-surface">
             Loading abu fazal...
           </p>
-          <p class="text-mono-200 text-mono-grey-500 dark:text-mono-grey-300">
+          <p class="text-body-sm text-on-surface-variant">
             The portfolio is starting up.
           </p>
         </div>
@@ -34,13 +37,13 @@
         });
 
         root.innerHTML =
-          '<div class="flex min-h-screen items-center justify-center bg-white p-mono-loose dark:bg-mono-coal-500">' +
-          '<div class="flex max-w-md flex-col items-start gap-mono-base rounded-lg border border-mono-coal-500 bg-white p-mono-loose shadow-mono-2 dark:border-mono-coal-400 dark:bg-mono-coal-600">' +
-          '<p class="text-mono-400 font-mono-semibold text-mono-coal-500 dark:text-white">Unable to start the portfolio</p>' +
-          '<p class="text-mono-200 text-mono-grey-500 dark:text-mono-grey-300">' +
+          '<div class="flex min-h-screen items-center justify-center bg-background p-space-6">' +
+          '<div class="flex max-w-md flex-col items-start gap-space-3 rounded-lg border border-border bg-surface-container-lowest p-space-6 shadow-mono-2">' +
+          '<p class="text-body-lg font-semibold text-on-surface">Unable to start the portfolio</p>' +
+          '<p class="text-body-sm text-on-surface-variant">' +
           safeMessage +
           "</p>" +
-          '<button type="button" class="inline-flex items-center rounded bg-mono-coal-500 px-mono-base py-mono-small text-mono-200 font-mono-medium text-white" onclick="location.reload()">Reload page</button>' +
+          '<button type="button" class="inline-flex items-center rounded bg-primary px-space-3 py-space-2 text-body-sm font-medium text-on-primary" onclick="location.reload()">Reload page</button>' +
           "</div></div>";
       }
 

@@ -25,19 +25,19 @@ export default function AdminAccountPage() {
   const admin = profile;
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Admin Account"
         badge="SETTINGS"
         description="Manage administrator session and account access."
       />
 
-      <div className="grid gap-mono-base xl:grid-cols-[1fr_320px]">
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <div className="grid gap-space-3 xl:grid-cols-[1fr_320px]">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
           <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Session profile
           </Text>
-          <div className="flex flex-col gap-mono-small">
+          <div className="flex flex-col gap-space-2">
             <Text scale={400} className="text-mono-coal-500 dark:text-white">
               Name: {admin?.name || "Administrator"}
             </Text>
@@ -56,7 +56,7 @@ export default function AdminAccountPage() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
           <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
             Security
           </Text>

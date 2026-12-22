@@ -33,7 +33,7 @@ export default function AdminMediaPage() {
   const items = query.data?.items ?? [];
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Media Library"
         badge="CLOUDINARY"
@@ -47,14 +47,14 @@ export default function AdminMediaPage() {
           description="Add cover images or PDFs to content to populate this library."
         />
       ) : (
-        <div className="grid gap-mono-base sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-space-3 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item) => (
             <a
               key={item.id}
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="flex flex-col gap-mono-nano overflow-hidden rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 transition-colors hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+              className="flex flex-col gap-space-1 overflow-hidden rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 transition-colors hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600"
             >
               {item.type === "pdf" ? (
                 <div className="flex aspect-video items-center justify-center bg-mono-grey-100 dark:bg-mono-coal-700">
@@ -69,8 +69,8 @@ export default function AdminMediaPage() {
                   className="aspect-video w-full object-cover"
                 />
               )}
-              <div className="flex flex-col gap-mono-nano p-mono-base">
-                <div className="flex flex-wrap items-center gap-mono-small">
+              <div className="flex flex-col gap-space-1 p-space-3">
+                <div className="flex flex-wrap items-center gap-space-2">
                   <Tag tone="info">{item.source}</Tag>
                   <Tag tone="neutral">{item.type}</Tag>
                 </div>

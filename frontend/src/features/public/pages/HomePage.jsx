@@ -1,7 +1,119 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
+import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
+
+gsap.registerPlugin(ScrollTrigger);
+
+let mistId = 0;
+
+function createMistReveal(target) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.position = "absolute";
+  svg.style.pointerEvents = "none";
+
+  function add(parent, tag, attributes) {
+    const node = document.createElementNS(ns, tag);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    parent.appendChild(node);
+    return node;
+  }
+
+  const id = `home-mist-${++mistId}`;
+  const filter = add(svg, "filter", {
+    id, x: "-10%", y: "-10%", width: "120%", height: "120%",
+    "color-interpolation-filters": "sRGB"
+  });
+  const box = target.getBoundingClientRect();
+  const frequency = Math.min(0.02, Math.max(0.004, 4 / Math.sqrt(Math.max(box.width * box.height, 1))));
+  add(filter, "feTurbulence", {
+    type: "fractalNoise", baseFrequency: frequency, numOctaves: 3,
+    seed: Math.floor(Math.random() * 1000)
+  });
+  add(filter, "feColorMatrix", {
+    type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.43 0 -0.21",
+    result: "density"
+  });
+  const transfer = add(filter, "feComponentTransfer", { in: "density", result: "mask" });
+  const alpha = add(transfer, "feFuncA", { type: "table" });
+  add(filter, "feComposite", { in: "SourceGraphic", in2: "mask", operator: "in" });
+  document.body.appendChild(svg);
+
+  const original = { filter: target.style.filter, visibility: target.style.visibility };
+  const progress = { value: 0 };
+  let last = -1;
+  function draw() {
+    const value = progress.value;
+    if (value === last) return;
+    last = value;
+    if (value >= 1) {
+      target.style.filter = original.filter;
+      target.style.visibility = original.visibility || "visible";
+      return;
+    }
+    const front = value * 1.7 - 0.35;
+    const levels = Array.from({ length: 33 }, (_, index) => {
+      const level = 1 / (1 + Math.exp(-10.8 * (index / 32 - 0.5)));
+      const t = Math.min(1, Math.max(0, (level - front + 0.35) / 0.7));
+      return (1 - t * t * (3 - 2 * t)).toFixed(3);
+    });
+    alpha.setAttribute("tableValues", levels.join(" "));
+    target.style.filter = `url(#${id}) blur(${(10 * (1 - value)).toFixed(2)}px)`;
+    target.style.visibility = value <= 0 ? "hidden" : "visible";
+  }
+  draw();
+  return {
+    progress,
+    draw,
+    dispose() {
+      target.style.filter = original.filter;
+      target.style.visibility = original.visibility;
+      svg.remove();
+    }
+  };
+}
+
+function FadeContent({ children }) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const content = element.firstElementChild?.firstElementChild;
+    if (!content) return undefined;
+    const targets = Array.from(content.children).flatMap((child) =>
+      child.classList.contains("grid") ? Array.from(child.children) : [child]
+    );
+    const masks = targets.map(createMistReveal);
+    const context = gsap.context(() => {
+      gsap.to(masks.map((mask) => mask.progress), {
+        value: 1,
+        duration: 1.8,
+        ease: "power2.out",
+        stagger: 0.1,
+        onUpdate: () => masks.forEach((mask) => mask.draw()),
+        scrollTrigger: { trigger: element, start: "top 90%", once: true }
+      });
+    }, element);
+
+    return () => {
+      context.revert();
+      masks.forEach((mask) => mask.dispose());
+    };
+  }, []);
+
+  return <div ref={ref}>{children}</div>;
+}
 
 const PROJECTS = [
   {
@@ -56,6 +168,8 @@ const JOURNAL_ARTICLES = [
 ];
 
 const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuBoQVUMP9Lgcz6tVzl2B1oTXAEglTp0Sa6tu2qIeQ1jbaXGkKAqiT24Zt2vfYut61spgrzxWBPhAUceWiTaR-Rn2gBMQv-DfDCMnFOVrW1DXcyagJyYZLwM2cjH3TC5GBXhjqdovqj_CW62IHz-cVKAYeHzHGHmOHMuTln6Eyw9elWzSc5Ecbj3yTYQyotGS2QSzqYO1sakSpPCzL21-H4eCu3Mu090eBApucWooKM";
+const HERO_GARDEN_IMAGE = "https://assets.aceternity.com/components/garden.webp";
+const HERO_GARDEN_POSTER = "https://assets.aceternity.com/components/garden-still.webp";
 
 function SectionHeading({ eyebrow, title, action }) {
   return (
@@ -72,10 +186,68 @@ function SectionHeading({ eyebrow, title, action }) {
 export default function HomePage() {
   return (
     <div className="w-full bg-background text-on-surface">
-      <section id="hero" className="mx-auto w-full max-w-[1600px] px-6 pb-8 pt-16 sm:px-8 md:pb-0 md:pt-48">
-        <div className="max-w-[850px]">
-          <h1 className="font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-primary sm:text-4xl md:text-[clamp(2.5rem,4.6vw,4rem)] md:leading-[1.02]">
-            <span className="block md:inline">ABU</span>{" "}<span className="block md:inline">FAZAL.</span>
+      <section id="hero" className="relative isolate mx-auto w-full max-w-[1600px] overflow-hidden px-6 pb-8 pt-16 sm:px-8 md:pb-0 md:pt-48">
+        <RaindropShader
+          src={HERO_GARDEN_IMAGE}
+          poster={HERO_GARDEN_POSTER}
+          density={0.7}
+          dropSize={1.6}
+          fallSpeed={0.8}
+          trailLength={0.5}
+          refraction={1}
+          highlight={0.6}
+          frostBlur={22}
+          frostHaze={0.12}
+          tintColor={{ r: 0.02, g: 0.03, b: 0.06 }}
+          tintAmount={0.28}
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/55 via-background/20 to-transparent dark:from-black/40 dark:via-black/15 dark:to-transparent" />
+        </RaindropShader>
+        <div className="relative z-10 max-w-[850px]">
+          <h1 aria-label="Abu Fazal" className="font-heading text-primary">
+            <span aria-hidden="true" className="flex flex-col md:hidden">
+              {['ABU', 'FAZAL.'].map((word) => (
+                <span key={word} className="block h-[1.15em] w-full">
+                  <TechText
+                    text={word}
+                    fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
+                    fontWeight={700}
+                    fontSize={112}
+                    letterSpacing={-0.02}
+                    strokeWidth={1.1}
+                    align="left"
+                    color="currentColor"
+                    accentColor="var(--color-secondary)"
+                    reveal="letter"
+                    selection={false}
+                    labels={false}
+                    guides={false}
+                    draggable
+                    clickKick
+                  />
+                </span>
+              ))}
+            </span>
+            <span aria-hidden="true" className="hidden h-[1.15em] w-full md:block">
+              <TechText
+                text="ABU FAZAL."
+                fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
+                fontWeight={700}
+                fontSize={112}
+                letterSpacing={-0.02}
+                strokeWidth={1.1}
+                align="left"
+                color="currentColor"
+                accentColor="var(--color-secondary)"
+                reveal="letter"
+                selection={false}
+                labels={false}
+                guides={false}
+                draggable
+                clickKick
+              />
+            </span>
           </h1>
           <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
             Full Stack Developer, MERN Stack Specialist, Freelance Builder, Tech Educator, and AI-Powered Developer crafting high-performance web architecture.
@@ -89,7 +261,7 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-2 border-y border-outline-variant py-4 font-code-sm uppercase text-on-surface-variant md:mt-28 md:grid-cols-4 md:gap-4 md:py-5">
+        <div className="relative z-10 mt-8 grid grid-cols-1 gap-2 border-y border-outline-variant py-4 font-code-sm uppercase text-on-surface-variant md:mt-28 md:grid-cols-4 md:gap-4 md:py-5">
           <div>[01] Full Stack Architecture</div>
           <div>[02] MERN &amp; Next.js Ecosystem</div>
           <div>[03] AI-Assisted Engineering</div>
@@ -125,6 +297,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FadeContent>
       <section id="work" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Selected Case Studies" />
@@ -152,6 +325,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="skills" className="border-y border-outline-variant bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Technical Arsenal" />
@@ -168,6 +343,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="services" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="What I Do" />
@@ -183,6 +360,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="about" className="border-y border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
           <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="aspect-[2/1] w-full border border-outline-variant object-cover grayscale md:col-span-5 md:aspect-[3/2]" />
@@ -201,6 +380,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="journal" className="px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
@@ -220,6 +401,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section className="bg-primary px-6 py-12 text-on-primary md:px-8 md:py-20">
         <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center text-center">
           <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-on-primary md:text-5xl">
@@ -239,6 +422,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </FadeContent>
+      <FadeContent>
       <section id="enquiry" className="px-6 py-8 sm:px-8 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
           <div className="mb-5 border-b border-outline-variant pb-4 md:mb-8 md:pb-5">
@@ -257,6 +442,7 @@ export default function HomePage() {
           />
         </div>
       </section>
+      </FadeContent>
     </div>
   );
 }

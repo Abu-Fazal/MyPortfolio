@@ -119,14 +119,14 @@ export default function AdminJournalPage() {
     );
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Journal & Resources"
         badge="CMS"
         description="Manage journal posts, books, and study notes from one workspace."
       />
 
-      <div className="flex flex-wrap gap-mono-small">
+      <div className="flex flex-wrap gap-space-2">
         {tabs.map((item) => (
           <Button
             key={item.id}

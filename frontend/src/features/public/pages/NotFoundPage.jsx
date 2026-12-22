@@ -7,7 +7,7 @@ import { Text } from "../../../design-system/atoms/Text.jsx";
 
 export default function NotFoundPage() {
   return (
-    <div className="flex flex-col items-start gap-mono-base py-mono-loose">
+    <div className="flex flex-col items-start gap-space-3 py-space-6">
       <Tag tone="exclusive">404</Tag>
       <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
         404 — Page Not Found
@@ -17,7 +17,7 @@ export default function NotFoundPage() {
         the links below to continue exploring the portfolio.
       </Text>
 
-      <div className="flex flex-wrap gap-mono-small">
+      <div className="flex flex-wrap gap-space-2">
         <Link to="/">
           <Button variant="solid">
             <Icon name="arrowLeft" size={16} />

@@ -107,3 +107,11 @@ This document is the real-time operational context shared across all active AI a
 - **Route lazy loading:** Public, authentication, admin, and fallback route pages now load through React.lazy under a Suspense boundary. Journal article and Contact-to-Work internal links use React Router Link to avoid full document reloads. Frontend production build passes.
 
 - **Home page redesign:** Rebuilt HomePage to match the exported desktop/mobile Figma sections with responsive project, skills, services, bio, writing, CTA, and enquiry layouts. Home enquiry now posts through EnquiryForm. Frontend build passes. Design validation is blocked by missing docs/DESIGN_SYSTEM_SUSHI.md and pre-existing hardcoded colors in Navbar.jsx and LoginPage.jsx; no violations were reported for HomePage or EnquiryForm.
+
+- **Typography system:** Centralized the website on Helvetica headings and Geist body/interface text. Added responsive display, heading, body, small, and caption sizes for mobile, tablet, and desktop; aligned semantic headings, editorial display text, navigation, forms, and card titles. Removed old third-party font declarations from runtime UI and Nginx error pages. `npm run build --workspace frontend` passes; the pre-existing large JavaScript chunk warning remains.
+
+- **Home TechText:** Integrated the React Bits TechText canvas wordmark only into the Home hero heading, with responsive desktop/mobile word layout, Helvetica rendering, pointer reveal and drag/spring behavior. `npm run build --workspace frontend` passes.
+
+- **Home TechText styling:** Removed the temporary theme-aware box at the owner's request and restored the earlier `text-primary` heading color.
+
+- **Home TechText glyph spacing:** Reduced the canvas outline stroke and loosened letter spacing on the Home hero wordmark to improve B/F clarity. Frontend production build passes; local browser preview was unavailable in the isolated browser session.

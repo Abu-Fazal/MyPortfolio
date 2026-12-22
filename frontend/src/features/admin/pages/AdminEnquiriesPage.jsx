@@ -41,15 +41,15 @@ export default function AdminEnquiriesPage() {
   const meta = query.data?.meta;
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Enquiries Management"
         badge="INBOX"
         description="Review project and contact enquiries, then update their workflow status."
       />
 
-      <div className="grid gap-mono-base md:grid-cols-[1fr_220px]">
-        <div className="flex flex-col gap-mono-nano">
+      <div className="grid gap-space-3 md:grid-cols-[1fr_220px]">
+        <div className="flex flex-col gap-space-1">
           <Text as="label" scale={200} weight="medium" htmlFor="enquiry-search">
             Search enquiries
           </Text>
@@ -59,10 +59,10 @@ export default function AdminEnquiriesPage() {
             value={params.search}
             onChange={(event) => setParams((previous) => ({ ...previous, search: event.target.value, page: 1 }))}
             placeholder="Search name, email, subject, or message"
-            className="w-full rounded border border-mono-grey-200 bg-white px-mono-base py-mono-small text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
+            className="w-full rounded border border-mono-grey-200 bg-white px-space-3 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
           />
         </div>
-        <div className="flex flex-col gap-mono-nano">
+        <div className="flex flex-col gap-space-1">
           <Text as="label" scale={200} weight="medium" htmlFor="enquiry-status">
             Status
           </Text>
@@ -70,7 +70,7 @@ export default function AdminEnquiriesPage() {
             id="enquiry-status"
             value={params.status}
             onChange={(event) => setParams((previous) => ({ ...previous, status: event.target.value, page: 1 }))}
-            className="w-full rounded border border-mono-grey-200 bg-white px-mono-base py-mono-small text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
+            className="w-full rounded border border-mono-grey-200 bg-white px-space-3 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
           >
             <option value="">All statuses</option>
             {statusOptions.map((status) => (
@@ -101,7 +101,7 @@ export default function AdminEnquiriesPage() {
       ) : null}
 
       {query.data && items.length > 0 ? (
-        <div className="flex flex-col gap-mono-base">
+        <div className="flex flex-col gap-space-3">
           <div className="overflow-x-auto rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
             <table className="w-full min-w-[900px] border-collapse text-left">
               <thead>
@@ -109,7 +109,7 @@ export default function AdminEnquiriesPage() {
                   {["Name", "Subject", "Source", "Status", "Received", "Actions"].map((heading) => (
                     <th
                       key={heading}
-                      className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
+                      className="px-space-3 py-space-2 text-overline technical-label font-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
                     >
                       {heading}
                     </th>
@@ -122,19 +122,19 @@ export default function AdminEnquiriesPage() {
                     key={enquiry._id}
                     className="border-b border-mono-grey-100 align-top hover:bg-mono-grey-50 dark:border-mono-grey-800 dark:hover:bg-mono-coal-700"
                   >
-                    <td className="px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                    <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                       {enquiry.name}
                       <Text scale={100} className="block text-mono-grey-400 dark:text-mono-grey-300">
                         {enquiry.email}
                       </Text>
                     </td>
-                    <td className="max-w-[320px] px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                    <td className="max-w-[320px] px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                       {enquiry.subject}
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Tag tone="info">{enquiry.source}</Tag>
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Select
                         aria-label="Enquiry status"
                         value={enquiry.status}
@@ -151,10 +151,10 @@ export default function AdminEnquiriesPage() {
                         ))}
                       </Select>
                     </td>
-                    <td className="px-mono-base py-mono-small text-mono-grey-400 dark:text-mono-grey-300">
+                    <td className="px-space-3 py-space-2 text-mono-grey-400 dark:text-mono-grey-300">
                       {formatDate(enquiry.createdAt)}
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Button variant="outline" size="sm" onClick={() => setSelected(enquiry)}>
                         View
                       </Button>
@@ -180,8 +180,8 @@ export default function AdminEnquiriesPage() {
         description={selected ? `Received ${formatDate(selected.createdAt)}` : ""}
       >
         {selected ? (
-          <div className="flex flex-col gap-mono-base">
-            <div className="flex flex-wrap items-center gap-mono-small">
+          <div className="flex flex-col gap-space-3">
+            <div className="flex flex-wrap items-center gap-space-2">
               <Tag tone="info">{selected.source}</Tag>
               <Tag tone={selected.status === "resolved" ? "success" : "warning"}>
                 {selected.status}
@@ -190,7 +190,7 @@ export default function AdminEnquiriesPage() {
             <Text scale={300} className="text-mono-coal-500 dark:text-white">
               {selected.name} · {selected.email}
             </Text>
-            <div className="whitespace-pre-wrap rounded-lg bg-mono-grey-50 p-mono-base text-mono-coal-500 dark:bg-mono-coal-700 dark:text-white">
+            <div className="whitespace-pre-wrap rounded-lg bg-mono-grey-50 p-space-3 text-mono-coal-500 dark:bg-mono-coal-700 dark:text-white">
               {selected.message}
             </div>
             {selected.pageUrl ? (
@@ -198,18 +198,18 @@ export default function AdminEnquiriesPage() {
                 Page: {selected.pageUrl}
               </Text>
             ) : null}
-            <div className="flex flex-col gap-mono-small border-t border-mono-grey-200 pt-mono-base dark:border-mono-grey-700">
+            <div className="flex flex-col gap-space-2 border-t border-mono-grey-200 pt-space-3 dark:border-mono-grey-700">
               <Text as="label" scale={200} weight="medium" htmlFor="enquiry-modal-status">
                 Update status
               </Text>
-              <div className="flex flex-wrap items-center gap-mono-small">
+              <div className="flex flex-wrap items-center gap-space-2">
                 <select
                   id="enquiry-modal-status"
                   value={selected.status}
                   onChange={(event) =>
                     updateMutation.mutate({ id: selected._id, status: event.target.value })
                   }
-                  className="rounded border border-mono-grey-200 bg-white px-mono-base py-mono-small text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
+                  className="rounded border border-mono-grey-200 bg-white px-space-3 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
                 >
                   {statusOptions.map((status) => (
                     <option key={status} value={status}>

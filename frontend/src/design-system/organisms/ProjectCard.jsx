@@ -28,7 +28,7 @@ export function ProjectCard({ project }) {
   const detailsUrl = `/work/${project.slug}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-mono-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col overflow-hidden rounded-md border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <Link to={detailsUrl} className="block" aria-label={`View ${project.title}`}>
         <ImageFrame
           src={cover}
@@ -39,8 +39,8 @@ export function ProjectCard({ project }) {
         />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-mono-small p-mono-base">
-        <div className="flex flex-wrap items-center gap-mono-small">
+      <div className="flex flex-1 flex-col gap-space-2 p-card-sm">
+        <div className="flex flex-wrap items-center gap-space-2">
           {categoryName ? <Tag tone="info">{categoryName}</Tag> : null}
           {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
@@ -55,7 +55,7 @@ export function ProjectCard({ project }) {
           {project.shortDescription}
         </Text>
 
-        <div className="mt-auto flex flex-wrap gap-mono-small pt-mono-small">
+        <div className="mt-auto flex flex-wrap gap-space-2 pt-space-2">
           <Link to={detailsUrl}>
             <Button variant="solid" size="sm">
               Details

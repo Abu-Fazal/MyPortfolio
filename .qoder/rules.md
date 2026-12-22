@@ -18,5 +18,6 @@ You are working as an AI engineering collaborator on the MyPortfolio project alo
    - **No Autonomous Execution:** Never execute scripts or commands without user permission.
    - **Mandatory Sushi Design System:** All frontend UI MUST follow `docs/DESIGN_SYSTEM_SUSHI.md` (`atoms` → `molecules` → `organisms` → `templates` → `pages`/`screens`, Sushi Typography `100`–`900`, and Sushi Color System `100`–`900`). Never bypass atomic layers or invent custom color/typography tokens; validate with `npm run validate:design-system`.
 4. **Language Rule:** All repository code, comments, commit guidelines, and files must be in English.
+5. **Stack Rule:** Frontend must remain React + Vite + JavaScript. Never add TypeScript or Next.js files/config/dependencies. Run `.agents/hooks/guardrail-validator.py` before critical commands.
 
 Refer to `AGENTS.md` for complete root specifications.

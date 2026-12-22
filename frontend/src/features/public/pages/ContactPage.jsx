@@ -1,19 +1,10 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
+import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.jsx";
 
 const EMAIL = "abu.fazal@example.com";
 const MAP_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuAdlnAtUv2rPo_O6yKXWJ7mCc5BdIsRJ_Fiw87mhFLWUFwvZVZ73KTFzQDIlJvXfj7DZd-c-AEKN9LkVlc0yyt7UPSIboHfOS-ZQqaH-CJKLZEQVVw4DFJ9agut-9wfj8RR2GZuj6zEMnhcpy0jVFdg9LZ0mzsGYUoqqeP4Eec_xw8c5tc1oRm8WEEES6ltAfs83zLf47LBfrA1E_6RRHfFdzzGyNuOUmTep4RqdZw";
-
-const contactChannels = [
-  { icon: "mail", title: "Gmail", description: "Email me directly for technical consultation & projects.", value: EMAIL, href: `mailto:${EMAIL}`, action: "Send Email", badge: "Priority" },
-  { icon: "message", title: "WhatsApp", description: "Start a direct conversation for fast discussions.", value: "+91 [Phone Configured / On Request]", href: "https://wa.me/", action: "Message on WhatsApp", badge: "Fast response" },
-  { icon: "linkedin", title: "LinkedIn", description: "Professional networking, career history, and updates.", value: "linkedin.com/in/abufazal", href: "https://linkedin.com/in/abufazal", action: "Visit Profile" },
-  { icon: "github", title: "GitHub", description: "Explore open source repositories, architecture & code.", value: "github.com/abufazal", href: "https://github.com/abufazal", action: "Explore Repositories", badge: "Source" },
-  { icon: "instagram", title: "Instagram", description: "Follow design thoughts, tech education & behind-the-scenes.", value: "@abufazal.dev", href: "https://instagram.com/abufazal.dev", action: "Follow & Connect" },
-  { icon: "briefcase", title: "Fiverr", description: "Hire me for freelance architecture, full-stack MVPs & audits.", value: "fiverr.com/abufazal", href: "https://fiverr.com/abufazal", action: "Hire Me", badge: "Verified" }
-];
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -46,30 +37,7 @@ export default function ContactPage() {
       <section className="bg-surface px-6 py-10 sm:px-8 md:py-14">
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-5 font-serif text-3xl font-semibold uppercase text-primary md:mb-6 md:font-sans md:text-3xl md:font-medium">Platform Matrix</h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {contactChannels.map((channel) => (
-              <article key={channel.title} className="flex min-h-44 flex-col bg-surface-container-low p-4 transition-colors hover:bg-surface-container md:min-h-52 md:bg-surface-container-lowest md:p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3 md:block">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-container md:mb-3 md:h-6 md:w-6 md:rounded-none md:bg-transparent"><Icon name={channel.icon} size={20} /></span>
-                    <div className="min-w-0"><h3 className="font-sans text-base font-semibold text-primary">{channel.title}</h3><p className="truncate font-serif text-sm text-on-surface-variant md:mt-1 md:font-code-sm">{channel.value}</p></div>
-                  </div>
-                  {channel.badge ? <span className="shrink-0 bg-surface-container px-2 py-1 font-code-sm uppercase text-on-surface-variant">{channel.badge}</span> : null}
-                </div>
-                <p className="mt-3 flex-1 font-body-md leading-relaxed text-on-surface-variant">{channel.description}</p>
-                <a href={channel.href} target={channel.href.startsWith("http") ? "_blank" : undefined} rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined} className="mt-4 inline-flex min-h-10 items-center justify-between border-t border-outline-variant pt-3 font-code-sm font-semibold uppercase tracking-wide text-primary hover:underline">{channel.action}<Icon name="north_east" size={16} /></a>
-              </article>
-            ))}
-            <article className="flex min-h-44 flex-col bg-surface-container-low p-4 transition-colors hover:bg-surface-container md:min-h-52 md:bg-surface-container-lowest md:p-5">
-              <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-container md:mb-3 md:h-6 md:w-6 md:rounded-none md:bg-transparent"><Icon name="folder_special" size={20} /></span><div><h3 className="font-sans text-base font-semibold text-primary">Portfolio / Archive</h3><p className="font-code-sm text-on-surface-variant">/work</p></div></div>
-              <p className="mt-3 flex-1 font-body-md leading-relaxed text-on-surface-variant">Explore deep case studies, engineering specs &amp; live systems.</p>
-              <Link to="/work" className="mt-4 inline-flex min-h-10 items-center justify-between border-t border-outline-variant pt-3 font-code-sm font-semibold uppercase tracking-wide text-primary hover:underline">Explore My Work <Icon name="north_east" size={16} /></Link>
-            </article>
-            <article className="hidden min-h-52 flex-col justify-between bg-primary p-5 text-on-primary md:flex">
-              <div><p className="font-code-sm uppercase tracking-wide text-on-primary/70">Response SLA</p><h3 className="mt-2 font-sans text-lg font-semibold">≤ 24 Business Hours</h3><p className="mt-2 font-body-md leading-relaxed text-on-primary/70">All direct queries routed through verified channels receive prioritized response handling.</p></div>
-              <p className="flex items-center gap-2 border-t border-on-primary/20 pt-4 font-code-sm uppercase tracking-wide text-on-primary/70"><span className="h-1.5 w-1.5 rounded-full bg-on-primary" />Encrypted direct dispatch</p>
-            </article>
-          </div>
+          <PlatformMatrix email={EMAIL} />
         </div>
       </section>
 

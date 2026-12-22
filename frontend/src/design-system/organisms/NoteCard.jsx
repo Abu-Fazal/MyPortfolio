@@ -10,7 +10,7 @@ export function NoteCard({ note }) {
   const isFree = note.accessType === "free";
 
   return (
-    <article className="flex flex-col gap-mono-base rounded-mono-lg border border-mono-grey-200 bg-white p-mono-base shadow-mono-1 transition-all duration-200 hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col gap-space-3 rounded-md border border-mono-grey-200 bg-white p-card-sm shadow-mono-1 transition-all duration-200 hover:border-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <ImageFrame
         src={note.coverImage?.url || ""}
         alt={note.coverImage?.alt || note.title}
@@ -19,7 +19,7 @@ export function NoteCard({ note }) {
         aspectClass="aspect-video"
       />
 
-      <div className="flex flex-wrap items-center gap-mono-small">
+      <div className="flex flex-wrap items-center gap-space-2">
         <Tag tone={isFree ? "success" : "warning"}>{isFree ? "Free" : "Paid"}</Tag>
         {note.category ? <Tag tone="neutral">{note.category}</Tag> : null}
         <Tag tone="info">
@@ -36,7 +36,7 @@ export function NoteCard({ note }) {
         {note.description}
       </Text>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-mono-small">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-space-2">
         <Link to={`/notes/${note.slug}`}>
           <Button variant="solid" size="sm">
             View details

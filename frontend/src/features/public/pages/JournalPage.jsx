@@ -157,7 +157,7 @@ export default function JournalPage() {
               </Link>
               <div className="flex flex-1 flex-col gap-2 md:p-4">
                 <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
-                  <span className="bg-surface-container px-2 py-1 font-serif text-sm text-on-surface md:hidden">{article.category}</span>
+                <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">{article.category}</span>
                   <span className="md:normal-case">{article.date}</span><span aria-hidden="true">·</span><span>{article.readTime}</span>
                 </div>
                 <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">{article.title}</h2>

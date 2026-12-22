@@ -50,7 +50,7 @@ export default function AdminIssueReportsPage() {
   const meta = query.data?.meta;
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Issue Reports"
         badge="SUPPORT"
@@ -78,7 +78,7 @@ export default function AdminIssueReportsPage() {
       ) : null}
 
       {query.data && items.length > 0 ? (
-        <div className="flex flex-col gap-mono-base">
+        <div className="flex flex-col gap-space-3">
           <div className="overflow-x-auto rounded-lg border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
             <table className="w-full min-w-[900px] border-collapse text-left">
               <thead>
@@ -86,7 +86,7 @@ export default function AdminIssueReportsPage() {
                   {["Title", "Type", "Status", "Affected URL", "Received", "Actions"].map((heading) => (
                     <th
                       key={heading}
-                      className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
+                      className="px-space-3 py-space-2 text-overline technical-label font-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
                     >
                       {heading}
                     </th>
@@ -99,13 +99,13 @@ export default function AdminIssueReportsPage() {
                     key={report._id}
                     className="border-b border-mono-grey-100 align-top hover:bg-mono-grey-50 dark:border-mono-grey-800 dark:hover:bg-mono-coal-700"
                   >
-                    <td className="max-w-[320px] px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                    <td className="max-w-[320px] px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                       {report.title}
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Tag tone="info">{report.issueType}</Tag>
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Tag
                         tone={
                           report.status === "resolved"
@@ -118,13 +118,13 @@ export default function AdminIssueReportsPage() {
                         {report.status}
                       </Tag>
                     </td>
-                    <td className="max-w-[280px] truncate px-mono-base py-mono-small text-mono-grey-400 dark:text-mono-grey-300">
+                    <td className="max-w-[280px] truncate px-space-3 py-space-2 text-mono-grey-400 dark:text-mono-grey-300">
                       {report.affectedUrl || "-"}
                     </td>
-                    <td className="px-mono-base py-mono-small text-mono-grey-400 dark:text-mono-grey-300">
+                    <td className="px-space-3 py-space-2 text-mono-grey-400 dark:text-mono-grey-300">
                       {formatDate(report.createdAt)}
                     </td>
-                    <td className="px-mono-base py-mono-small">
+                    <td className="px-space-3 py-space-2">
                       <Button variant="outline" size="sm" onClick={() => openReport(report)}>
                         Review
                       </Button>
@@ -150,12 +150,12 @@ export default function AdminIssueReportsPage() {
         description={selected ? `Received ${formatDate(selected.createdAt)}` : ""}
       >
         {selected ? (
-          <div className="flex flex-col gap-mono-base">
-            <div className="flex flex-wrap items-center gap-mono-small">
+          <div className="flex flex-col gap-space-3">
+            <div className="flex flex-wrap items-center gap-space-2">
               <Tag tone="info">{selected.issueType}</Tag>
               <Tag tone={status === "resolved" ? "success" : "warning"}>{status}</Tag>
             </div>
-            <div className="whitespace-pre-wrap rounded-lg bg-mono-grey-50 p-mono-base text-mono-coal-500 dark:bg-mono-coal-700 dark:text-white">
+            <div className="whitespace-pre-wrap rounded-lg bg-mono-grey-50 p-space-3 text-mono-coal-500 dark:bg-mono-coal-700 dark:text-white">
               {selected.description}
             </div>
             {selected.affectedUrl ? (
@@ -169,7 +169,7 @@ export default function AdminIssueReportsPage() {
               </Text>
             ) : null}
 
-            <div className="flex flex-col gap-mono-small border-t border-mono-grey-200 pt-mono-base dark:border-mono-grey-700">
+            <div className="flex flex-col gap-space-2 border-t border-mono-grey-200 pt-space-3 dark:border-mono-grey-700">
               <Text as="label" scale={200} weight="medium" htmlFor="issue-status">
                 Status
               </Text>
@@ -177,7 +177,7 @@ export default function AdminIssueReportsPage() {
                 id="issue-status"
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
-                className="rounded border border-mono-grey-200 bg-white px-mono-base py-mono-small text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
+                className="rounded border border-mono-grey-200 bg-white px-space-3 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
               >
                 {statusOptions.map((option) => (
                   <option key={option} value={option}>
@@ -194,7 +194,7 @@ export default function AdminIssueReportsPage() {
                 rows={4}
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
-                className="w-full resize-y rounded border border-mono-grey-200 bg-white px-mono-base py-mono-small text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
+                className="w-full resize-y rounded border border-mono-grey-200 bg-white px-space-3 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:bg-mono-coal-600 dark:text-white"
               />
 
               <Button

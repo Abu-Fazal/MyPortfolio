@@ -8,7 +8,7 @@ import { AdminPageHeader } from "../components/AdminPageHeader.jsx";
 
 function Metric({ label, value }) {
   return (
-    <div className="flex flex-col gap-mono-nano rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <div className="flex flex-col gap-space-1 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
       <Text scale={100} weight="medium" className="uppercase tracking-wider text-mono-grey-400 dark:text-mono-grey-300">
         {label}
       </Text>
@@ -48,14 +48,14 @@ export default function AdminAnalyticsPage() {
   const periods = data.periods || {};
 
   return (
-    <section className="flex flex-col gap-mono-loose">
+    <section className="flex flex-col gap-space-6">
       <AdminPageHeader
         title="Analytics Reports"
         badge="MONITORING"
         description="Privacy-first engagement summaries derived from approved portfolio records."
       />
 
-      <div className="grid gap-mono-base sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-space-3 sm:grid-cols-2 xl:grid-cols-3">
         <Metric label="Comments" value={summary.comments ?? 0} />
         <Metric label="Enquiries" value={summary.enquiries ?? 0} />
         <Metric label="Issue reports" value={summary.issueReports ?? 0} />
@@ -64,7 +64,7 @@ export default function AdminAnalyticsPage() {
         <Metric label="Journal posts" value={summary.journalPosts ?? 0} />
       </div>
 
-      <div className="flex flex-col gap-mono-base rounded-lg border border-mono-grey-200 bg-white p-mono-loose shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+      <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
         <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
           Activity periods
         </Text>
@@ -75,7 +75,7 @@ export default function AdminAnalyticsPage() {
                 {["Record", "Total", "Last 7 days", "Last 30 days"].map((heading) => (
                   <th
                     key={heading}
-                    className="px-mono-base py-mono-small text-mono-100 font-mono-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
+                    className="px-space-3 py-space-2 text-overline technical-label font-semibold uppercase tracking-wider text-mono-grey-500 dark:text-mono-grey-300"
                   >
                     {heading}
                   </th>
@@ -88,16 +88,16 @@ export default function AdminAnalyticsPage() {
                   key={key}
                   className="border-b border-mono-grey-100 dark:border-mono-grey-800"
                 >
-                  <td className="px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                  <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                     {key}
                   </td>
-                  <td className="px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                  <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                     {value?.total ?? 0}
                   </td>
-                  <td className="px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                  <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                     {value?.last7 ?? 0}
                   </td>
-                  <td className="px-mono-base py-mono-small text-mono-coal-500 dark:text-white">
+                  <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
                     {value?.last30 ?? 0}
                   </td>
                 </tr>
@@ -110,7 +110,7 @@ export default function AdminAnalyticsPage() {
         </Text>
       </div>
 
-      <div className="flex flex-wrap items-center gap-mono-small">
+      <div className="flex flex-wrap items-center gap-space-2">
         <Tag tone="info">No third-party tracking</Tag>
         <Tag tone="neutral">Privacy-first</Tag>
       </div>

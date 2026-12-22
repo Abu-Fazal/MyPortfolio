@@ -12,9 +12,9 @@ export function AdminPageHeader({
   onAction
 }) {
   return (
-    <header className="flex flex-col gap-mono-base md:flex-row md:items-end md:justify-between">
-      <div className="flex flex-col gap-mono-small">
-        <div className="flex flex-wrap items-center gap-mono-small">
+    <header className="flex flex-col gap-space-3 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-space-2">
+        <div className="flex flex-wrap items-center gap-space-2">
           <Tag tone="exclusive">{badge}</Tag>
         </div>
         <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
@@ -28,7 +28,7 @@ export function AdminPageHeader({
       </div>
 
       {actionLabel || children ? (
-        <div className="flex flex-wrap items-center gap-mono-small">
+        <div className="flex flex-wrap items-center gap-space-2">
           {children}
           {actionLabel && onAction ? (
             <Button variant="solid" onClick={onAction}>
