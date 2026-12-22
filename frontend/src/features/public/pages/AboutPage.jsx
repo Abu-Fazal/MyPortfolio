@@ -38,50 +38,52 @@ const growthAreas = [
   { label: "COMMUNITY", title: "Open Source Mentorship", description: "Contributing to tooling ecosystems and guiding junior developers through first-time open source pull requests." }
 ];
 
+const HERO_IMAGES = {
+  desktop: [
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuDMEF38V27XM0gnH19g_M5ZEtwOjQpHntSfQ_zPjMV9KfOhmQpYQ-CiPLKUBkOeSco_9iXyVF4TwbxS5RH6NcEglGVY6WXrlOda4MmjmVnUTS4nUcJ0qMoVCilD83So2iz_FX4HSpfHwPk6FTSjZgNSSNXVejX9jgPlHrRK_ZCkQOzqdBb1oaKWMuB3C7pecCvKT24tE65be3BSAFYibAirhbstFdhclvAdQdO4sT8",
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCV4P3_aOGTGtuXbUm4_w3VOaqTaeUqmPL1JjqnQp-7YRK_ZM-jXwk1p8tyO74UO7qw3xkU_PP-wxwasA2XiPo4-xBAsdYNwp9ekY2ml15swMvIWfOnl7Iux1UdGXc3mtRTi1BR46iiNFd668JDI6AlvuFHSQzCXxiYl5G4i7QzPAoBqQmeHn1dm3kbiXVT_ci7PnaWId1U3wCg8m30bDwCSoPVy1yJrMATEvCuT4c"
+  ],
+  mobile: [
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuAsdEcZnnSJ8wvMIer1hd-ZwVHJFkRObiLt-6_gtD4vzt0ee6wg3qv2z4pYcTHhb9swjZ8uplgdvfA6z--MfFsocyx1WLDIVA63m5sq_H3jX6go6X8457iHC_HALM2tuA5iEGbazE2g6Jynpsf00YD2aWKrefN9KpTB23Lgp3RkH-RSFSD2wippDOFJ2oZ5LBxldkSGyelrHLhLwjpcmAaU6ZRiQFl6z1sUJTpLdNY",
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuD20bZBZI81viXNbdwjBtAu1JZoGHrYD_p68GcxWbPb-XRVi5xogeHxN3fBV0mVDSGTjzmrAi7A1rpw95UxGuFV3VbQ_4V4sddTJR0cXg3OF1L-m4RuvDGLAk6_GREAJuCjMRJHo6wKUoJz1tKAEbGo9ANyVSxJ8u1hmNPRyoHvq0JLdKkg71KL4WimdVEAr2jptPUTTD2zM7Hq25G2a7GXKcB6_bNbsi5pvjtVZh4"
+  ]
+};
+
 export default function AboutPage() {
   return (
     <div className="w-full bg-surface pt-16 text-on-surface">
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin pb-space-lg pt-space-xl">
-        <div className="flex flex-col items-start justify-between gap-space-lg md:flex-row md:items-end">
-          <div className="max-w-3xl">
-            <div className="mb-space-sm font-code-sm uppercase tracking-widest text-on-surface-variant">ABOUT ARCHITECTURE // ABU FAZAL</div>
-            <h1 className="font-display-xl tracking-tighter text-primary">Senior Full-Stack Engineer &amp; Technical Educator.</h1>
-          </div>
-          <div className="hidden max-w-xs text-right font-code-md text-on-surface-variant md:block">
-            [SYS.LOC] NEW DELHI, INDIA<br />
-            [STATUS] AVAILABLE FOR SELECT CONTRACTS
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
-        <div className="grid grid-cols-1 items-center gap-space-lg md:grid-cols-12">
-          <div className="flex flex-col gap-space-md md:col-span-5">
-            <div className="font-code-sm text-on-surface-variant">01 // PERSONAL INTRODUCTION</div>
-            <h2 className="font-headline-lg text-primary">Building resilient digital infrastructure with meticulous attention to form and function.</h2>
+      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl md:min-h-[572px] md:py-12">
+        <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-4">
+          <div className="flex flex-col items-start md:col-span-5 md:pr-6">
+            <h1 className="mb-10 font-headline-lg text-primary md:hidden">Building resilient digital infrastructure with meticulous attention to form and function.</h1>
+            <h2 className="mb-5 hidden font-serif text-base leading-relaxed text-primary md:block">Building resilient digital infrastructure with meticulous attention to form and function.</h2>
             <p className="font-body-lg text-on-surface-variant">I am Abu Fazal, an engineer bridging the gap between uncompromising software architecture and thoughtful editorial design. My work spans enterprise-grade full-stack applications, high-performance web systems, and mentoring the next generation of developers at Jamia Academy.</p>
-            <a href="#contact" className="mt-space-sm inline-flex items-center gap-space-sm bg-primary px-space-lg py-space-md font-headline-sm text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">
+            <a href="#contact" className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 py-3 font-serif text-base text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:mt-6 md:w-auto">
               Get in Touch <Icon name="arrow_forward" size={18} />
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-space-md md:col-span-7">
-            <img className="aspect-[4/5] w-full rounded-lg border border-outline-variant object-cover" alt="Abu Fazal in a minimalist architectural studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMEF38V27XM0gnH19g_M5ZEtwOjQpHntSfQ_zPjMV9KfOhmQpYQ-CiPLKUBkOeSco_9iXyVF4TwbxS5RH6NcEglGVY6WXrlOda4MmjmVnUTS4nUcJ0qMoVCilD83So2iz_FX4HSpfHwPk6FTSjZgNSSNXVejX9jgPlHrRK_ZCkQOzqdBb1oaKWMuB3C7pecCvKT24tE65be3BSAFYibAirhbstFdhclvAdQdO4sT8" />
-            <img className="mt-space-xl aspect-[4/5] w-full rounded-lg border border-outline-variant object-cover" alt="Developer workstation with monitors and a mechanical keyboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV4P3_aOGTGtuXbUm4_w3VOaqTaeUqmPL1JjqnQp-7YRK_ZM-jXwk1p8tyO74UO7qw3xkU_PP-wxwasA2XiPo4-xBAsdYNwp9ekY2ml15swMvIWfOnl7Iux1UdGXc3mtRTi1BR46iiNFd668JDI6AlvuFHSQzCXxiYl5G4i7QzPAoBqQmeHn1dm3kbiXVT_ci7PnaWId1U3wCg8m30bDwCSoPVy1yJrMATEvCuT4c" />
+          <div className="grid grid-cols-1 gap-4 md:col-span-7 md:grid-cols-2">
+            <picture className="block">
+              <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile[0]} />
+              <img className="aspect-[4/3] w-full rounded border border-outline-variant object-cover md:aspect-[4/5]" alt="Monochrome view of Abu Fazal's workspace" src={HERO_IMAGES.desktop[0]} fetchPriority="high" />
+            </picture>
+            <picture className="block md:mt-12">
+              <source media="(max-width: 767px)" srcSet={HERO_IMAGES.mobile[1]} />
+              <img className="aspect-[4/3] w-full rounded border border-outline-variant object-cover md:aspect-[4/5]" alt="Developer workstation with monitors and a mechanical keyboard" src={HERO_IMAGES.desktop[1]} />
+            </picture>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
+      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
-            <div className="mb-space-sm font-code-sm text-on-surface-variant">02 // CORE PILLARS</div>
             <h2 className="font-headline-lg text-primary">Who I Am &amp; Focus Areas</h2>
           </div>
-          <div className="font-code-md text-on-surface-variant">[MANIFESTO] SIMPLICITY IS THE ULTIMATE SOPHISTICATION</div>
         </div>
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
           {pillars.map((pillar) => (
-            <article key={pillar.number} className="flex flex-col justify-between rounded-lg border border-outline-variant bg-surface-container-low p-space-lg">
+            <article key={pillar.number} className="flex flex-col justify-between rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-surface-container-low">
               <div>
                 <div className="mb-space-md font-code-sm text-on-surface-variant">{pillar.number}</div>
                 <h3 className="mb-space-sm font-headline-md text-primary">{pillar.title}</h3>
@@ -99,11 +101,10 @@ export default function AboutPage() {
       <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-12">
           <div className="md:col-span-4">
-            <div className="mb-space-sm font-code-sm text-on-surface-variant">03 // PEDAGOGY</div>
             <h2 className="font-headline-lg text-primary">Jamia Academy Experience</h2>
             <p className="mt-space-md font-body-md text-on-surface-variant">Shaping the engineering mindset of aspiring developers through structured curriculum design, live code reviews, and architectural masterclasses.</p>
           </div>
-          <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:col-span-8">
+          <article className="rounded-lg border border-outline-variant bg-surface-container-low p-space-lg md:col-span-8 md:bg-surface-container-lowest">
             <div className="mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
               <div>
                 <h3 className="font-headline-sm text-primary">Lead Technical Instructor</h3>
@@ -119,17 +120,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
+      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
-            <div className="mb-space-sm font-code-sm text-on-surface-variant">04 // STACK MATRIX</div>
             <h2 className="font-headline-lg text-primary">Skills &amp; Technologies</h2>
           </div>
-          <div className="font-code-md text-on-surface-variant">[TOOLING] TESTED &amp; PRODUCTION-PROVEN</div>
         </div>
         <div className="grid grid-cols-1 gap-space-lg sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group) => (
-            <section key={group.title} className="rounded-lg border border-outline-variant p-space-lg">
+            <section key={group.title} className="rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-transparent">
               <h3 className="mb-space-md border-b border-outline-variant pb-space-sm font-headline-sm text-primary">{group.title}</h3>
               <ul className="flex flex-col gap-space-sm font-code-md text-on-surface-variant">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
@@ -137,10 +136,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
+      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="grid grid-cols-1 items-center gap-space-lg md:grid-cols-12">
           <div className="md:col-span-6">
-            <div className="mb-space-sm font-code-sm text-on-surface-variant">05 // ETHOS</div>
             <h2 className="mb-space-md font-headline-lg text-primary">Development Philosophy</h2>
             <p className="mb-space-md font-body-lg text-on-surface-variant">Great software is not merely about making things work; it is about crafting systems that remain maintainable, understandable, and robust as they scale.</p>
             <p className="font-body-md text-on-surface-variant">I advocate for strict typing, minimal dependencies, relentless performance auditing, and codebases designed with empathy for the next engineer who reads them.</p>
@@ -156,14 +154,12 @@ export default function AboutPage() {
       <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
-            <div className="mb-space-sm font-code-sm text-on-surface-variant">06 // CONTINUOUS EVOLUTION</div>
             <h2 className="font-headline-lg text-primary">Learning &amp; Growth</h2>
           </div>
-          <div className="font-code-md text-on-surface-variant">[R&amp;D] EXPLORING SYSTEM FRONTIERS</div>
         </div>
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
           {growthAreas.map((area) => (
-            <article key={area.title} className="rounded-lg border border-outline-variant bg-surface-container-low p-space-lg">
+            <article key={area.title} className="rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-surface-container-low">
               <div className="mb-space-sm font-code-sm text-on-surface-variant">{area.label}</div>
               <h3 className="mb-space-sm font-headline-sm text-primary">{area.title}</h3>
               <p className="font-body-md text-on-surface-variant">{area.description}</p>
@@ -174,7 +170,6 @@ export default function AboutPage() {
 
       <section id="contact" className="mx-auto w-full max-w-7xl px-margin py-space-2xl text-center">
         <div className="mx-auto flex max-w-2xl flex-col items-center">
-          <div className="mb-space-sm font-code-sm text-on-surface-variant">07 // INITIATE DIALOGUE</div>
           <h2 className="mb-space-md font-display-lg text-primary">Let's build something exceptional together.</h2>
           <p className="mb-space-xl font-body-lg text-on-surface-variant">Whether you have a complex engineering challenge, need freelance development leadership, or want to discuss technical education.</p>
           <a href="mailto:abu.fazal@example.com" className="inline-flex items-center gap-space-sm bg-primary px-space-xl py-space-md font-headline-sm text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">

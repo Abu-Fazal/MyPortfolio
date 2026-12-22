@@ -1,134 +1,211 @@
-import React from "react";
-import { useQuery } from "@tanstack/react-query";
+import React, { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Divider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
-import { Tag } from "../../../design-system/atoms/Tag.jsx";
-import { Text } from "../../../design-system/atoms/Text.jsx";
-import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { LikeButton } from "../../../design-system/molecules/LikeButton.jsx";
 import { CommentSection } from "../../../design-system/organisms/CommentSection.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
 
-const TYPE_LABELS = {
-  article: "Article",
-  personal: "Personal",
-  tutorial: "Tutorial",
-  book: "Book",
-  note: "Notes"
-};
-
 function formatDate(value) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function prepareArticleContent(dirtyContent) {
+  const cleanContent = sanitizeHtml(dirtyContent);
+  const headings = [];
+  const seenIds = new Set();
+  const html = cleanContent.replace(/<h([2-3])([^>]*)>([\s\S]*?)<\/h\1>/gi, (match, level, attributes, inner) => {
+    const title = inner.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+    if (!title) return match;
+    const baseId = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `section-${headings.length + 1}`;
+    let id = baseId;
+    let suffix = 2;
+    while (seenIds.has(id)) id = `${baseId}-${suffix++}`;
+    seenIds.add(id);
+    headings.push({ id, title, level: Number(level) });
+    return `<h${level}${attributes} id="${id}">${inner}</h${level}>`;
   });
+  return { html, headings };
+}
+
+function NewsletterForm({ compact = false }) {
+  function onSubmit(event) {
+    event.preventDefault();
+    const email = new FormData(event.currentTarget).get("email");
+    if (typeof email !== "string" || !email.trim()) return;
+    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Engineering Dispatch")}&body=${encodeURIComponent(`Please subscribe ${email.trim()} to the Engineering Dispatch.`)}`;
+  }
+
+  return (
+    <section className={`bg-primary text-on-primary ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
+      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold">Engineering Dispatch</h2>
+      <p className="mt-3 font-body-md leading-relaxed text-on-primary/75">Get weekly deep-dives on full-stack systems delivered straight to your inbox.</p>
+      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
+        <label htmlFor={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} className="sr-only">Your email</label>
+        <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full bg-surface px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
+        <button type="submit" className="h-11 w-full bg-surface font-code-sm font-semibold uppercase text-primary transition-colors hover:bg-surface-variant">Subscribe</button>
+      </form>
+    </section>
+  );
+}
+
+function TableOfContents({ headings, mobile = false }) {
+  if (headings.length === 0) return null;
+  return (
+    <nav aria-label="Table of contents" className={`border border-outline-variant bg-surface-container-low p-5 ${mobile ? "" : "sticky top-20"}`}>
+      <h2 className="border-b border-outline-variant pb-3 font-code-sm font-semibold uppercase tracking-wide text-primary">Table of contents</h2>
+      <ol className="mt-3 flex flex-col gap-3">
+        {headings.map((heading, index) => (
+          <li key={heading.id} className={heading.level === 3 ? "pl-3" : ""}>
+            <a href={`#${heading.id}`} className="flex items-start justify-between gap-3 font-body-md text-on-surface-variant transition-colors hover:text-primary">
+              <span>{index + 1}. {heading.title}</span><span className="font-code-sm">{String(index + 1).padStart(2, "0")}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function ShareActions({ title, compact = false }) {
+  const [copied, setCopied] = useState(false);
+  const currentUrl = typeof window === "undefined" ? "" : window.location.href;
+  const encodedUrl = encodeURIComponent(currentUrl);
+  const encodedTitle = encodeURIComponent(title);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className={`flex ${compact ? "flex-col md:flex-row" : "flex-wrap"} gap-2`}>
+      <Button type="button" variant="outline" size="sm" onClick={copyLink} className="!min-h-10 !rounded-none !font-code-sm !uppercase !tracking-wide">
+        <Icon name="copy" size={14} />{copied ? "Copied" : "Copy link"}
+      </Button>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 border border-outline px-3 font-code-sm uppercase tracking-wide text-on-surface hover:bg-surface-variant"><Icon name="linkedin" size={14} />LinkedIn</a>
+      <a href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 border border-outline px-3 font-code-sm uppercase tracking-wide text-on-surface hover:bg-surface-variant"><Icon name="message" size={14} />WhatsApp</a>
+    </div>
+  );
 }
 
 export default function JournalDetailPage() {
   const { slug } = useParams();
+  const queryClient = useQueryClient();
   const postQuery = useQuery({
     queryKey: ["journal-post", slug],
-    queryFn: async () => (await contentApi.getJournalPost(slug)).data.data,
+    queryFn: async () => (await contentApi.getJournal(slug)).data.data,
     enabled: Boolean(slug)
   });
-
-  if (postQuery.isLoading) {
-    return <StateCard state="loading" title="Loading article" description="Fetching journal content." />;
-  }
-
-  if (postQuery.isError) {
-    return (
-      <StateCard
-        state="error"
-        title="Unable to load article"
-        description="Please check your connection and try again."
-        actionLabel="Retry"
-        onAction={() => postQuery.refetch()}
-      />
-    );
-  }
+  const relatedQuery = useQuery({
+    queryKey: ["journal-related", slug],
+    queryFn: async () => (await contentApi.listJournal({ page: 1, limit: 4 })).data.data.items,
+    enabled: Boolean(slug),
+    staleTime: 60000
+  });
 
   const post = postQuery.data;
+  const preparedContent = useMemo(() => prepareArticleContent(post?.content), [post?.content]);
+
+  if (postQuery.isLoading) {
+    return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
+  }
+  if (postQuery.isError) {
+    return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="error" title="Unable to load article" description="Please check your connection and try again." actionLabel="Retry" onAction={() => postQuery.refetch()} /></main>;
+  }
   if (!post) {
-    return <StateCard state="empty" title="Article not found" description="The requested article does not exist." />;
+    return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="empty" title="Article not found" description="The requested article does not exist." /></main>;
   }
 
   const cover = post.coverImage?.url || "";
-  const category = typeof post.categoryId === "string" ? null : post.categoryId;
-  const categoryName = category?.name;
-  const typeLabel = TYPE_LABELS[post.postType] || "Article";
   const date = formatDate(post.publishedAt || post.createdAt);
-  const readTime = post.readingTime ? `${post.readingTime} min read` : "";
+  const authorName = post.authorId?.name || "Abu Fazal";
+  const relatedArticles = (relatedQuery.data || []).filter((item) => item.slug !== post.slug).slice(0, 3);
 
   return (
-    <article className="flex flex-col gap-mono-loose py-mono-loose">
-      <section className="flex flex-col gap-mono-base">
-        <ImageFrame
-          src={cover}
-          alt={post.title}
-          heading={post.title}
-          subText={typeLabel}
-          aspectClass="aspect-video"
-        />
-        <div className="flex flex-wrap items-center gap-mono-small">
-          {categoryName ? <Tag tone="info">{categoryName}</Tag> : null}
-          <Tag tone="neutral">{typeLabel}</Tag>
+    <main className="w-full bg-surface px-6 pb-16 pt-16 text-on-surface sm:px-8">
+      <article className="mx-auto max-w-7xl">
+        <header className="border-b border-outline-variant pb-6 pt-10 md:pb-4 md:pt-10">
+          <div className="mx-auto max-w-4xl text-center md:text-left">
+            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:text-5xl">{post.title}</h1>
+            {post.excerpt ? <p className="mt-4 font-body-lg leading-relaxed text-on-surface-variant">{post.excerpt}</p> : null}
+          </div>
+          <div className="mx-auto mt-6 flex max-w-4xl flex-col items-center gap-4 border-y border-outline-variant py-4 md:flex-row md:justify-between md:gap-6">
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary font-serif text-lg text-on-primary">AF</span>
+              <div className="text-center md:text-left">
+                <p className="font-serif text-base text-primary">{authorName}</p>
+                <p className="mt-1 font-code-sm text-on-surface-variant">Full Stack Developer &amp; Tech Educator</p>
+              </div>
+            </div>
+            <div className="flex w-full items-center gap-2 md:w-auto">
+              <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById("article-share")?.scrollIntoView({ behavior: "smooth", block: "center" })} className="!min-h-10 !flex-1 !rounded-none !font-code-sm !uppercase md:!flex-none">
+                <Icon name="share2" size={14} /> Share
+              </Button>
+              <div className="flex min-h-10 flex-1 items-center justify-center border border-outline bg-surface-container-low px-3 md:flex-none">
+                <LikeButton postId={post._id} initialLikesCount={post.likesCount ?? 0} />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <figure className="mx-auto mt-4 max-w-4xl overflow-hidden border border-outline-variant md:mt-3">
+          {cover ? <img src={cover} alt={post.title} fetchPriority="high" className="aspect-[16/9] w-full object-cover" /> : <div className="flex aspect-[16/9] items-center justify-center bg-surface-container-low"><Icon name="imageOff" size={32} /></div>}
+          <figcaption className="hidden bg-primary px-4 py-2 text-right font-code-sm uppercase tracking-wide text-on-primary md:block">{post.coverImage?.alt || `Figure 1.0 — ${post.title}`}</figcaption>
+        </figure>
+
+        <div className="mt-6 grid grid-cols-1 gap-8 md:mt-10 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-8">
+            <div className="mb-6 md:hidden"><TableOfContents headings={preparedContent.headings} mobile /></div>
+            <div className="journal-content max-w-3xl text-on-surface" dangerouslySetInnerHTML={{ __html: preparedContent.html }} />
+
+            <section className="mt-10 border border-outline-variant bg-surface-container-low p-5 md:mt-12 md:p-6" aria-labelledby="author-card-title">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary font-serif text-lg text-on-primary">AF</span>
+                <div><h2 id="author-card-title" className="font-sans text-lg font-semibold text-primary">About the Author</h2><p className="font-body-md text-on-surface-variant">{authorName}</p></div>
+              </div>
+              <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">Abu Fazal is a Senior Full Stack Developer and MERN Architect specializing in high-performance web applications, distributed backend infrastructure, and advanced developer tooling.</p>
+              <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:abufazal460@gmail.com">Website</a></div>
+            </section>
+
+            <section id="article-share" className="mt-8 border-y border-outline-variant py-4" aria-labelledby="share-title">
+              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"><h2 id="share-title" className="font-sans text-base font-semibold text-primary">Share this article</h2><ShareActions title={post.title} compact /></div>
+            </section>
+          </div>
+
+          <aside className="hidden space-y-6 md:col-span-4 md:block">
+            <TableOfContents headings={preparedContent.headings} />
+            <NewsletterForm />
+          </aside>
         </div>
-        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          {post.title}
-        </Text>
-        <div className="flex flex-wrap items-center gap-mono-small text-mono-grey-400 dark:text-mono-grey-300">
-          <Text scale={200}>{date}</Text>
-          {readTime ? <Text scale={200}>{`| ${readTime}`}</Text> : null}
-        </div>
-        <Divider />
-      </section>
 
-      <section className="flex flex-col gap-mono-base">
-        <div
-          className="journal-content max-w-3xl text-mono-coal-500 dark:text-white"
-          dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }}
-        />
-      </section>
+        <div className="mt-6 md:hidden"><NewsletterForm compact /></div>
 
-      <section className="flex flex-col gap-mono-base">
-        <div className="flex flex-wrap items-center gap-mono-small">
-          <LikeButton
-            postId={post._id}
-            initialLikesCount={post.likesCount ?? 0}
-            onChange={(data) =>
-              postQuery.setData((previous) =>
-                previous ? { ...previous, likesCount: data.likesCount } : previous
-              )
-            }
-          />
-        </div>
+        <section className="mt-10 md:mt-16 md:w-8/12" aria-labelledby="discussion-title">
+          <div className="mb-5 flex items-center justify-between"><h2 id="discussion-title" className="font-sans text-3xl font-semibold text-primary">Discussion ({post.commentsCount ?? 0})</h2><span className="font-code-sm text-on-surface-variant">Join conversation</span></div>
+          <CommentSection postId={post._id} commentsCount={post.commentsCount ?? 0} onCountChange={(count) => queryClient.setQueryData(["journal-post", slug], (previous) => previous ? { ...previous, commentsCount: count } : previous)} />
+        </section>
 
-        <CommentSection
-          postId={post._id}
-          commentsCount={post.commentsCount ?? 0}
-          onCountChange={(count) =>
-            postQuery.setData((previous) =>
-              previous ? { ...previous, commentsCount: count } : previous
-            )
-          }
-        />
-      </section>
-
-      <Link to="/journal" className="inline-flex items-center gap-mono-small">
-        <Button variant="outline" size="sm">
-          <Icon name="arrowLeft" size={14} />
-          Back to journal
-        </Button>
-      </Link>
-    </article>
+        {relatedArticles.length > 0 ? (
+          <section className="mt-12 border-t border-outline-variant pt-8 md:mt-16" aria-labelledby="related-title">
+            <div className="mb-6 flex items-end justify-between"><div><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Further reading</p><h2 id="related-title" className="font-sans text-2xl font-semibold text-primary">Related Articles</h2></div><Link to="/journal" className="font-code-sm uppercase text-primary underline underline-offset-4">View all</Link></div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {relatedArticles.map((item) => <article key={item._id} className="border border-outline-variant p-5"><p className="font-code-sm text-on-surface-variant">{typeof item.categoryId === "string" ? "Journal" : item.categoryId?.name || "Journal"} / {formatDate(item.publishedAt)}</p><h3 className="mt-3 font-sans text-lg font-semibold text-primary"><Link to={`/journal/${item.slug}`} className="hover:underline">{item.title}</Link></h3><p className="mt-3 line-clamp-3 font-body-md text-on-surface-variant">{item.excerpt}</p><Link to={`/journal/${item.slug}`} className="mt-4 inline-flex items-center gap-2 font-code-sm font-semibold uppercase text-primary underline underline-offset-4">Read Article <Icon name="arrow_forward" size={14} /></Link></article>)}
+            </div>
+          </section>
+        ) : null}
+      </article>
+    </main>
   );
 }

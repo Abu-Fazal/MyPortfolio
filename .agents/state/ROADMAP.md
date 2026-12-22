@@ -153,3 +153,24 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Fix mobile hero visibility and spacing, remove numbered section eyebrow labels, show the bio photo and black CTA on mobile, and improve the Project Transmission submit button styling.
 - [x] Match Project Transmission form spacing, field sizing, grayscale colors, and submit button proportions to the Figma desktop/mobile exports; frontend Vite build passes.
 
+## Figma About Page Redesign
+- [x] Rebuild About hero layout for desktop and mobile Figma exports, including separate responsive image sources.
+- [x] Match responsive card surfaces and typography across focus areas, skills, experience, philosophy, and growth sections.
+- [x] Frontend Vite production build passes.
+- [x] Repair the mismatched desktop hero image URL and remove the requested About section labels.
+
+## Figma Work Page Redesign
+- [x] Rebuild Work page hero, filters, featured project, responsive project cards, and contact sections to match desktop/mobile PNGs.
+- [x] Add responsive Figma image sources and working filter plus grid/list controls; remove duplicate page-level header/footer.
+- [x] Frontend Vite production build passes.
+
+## Figma Journal Listing Redesign
+- [x] Rebuild journal listing hero, filters/search/sort, responsive article cards, pagination, and newsletter panel to match desktop/mobile PNGs.
+- [x] Use dedicated mobile article imagery and keep journal detail pages unchanged.
+- [x] Frontend Vite production build passes.
+
+## Figma Journal Detail Redesign
+- [x] Rebuild journal slug page for desktop sidebar and mobile stacked layout with cover, author/share/likes, generated TOC, newsletter, comments, and related posts.
+- [x] Fix detail lookup to use the existing `contentApi.getJournal` method.
+- [x] Frontend Vite production build passes.
+

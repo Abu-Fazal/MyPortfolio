@@ -12,6 +12,9 @@ export function AuthLayout({ children }) {
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
 
   const isAdminLogin = location.pathname.startsWith("/admin/login");
+  if (!isAdminLogin) {
+    return children || <Outlet />;
+  }
   const title = isAdminLogin ? "Administrator Sign In" : "Sign In";
   const subtitle = isAdminLogin
     ? "Restricted access using Admin username and password"

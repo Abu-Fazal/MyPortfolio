@@ -70,7 +70,7 @@ This document is the real-time operational context shared across all active AI a
   - The browser white screen is not confirmed fixed; defensive `RootErrorBoundary`, mount flag, and `index.html` fallback remain in place.
   - The guardrails test harness failed only because `python` is not on PATH in this environment; `node scripts/validate-guardrails.mjs` passes.
 - **Currently Active Task:**
-  - Home page Figma responsive correction: mobile hero spacing and heading visibility, remove numbered section labels, keep profile image and black CTA visible at mobile widths, and style the Project Transmission form/button. Frontend Vite build passes. Full root build is blocked by existing design-system validator findings (missing `docs/DESIGN_SYSTEM_SUSHI.md` and hardcoded colors in Navbar/LoginPage).
+  - Figma public page work: Home responsive corrections and Project Transmission styling are complete. About page follows its desktop/mobile exports; desktop hero image URL was fixed and requested labels removed. Work page rebuilt with responsive imagery, filters and grid/list controls. Journal listing and slug detail pages now follow their desktop/mobile exports; detail content includes generated TOC, share actions, author info, likes/comments, newsletter and related posts. Fixed detail page to call the existing `getJournal` API method. Frontend Vite build passes. Full root build is blocked by existing design-system validator findings (missing `docs/DESIGN_SYSTEM_SUSHI.md` and hardcoded colors in Navbar/LoginPage).
 - **Immediate Next Task:**
   - Optionally fix the deferred `/account` route/guard test if the owner explicitly requests it. Otherwise proceed to Phase 7 or final deployment verification.
 

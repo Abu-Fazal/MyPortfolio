@@ -12,7 +12,10 @@ const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name (minimum 2 characters)").max(100),
   email: z.string().trim().email("Please enter a valid email address").max(254),
   subject: z.string().trim().min(2, "Please enter a subject").max(150),
-  message: z.string().trim().min(10, "Message must be at least 10 characters").max(5000)
+  message: z.string().trim().min(10, "Message must be at least 10 characters").max(5000),
+  phone: z.string().trim().max(40).optional(),
+  inquiryType: z.string().optional(),
+  budget: z.string().optional()
 });
 
 export function EnquiryForm({
@@ -24,7 +27,9 @@ export function EnquiryForm({
   messagePlaceholder = "Share the details about your project or enquiry...",
   submitLabel = "Send enquiry",
   formClassName = "",
-  submitButtonClassName = ""
+  submitButtonClassName = "",
+  includeProjectDetails = false,
+  privacyNotice = ""
 }) {
   const {
     register,
@@ -33,7 +38,7 @@ export function EnquiryForm({
     formState: { errors, isSubmitting }
   } = useForm({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { name: "", email: "", subject: subjectDefaultValue, message: "" }
+    defaultValues: { name: "", email: "", subject: subjectDefaultValue, message: "", phone: "", inquiryType: "Freelance Project", budget: "under5k" }
   });
 
   const [submitted, setSubmitted] = React.useState(false);
@@ -42,7 +47,17 @@ export function EnquiryForm({
   const onSubmit = async (values) => {
     setFormError("");
     try {
-      await contentApi.createEnquiry({ ...values, source, pageUrl });
+      const additionalDetails = includeProjectDetails
+        ? [`Phone number: ${values.phone || "Not provided"}`, `Inquiry type: ${values.inquiryType || "Not selected"}`, `Project budget: ${values.budget || "Not selected"}`].join("\n")
+        : "";
+      await contentApi.createEnquiry({
+        name: values.name,
+        email: values.email,
+        subject: values.subject,
+        message: additionalDetails ? `${values.message}\n\n${additionalDetails}` : values.message,
+        source,
+        pageUrl
+      });
       reset();
       setSubmitted(true);
     } catch (error) {
@@ -81,6 +96,7 @@ export function EnquiryForm({
           required
           error={errors.name?.message}
           inputProps={register("name")}
+          placeholder={labels.namePlaceholder || ""}
         />
         <FormField
           id="enquiry-email"
@@ -89,10 +105,32 @@ export function EnquiryForm({
           type="email"
           error={errors.email?.message}
           inputProps={register("email")}
+          placeholder={labels.emailPlaceholder || ""}
         />
       </div>
 
-      {showSubject ? (
+      {includeProjectDetails ? (
+        <>
+          <div className="grid gap-mono-base md:grid-cols-2">
+            <FormField id="enquiry-phone" label={labels.phone || "Phone Number"} inputProps={register("phone")} placeholder={labels.phonePlaceholder || "+1 (555) 000-0000"} />
+            <FormField id="enquiry-subject" label={labels.subject || "Subject"} required error={errors.subject?.message} inputProps={register("subject")} placeholder={labels.subjectPlaceholder || "New SaaS Architecture / Freelance Inquiry"} />
+          </div>
+          <div className="grid gap-mono-base md:grid-cols-2">
+            <div className="flex flex-col gap-mono-mini">
+              <label htmlFor="enquiry-inquiry-type" className="font-serif text-[11px] uppercase tracking-wide text-on-surface">{labels.inquiryType || "Inquiry Type"}</label>
+              <select id="enquiry-inquiry-type" {...register("inquiryType")} className="h-12 w-full border border-outline-variant bg-surface px-4 font-body-md text-on-surface focus:border-primary focus:outline-none">
+                <option>Freelance Project</option><option>Technical Consultation</option><option>Business Inquiry</option><option>Workshop / Education</option>
+              </select>
+            </div>
+            <div className="flex flex-col gap-mono-mini">
+              <label htmlFor="enquiry-budget" className="font-serif text-[11px] uppercase tracking-wide text-on-surface">{labels.budget || "Project Budget"}</label>
+              <select id="enquiry-budget" {...register("budget")} className="h-12 w-full border border-outline-variant bg-surface px-4 font-body-md text-on-surface focus:border-primary focus:outline-none">
+                <option value="under5k">&lt; $5,000 USD</option><option value="5k-15k">$5,000 — $15,000 USD</option><option value="15k-30k">$15,000 — $30,000 USD</option><option value="30k+">$30,000+ USD</option>
+              </select>
+            </div>
+          </div>
+        </>
+      ) : showSubject ? (
         <FormField
           id="enquiry-subject"
           label={labels.subject || "Subject"}
@@ -128,11 +166,18 @@ export function EnquiryForm({
         </Text>
       ) : null}
 
+      {privacyNotice ? (
+        <div className="flex flex-col items-start gap-mono-base pt-mono-small md:flex-row md:items-center md:justify-between">
+          <p className="flex-1 font-body-sm text-on-surface-variant">{privacyNotice}</p>
+          <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>{submitLabel}</Button>
+        </div>
+      ) : (
       <div>
           <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>
           {submitLabel}
         </Button>
       </div>
+      )}
     </form>
   );
 }
