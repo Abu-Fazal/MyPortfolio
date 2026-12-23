@@ -24,7 +24,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
       ];
       context.add(() => {
         targets.forEach((target) => {
-          if (seen.has(target) || target.closest('[aria-hidden="true"], [role="status"], .sr-only')) return;
+          if (seen.has(target) || target.closest('[data-beam-footer], [aria-hidden="true"], [role="status"], .sr-only')) return;
           if (target.tagName === "SPAN" && (target.children.length || !target.textContent.trim())) return;
           const parent = target.parentElement?.closest(revealSelector);
           if (parent && root.contains(parent)) return;
