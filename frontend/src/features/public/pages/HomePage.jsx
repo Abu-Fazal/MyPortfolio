@@ -1436,7 +1436,7 @@ export default function HomePage() {
             <a href="#work" className="inline-flex min-h-12 items-center justify-center bg-primary px-6 py-3 font-serif text-sm uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:min-h-14 md:px-7">
               View My Work
             </a>
-            <a href="#enquiry" className="inline-flex min-h-12 items-center justify-center border border-on-surface px-6 py-3 font-serif text-sm uppercase tracking-wide text-on-surface transition-colors hover:bg-primary hover:text-on-primary md:min-h-14 md:px-7">
+            <a href="#enquiry" data-no-reveal className="home-hero-contact inline-flex min-h-12 items-center justify-center px-6 py-3 font-serif text-sm uppercase tracking-wide md:min-h-14 md:px-7">
               Contact Me
             </a>
           </div>
