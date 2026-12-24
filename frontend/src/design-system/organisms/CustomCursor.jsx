@@ -24,7 +24,9 @@ export function CustomCursor() {
       pointerY = event.clientY;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
-        const target = document.elementFromPoint(pointerX, pointerY)?.closest?.(INTERACTIVE_SELECTOR);
+        const element = document.elementFromPoint(pointerX, pointerY);
+        const selection = element?.closest?.("[data-element-selection]")?.dataset.elementSelection;
+        const target = selection === "none" ? null : element?.closest?.(INTERACTIVE_SELECTOR);
         dot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
         ring.classList.add("custom-cursor-ring--visible");
 

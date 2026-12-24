@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { CardHoverEffect } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 
 const pillars = [
   {
@@ -81,9 +82,11 @@ export default function AboutPage() {
             <h2 className="font-headline-lg text-primary">Who I Am &amp; Focus Areas</h2>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
-          {pillars.map((pillar) => (
-            <article key={pillar.number} className="flex flex-col justify-between rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-surface-container-low">
+        <CardHoverEffect
+          items={pillars}
+          className="-mx-2 grid-cols-1 gap-1 py-0 md:grid-cols-3 lg:gap-2"
+          renderItem={(pillar) => (
+            <article className="flex flex-col justify-between p-space-lg">
               <div>
                 <div className="mb-space-md font-code-sm text-on-surface-variant">{pillar.number}</div>
                 <h3 className="mb-space-sm font-headline-md text-primary">{pillar.title}</h3>
@@ -94,8 +97,8 @@ export default function AboutPage() {
                 <span>{pillar.outcome}</span>
               </div>
             </article>
-          ))}
-        </div>
+          )}
+        />
       </section>
 
       <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
@@ -126,14 +129,16 @@ export default function AboutPage() {
             <h2 className="font-headline-lg text-primary">Skills &amp; Technologies</h2>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-space-lg sm:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group) => (
-            <section key={group.title} className="rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-transparent">
+        <CardHoverEffect
+          items={skillGroups}
+          className="-mx-2 grid-cols-1 gap-1 py-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-2"
+          renderItem={(group) => (
+            <section className="p-space-lg">
               <h3 className="mb-space-md border-b border-outline-variant pb-space-sm font-headline-sm text-primary">{group.title}</h3>
               <ul className="flex flex-col gap-space-sm font-code-md text-on-surface-variant">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
-          ))}
-        </div>
+          )}
+        />
       </section>
 
       <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
@@ -157,15 +162,17 @@ export default function AboutPage() {
             <h2 className="font-headline-lg text-primary">Learning &amp; Growth</h2>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
-          {growthAreas.map((area) => (
-            <article key={area.title} className="rounded-lg border border-outline-variant bg-surface-container-lowest p-space-lg md:bg-surface-container-low">
+        <CardHoverEffect
+          items={growthAreas}
+          className="-mx-2 grid-cols-1 gap-1 py-0 md:grid-cols-3 lg:gap-2"
+          renderItem={(area) => (
+            <article className="p-space-lg">
               <div className="mb-space-sm font-code-sm text-on-surface-variant">{area.label}</div>
               <h3 className="mb-space-sm font-headline-sm text-primary">{area.title}</h3>
               <p className="font-body-md text-on-surface-variant">{area.description}</p>
             </article>
-          ))}
-        </div>
+          )}
+        />
       </section>
 
       <section id="contact" className="mx-auto w-full max-w-7xl px-margin py-space-2xl text-center">

@@ -15,6 +15,14 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
 
     const seen = new WeakSet();
     const context = gsap.context(() => {});
+    let refreshFrame = 0;
+    const scheduleRefresh = () => {
+      if (refreshFrame) return;
+      refreshFrame = window.requestAnimationFrame(() => {
+        refreshFrame = 0;
+        ScrollTrigger.refresh();
+      });
+    };
 
     function reveal(node, root) {
       if (!(node instanceof Element)) return;
@@ -24,7 +32,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
       ];
       context.add(() => {
         targets.forEach((target) => {
-          if (seen.has(target) || target.closest('[data-beam-footer], [aria-hidden="true"], [role="status"], .sr-only')) return;
+          if (seen.has(target) || target.closest('[data-beam-footer], [data-no-reveal], [aria-hidden="true"], [role="status"], .sr-only')) return;
           if (target.tagName === "SPAN" && (target.children.length || !target.textContent.trim())) return;
           const parent = target.parentElement?.closest(revealSelector);
           if (parent && root.contains(parent)) return;
@@ -48,10 +56,14 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
       reveal(root, root);
       const observer = new MutationObserver((records) => {
         records.forEach((record) => record.addedNodes.forEach((node) => reveal(node, root)));
+        scheduleRefresh();
       });
       observer.observe(root, { childList: true, subtree: true });
       return observer;
     });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleRefresh);
+    roots.forEach((root) => resize?.observe(root));
+    scheduleRefresh();
 
     function showFocused(event) {
       let target = event.target;
@@ -62,6 +74,8 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
     }
     roots.forEach((root) => root.addEventListener("focusin", showFocused));
     return () => {
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      resize?.disconnect();
       observers.forEach((observer) => observer.disconnect());
       roots.forEach((root) => root.removeEventListener("focusin", showFocused));
       context.revert();
