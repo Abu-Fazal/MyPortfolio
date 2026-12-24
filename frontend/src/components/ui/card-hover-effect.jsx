@@ -2,7 +2,9 @@ import clsx from "clsx";
 import { motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion as galleryMotion, useReducedMotion as useGalleryReducedMotion } from "framer-motion";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
@@ -133,3 +135,288 @@ export const CardDescription = ({
     </p>
   );
 };
+
+const galleryServerDesktop = () => false;
+
+const subscribeGalleryDesktop = (notify) => {
+  const media = window.matchMedia("(min-width: 1024px)");
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+const isGalleryDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+
+function ServiceGraphic({ variant }) {
+  const gradientId = `service-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const shapes = Array.from({ length: 8 }, (_, index) => index);
+  return (
+    <svg className="service-accordion__graphic" viewBox="0 0 600 374" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stopColor="var(--color-primary)" stopOpacity="0" />
+          <stop offset="1" stopColor="var(--color-primary)" stopOpacity="0.65" />
+        </linearGradient>
+      </defs>
+      <g fill={`url(#${gradientId})`} stroke="var(--color-primary)" strokeOpacity="0.28" strokeWidth="1">
+        {shapes.map((index) => {
+          const size = 70 + index * 62;
+          if (variant % 4 === 0) return <rect key={index} x={index * 75} y="0" width="75" height="374" />;
+          if (variant % 4 === 1) return <path key={index} d={`M${300 - size},374 L300,${374 - size} L${300 + size},374 Z`} />;
+          if (variant % 4 === 2) return <circle key={index} cx="300" cy="374" r={size} />;
+          return <path key={index} d={`M300,${187 - size} L${300 + size},187 L300,${187 + size} L${300 - size},187 Z`} />;
+        }).reverse()}
+      </g>
+    </svg>
+  );
+}
+
+export function ScrollCardAccordion({ items }) {
+  const listRef = useRef(null);
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
+  const hoverRef = useRef(null);
+  const focusRef = useRef(null);
+  const titleId = useId();
+  const [active, setActive] = useState(null);
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    const cards = [...list.children];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let lastScroll = window.scrollY;
+    list.dataset.observe = "true";
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.dataset.visible = "true";
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    cards.forEach((card) => observer.observe(card));
+
+    const update = () => {
+      frame = 0;
+      if (hoverRef.current !== null || focusRef.current !== null || reduced.matches) return;
+      const rect = list.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.52 - rect.top;
+      const index = trigger >= 0 && trigger <= rect.height
+        ? Math.min(items.length - 1, Math.floor(trigger / (rect.height / items.length))) : null;
+      setActive(index);
+    };
+    const onScroll = () => {
+      if (lastScroll === window.scrollY) return;
+      lastScroll = window.scrollY;
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      delete list.dataset.observe;
+    };
+  }, [items.length]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selected !== null && dialog && !dialog.open) dialog.showModal();
+  }, [selected]);
+
+  if (!items.length) return null;
+
+  return (
+    <>
+      <div ref={listRef} className="service-accordion" onPointerLeave={() => { hoverRef.current = null; }}>
+        {items.map((item, index) => (
+          <article key={item.title} className="service-accordion__card" data-active={active === index}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") { hoverRef.current = index; setActive(index); }
+            }}
+            onPointerLeave={() => { hoverRef.current = null; }}
+            onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) focusRef.current = index; }}
+            onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) focusRef.current = null; }}>
+            <div className="service-accordion__fill" aria-hidden="true" />
+            <ServiceGraphic variant={index} />
+            <button type="button" className="service-accordion__head" aria-expanded={active === index}
+              onClick={(event) => {
+                const toggle = event.detail === 0 || window.matchMedia("(hover: none)").matches;
+                setActive((current) => toggle && current === index ? null : index);
+              }}>
+              <span>{item.title}</span><span className="service-accordion__number">{String(index + 1).padStart(2, "0")}</span>
+            </button>
+            <div className="service-accordion__body" aria-hidden={active !== index}>
+              <div className="service-accordion__clip"><div className="service-accordion__content">
+                <p>{item.description}</p>
+                <button type="button" className="service-accordion__explore" tabIndex={active === index ? 0 : -1}
+                  onClick={(event) => { openerRef.current = event.currentTarget; setSelected(index); }}>
+                  Explore <span aria-hidden="true">↗</span>
+                </button>
+              </div></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <dialog ref={dialogRef} className="service-accordion__dialog" aria-labelledby={titleId}
+        onClose={() => { setSelected(null); openerRef.current?.focus(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        {selected !== null && items[selected] && <>
+          <button type="button" className="service-accordion__close" onClick={() => dialogRef.current?.close()} aria-label="Close service details">×</button>
+          <h3 id={titleId}>{items[selected].title}</h3><p>{items[selected].description}</p>
+        </>}
+      </dialog>
+    </>
+  );
+}
+
+export function ExpandableGallery({ items, renderDescription, itemLabel = "item" }) {
+  const titleId = useId();
+  const desktop = useSyncExternalStore(subscribeGalleryDesktop, isGalleryDesktop, galleryServerDesktop);
+  const reduced = useGalleryReducedMotion();
+  const [hovered, setHovered] = useState(null);
+  const [expanded, setExpanded] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
+  const open = selected !== null;
+  const transition = { duration: reduced ? 0 : 0.5, ease: "easeInOut" };
+  const fade = { duration: reduced ? 0 : 0.3 };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector("button")?.focus();
+    function onKey(event) {
+      if (event.key === "Escape") setSelected(null);
+      if (event.key === "ArrowRight") setSelected((i) => (i + 1) % items.length);
+      if (event.key === "ArrowLeft") setSelected((i) => (i - 1 + items.length) % items.length);
+      if (event.key === "Tab") {
+        const buttons = Array.from(dialogRef.current?.querySelectorAll("button") || []);
+        if (!buttons.length) return;
+        if (event.shiftKey && document.activeElement === buttons[0]) {
+          event.preventDefault();
+          buttons[buttons.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
+          event.preventDefault();
+          buttons[0].focus();
+        }
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      openerRef.current?.focus();
+    };
+  }, [open]);
+
+  function openDetails(index, event) {
+    openerRef.current = event.currentTarget;
+    setSelected(index);
+  }
+
+  return (
+    <>
+      <div className="flex w-full flex-col gap-3 lg:h-[clamp(300px,25vw,420px)] lg:flex-row lg:gap-2" onMouseLeave={() => setHovered(null)}>
+        {items.map((service, index) => {
+          const active = desktop ? hovered === index : expanded === index;
+          return (
+            <galleryMotion.article
+              key={service.title}
+              className="relative min-w-0 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low text-on-surface lg:flex"
+              style={{ flex: desktop ? 1 : undefined }}
+              animate={desktop ? { flex: hovered === null ? 1 : active ? 2 : 0.5 } : {}}
+              transition={transition}
+              onMouseEnter={() => { if (desktop) setHovered(index); }}
+            >
+              <galleryMotion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-primary"
+                initial={false}
+                animate={{ opacity: active ? 0.05 : 0 }}
+                transition={fade}
+              />
+              <button
+                type="button"
+                className="relative flex w-full min-w-0 flex-col items-start gap-3 p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:p-6 lg:justify-between"
+                aria-expanded={desktop ? undefined : active}
+                onFocus={() => { if (desktop) setHovered(index); }}
+                onClick={(event) => {
+                  if (desktop) openDetails(index, event);
+                  else setExpanded(active ? null : index);
+                }}
+              >
+                <span className="font-code-sm text-on-surface-variant">0{index + 1}</span>
+                <span className="font-serif text-lg font-semibold leading-tight text-primary lg:text-xl">{service.title}</span>
+                {desktop && (
+                  <galleryMotion.span
+                    className="block font-body-md leading-relaxed text-on-surface-variant"
+                    initial={false}
+                    animate={{ opacity: active ? 1 : 0 }}
+                    transition={fade}
+                    aria-hidden={!active}
+                  >
+                    {renderDescription ? renderDescription(service) : service.description}
+                  </galleryMotion.span>
+                )}
+              </button>
+              {!desktop && (
+                <AnimatePresence initial={false}>
+                  {active && (
+                    <galleryMotion.div
+                      className="relative overflow-hidden"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={transition}
+                    >
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+                        <p className="font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(service) : service.description}</p>
+                        <button type="button" className="mt-4 text-sm font-semibold text-primary underline underline-offset-4" onClick={(event) => openDetails(index, event)}>View details</button>
+                      </div>
+                    </galleryMotion.div>
+                  )}
+                </AnimatePresence>
+              )}
+            </galleryMotion.article>
+          );
+        })}
+      </div>
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {open && (
+            <galleryMotion.div
+              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/70 p-4"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}
+              onClick={() => setSelected(null)}
+            >
+              <galleryMotion.div
+                ref={dialogRef}
+                role="dialog" aria-modal="true" aria-labelledby={titleId}
+                className="w-full max-w-xl rounded-xl border border-outline-variant bg-background p-6 text-on-surface sm:p-8"
+                initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={fade}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button type="button" className="ml-auto block text-sm text-on-surface-variant" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
+                <AnimatePresence mode="wait">
+                  <galleryMotion.div key={selected} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
+                    <h3 id={titleId} className="mt-4 font-serif text-2xl font-semibold text-primary">{items[selected].title}</h3>
+                    <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</p>
+                  </galleryMotion.div>
+                </AnimatePresence>
+                <div className="mt-6 flex justify-between border-t border-outline-variant pt-4">
+                  <button type="button" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
+                  <button type="button" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>
+                </div>
+              </galleryMotion.div>
+            </galleryMotion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
+    </>
+  );
+}

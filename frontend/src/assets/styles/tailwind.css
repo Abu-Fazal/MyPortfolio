@@ -1400,3 +1400,171 @@ img[data-loading-image] {
   .home-faq__divider svg { transition: none; transform: scaleX(1); }
   .home-faq__icon, .home-faq__answer, .home-faq__answer-text { transition: none; }
 }
+
+/* Home services */
+.home-services {
+  padding: var(--section-lg, 96px) var(--space-6);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.home-services__inner { width: min(100%, 72vw, 1120px); margin: 0 auto; }
+.home-services__intro {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: var(--space-8);
+  align-items: start;
+  margin-bottom: var(--space-24);
+}
+.home-services__intro h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+}
+.home-services__intro p {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-subheading);
+}
+.service-accordion { display: flex; flex-direction: column; gap: var(--space-2); }
+.service-accordion__card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--space-4);
+  background: color-mix(in srgb, var(--color-text) 7%, var(--color-bg));
+  color: var(--color-text);
+  transition: color 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
+}
+.service-accordion[data-observe="true"] .service-accordion__card:not([data-visible="true"]) {
+  opacity: 0;
+  transform: translateY(var(--space-5));
+}
+.service-accordion__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--inverse-surface);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.service-accordion__graphic {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.08);
+  transform-origin: right center;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.service-accordion__card[data-active="true"] { color: var(--inverse-on-surface); }
+.service-accordion__card[data-active="true"] .service-accordion__fill,
+.service-accordion__card[data-active="true"] .service-accordion__graphic { opacity: 1; }
+.service-accordion__card[data-active="true"] .service-accordion__graphic { transform: scale(1); }
+.service-accordion__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--space-12);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-subheading);
+  cursor: pointer;
+  transition: padding-bottom 0.6s ease;
+}
+.service-accordion__card[data-active="true"] .service-accordion__head { padding-bottom: 0; }
+.service-accordion__head:focus-visible, .service-accordion__explore:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+.service-accordion__number { flex: none; font-size: var(--text-body-lg); opacity: 0.5; }
+.service-accordion__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s ease;
+}
+.service-accordion__card[data-active="true"] .service-accordion__body { grid-template-rows: 1fr; }
+.service-accordion__clip { min-height: 0; overflow: hidden; }
+.service-accordion__content {
+  padding: var(--space-5) var(--space-12) var(--space-12);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.service-accordion__card[data-active="true"] .service-accordion__content { opacity: 1; transform: translateY(0); }
+.service-accordion__content p {
+  max-width: 500px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+.service-accordion__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-body);
+  cursor: pointer;
+}
+.service-accordion__explore span {
+  display: grid;
+  place-items: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  background: var(--inverse-on-surface);
+  color: var(--inverse-surface);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.service-accordion__explore:hover span { transform: rotate(45deg); }
+.service-accordion__dialog {
+  width: min(90vw, 560px);
+  margin: auto;
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.service-accordion__dialog::backdrop { background: color-mix(in srgb, var(--color-text) 60%, transparent); }
+.service-accordion__dialog h3 { font-size: var(--text-h3); font-weight: var(--weight-semibold); }
+.service-accordion__dialog p { margin-top: var(--space-4); font-size: var(--text-body); line-height: var(--leading-body); }
+.service-accordion__close { float: right; font-size: var(--text-h3); cursor: pointer; }
+@media (max-width: 850px) {
+  .home-services__inner { width: 100%; }
+  .home-services__intro { grid-template-columns: 1fr 2fr; margin-bottom: var(--space-12); }
+  .service-accordion__head { padding: var(--space-8); font-size: var(--text-h3); }
+  .service-accordion__content { padding: var(--space-4) var(--space-8) var(--space-8); }
+}
+@media (max-width: 560px) {
+  .home-services { padding: var(--space-12) var(--space-4); }
+  .home-services__intro { grid-template-columns: 1fr; gap: var(--space-3); }
+  .home-services__intro p { font-size: var(--text-h5); }
+  .service-accordion__head { padding: var(--space-6); font-size: var(--text-h5); }
+  .service-accordion__content { padding: var(--space-4) var(--space-6) var(--space-6); }
+  .service-accordion__graphic { width: 75%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-accordion *, .service-accordion__card { transition: none !important; transform: none !important; }
+  .service-accordion[data-observe="true"] .service-accordion__card { opacity: 1 !important; }
+}

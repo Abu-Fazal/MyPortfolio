@@ -1,12 +1,11 @@
 import React, { Children, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiDocker, SiGithub, SiJavascript, SiExpress } from "react-icons/si";
-import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { CardHoverEffect, FaqAccordion, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
+import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
 import Lanyard from "../../../components/ui/Lanyard.jsx";
 import lanyardPlaceholder from "../../../assets/lanyard-placeholder.svg";
@@ -79,6 +78,19 @@ const TECHNOLOGY_GROUPS = [
   { title: "03 / TOOLS, AI & DEVOPS", items: ["Git / GitHub", "Docker", "AWS / Vercel", "OpenAI API", "CI/CD Pipelines", "Jest / Testing"] }
 ];
 
+const TECH_GALLERY_ITEMS = TECHNOLOGY_GROUPS.map((group) => ({
+  ...group,
+  title: group.title.replace(/^\d+\s*\/\s*/, "")
+}));
+
+function renderTechnologyDescription(group) {
+  return (
+    <span className="flex flex-wrap gap-2">
+      {group.items.map((item) => <span key={item} className="border border-outline-variant px-2 py-1 font-body-sm text-on-surface-variant">{item}</span>)}
+    </span>
+  );
+}
+
 const TECH_LOGOS = [
   { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: "#61DAFB" },
   { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", hoverColor: "#F7DF1E" },
@@ -94,166 +106,11 @@ const TECH_LOGOS = [
 
 const SERVICES = [
   { title: "Full Stack Development", description: "Building resilient, end-to-end web applications using the MERN stack and modern cloud infrastructure." },
+  { title: "Web Design & Development", description: "Creating responsive websites with clear interfaces, thoughtful interactions and reliable frontend architecture." },
   { title: "Freelance Building", description: "Partnering with ambitious founders and agencies to deliver production-ready MVPs and custom software." },
   { title: "Tech Education", description: "Authoring technical curricula, conducting live workshops, and mentoring developers to master modern web stacks." },
   { title: "AI Integration", description: "Leveraging LLMs and AI-driven tooling to accelerate development velocity and build intelligent features." }
 ];
-
-const subscribeGalleryDesktop = (notify) => {
-  const media = window.matchMedia("(min-width: 1024px)");
-  media.addEventListener("change", notify);
-  return () => media.removeEventListener("change", notify);
-};
-const isGalleryDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
-
-function ServiceGallery() {
-  const desktop = useSyncExternalStore(subscribeGalleryDesktop, isGalleryDesktop, serverDesktop);
-  const reduced = useReducedMotion();
-  const [hovered, setHovered] = useState(null);
-  const [expanded, setExpanded] = useState(0);
-  const [selected, setSelected] = useState(null);
-  const dialogRef = useRef(null);
-  const openerRef = useRef(null);
-  const open = selected !== null;
-  const transition = { duration: reduced ? 0 : 0.5, ease: "easeInOut" };
-  const fade = { duration: reduced ? 0 : 0.3 };
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.querySelector("button")?.focus();
-    function onKey(event) {
-      if (event.key === "Escape") setSelected(null);
-      if (event.key === "ArrowRight") setSelected((i) => (i + 1) % SERVICES.length);
-      if (event.key === "ArrowLeft") setSelected((i) => (i - 1 + SERVICES.length) % SERVICES.length);
-      if (event.key === "Tab") {
-        const buttons = Array.from(dialogRef.current?.querySelectorAll("button") || []);
-        if (!buttons.length) return;
-        if (event.shiftKey && document.activeElement === buttons[0]) {
-          event.preventDefault();
-          buttons[buttons.length - 1].focus();
-        } else if (!event.shiftKey && document.activeElement === buttons[buttons.length - 1]) {
-          event.preventDefault();
-          buttons[0].focus();
-        }
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-      openerRef.current?.focus();
-    };
-  }, [open]);
-
-  function openDetails(index, event) {
-    openerRef.current = event.currentTarget;
-    setSelected(index);
-  }
-
-  return (
-    <>
-      <div className="flex w-full flex-col gap-3 lg:h-[clamp(300px,25vw,420px)] lg:flex-row lg:gap-2" onMouseLeave={() => setHovered(null)}>
-        {SERVICES.map((service, index) => {
-          const active = desktop ? hovered === index : expanded === index;
-          return (
-            <motion.article
-              key={service.title}
-              className="relative min-w-0 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low text-on-surface lg:flex"
-              style={{ flex: desktop ? 1 : undefined }}
-              animate={desktop ? { flex: hovered === null ? 1 : active ? 2 : 0.5 } : {}}
-              transition={transition}
-              onMouseEnter={() => { if (desktop) setHovered(index); }}
-            >
-              <motion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-primary"
-                initial={false}
-                animate={{ opacity: active ? 0.05 : 0 }}
-                transition={fade}
-              />
-              <button
-                type="button"
-                className="relative flex w-full min-w-0 flex-col items-start gap-3 p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:p-6 lg:justify-between"
-                aria-expanded={desktop ? undefined : active}
-                onFocus={() => { if (desktop) setHovered(index); }}
-                onClick={(event) => {
-                  if (desktop) openDetails(index, event);
-                  else setExpanded(active ? null : index);
-                }}
-              >
-                <span className="font-code-sm text-on-surface-variant">0{index + 1}</span>
-                <span className="font-serif text-lg font-semibold leading-tight text-primary lg:text-xl">{service.title}</span>
-                {desktop && (
-                  <motion.span
-                    className="block font-body-md leading-relaxed text-on-surface-variant"
-                    initial={false}
-                    animate={{ opacity: active ? 1 : 0 }}
-                    transition={fade}
-                    aria-hidden={!active}
-                  >
-                    {service.description}
-                  </motion.span>
-                )}
-              </button>
-              {!desktop && (
-                <AnimatePresence initial={false}>
-                  {active && (
-                    <motion.div
-                      className="relative overflow-hidden"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={transition}
-                    >
-                      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                        <p className="font-body-md leading-relaxed text-on-surface-variant">{service.description}</p>
-                        <button type="button" className="mt-4 text-sm font-semibold text-primary underline underline-offset-4" onClick={(event) => openDetails(index, event)}>View details</button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              )}
-            </motion.article>
-          );
-        })}
-      </div>
-      {typeof document !== "undefined" && createPortal(
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/70 p-4"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}
-              onClick={() => setSelected(null)}
-            >
-              <motion.div
-                ref={dialogRef}
-                role="dialog" aria-modal="true" aria-labelledby="service-dialog-title"
-                className="w-full max-w-xl rounded-xl border border-outline-variant bg-background p-6 text-on-surface sm:p-8"
-                initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={fade}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <button type="button" className="ml-auto block text-sm text-on-surface-variant" onClick={() => setSelected(null)} aria-label="Close service details">Close ×</button>
-                <AnimatePresence mode="wait">
-                  <motion.div key={selected} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
-                    <h3 id="service-dialog-title" className="mt-4 font-serif text-2xl font-semibold text-primary">{SERVICES[selected].title}</h3>
-                    <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">{SERVICES[selected].description}</p>
-                  </motion.div>
-                </AnimatePresence>
-                <div className="mt-6 flex justify-between border-t border-outline-variant pt-4">
-                  <button type="button" onClick={() => setSelected((i) => (i - 1 + SERVICES.length) % SERVICES.length)}>← Previous</button>
-                  <button type="button" onClick={() => setSelected((i) => (i + 1) % SERVICES.length)}>Next →</button>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body
-      )}
-    </>
-  );
-}
 
 const JOURNAL_ARTICLES = [
   {
@@ -1625,18 +1482,7 @@ export default function HomePage() {
       <section id="skills" className="border-y border-outline-variant bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Technical Arsenal" />
-          <CardHoverEffect
-            items={TECHNOLOGY_GROUPS}
-            className="-mx-2 grid-cols-1 gap-1 py-0 md:grid-cols-1 lg:grid-cols-3 lg:gap-2"
-            renderItem={(group) => (
-              <article className="flex flex-col p-5 sm:p-6">
-                <h3 className="border-b border-outline-variant pb-3 font-serif text-base uppercase text-on-surface">{group.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => <span data-home-reveal key={item} className="border border-outline-variant px-2 py-1 font-body-sm text-on-surface-variant">{item}</span>)}
-                </div>
-              </article>
-            )}
-          />
+          <ExpandableGallery items={TECH_GALLERY_ITEMS} renderDescription={renderTechnologyDescription} itemLabel="technology" />
           <div className="mt-6 text-on-surface-variant" data-no-reveal>
             <LogoLoop logos={TECH_LOGOS} speed={75} direction="left" logoHeight={30} gap={44} hoverSpeed={0} scaleOnHover labels="inline" ariaLabel="Technology logos" />
           </div>
@@ -1644,10 +1490,13 @@ export default function HomePage() {
       </section>
 
 
-      <section id="services" className="px-6 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto w-full max-w-[1600px]">
-          <SectionHeading title="What I Do" />
-          <ServiceGallery />
+      <section id="services" className="home-services" data-no-reveal>
+        <div className="home-services__inner">
+          <div className="home-services__intro">
+            <h2>What I Do</h2>
+            <p>I build digital products, websites and intelligent features, and help developers grow through practical technical education.</p>
+          </div>
+          <ScrollCardAccordion items={SERVICES} />
         </div>
       </section>
 
