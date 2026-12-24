@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
-import { CardHoverEffect, FaqAccordion, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
+import { CardHoverEffect, FaqAccordion, TestimonialCards, ScrollWordText } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
 import Lanyard from "../../../components/ui/Lanyard.jsx";
@@ -1478,6 +1478,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ScrollWordText text="When starting a new project, it's crucial to choose the appropriate tools. With prior experience in this area, I am confident in selecting the tools that will guide us to success." />
 
       <section id="skills" className="border-y border-outline-variant bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <div className="mx-auto w-full max-w-[1600px]">

@@ -8,6 +8,107 @@ export function CardHoverEffect(props) {
 
 export { CardHoverEffect as ContactCardHoverEffect };
 
+const clampUnit = (value) => Math.min(1, Math.max(0, value));
+const smoothStep = (start, end, value) => {
+  const t = clampUnit((value - start) / (end - start));
+  return t * t * (3 - 2 * t);
+};
+const wordVariation = (index, channel) => {
+  const value = Math.sin((index + 1) * 127.1 + channel * 311.7) * 43758.5453;
+  return value - Math.floor(value);
+};
+
+export function ScrollWordText({ text }) {
+  const sectionRef = useRef(null);
+  const wordsRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const words = Array.from(wordsRef.current?.querySelectorAll("[data-scroll-word]") || []);
+    if (!section || !words.length) return undefined;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let lastTime = 0;
+    let visibility = null;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const variations = words.map((_, index) => ({
+      x: (wordVariation(index, 1) - 0.5) * 0.9,
+      y: (wordVariation(index, 2) - 0.5) * 0.75,
+      pitch: (wordVariation(index, 3) - 0.5) * 90,
+      rotation: (wordVariation(index, 4) - 0.5) * 20,
+      scale: (wordVariation(index, 5) - 0.5) * 0.8,
+      delay: wordVariation(index, 6) * 0.09
+    }));
+
+    const draw = (time) => {
+      frame = 0;
+      const bounds = section.getBoundingClientRect();
+      const progress = clampUnit((height * 0.85 - bounds.top) / (bounds.height + height * 0.7));
+      const target = motionPreference.matches ? 1 : Math.min(
+        smoothStep(0, 0.36, progress),
+        1 - smoothStep(0.66, 1, progress)
+      );
+      const elapsed = lastTime ? Math.min(50, time - lastTime) : 16;
+      lastTime = time;
+      visibility = visibility === null || motionPreference.matches
+        ? target
+        : visibility + (target - visibility) * (1 - Math.exp(-elapsed / 85));
+      if (Math.abs(target - visibility) < 0.001) visibility = target;
+
+      words.forEach((word, index) => {
+        const variation = variations[index];
+        const visible = clampUnit((visibility - variation.delay) / (1 - variation.delay));
+        const scatter = 1 - visible;
+        word.style.transform = `translate3d(${variation.x * Math.min(width, 1500) * scatter}px, ${variation.y * height * scatter}px, 0) rotateX(${variation.pitch * scatter}deg) rotateZ(${variation.rotation * scatter}deg) scale(${1 + variation.scale * scatter})`;
+        word.style.opacity = String(1 - scatter * 0.94);
+      });
+      if (visibility !== target) frame = window.requestAnimationFrame(draw);
+      else lastTime = 0;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      schedule();
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    motionPreference.addEventListener("change", schedule);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
+      motionPreference.removeEventListener("change", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      words.forEach((word) => {
+        word.style.removeProperty("transform");
+        word.style.removeProperty("opacity");
+      });
+    };
+  }, [text]);
+
+  return (
+    <section ref={sectionRef} className="scroll-word-text" data-no-reveal>
+      <div className="scroll-word-text__stage">
+        <p className="scroll-word-text__copy">
+          <span className="scroll-word-text__accessible">{text}</span>
+          <span ref={wordsRef} aria-hidden="true">
+            {text.split(/\s+/).map((word, index) => (
+              <React.Fragment key={`${index}-${word}`}>
+                {index > 0 && " "}<span className="scroll-word-text__word" data-scroll-word>{word}</span>
+              </React.Fragment>
+            ))}
+          </span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function FaqDivider() {
   const lineRef = useRef(null);
   const svgRef = useRef(null);
