@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contentApi } from "../../../services/api/content.api.js";
@@ -293,9 +294,7 @@ export default function WorkPage() {
     <main className="w-full bg-surface pt-16 text-on-surface">
       <section className="border-b border-outline-variant px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-sans text-[30px] font-semibold uppercase leading-tight text-primary md:font-serif md:text-base md:font-normal md:leading-normal">
-            Selected Works &amp; Digital Architecture
-          </h1>
+          <ParticleHeading>Selected Works &amp; Digital Architecture</ParticleHeading>
           <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-on-surface-variant md:mt-6 md:text-base">
             A curated collection of full-stack systems, high-performance web applications, and editorial brand identities engineered with uncompromising precision.
           </p>
