@@ -1,5 +1,13 @@
 import { create } from "zustand";
 
+/** Configure text selection and custom cursor targeting for a DOM subtree. */
+export function selectionAttributes({ text = "auto", element = "auto" } = {}) {
+  return {
+    "data-text-selection": ["auto", "text", "none"].includes(text) ? text : "auto",
+    "data-element-selection": element === "none" ? "none" : "auto"
+  };
+}
+
 /**
  * Global UI drawer, sidebar, and modal visibility state store.
  */

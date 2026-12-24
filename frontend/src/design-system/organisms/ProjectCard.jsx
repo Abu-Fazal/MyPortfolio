@@ -19,6 +19,7 @@ function ExternalLink({ href, children, className = "" }) {
   );
 }
 
+
 export function ProjectCard({ project }) {
   if (!project) return null;
 

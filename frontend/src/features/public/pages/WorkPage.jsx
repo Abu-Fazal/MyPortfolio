@@ -1,11 +1,17 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { contentApi } from "../../../services/api/content.api.js";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FEATURE_IMAGE_DESKTOP = "https://lh3.googleusercontent.com/aida-public/AB6AXuCSM7Q-oiVcjst1g2Ay6B_W92eWQOiXveFLiluoOFBMYF92yzB4uqPwAveNH3jq0RlYHN-ciYYaeN7ebO1XWvVVELEKIuUVTXuL0Ah4DqP_Kp5Sv9k72ChTagt_3gVvozM7WwxhR7Tl3_iXbO3iBYeq0PtRe1jMuTDbUi8Qqf8UyuHUSpB5B0ZV11s31A8cCAKm9_tfe6khISYA9bZUxFLaj6sS4benAWGsOMxZCwA";
 const FEATURE_IMAGE_MOBILE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCV9H7DhOT2-kKRjMHptT_4RPcpVZwwBxabvUrupIqnXRHeeIphwreOdgqOZUaRlKo66drJ99xDMrhu0EA2juaUSkWEfk_EaE84l_Q-D0JNodP-478UlbGw3t85Uqa6-UpAlnZvEnw1aYvHgz5C2jH3GOOG9e7ooMlBOC6WMv-cv-6ggNnT7aGuCRFl_pGWGn4e9LdYzVnM0qOcQmODiSrwg6asDvRg8iYEoIr4euE";
 
-const projects = [
+const sampleProjects = [
   {
     id: "sabr-studio",
     title: "Sabr Studio",
@@ -55,33 +61,226 @@ const projects = [
     description: "Nationwide civic mobilization and digital engagement infrastructure engineered for resilience, accessibility, and high concurrent throughput.",
     desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs",
     mobileImage: FEATURE_IMAGE_MOBILE
+  },
+  {
+    id: "portfolio-analytics-dashboard",
+    title: "Portfolio Analytics Dashboard",
+    year: "2025",
+    category: "analytics",
+    badge: "DEMO",
+    description: "A sample analytics dashboard for tracking portfolio traffic, project engagement, and reporting in one interface.",
+    desktopImage: FEATURE_IMAGE_DESKTOP,
+    mobileImage: FEATURE_IMAGE_MOBILE
   }
 ];
 
-const filterOptions = [
-  { value: "all", label: "All Projects" },
-  { value: "sabr-studio", label: "Sabr Studio" },
-  { value: "jamia-academy", label: "Jamia Academy" },
-  { value: "unite-for-nation", label: "Unite for Nation" }
-];
+const demoProjects = sampleProjects.map((project) => ({ ...project, isSample: true }));
+
+
 
 function ProjectImage({ project }) {
+  if (!project.desktopImage) return <div className="work-split-placeholder" aria-hidden="true">{project.title}</div>;
   return (
     <picture className="block h-full w-full">
       <source media="(max-width: 767px)" srcSet={project.mobileImage} />
-      <img src={project.desktopImage} alt={`${project.title} project preview`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+      <img src={project.desktopImage} alt={`${project.title} project preview`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
     </picture>
   );
 }
 
-export default function WorkPage() {
-  const [filter, setFilter] = useState("all");
-  const [viewMode, setViewMode] = useState("grid");
-  const [showAll, setShowAll] = useState(false);
-  const visibleProjects = useMemo(
-    () => projects.filter((project) => filter === "all" || project.category === filter),
-    [filter]
+function WorkSplitSlider({ projects }) {
+  const trackRef = useRef(null);
+  const stageRef = useRef(null);
+  const previewRef = useRef(null);
+  const triggerRef = useRef(null);
+  const timelineRef = useRef(null);
+  const currentRef = useRef(0);
+  const [index, setIndex] = useState(0);
+  const [preview, setPreview] = useState(null);
+  const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const count = projects.length;
+
+  useEffect(() => {
+    if (preview && !previewRef.current?.open) previewRef.current?.showModal();
+  }, [preview]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setReduced(media.matches);
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, []);
+
+  useLayoutEffect(() => {
+    currentRef.current = 0;
+    setIndex(0);
+    return () => {
+      timelineRef.current?.progress(1).kill();
+      timelineRef.current = null;
+    };
+  }, [projects, reduced]);
+
+  const go = useCallback((target, direction) => {
+    const from = currentRef.current;
+    const to = Math.max(0, Math.min(count - 1, target));
+    if (from === to || count < 2) return;
+    const d = direction || (to > from ? 1 : -1);
+    timelineRef.current?.progress(1).kill();
+    currentRef.current = to;
+    setIndex(to);
+    const stage = stageRef.current;
+    if (!stage || reduced) return;
+    const shots = stage.querySelectorAll("[data-split-shot]");
+    const blocks = stage.querySelectorAll("[data-split-block]");
+    const oldShot = shots[from];
+    const newShot = shots[to];
+    const oldBlock = blocks[from];
+    const newBlock = blocks[to];
+    if (!oldShot || !newShot || !oldBlock || !newBlock) return;
+    const oldImage = oldShot.firstElementChild;
+    const newImage = newShot.firstElementChild;
+    const oldLines = oldBlock.querySelectorAll("[data-split-line]");
+    const newLines = newBlock.querySelectorAll("[data-split-line]");
+    gsap.set([oldShot, newShot, oldBlock, newBlock], { visibility: "visible" });
+    gsap.set(oldShot, { zIndex: 1 });
+    gsap.set(newShot, { zIndex: 2 });
+    const done = () => {
+      gsap.set([oldShot, newShot, oldBlock, newBlock], { clearProps: "visibility,zIndex,transform" });
+      gsap.set([oldImage, newImage], { clearProps: "transform" });
+      gsap.set([oldLines, newLines], { clearProps: "transform,opacity" });
+    };
+    const timeline = gsap.timeline({ onComplete: done });
+    timeline.to(oldLines, { y: -38 * d, opacity: 0, duration: 0.42, ease: "power2.in", stagger: 0.045 }, 0);
+    timeline.fromTo(newLines, { y: 46 * d, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.07 }, 0.3);
+    timeline.fromTo(newShot, { yPercent: -100 * d }, { yPercent: 0, duration: 0.95, ease: "power3.inOut" }, 0.2);
+    timeline.fromTo(oldShot, { yPercent: 0 }, { yPercent: 42 * d, duration: 0.95, ease: "power3.inOut" }, 0.2);
+    timeline.fromTo(newImage, { rotation: -11 * d, scale: 1.34 }, { rotation: 0, scale: 1, duration: 1.35, ease: "power2.out" }, 0.22);
+    timeline.to(oldImage, { rotation: 7 * d, scale: 1.12, duration: 0.95, ease: "power2.in" }, 0.2);
+    timelineRef.current = timeline;
+  }, [count, reduced]);
+
+  useEffect(() => {
+    if (!trackRef.current || !stageRef.current || count < 2 || reduced) return undefined;
+    const stage = stageRef.current;
+    const trigger = ScrollTrigger.create({
+      trigger: trackRef.current,
+      start: "top 64px",
+      end: () => `+=${stage.offsetHeight * 0.7 * (count - 1)}`,
+      invalidateOnRefresh: true,
+      snap: { snapTo: 1 / (count - 1), duration: { min: 0.3, max: 0.8 }, delay: 0.08, ease: "power2.inOut" },
+      onUpdate: (self) => {
+        const next = Math.round(self.progress * (count - 1));
+        go(next, self.direction > 0 ? 1 : -1);
+      }
+    });
+    triggerRef.current = trigger;
+    return () => {
+      trigger.kill();
+      triggerRef.current = null;
+    };
+  }, [count, go, projects, reduced]);
+
+  function jump(target) {
+    const next = Math.max(0, Math.min(count - 1, target));
+    go(next);
+    const trigger = triggerRef.current;
+    if (trigger?.isActive && count > 1) {
+      trigger.scroll(trigger.start + (next / (count - 1)) * (trigger.end - trigger.start));
+    }
+  }
+
+  if (!count) return <p className="font-body-md text-on-surface-variant">No projects match this filter.</p>;
+  return (
+    <>
+    <div ref={trackRef} data-no-reveal className="work-split-track" style={{ "--split-length": reduced ? 1 : 1 + Math.max(0, count - 1) * 0.7 }}>
+      <section ref={stageRef} className="work-split-stage" role="region" aria-roledescription="carousel" aria-label="Project slider" tabIndex={0}
+        onKeyDown={(event) => {
+          if (!["ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          jump(currentRef.current + (["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : -1));
+        }}>
+        <div className="work-split-media">
+          {projects.map((project, i) => (
+            <div key={project.id} data-split-shot data-active={i === index ? "true" : undefined} aria-hidden="true" className="work-split-shot">
+              <div className="work-split-image"><ProjectImage project={project} /></div>
+            </div>
+          ))}
+          <span className="work-split-brand">Abu Fazal</span>
+          <span className="work-split-credit">Selected Works</span>
+        </div>
+        <div className="work-split-dots" aria-label="Choose a project">
+          {projects.map((project, i) => (
+            <button key={project.id} type="button" aria-label={project.title} aria-current={i === index ? "true" : undefined} onClick={() => jump(i)}>
+              <img src={project.desktopImage} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+        <div className="work-split-panel">
+          <div className="work-split-copy" aria-live="polite">
+            {projects.map((project, i) => (
+              <div key={project.id} data-split-block data-active={i === index ? "true" : undefined} aria-hidden={i !== index} className="work-split-block">
+                <div className="work-split-count" data-split-line>{String(i + 1).padStart(2, "0")} <span /> {String(count).padStart(2, "0")}</div>
+                <h3 className="work-split-title font-serif" data-split-line>{project.title}</h3>
+                <p className="work-split-description" data-split-line>{project.description}</p>
+                <div className="work-split-actions" data-split-line>
+                  {[["GitHub", project.githubUrl], ["Live URL", project.liveUrl]].map(([label, href]) => href ? (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" tabIndex={i === index ? 0 : -1}>{label}</a>
+                  ) : <button key={label} type="button" disabled title="Link not available">{label}</button>)}
+                  {project.isSample ? (
+                    <button type="button" className="work-split-preview-button" tabIndex={i === index ? 0 : -1} onClick={() => setPreview(project)}>View Project <Icon name="arrow_forward" size={14} /></button>
+                  ) : <Link to={`/work/${project.id}`} tabIndex={i === index ? 0 : -1}>View Project <Icon name="arrow_forward" size={14} /></Link>}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="work-split-arrows">
+            <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => jump(index - 1)}>↑</button>
+            <button type="button" aria-label="Next project" disabled={index === count - 1} onClick={() => jump(index + 1)}>↓</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <dialog ref={previewRef} onClose={() => setPreview(null)} className="max-h-[85vh] w-[min(90vw,640px)] overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-5 text-on-surface backdrop:bg-black/60">
+      {preview && <>
+        {preview.desktopImage && <img src={preview.desktopImage} alt={`${preview.title} preview`} className="mb-4 aspect-video w-full rounded-lg object-cover" />}
+        <h3 className="font-serif text-2xl text-primary">{preview.title}</h3>
+        <p className="mt-3 font-body-md text-on-surface-variant">{preview.description}</p>
+        <p className="mt-2 font-code-sm text-on-surface-variant">Demo project</p>
+        <button type="button" className="mt-4 border border-outline-variant px-4 py-2 font-code-sm" onClick={() => previewRef.current?.close()}>Close</button>
+      </>}
+    </dialog>
+    </>
   );
+}
+
+async function loadWorkProjects() {
+  const items = [];
+  let page = 1;
+  let hasMore = true;
+  while (hasMore) {
+    const response = await contentApi.listProjects({ page, limit: 100 });
+    const data = response.data;
+    items.push(...(data.items || []));
+    hasMore = Boolean(data.meta?.hasMore && data.items?.length);
+    page += 1;
+  }
+  return items;
+}
+
+export default function WorkPage() {
+  const projectQuery = useQuery({ queryKey: ["work-project-slider"], queryFn: loadWorkProjects });
+  const projects = useMemo(() => {
+    if (!projectQuery.data?.length) return demoProjects;
+    return projectQuery.data.map((project) => ({
+      id: project.slug,
+      title: project.title,
+      description: project.shortDescription,
+      desktopImage: project.coverImage?.url || FEATURE_IMAGE_DESKTOP,
+      mobileImage: project.coverImage?.url || FEATURE_IMAGE_MOBILE,
+      githubUrl: project.githubUrl,
+      liveUrl: project.liveUrl
+    }));
+  }, [projectQuery.data, projectQuery.isPending]);
 
   function handleContactSubmit(event) {
     event.preventDefault();
@@ -103,27 +302,6 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="border-b border-outline-variant px-6 py-6 sm:px-8 md:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row md:items-center md:gap-8">
-          <div className="min-w-0 md:flex-1">
-            <p className="mb-3 hidden font-code-sm uppercase tracking-wider text-on-surface-variant md:block">Filter by stack</p>
-            <div className="flex gap-1.5 overflow-x-auto pb-1 md:flex-wrap md:gap-2" role="group" aria-label="Filter projects">
-              {filterOptions.map((option) => (
-                <button key={option.value} type="button" onClick={() => setFilter(option.value)} aria-pressed={filter === option.value} className={`shrink-0 px-3 py-2 font-code-sm uppercase transition-colors md:rounded md:px-4 md:font-sans md:text-sm md:font-semibold md:normal-case ${filter === option.value ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface hover:bg-surface-variant md:border md:border-outline md:bg-transparent"}`}>
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="hidden shrink-0 items-center gap-3 md:flex">
-            <span className="font-code-sm text-on-surface-variant">View mode:</span>
-            <div className="flex gap-1 rounded border border-outline bg-surface-container-low p-1">
-              <button type="button" aria-label="Grid view" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className={`flex h-8 w-8 items-center justify-center rounded ${viewMode === "grid" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}><Icon name="grid" size={16} /></button>
-              <button type="button" aria-label="List view" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")} className={`flex h-8 w-8 items-center justify-center rounded ${viewMode === "list" ? "bg-primary text-on-primary" : "text-on-surface-variant hover:text-on-surface"}`}><Icon name="list" size={16} /></button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="border-b border-outline-variant bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
@@ -161,43 +339,18 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="border-b border-outline-variant px-6 py-12 sm:px-8 md:py-24">
+      <section className="border-b border-outline-variant px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">All Systems &amp; Works</h2>
-            <span className="font-code-sm text-on-surface-variant">Showing {visibleProjects.length} of {projects.length} entries</span>
+            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Systems &amp; Works</h2>
+            <span className="font-code-sm text-on-surface-variant">Showing {projects.length} entries</span>
           </div>
-          <div className={viewMode === "grid" ? "grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6" : "flex flex-col gap-4"}>
-            {visibleProjects.map((project) => (
-              <article key={project.id} data-scroll-card className={`group overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest transition-colors hover:border-primary ${viewMode === "list" ? "md:flex md:items-stretch" : "flex flex-col"}`}>
-                <Link to={`/work/${project.id}`} className={`relative block overflow-hidden ${viewMode === "list" ? "aspect-[16/9] md:aspect-auto md:w-2/5" : "aspect-[16/10]"}`}>
-                  <ProjectImage project={project} />
-                  <span className="absolute left-3 top-3 bg-primary px-2 py-1 font-code-sm uppercase text-on-primary">{project.year} <span className="mx-1 md:hidden">|</span><span className="hidden md:inline">· </span>{project.badge}</span>
-                </Link>
-                <div className="flex flex-1 flex-col gap-3 p-4 md:gap-4 md:p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-sans text-lg font-semibold text-primary md:font-serif md:text-xl md:font-normal"><Link to={`/work/${project.id}`} className="hover:underline">{project.title}</Link></h3>
-                    <span className="hidden font-code-sm text-on-surface-variant md:inline">{project.year}</span>
-                  </div>
-                  <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">{project.description}</p>
-                  <div className="grid grid-cols-3 gap-1.5 border-t border-outline-variant pt-3">
-                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</Link>
-                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</Link>
-                    <Link to={`/work/${project.id}`} className="flex min-h-10 items-center justify-center gap-1 bg-primary font-code-sm text-on-primary"><Icon name="arrow_forward" size={14} /> View Project</Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          {filter === "all" && (
-            <button type="button" onClick={() => setShowAll(true)} disabled={showAll} className="mx-auto mt-1 flex min-h-12 w-full items-center justify-center gap-2 bg-surface-container-low px-6 font-code-sm uppercase tracking-widest text-on-surface transition-colors hover:bg-surface-variant disabled:cursor-default md:w-auto md:border md:border-outline md:bg-transparent md:font-sans md:font-semibold md:normal-case md:tracking-normal">
-              {showAll ? "All Projects Loaded" : "Load More Projects"} <Icon name="expand" size={16} />
-            </button>
-          )}
+          {!projectQuery.data?.length && <p role="status" className="font-body-sm text-on-surface-variant">Showing demo projects. {projectQuery.isError && <button type="button" onClick={() => projectQuery.refetch()} className="underline">Retry</button>}</p>}
+          <WorkSplitSlider projects={projects} />
         </div>
       </section>
 
-      <section className="border-b border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <section data-no-reveal className="border-b border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="flex flex-col gap-2 md:max-w-2xl">
             <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">Engineered for Production Scale</h2>
@@ -213,7 +366,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16 sm:px-8 md:py-24">
+      <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
           <h2 className="font-sans text-2xl font-semibold uppercase leading-tight text-primary md:max-w-3xl md:text-3xl">Let's build resilient software together.</h2>
           <p className="max-w-3xl font-body-md leading-relaxed text-on-surface-variant">Currently booking select engineering contracts and technical advisory roles for Q3/Q4.</p>

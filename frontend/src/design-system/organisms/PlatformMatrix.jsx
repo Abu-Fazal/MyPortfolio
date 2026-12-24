@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Icon } from "../atoms/Icon.jsx";
-import { ContactCardHoverEffect } from "./ContactCardHoverEffect.jsx";
+import { CardHoverEffect } from "./ContactCardHoverEffect.jsx";
 
 const SOCIAL_CHANNELS = [
   { icon: "mail", title: "Gmail", description: "Email me directly for technical consultation & projects.", action: "Send Email", badge: "Priority", email: true },
@@ -19,10 +19,9 @@ export function PlatformMatrix({ email }) {
   ];
 
   return (
-    <ContactCardHoverEffect
+    <CardHoverEffect
       items={items}
       className="-mx-2 grid grid-cols-1 gap-1 py-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-2"
-      highlightClassName="contact-card-highlight rounded-2xl shadow-lg"
       renderItem={(channel) => {
         if (channel.kind === "archive") {
           return (
