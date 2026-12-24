@@ -142,7 +142,7 @@ export function ScrollWordText({ text }) {
   );
 }
 
-function FaqDivider() {
+export function ElasticDivider({ variant = "faq", color, className = "" }) {
   const lineRef = useRef(null);
   const svgRef = useRef(null);
   const pathRef = useRef(null);
@@ -186,7 +186,8 @@ function FaqDivider() {
     path.setAttribute("d", `M0,0.5 C${point * 0.42},0.5 ${point - tangent},${0.5 + y} ${point},${0.5 + y} C${point + tangent},${0.5 + y} ${point + (width - point) * 0.58},0.5 ${width},0.5`);
     const tension = Math.min(1, Math.hypot(x, y) / Math.max(70, width * 0.25));
     path.style.strokeWidth = `${1 - tension * 0.22}`;
-    path.style.opacity = `${0.25 + tension * 0.32}`;
+    const restOpacity = variant === "border" ? 1 : 0.25;
+    path.style.opacity = `${restOpacity + tension * (1 - restOpacity) * 0.43}`;
   }
 
   const animate = (time) => {
@@ -269,7 +270,7 @@ function FaqDivider() {
   };
 
   return (
-    <div ref={lineRef} className="home-faq__divider" data-drawn={drawn} aria-hidden="true" onPointerDown={pull} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release} onPointerLeave={leave}>
+    <div ref={lineRef} className={`elastic-divider ${variant === "border" ? "elastic-divider--border" : ""} ${className}`.trim()} style={color ? { "--elastic-line-color": color } : undefined} data-drawn={drawn} aria-hidden="true" onPointerDown={pull} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release} onPointerLeave={leave}>
       <svg ref={svgRef} viewBox="0 0 100 1" preserveAspectRatio="none">
         <path ref={pathRef} d="M0,0.5 L100,0.5" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -293,7 +294,7 @@ export function FaqAccordion({ items }) {
             const buttonId = `${id}-button-${index}`;
             return (
               <div className="home-faq__item" key={item.id} data-open={open}>
-                <FaqDivider />
+                <ElasticDivider />
                 <h3 className="home-faq__question">
                   <button id={buttonId} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenId(open ? null : item.id)}>
                     <span>{item.question}</span><span className="home-faq__icon" aria-hidden="true" />
@@ -307,7 +308,7 @@ export function FaqAccordion({ items }) {
               </div>
             );
           })}
-          <FaqDivider />
+          <ElasticDivider />
         </div>
       </div>
     </section>
