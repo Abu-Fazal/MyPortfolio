@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 
 const CATEGORIES = [
   { label: "All Articles", value: "all" },
@@ -111,7 +112,7 @@ export default function JournalPage() {
     <main className="w-full bg-surface pt-16 text-on-surface">
       <section className="border-b border-outline-variant px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-serif text-base font-normal text-primary">Thoughts, Insights &amp; Ideas</h1>
+          <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
           <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant md:mt-5">
             A curated collection of technical explorations, architectural deep-dives, developer experiences, and learnings from building production-grade web applications.
           </p>

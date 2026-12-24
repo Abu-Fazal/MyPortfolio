@@ -8,6 +8,126 @@ import { AnimatePresence, motion as galleryMotion, useReducedMotion as useGaller
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
+export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName }) {
+  const rootRef = useRef(null);
+  const gridRef = useRef(null);
+  const focusedRef = useRef(false);
+  const activeCard = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [highlight, setHighlight] = useState(null);
+  const [highlightVisible, setHighlightVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  function activateCard(card) {
+    if (!open || !card) return;
+    activeCard.current = card;
+    setHighlight({ x: card.offsetLeft, y: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
+    setHighlightVisible(true);
+  }
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const grid = gridRef.current;
+    if (!root || !grid) return undefined;
+    let frame = 0;
+    const measure = () => {
+      const cards = Array.from(grid.querySelectorAll("[data-deck-card]"));
+      const foldHeight = Math.max(0, ...cards.map(card => card.offsetHeight)) + 40;
+      root.style.setProperty("--deck-fold-height", `${foldHeight}px`);
+      root.style.setProperty("--deck-open-height", `${grid.offsetHeight + 32}px`);
+      cards.forEach((card, index) => {
+        const x = (grid.clientWidth - card.offsetWidth) / 2 - card.offsetLeft;
+        const y = (foldHeight - card.offsetHeight) / 2 - 16 - card.offsetTop;
+        const angles = [8, -8, 3, -4, 6, -6];
+        card.style.setProperty("--deck-fold-x", `${x}px`);
+        card.style.setProperty("--deck-fold-y", `${y}px`);
+        card.style.setProperty("--deck-fold-angle", `${angles[index % angles.length]}deg`);
+        card.style.setProperty("--deck-delay", `${index / 60}s`);
+        card.style.zIndex = String(cards.length - index);
+      });
+    };
+    const update = () => {
+      frame = 0;
+      const rect = root.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const nextOpen = focusedRef.current || (rect.top < viewport * 0.78 && rect.bottom > viewport * 0.65);
+      setOpen(nextOpen);
+      if (!nextOpen) {
+        activeCard.current = null;
+        setHighlightVisible(false);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const resize = () => { measure(); schedule(); };
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    observer?.observe(grid);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    measure();
+    update();
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [items.length]);
+
+  return (
+    <div ref={rootRef} data-no-reveal data-open={open ? "true" : "false"} className={cn("scroll-card-deck", className)}
+      onFocusCapture={() => { focusedRef.current = true; setOpen(true); }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          focusedRef.current = false;
+          const rect = event.currentTarget.getBoundingClientRect();
+          setOpen(rect.top < window.innerHeight * 0.78 && rect.bottom > window.innerHeight * 0.65);
+        }
+      }}>
+      <div className="scroll-card-deck__stage">
+        <div ref={gridRef} className="scroll-card-deck__grid"
+          onPointerLeave={() => {
+            const focused = gridRef.current?.querySelector(":focus-visible")?.closest("[data-deck-card]");
+            if (focused) activateCard(focused);
+            else {
+              activeCard.current = null;
+              setHighlightVisible(false);
+            }
+          }}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHighlightVisible(false);
+          }}>
+          {highlight && (
+            <motion.span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 contact-card-highlight rounded-2xl shadow-lg"
+              initial={{ ...highlight, opacity: 0 }} animate={{ ...highlight, opacity: open && highlightVisible ? 1 : 0 }}
+              transition={reducedMotion ? { duration: 0 } : {
+                type: "spring", stiffness: 300, damping: 30, opacity: { duration: 0.15 }
+              }} />
+          )}
+          {items.map((item, index) => (
+            <div key={getKey(item, index)} data-deck-card
+              className={cn("scroll-card-deck__card relative rounded-2xl p-2", open && "group")}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch") activateCard(event.currentTarget);
+              }}
+              onPointerMove={(event) => {
+                if (event.pointerType !== "touch" && activeCard.current !== event.currentTarget) activateCard(event.currentTarget);
+              }}
+              onFocusCapture={(event) => {
+                if (event.target.matches(":focus-visible")) activateCard(event.currentTarget);
+              }}>
+              <div className={cn("relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest", cardClassName)}>
+                {renderItem(item, index)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const HoverEffect = ({
   items,
   className,

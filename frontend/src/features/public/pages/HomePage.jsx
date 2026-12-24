@@ -1349,6 +1349,24 @@ function SectionHeading({ eyebrow, title, action }) {
 
 export default function HomePage() {
   const showLanyard = useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop);
+  const bioRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const section = bioRef.current;
+    if (!section || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    section.dataset.bioMotion = "ready";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      section.dataset.bioMotion = "visible";
+      observer.disconnect();
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      delete section.dataset.bioMotion;
+    };
+  }, []);
+
   return (
     <div className="w-full bg-background text-on-surface">
       <section id="hero" className="relative isolate mx-auto w-full max-w-[1600px] overflow-hidden bg-background px-6 pb-8 pt-16 sm:px-8 md:flex md:min-h-[620px] md:flex-col md:justify-center md:pb-8 md:pt-24 lg:min-h-[700px]">
@@ -1502,10 +1520,12 @@ export default function HomePage() {
       </section>
 
 
-      <section id="about" className="border-y border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <section ref={bioRef} id="about" data-no-reveal className="home-bio border-y border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
-          <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="aspect-[2/1] w-full border border-outline-variant object-cover grayscale md:col-span-5 md:aspect-[3/2]" />
-          <div className="md:col-span-7">
+          <div className="home-bio__image aspect-[2/1] w-full overflow-hidden border border-outline-variant md:col-span-5 md:aspect-[3/2]">
+            <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
+          </div>
+          <div className="home-bio__copy md:col-span-7">
             <h2 className="font-serif text-2xl font-semibold uppercase leading-tight text-primary md:text-3xl">Driven by code, grounded in purpose.</h2>
             <p className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               My journey in software engineering is defined by continuous curiosity and rigorous discipline. I believe that exceptional code is not merely functional. It is readable, robust, and designed to scale seamlessly.
@@ -1513,8 +1533,8 @@ export default function HomePage() {
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               When I am not writing code or mentoring students, you can find me studying system design patterns, contributing to open-source repositories, or writing about the intersection of AI and web architecture.
             </p>
-            <Link to="/about" className="mt-6 inline-flex items-center gap-2 font-serif text-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">
-              Read Full Bio <Icon name="arrow_forward" size={15} />
+            <Link to="/about" className="home-bio__link mt-6 inline-flex items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:text-on-surface-variant">
+              <span>Read Full Bio</span> <Icon name="arrow_forward" size={15} />
             </Link>
           </div>
         </div>
