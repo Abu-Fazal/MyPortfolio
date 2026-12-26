@@ -1,40 +1,10 @@
 import React, { useId, useLayoutEffect, useRef, useState } from "react";
 import { HoverEffect } from "../../components/ui/card-hover-effect.jsx";
 import { ElasticDivider } from "../atoms/Divider.jsx";
+import { TiltCard } from "../atoms/TiltCard.jsx";
 import { selectionAttributes } from "../../shared/store/ui.store.js";
 
-export function TiltCard({ children, maxTilt = 26, shine = 0.3 }) {
-  if (!React.isValidElement(children)) return children;
-
-  function move(event) {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const card = event.currentTarget;
-    const rect = card.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    card.dataset.tiltActive = "true";
-    card.style.setProperty("--tilt-x", `${(0.5 - y) * 2 * maxTilt}deg`);
-    card.style.setProperty("--tilt-y", `${(x - 0.5) * 2 * maxTilt}deg`);
-    card.style.setProperty("--tilt-light-x", `${x * 100}%`);
-    card.style.setProperty("--tilt-light-y", `${y * 100}%`);
-  }
-
-  function reset(event) {
-    const card = event.currentTarget;
-    card.removeAttribute("data-tilt-active");
-    card.style.setProperty("--tilt-x", "0deg");
-    card.style.setProperty("--tilt-y", "0deg");
-  }
-
-  return React.cloneElement(children, {
-    className: `${children.props.className || ""} tilt-card`.trim(),
-    style: { ...children.props.style, "--tilt-shine": Math.min(1, Math.max(0, shine)) },
-    onPointerMove: (event) => { children.props.onPointerMove?.(event); move(event); },
-    onPointerLeave: (event) => { children.props.onPointerLeave?.(event); reset(event); },
-    onPointerCancel: (event) => { children.props.onPointerCancel?.(event); reset(event); }
-  });
-}
+export { TiltCard };
 
 export function CardHoverEffect(props) {
   return <HoverEffect highlightClassName="contact-card-highlight rounded-2xl shadow-lg" {...props} />;

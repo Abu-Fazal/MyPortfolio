@@ -1,10 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "../../shared/utils/helmet.js";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import { StateCard } from "../../design-system/molecules/index.js";
-import { useThemeStore } from "../../shared/store/index.js";
+import { useThemeStore, useUiStore } from "../../shared/store/index.js";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -103,6 +106,88 @@ function ImageLoadingObserver() {
   return null;
 }
 
+function SmoothScrollManager() {
+  const lenisRef = useRef(null);
+  const isOverlayOpen = useUiStore((state) => state.isMobileMenuOpen || state.isIssueModalOpen);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis = null;
+    let tickerCallback = null;
+
+    const cleanupLenis = () => {
+      if (tickerCallback) {
+        gsap.ticker.remove(tickerCallback);
+        tickerCallback = null;
+      }
+      if (lenis) {
+        lenis.off("scroll", ScrollTrigger.update);
+        lenis.destroy();
+        lenis = null;
+      }
+      lenisRef.current = null;
+    };
+
+    const initLenis = () => {
+      if (motionQuery.matches || lenis) return;
+
+      lenis = new Lenis({
+        duration: 1.35,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.35,
+        autoRaf: false,
+        anchors: { offset: -72 },
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: true,
+        prevent: (node) =>
+          Boolean(node?.closest?.('[role="dialog"], dialog, [data-lenis-prevent]'))
+      });
+
+      lenisRef.current = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
+
+      tickerCallback = (time) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+
+      if (useUiStore.getState().isMobileMenuOpen || useUiStore.getState().isIssueModalOpen) {
+        lenis.stop();
+      }
+    };
+
+    initLenis();
+
+    const handleMotionChange = () => {
+      if (motionQuery.matches) cleanupLenis();
+      else initLenis();
+    };
+
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    return () => {
+      motionQuery.removeEventListener("change", handleMotionChange);
+      cleanupLenis();
+    };
+  }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (isOverlayOpen) lenis.stop();
+    else lenis.start();
+  }, [isOverlayOpen]);
+
+  return null;
+}
+
 /**
  * Root application providers wrapping Helmet SEO, TanStack Query, Theme sync, Toast, and ErrorBoundary.
  */
@@ -114,6 +199,7 @@ export function AppProviders({ children }) {
       <HelmetProvider>
         <QueryClientProvider client={queryClient}>
           <ThemeInitializer />
+          <SmoothScrollManager />
           <ImageLoadingObserver />
           {children}
           <ToastContainer

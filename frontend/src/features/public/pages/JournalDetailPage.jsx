@@ -202,7 +202,7 @@ export default function JournalDetailPage() {
         <div className="mt-6 md:hidden"><NewsletterForm compact /></div>
 
         <section className="mt-10 md:mt-16 md:w-8/12" aria-labelledby="discussion-title">
-          <div className="mb-5 flex items-center justify-between"><h2 id="discussion-title" className="font-sans text-3xl font-semibold text-primary">Discussion ({post.commentsCount ?? 0})</h2><span className="font-code-sm text-on-surface-variant">Join conversation</span></div>
+          <div className="mb-5 flex items-center justify-between"><h2 id="discussion-title" data-no-split className="font-sans text-3xl font-semibold text-primary">Discussion ({post.commentsCount ?? 0})</h2><span className="font-code-sm text-on-surface-variant">Join conversation</span></div>
           <CommentSection postId={post._id} commentsCount={post.commentsCount ?? 0} onCountChange={(count) => queryClient.setQueryData(["journal-post", slug], (previous) => previous ? { ...previous, commentsCount: count } : previous)} />
         </section>
 
