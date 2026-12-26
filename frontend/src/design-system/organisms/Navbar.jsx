@@ -1,4 +1,5 @@
 import React from "react";
+import { ElasticDivider } from "../atoms/Divider.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 
 export const DEFAULT_PUBLIC_NAV_ITEMS = Object.freeze([
@@ -30,8 +31,8 @@ export function Navbar({ currentPath = "/", navItems = DEFAULT_PUBLIC_NAV_ITEMS,
   const navLinkActive = "bg-primary text-on-primary";
 
   return (
-    <header className="fixed top-0 w-full z-50 border-b border-border bg-background text-foreground">
-      <div className="h-nav-height-mobile max-w-7xl mx-auto px-margin flex items-center justify-between md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
+    <header className="fixed top-0 w-full z-50 bg-background text-foreground">
+      <div className="relative z-[2] h-nav-height-mobile max-w-7xl mx-auto px-margin flex items-center justify-between md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
         <div className="font-headline-sm tracking-tight text-primary uppercase font-semibold">
           <NavAnchor LinkComponent={LinkComponent} to="/" className="hover:text-on-surface-variant transition-colors">
             Abu Fazal
@@ -78,6 +79,7 @@ export function Navbar({ currentPath = "/", navItems = DEFAULT_PUBLIC_NAV_ITEMS,
           </button>
         </div>
       </div>
+      <ElasticDivider color="var(--border)" position="bottom" />
     </header>
   );
 }

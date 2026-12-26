@@ -9,4 +9,4 @@ export { Select } from "./Select.jsx";
 export { Tag } from "./Tag.jsx";
 export { Toggle } from "./Toggle.jsx";
 export { Spinner } from "./Spinner.jsx";
-export { Divider } from "./Divider.jsx";
+export { Divider, ElasticDivider } from "./Divider.jsx";

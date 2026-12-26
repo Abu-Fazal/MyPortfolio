@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ElasticDivider } from "../atoms/Divider.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 
@@ -149,8 +150,8 @@ export function Header({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-outline-variant bg-background">
-        <div className="flex h-nav-height-mobile w-full items-center justify-between px-margin md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
+      <header className="fixed inset-x-0 top-0 z-50 bg-background">
+        <div className="relative z-[2] flex h-nav-height-mobile w-full items-center justify-between px-margin md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
           <NavAnchor
             LinkComponent={LinkComponent}
             to="/"
@@ -197,6 +198,7 @@ export function Header({
             </button>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </header>
 
       <div
@@ -211,7 +213,7 @@ export function Header({
         inert={!isMobileMenuOpen}
         className={`fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-outline-variant bg-background px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="flex h-11 items-center justify-between border-b border-outline-variant pb-4">
+        <div className="relative flex h-11 items-center justify-between pb-4">
           <span className="font-body text-base font-semibold text-on-surface">Abu Fazal</span>
           <button
             type="button"
@@ -221,18 +223,22 @@ export function Header({
           >
             <Icon name="close" size={17} />
           </button>
+          <ElasticDivider variant="border" position="bottom" />
         </div>
         <div className="py-6">
           <RubberLinks currentPath={currentPath} navItems={navItems} LinkComponent={LinkComponent} vertical onNavigate={onCloseMobileMenu} />
         </div>
-        <button
-          type="button"
-          className="mt-auto flex items-center justify-between border-t border-outline-variant pt-5 text-sm text-on-surface"
-          onClick={onToggleTheme}
-        >
-          <span>Switch to {theme === "dark" ? "light" : "dark"} theme</span>
-          <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
-        </button>
+        <div className="relative mt-auto pt-5">
+          <ElasticDivider variant="border" position="top" />
+          <button
+            type="button"
+            className="relative z-[2] flex w-full items-center justify-between text-sm text-on-surface"
+            onClick={onToggleTheme}
+          >
+            <span>Switch to {theme === "dark" ? "light" : "dark"} theme</span>
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
+          </button>
+        </div>
       </nav>
     </>
   );

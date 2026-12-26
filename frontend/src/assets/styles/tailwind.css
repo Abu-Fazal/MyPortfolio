@@ -1390,10 +1390,8 @@ img[data-loading-image] {
   line-height: 1.4;
 }
 .home-testimonials__rule {
-  width: var(--space-12);
-  height: 1px;
+  --elastic-line-length: var(--space-12);
   margin: var(--space-5) 0 var(--space-4);
-  background: color-mix(in srgb, var(--color-text) 20%, transparent);
 }
 .home-testimonials__name {
   margin: 0;
@@ -1441,13 +1439,28 @@ img[data-loading-image] {
 }
 .elastic-divider {
   position: relative;
-  height: 1px;
+  display: block;
+  width: var(--elastic-line-length, 100%);
+  height: var(--elastic-line-height, 1px);
   color: var(--elastic-line-color, var(--color-text));
   isolation: isolate;
   touch-action: none;
 }
-.elastic-divider--border { --elastic-line-color: var(--outline-variant); }
-.elastic-divider[data-pulling="true"] { z-index: 10; }
+.elastic-divider--top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+}
+.elastic-divider--bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+}
+.elastic-divider--border {
+  --elastic-line-color: var(--outline-variant);
+  --elastic-line-opacity: 1;
+}
+.elastic-divider[data-pulling="true"] { z-index: 20; }
 .elastic-divider::before {
   content: "";
   position: absolute;
@@ -1458,16 +1471,21 @@ img[data-loading-image] {
   top: 0;
   left: 0;
   width: 100%;
-  height: 1px;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1) var(--elastic-line-delay, 0ms);
 }
 .elastic-divider[data-drawn="true"] svg { transform: scaleX(1); }
-.elastic-divider path { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.25; }
-.elastic-divider--border path { opacity: 1; }
+.elastic-divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--elastic-line-stroke, 1);
+  opacity: var(--elastic-line-opacity, 0.25);
+}
+.elastic-divider--border path { opacity: var(--elastic-line-opacity, 1); }
 .home-faq__question { margin: 0; }
 .home-faq__question button {
   display: flex;

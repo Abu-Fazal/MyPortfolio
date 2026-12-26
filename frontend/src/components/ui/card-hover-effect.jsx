@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion as galleryMotion, useReducedMotion as useGalleryReducedMotion } from "framer-motion";
+import { ElasticDivider } from "../../design-system/atoms/Divider.jsx";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
@@ -527,9 +528,10 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                     <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</p>
                   </galleryMotion.div>
                 </AnimatePresence>
-                <div className="mt-6 flex justify-between border-t border-outline-variant pt-4">
-                  <button type="button" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
-                  <button type="button" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>
+                <div className="relative mt-6 flex justify-between pt-4">
+                  <ElasticDivider variant="border" position="top" />
+                  <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
+                  <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>
                 </div>
               </galleryMotion.div>
             </galleryMotion.div>

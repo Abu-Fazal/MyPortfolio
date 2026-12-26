@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { CardHoverEffect, TiltCard } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ScrollCardDeck } from "../../../components/ui/card-hover-effect.jsx";
@@ -54,7 +55,7 @@ const HERO_IMAGES = {
 export default function AboutPage() {
   return (
     <div className="w-full bg-surface pt-16 text-on-surface">
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl md:min-h-[572px] md:py-12">
+      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl md:min-h-[572px] md:py-12">
         <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-4">
           <div className="flex flex-col items-start md:col-span-5 md:pr-6">
             <h1 className="mb-10 font-headline-lg text-primary md:hidden">Building resilient digital infrastructure with meticulous attention to form and function.</h1>
@@ -75,9 +76,10 @@ export default function AboutPage() {
             </picture>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
+      <section className="relative mx-auto w-full max-w-7xl bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
             <h2 className="font-headline-lg text-primary">Who I Am &amp; Focus Areas</h2>
@@ -100,9 +102,10 @@ export default function AboutPage() {
             </article>
           )}
         />
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
+      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="font-headline-lg text-primary">Jamia Academy Experience</h2>
@@ -124,9 +127,10 @@ export default function AboutPage() {
           </article>
           </TiltCard>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
+      <section className="relative mx-auto w-full max-w-7xl bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
             <h2 className="font-headline-lg text-primary">Skills &amp; Technologies</h2>
@@ -137,14 +141,18 @@ export default function AboutPage() {
           cardClassName="rounded-xl border border-outline-variant bg-surface-container-lowest"
           renderItem={(group) => (
             <section className="skills-deck-content">
-              <h3 className="mb-space-md border-b border-outline-variant pb-space-sm font-headline-sm text-primary">{group.title}</h3>
+              <div className="relative mb-space-md pb-space-sm">
+                <h3 className="font-headline-sm text-primary">{group.title}</h3>
+                <ElasticDivider variant="border" position="bottom" />
+              </div>
               <ul className="flex flex-col gap-space-sm font-code-md text-on-surface-variant">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </section>
           )}
         />
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant bg-surface-container-low px-margin py-space-xl md:bg-surface">
+      <section className="relative mx-auto w-full max-w-7xl bg-surface-container-low px-margin py-space-xl md:bg-surface">
         <div className="grid grid-cols-1 items-center gap-space-lg md:grid-cols-12">
           <div className="md:col-span-6">
             <h2 className="mb-space-md font-headline-lg text-primary">Development Philosophy</h2>
@@ -159,9 +167,10 @@ export default function AboutPage() {
           </blockquote>
           </TiltCard>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl border-b border-outline-variant px-margin py-space-xl">
+      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
           <div>
             <h2 className="font-headline-lg text-primary">Learning &amp; Growth</h2>
@@ -178,6 +187,7 @@ export default function AboutPage() {
             </article>
           )}
         />
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
       <section id="contact" className="mx-auto w-full max-w-7xl px-margin py-space-2xl text-center">

@@ -185,3 +185,9 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Remove the temporary theme-aware box and restore the earlier hero heading style per owner request.
 - [x] Refine letter spacing and outline width for clearer B/F glyphs; frontend build passes.
 
+## Global ElasticDivider SVG Line Animation
+- [x] Move `ElasticDivider` to `design-system/atoms/Divider.jsx` with global `color`, `opacity`, `gradient`, `strokeWidth`, `position`, and `delay` support.
+- [x] Replace straight divider lines on `HomePage.jsx` (`#intro`, case study cards, `#skills`, `#about`, `#enquiry`), `TestimonialCards`, and `Footer.jsx` label underlines matching original colors, sizes, and responsive widths.
+- [x] Extend `ElasticDivider` across all public routes and shared public UI (`Header.jsx`, `Navbar.jsx`, `Modal.jsx`, `PlatformMatrix.jsx`, `card-hover-effect.jsx`, `AboutPage.jsx`, `WorkPage.jsx`, `JournalPage.jsx`, `JournalDetailPage.jsx`, `ContactPage.jsx`).
+- [ ] Verify `npm run lint`, `npm run validate:design-system`, and `npm run build:frontend` after user command approval.
+
