@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import { ElasticDivider } from "../atoms/Divider.jsx";
 
 export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
   { label: "Home", to: "/" },
@@ -27,12 +28,11 @@ const footerStyles = `
 .bf-grain{opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .bf-rule{position:absolute;inset:0 0 auto;height:1px;z-index:3;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bf-accent) 55%,transparent) var(--bf-b,58%),transparent)}
 .bf-inner{position:relative;z-index:2;box-sizing:border-box;max-width:1120px;margin:auto;padding:clamp(48px,8.5cqw,104px) clamp(20px,6cqw,88px) 0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,.86fr) minmax(0,.86fr);column-gap:clamp(24px,4cqw,48px);row-gap:44px}
+.bf-label-wrap{position:relative}
 .bf-label{font-size:12px;line-height:1;color:var(--bf-accent);padding-bottom:13px;position:relative;margin:0}
-.bf-label:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--bf-accent) 55%,transparent),color-mix(in srgb,var(--bf-accent) 28%,transparent));transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.1,1) var(--bf-d,0ms)}
-.beam-footer[data-seen=false] .bf-label:after{transform:scaleX(0)}
 .bf-fade{transition:opacity .9s ease var(--bf-d,0ms),translate .9s cubic-bezier(.2,.7,.1,1) var(--bf-d,0ms)}
 .beam-footer[data-seen=false] .bf-fade{opacity:0;translate:0 14px}
-.bf-socials,.bf-links{list-style:none;margin:0;padding:0;display:flex}
+.bf-socials,.bf-links{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:flex}
 .bf-socials{gap:16px;margin-top:13px;flex-wrap:wrap}
 .bf-social{position:relative;width:31px;height:31px;display:grid;place-items:center;border-radius:5px;color:var(--bf-muted)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--on-surface) 9%,transparent),color-mix(in srgb,var(--on-surface) 2.5%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--on-surface) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--on-surface) 14%,transparent);transition:translate .35s,background .35s,box-shadow .35s}
 .bf-social svg{width:17px;height:17px}
@@ -64,7 +64,7 @@ const footerStyles = `
 @keyframes bf-hop{0%{transform:translateY(0) scale(1)}18%{transform:translateY(.02em) scale(1.06,.9)}45%{transform:translateY(-.14em) scale(.97,1.05)}70%{transform:translateY(.01em) scale(1.02,.97)}100%{transform:translateY(-.045em) scale(1)}}
 .bf-foot{position:absolute;inset:auto 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--background) 55%,transparent) 55%,var(--background))}
 @container (max-width:760px){.bf-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:40px}.bf-col:first-child{grid-column:1 / -1}}
-@media(prefers-reduced-motion:reduce){.beam-footer *,.beam-footer *:after,.beam-footer *:before{animation:none!important;transition:none!important}.beam-footer[data-seen=false] .bf-fade,.beam-footer[data-seen=false] .bf-letter-wrap{opacity:1;translate:none}.beam-footer[data-seen=false] .bf-label:after{transform:none}}
+@media(prefers-reduced-motion:reduce){.beam-footer *,.beam-footer *:after,.beam-footer *:before{animation:none!important;transition:none!important}.beam-footer[data-seen=false] .bf-fade,.beam-footer[data-seen=false] .bf-letter-wrap{opacity:1;translate:none}}
 `;
 
 const socialGlyphs = {
@@ -236,7 +236,15 @@ export function Footer({
     ] }
   ];
   let delay = 0;
-  const stagger = () => ({ "--bf-d": (delay += 70) + "ms" });
+  const nextDelay = () => (delay += 70);
+  const stagger = () => ({ "--bf-d": `${nextDelay()}ms` });
+  const labelGradient = {
+    from: "var(--bf-accent)",
+    fromOpacity: 0.55,
+    to: "var(--bf-accent)",
+    toOpacity: 0.28
+  };
+  const brandLabelDelay = nextDelay();
 
   return (
     <footer ref={rootRef} className="beam-footer" data-beam-footer="" data-seen={seen || reduced} onPointerMove={onPointer} onPointerEnter={onPointer} onPointerLeave={onPointer}>
@@ -245,7 +253,10 @@ export function Footer({
       <div className="bf-sky" aria-hidden="true"><div className="bf-wash"/><div className="bf-beam"/><div className="bf-glow"/><div className="bf-grain"/></div>
       <div className="bf-inner">
         <div className="bf-col">
-          <p className="bf-label" style={stagger()}>© {year} Abu Fazal</p>
+          <div className="bf-label-wrap">
+            <p className="bf-label" style={{ "--bf-d": `${brandLabelDelay}ms` }}>© {year} Abu Fazal</p>
+            <ElasticDivider position="bottom" delay={brandLabelDelay} gradient={labelGradient} />
+          </div>
           <ul className="bf-socials">
             {socialLinks.map((social) => <li key={social.label} className="bf-fade" style={stagger()}>
               <a className="bf-social" href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
@@ -258,17 +269,25 @@ export function Footer({
             <p className="bf-fade" style={stagger()}>Tech Educator · New Delhi, India</p>
           </div>
         </div>
-        {columns.map((column) => <nav className="bf-col" key={column.title} aria-label={column.title}>
-          <p className="bf-label" style={stagger()}>{column.title}</p>
-          <ul className="bf-links">
-            {column.links.map((link) => <li className="bf-fade" style={stagger()} key={link.to}>
-              <FooterLink href={link.to} LinkComponent={LinkComponent} className="bf-link">
-                <span>{link.label}</span>
-                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </FooterLink>
-            </li>)}
-          </ul>
-        </nav>)}
+        {columns.map((column) => {
+          const columnLabelDelay = nextDelay();
+          return (
+            <nav className="bf-col" key={column.title} aria-label={column.title}>
+              <div className="bf-label-wrap">
+                <p className="bf-label" style={{ "--bf-d": `${columnLabelDelay}ms` }}>{column.title}</p>
+                <ElasticDivider position="bottom" delay={columnLabelDelay} gradient={labelGradient} />
+              </div>
+              <ul className="bf-links">
+                {column.links.map((link) => <li className="bf-fade" style={stagger()} key={link.to}>
+                  <FooterLink href={link.to} LinkComponent={LinkComponent} className="bf-link">
+                    <span>{link.label}</span>
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </FooterLink>
+                </li>)}
+              </ul>
+            </nav>
+          );
+        })}
       </div>
       <div ref={wordRef} className="bf-word">
         <p className="sr-only">{word}</p>

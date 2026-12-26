@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../../../design-system/atoms/Button.jsx";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { LikeButton } from "../../../design-system/molecules/LikeButton.jsx";
@@ -59,7 +60,10 @@ function TableOfContents({ headings, mobile = false }) {
   if (headings.length === 0) return null;
   return (
     <nav aria-label="Table of contents" className={`border border-outline-variant bg-surface-container-low p-5 ${mobile ? "" : "sticky top-20"}`}>
-      <h2 className="border-b border-outline-variant pb-3 font-code-sm font-semibold uppercase tracking-wide text-primary">Table of contents</h2>
+      <div className="relative pb-3">
+        <h2 className="font-code-sm font-semibold uppercase tracking-wide text-primary">Table of contents</h2>
+        <ElasticDivider variant="border" position="bottom" />
+      </div>
       <ol className="mt-3 flex flex-col gap-3">
         {headings.map((heading, index) => (
           <li key={heading.id} className={heading.level === 3 ? "pl-3" : ""}>
@@ -136,12 +140,13 @@ export default function JournalDetailPage() {
   return (
     <main className="w-full bg-surface px-6 pb-16 pt-16 text-on-surface sm:px-8">
       <article className="mx-auto max-w-7xl">
-        <header className="border-b border-outline-variant pb-6 pt-10 md:pb-4 md:pt-10">
+        <header className="relative pb-6 pt-10 md:pb-4 md:pt-10">
           <div className="mx-auto max-w-4xl text-center md:text-left">
             <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:text-5xl">{post.title}</h1>
             {post.excerpt ? <p className="mt-4 font-body-lg leading-relaxed text-on-surface-variant">{post.excerpt}</p> : null}
           </div>
-          <div className="mx-auto mt-6 flex max-w-4xl flex-col items-center gap-4 border-y border-outline-variant py-4 md:flex-row md:justify-between md:gap-6">
+          <div className="relative mx-auto mt-6 flex max-w-4xl flex-col items-center gap-4 py-4 md:flex-row md:justify-between md:gap-6">
+            <ElasticDivider variant="border" position="top" />
             <div className="flex items-center gap-4">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary font-serif text-lg text-on-primary">AF</span>
               <div className="text-center md:text-left">
@@ -149,7 +154,7 @@ export default function JournalDetailPage() {
                 <p className="mt-1 font-code-sm text-on-surface-variant">Full Stack Developer &amp; Tech Educator</p>
               </div>
             </div>
-            <div className="flex w-full items-center gap-2 md:w-auto">
+            <div className="relative z-[2] flex w-full items-center gap-2 md:w-auto">
               <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById("article-share")?.scrollIntoView({ behavior: "smooth", block: "center" })} className="!min-h-10 !flex-1 !rounded-none !font-code-sm !uppercase md:!flex-none">
                 <Icon name="share2" size={14} /> Share
               </Button>
@@ -157,7 +162,9 @@ export default function JournalDetailPage() {
                 <LikeButton postId={post._id} initialLikesCount={post.likesCount ?? 0} />
               </div>
             </div>
+            <ElasticDivider variant="border" position="bottom" />
           </div>
+          <ElasticDivider variant="border" position="bottom" />
         </header>
 
         <figure className="mx-auto mt-4 max-w-4xl overflow-hidden border border-outline-variant md:mt-3">
@@ -179,8 +186,10 @@ export default function JournalDetailPage() {
               <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:abufazal460@gmail.com">Website</a></div>
             </section>
 
-            <section id="article-share" className="mt-8 border-y border-outline-variant py-4" aria-labelledby="share-title">
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"><h2 id="share-title" className="font-sans text-base font-semibold text-primary">Share this article</h2><ShareActions title={post.title} compact /></div>
+            <section id="article-share" className="relative mt-8 py-4" aria-labelledby="share-title">
+              <ElasticDivider variant="border" position="top" />
+              <div className="relative z-[2] flex flex-col gap-3 md:flex-row md:items-center md:justify-between"><h2 id="share-title" className="font-sans text-base font-semibold text-primary">Share this article</h2><ShareActions title={post.title} compact /></div>
+              <ElasticDivider variant="border" position="bottom" />
             </section>
           </div>
 
@@ -193,12 +202,13 @@ export default function JournalDetailPage() {
         <div className="mt-6 md:hidden"><NewsletterForm compact /></div>
 
         <section className="mt-10 md:mt-16 md:w-8/12" aria-labelledby="discussion-title">
-          <div className="mb-5 flex items-center justify-between"><h2 id="discussion-title" className="font-sans text-3xl font-semibold text-primary">Discussion ({post.commentsCount ?? 0})</h2><span className="font-code-sm text-on-surface-variant">Join conversation</span></div>
+          <div className="mb-5 flex items-center justify-between"><h2 id="discussion-title" data-no-split className="font-sans text-3xl font-semibold text-primary">Discussion ({post.commentsCount ?? 0})</h2><span className="font-code-sm text-on-surface-variant">Join conversation</span></div>
           <CommentSection postId={post._id} commentsCount={post.commentsCount ?? 0} onCountChange={(count) => queryClient.setQueryData(["journal-post", slug], (previous) => previous ? { ...previous, commentsCount: count } : previous)} />
         </section>
 
         {relatedArticles.length > 0 ? (
-          <section className="mt-12 border-t border-outline-variant pt-8 md:mt-16" aria-labelledby="related-title">
+          <section className="relative mt-12 pt-8 md:mt-16" aria-labelledby="related-title">
+            <ElasticDivider variant="border" position="top" />
             <div className="mb-6 flex items-end justify-between"><div><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Further reading</p><h2 id="related-title" className="font-sans text-2xl font-semibold text-primary">Related Articles</h2></div><Link to="/journal" className="font-code-sm uppercase text-primary underline underline-offset-4">View all</Link></div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {relatedArticles.map((item) => <article key={item._id} className="border border-outline-variant p-5"><p className="font-code-sm text-on-surface-variant">{typeof item.categoryId === "string" ? "Journal" : item.categoryId?.name || "Journal"} / {formatDate(item.publishedAt)}</p><h3 className="mt-3 font-sans text-lg font-semibold text-primary"><Link to={`/journal/${item.slug}`} className="hover:underline">{item.title}</Link></h3><p className="mt-3 line-clamp-3 font-body-md text-on-surface-variant">{item.excerpt}</p><Link to={`/journal/${item.slug}`} className="mt-4 inline-flex items-center gap-2 font-code-sm font-semibold uppercase text-primary underline underline-offset-4">Read Article <Icon name="arrow_forward" size={14} /></Link></article>)}

@@ -1,6 +1,7 @@
 import React, { Children, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiDocker, SiGithub, SiJavascript, SiExpress } from "react-icons/si";
 import { Link } from "react-router-dom";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
@@ -1321,7 +1322,8 @@ function HomeCaseStudies() {
             <span className="font-code-sm uppercase tracking-wider text-on-surface-variant">{project.client} / {project.category}</span>
             <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-primary md:text-2xl">{project.title}</h3>
             <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">{project.description}</p>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant pt-4">
+            <div className="relative mt-5 flex flex-wrap items-center justify-between gap-4 pt-4">
+              <ElasticDivider variant="border" position="top" />
               <span className="font-code-sm text-on-surface-variant">{project.technologies}</span>
               <Link to="/work" className="inline-flex items-center gap-1 font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">
                 Explore Case <Icon name="arrow_forward" size={14} />
@@ -1461,7 +1463,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="intro" className="border-b border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <section id="intro" className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           <h2 className="font-serif text-2xl font-semibold leading-tight text-primary md:col-span-4 md:self-center md:text-3xl">
             Engineering digital rigor with absolute clarity.
@@ -1473,7 +1475,8 @@ export default function HomePage() {
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               Whether architecting high-throughput SaaS backends, mentoring aspiring engineers, or integrating state-of-the-art AI workflows, my approach is rooted in uncompromising standards and meticulous craftsmanship.
             </p>
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-outline-variant pt-4 sm:grid-cols-3 sm:gap-4 md:mt-6 md:grid-cols-3">
+            <div className="relative mt-6 grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3 sm:gap-4 md:mt-6 md:grid-cols-3">
+              <ElasticDivider variant="border" position="top" />
               {[
                 ["06+", "Years Experience"],
                 ["40+", "Projects Shipped"],
@@ -1487,6 +1490,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
       <section id="work" className="px-6 py-14 sm:px-8 md:py-20">
@@ -1498,7 +1502,8 @@ export default function HomePage() {
 
       <ScrollWordText text="When starting a new project, it's crucial to choose the appropriate tools. With prior experience in this area, I am confident in selecting the tools that will guide us to success." />
 
-      <section id="skills" className="border-y border-outline-variant bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
+      <section id="skills" className="relative bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
+        <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Technical Arsenal" />
           <ExpandableGallery items={TECH_GALLERY_ITEMS} renderDescription={renderTechnologyDescription} itemLabel="technology" />
@@ -1506,6 +1511,7 @@ export default function HomePage() {
             <LogoLoop logos={TECH_LOGOS} speed={75} direction="left" logoHeight={30} gap={44} hoverSpeed={0} scaleOnHover labels="inline" ariaLabel="Technology logos" />
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
@@ -1520,7 +1526,8 @@ export default function HomePage() {
       </section>
 
 
-      <section ref={bioRef} id="about" data-no-reveal className="home-bio border-y border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <section ref={bioRef} id="about" data-no-reveal className="home-bio relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+        <ElasticDivider variant="border" position="top" />
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
           <div className="home-bio__image aspect-[2/1] w-full overflow-hidden border border-outline-variant md:col-span-5 md:aspect-[3/2]">
             <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
@@ -1538,6 +1545,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
@@ -1589,8 +1597,9 @@ export default function HomePage() {
 
       <section id="enquiry" className="px-6 py-8 sm:px-8 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
-          <div className="mb-5 border-b border-outline-variant pb-4 md:mb-8 md:pb-5">
+          <div className="relative mb-5 pb-4 md:mb-8 md:pb-5">
             <h2 className="font-serif text-sm font-semibold uppercase tracking-wide text-primary md:text-3xl md:tracking-normal">Project Transmission</h2>
+            <ElasticDivider variant="border" position="bottom" />
           </div>
           <EnquiryForm
             source="home"

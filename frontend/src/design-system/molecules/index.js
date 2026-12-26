@@ -8,3 +8,4 @@ export { FilterBar } from "./FilterBar.jsx";
 export { Pagination } from "./Pagination.jsx";
 export { Modal } from "./Modal.jsx";
 export { LikeButton } from "./LikeButton.jsx";
+export { FanCardDeck } from "./FanCardDeck.jsx";

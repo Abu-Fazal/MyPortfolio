@@ -185,3 +185,16 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Remove the temporary theme-aware box and restore the earlier hero heading style per owner request.
 - [x] Refine letter spacing and outline width for clearer B/F glyphs; frontend build passes.
 
+## Global ElasticDivider SVG Line Animation
+- [x] Move `ElasticDivider` to `design-system/atoms/Divider.jsx` with global `color`, `opacity`, `gradient`, `strokeWidth`, `position`, and `delay` support.
+- [x] Replace straight divider lines on `HomePage.jsx` (`#intro`, case study cards, `#skills`, `#about`, `#enquiry`), `TestimonialCards`, and `Footer.jsx` label underlines matching original colors, sizes, and responsive widths.
+- [x] Extend `ElasticDivider` across all public routes and shared public UI (`Header.jsx`, `Navbar.jsx`, `Modal.jsx`, `PlatformMatrix.jsx`, `card-hover-effect.jsx`, `AboutPage.jsx`, `WorkPage.jsx`, `JournalPage.jsx`, `JournalDetailPage.jsx`, `ContactPage.jsx`).
+- [ ] Verify `npm run lint`, `npm run validate:design-system`, and `npm run build:frontend` after user command approval.
+
+## Global Next Reveal Text Animation (GSAP + SplitText + Lenis)
+- [x] Add `FlipTextReveal` and `Text` reveal support in `design-system/atoms/Text.jsx` (exported from `atoms/index.js`) using GSAP + GSAP `SplitText` (`mask` `overflow: clip` crop reveal + 3D bottom-hinge flip-up) with theme tokens and `prefers-reduced-motion` support.
+- [x] Integrate global `Lenis` smooth scroll (`duration: 1.35`, `wheelMultiplier: 0.9`) synced with `gsap.ticker` and `ScrollTrigger.update` in `app/providers/AppProviders.jsx`.
+- [x] Upgrade global `useAnimatedContent` in `design-system/templates/PublicPageTemplate.jsx` to run selectively on headings (`h1`, `h2`) and key paragraphs (`p`) across the site with `SplitText` clip masks (`yPercent: 130`), paused beat delays (`0.16s`/`0.28s`), `expo.out`/`power4.out` easing, and automatic `SplitText` cleanup.
+- [x] Integrate `FlipTextReveal` selectively on `AboutPage.jsx` hero, section headings, Jamia Academy intro, Philosophy, quote, and CTA (keeping card grids clean).
+- [ ] Verify `npm run lint`, `npm run validate:design-system`, and `npm run build:frontend` after user command approval.
+

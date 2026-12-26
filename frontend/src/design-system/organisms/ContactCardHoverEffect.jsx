@@ -1,39 +1,10 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { useId, useLayoutEffect, useRef, useState } from "react";
 import { HoverEffect } from "../../components/ui/card-hover-effect.jsx";
+import { ElasticDivider } from "../atoms/Divider.jsx";
+import { TiltCard } from "../atoms/TiltCard.jsx";
 import { selectionAttributes } from "../../shared/store/ui.store.js";
 
-export function TiltCard({ children, maxTilt = 26, shine = 0.3 }) {
-  if (!React.isValidElement(children)) return children;
-
-  function move(event) {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const card = event.currentTarget;
-    const rect = card.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-    card.dataset.tiltActive = "true";
-    card.style.setProperty("--tilt-x", `${(0.5 - y) * 2 * maxTilt}deg`);
-    card.style.setProperty("--tilt-y", `${(x - 0.5) * 2 * maxTilt}deg`);
-    card.style.setProperty("--tilt-light-x", `${x * 100}%`);
-    card.style.setProperty("--tilt-light-y", `${y * 100}%`);
-  }
-
-  function reset(event) {
-    const card = event.currentTarget;
-    card.removeAttribute("data-tilt-active");
-    card.style.setProperty("--tilt-x", "0deg");
-    card.style.setProperty("--tilt-y", "0deg");
-  }
-
-  return React.cloneElement(children, {
-    className: `${children.props.className || ""} tilt-card`.trim(),
-    style: { ...children.props.style, "--tilt-shine": Math.min(1, Math.max(0, shine)) },
-    onPointerMove: (event) => { children.props.onPointerMove?.(event); move(event); },
-    onPointerLeave: (event) => { children.props.onPointerLeave?.(event); reset(event); },
-    onPointerCancel: (event) => { children.props.onPointerCancel?.(event); reset(event); }
-  });
-}
+export { TiltCard };
 
 export function CardHoverEffect(props) {
   return <HoverEffect highlightClassName="contact-card-highlight rounded-2xl shadow-lg" {...props} />;
@@ -142,141 +113,7 @@ export function ScrollWordText({ text }) {
   );
 }
 
-export function ElasticDivider({ variant = "faq", color, className = "" }) {
-  const lineRef = useRef(null);
-  const svgRef = useRef(null);
-  const pathRef = useRef(null);
-  const spring = useRef({
-    width: 100, x: 0, y: 0, anchor: 0.5, vx: 0, vy: 0, va: 0,
-    targetX: 0, targetY: 0, targetAnchor: 0.5, frame: 0, time: 0, drag: null
-  });
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const line = lineRef.current;
-    const state = spring.current;
-    if (!line) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setDrawn(true);
-        observer.disconnect();
-      }
-    });
-    observer.observe(line);
-    const resize = new ResizeObserver(() => {
-      state.width = Math.max(1, line.getBoundingClientRect().width);
-      svgRef.current?.setAttribute("viewBox", `0 0 ${state.width} 1`);
-      drawElasticLine(state);
-    });
-    resize.observe(line);
-    return () => {
-      observer.disconnect();
-      resize.disconnect();
-      cancelAnimationFrame(state.frame);
-      state.frame = 0;
-    };
-  }, []);
-
-  function drawElasticLine(state) {
-    const { width, x, y, anchor } = state;
-    const point = Math.max(width * 0.035, Math.min(width * 0.965, width * anchor + x));
-    const tangent = Math.min(point, width - point) * 0.48;
-    const path = pathRef.current;
-    if (!path) return;
-    path.setAttribute("d", `M0,0.5 C${point * 0.42},0.5 ${point - tangent},${0.5 + y} ${point},${0.5 + y} C${point + tangent},${0.5 + y} ${point + (width - point) * 0.58},0.5 ${width},0.5`);
-    const tension = Math.min(1, Math.hypot(x, y) / Math.max(70, width * 0.25));
-    path.style.strokeWidth = `${1 - tension * 0.22}`;
-    const restOpacity = variant === "border" ? 1 : 0.25;
-    path.style.opacity = `${restOpacity + tension * (1 - restOpacity) * 0.43}`;
-  }
-
-  const animate = (time) => {
-    const state = spring.current;
-    const elapsed = state.time ? Math.min((time - state.time) / 1000, 0.032) : 1 / 60;
-    state.time = time;
-    const steps = Math.max(1, Math.ceil(elapsed / 0.008));
-    const dt = elapsed / steps;
-    const stiffness = state.drag ? 260 : 105;
-    const damping = state.drag ? 25 : 5.2;
-    for (let step = 0; step < steps; step += 1) {
-      state.vx += ((state.targetX - state.x) * stiffness - state.vx * damping) * dt;
-      state.vy += ((state.targetY - state.y) * stiffness - state.vy * damping) * dt;
-      state.va += ((state.targetAnchor - state.anchor) * 180 - state.va * 25) * dt;
-      state.x += state.vx * dt;
-      state.y += state.vy * dt;
-      state.anchor += state.va * dt;
-    }
-    drawElasticLine(state);
-    const moving = Math.abs(state.targetX - state.x) > 0.05 || Math.abs(state.targetY - state.y) > 0.05
-      || Math.abs(state.vx) > 0.05 || Math.abs(state.vy) > 0.05
-      || Math.abs(state.targetAnchor - state.anchor) > 0.0002 || Math.abs(state.va) > 0.0002;
-    if (moving) {
-      state.frame = requestAnimationFrame(animate);
-    } else {
-      state.frame = 0;
-      state.time = 0;
-      state.x = state.targetX;
-      state.y = state.targetY;
-      state.anchor = state.targetAnchor;
-      state.vx = state.vy = state.va = 0;
-      drawElasticLine(state);
-    }
-  };
-  const start = () => {
-    const state = spring.current;
-    if (!state.frame) state.frame = requestAnimationFrame(animate);
-  };
-  const move = (event) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const state = spring.current;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (state.drag) {
-      if (event.pointerId !== state.drag.id) return;
-      const limit = Math.min(320, state.width * 0.55);
-      const resistance = (distance, max) => distance / (1 + Math.abs(distance) / max);
-      state.targetX = resistance(event.clientX - state.drag.x, Math.max(1, state.width * 0.3));
-      state.targetY = state.drag.initialY + resistance(event.clientY - state.drag.y, limit);
-    } else {
-      if (event.pointerType === "touch") return;
-      state.targetAnchor = Math.max(0.035, Math.min(0.965, (event.clientX - rect.left) / Math.max(1, rect.width)));
-      state.targetX = 0;
-      state.targetY = Math.max(-55, Math.min(55, (event.clientY - rect.top) * 3.2));
-    }
-    start();
-  };
-  const pull = (event) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || event.button !== 0) return;
-    const state = spring.current;
-    const rect = event.currentTarget.getBoundingClientRect();
-    state.targetAnchor = state.anchor = Math.max(0.035, Math.min(0.965, (event.clientX - rect.left) / Math.max(1, rect.width)));
-    state.drag = { id: event.pointerId, x: event.clientX, y: event.clientY, initialY: state.y };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    event.preventDefault();
-    event.currentTarget.dataset.pulling = "true";
-    start();
-  };
-  const release = (event) => {
-    const state = spring.current;
-    if (!state.drag || state.drag.id !== event.pointerId) return;
-    state.drag = null;
-    state.targetX = state.targetY = 0;
-    delete event.currentTarget.dataset.pulling;
-    start();
-  };
-  const leave = () => {
-    if (spring.current.drag) return;
-    spring.current.targetX = spring.current.targetY = 0;
-    start();
-  };
-
-  return (
-    <div ref={lineRef} className={`elastic-divider ${variant === "border" ? "elastic-divider--border" : ""} ${className}`.trim()} style={color ? { "--elastic-line-color": color } : undefined} data-drawn={drawn} aria-hidden="true" onPointerDown={pull} onPointerMove={move} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release} onPointerLeave={leave}>
-      <svg ref={svgRef} viewBox="0 0 100 1" preserveAspectRatio="none">
-        <path ref={pathRef} d="M0,0.5 L100,0.5" vectorEffect="non-scaling-stroke" />
-      </svg>
-    </div>
-  );
-}
+export { ElasticDivider };
 
 export function FaqAccordion({ items }) {
   const [openId, setOpenId] = useState(null);
@@ -391,7 +228,7 @@ export function TestimonialCards({ testimonials }) {
           <article className="home-testimonials__card" key={item.id}>
             <span className="home-testimonials__quote" aria-hidden="true">“</span>
             <blockquote className="home-testimonials__text">“{item.quote}”</blockquote>
-            <div className="home-testimonials__rule" aria-hidden="true" />
+            <ElasticDivider color="var(--color-text)" opacity={0.2} className="home-testimonials__rule" />
             <p className="home-testimonials__name">{item.company}</p>
             <p className="home-testimonials__person">{item.name} · {item.role}</p>
           </article>

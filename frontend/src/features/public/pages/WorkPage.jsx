@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 import gsap from "gsap";
@@ -292,17 +293,18 @@ export default function WorkPage() {
 
   return (
     <main className="w-full bg-surface pt-16 text-on-surface">
-      <section className="border-b border-outline-variant px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
+      <section className="relative px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Selected Works &amp; Digital Architecture</ParticleHeading>
           <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-on-surface-variant md:mt-6 md:text-base">
             A curated collection of full-stack systems, high-performance web applications, and editorial brand identities engineered with uncompromising precision.
           </p>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
-      <section className="border-b border-outline-variant bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
+      <section className="relative bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
           <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
             <h2 className="font-sans text-2xl font-semibold leading-tight text-primary md:font-serif md:text-4xl md:font-normal">
@@ -336,9 +338,10 @@ export default function WorkPage() {
             <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between border border-outline-variant bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-on-surface">Performance: 100/100</span><span className="font-code-sm text-on-surface-variant">Lighthouse optimized</span></div>
           </Link>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="border-b border-outline-variant px-6 py-12 sm:px-8 md:py-20">
+      <section className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Systems &amp; Works</h2>
@@ -347,9 +350,10 @@ export default function WorkPage() {
           {!projectQuery.data?.length && <p role="status" className="font-body-sm text-on-surface-variant">Showing demo projects. {projectQuery.isError && <button type="button" onClick={() => projectQuery.refetch()} className="underline">Retry</button>}</p>}
           <WorkSplitSlider projects={projects} />
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section data-no-reveal className="border-b border-outline-variant bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <section data-no-reveal className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="flex flex-col gap-2 md:max-w-2xl">
             <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">Engineered for Production Scale</h2>
@@ -363,6 +367,7 @@ export default function WorkPage() {
             <Link to="/contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:whitespace-nowrap"><Icon name="settings" size={17} /> Request System Audit</Link>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
       <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.jsx";
@@ -73,8 +74,8 @@ export default function ContactPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
             <div className="order-2 bg-surface-container-lowest p-5 lg:order-1 lg:col-span-4 lg:p-6">
-              <div className="border-b border-outline-variant pb-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">City &amp; Region</p><h3 className="mt-1 font-serif text-lg text-primary">New Delhi, India [SYS.LOC]</h3><p className="mt-1 font-code-sm text-on-surface-variant">28.6139° N, 77.2090° E</p></div>
-              <div className="border-b border-outline-variant py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Timezone &amp; Sync</p><p className="mt-1 font-body-md text-primary">IST (UTC+5:30)</p><p className="mt-1 font-body-md text-on-surface-variant">Active Collaboration Window: 09:00 — 19:00 IST</p></div>
+              <div className="relative pb-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">City &amp; Region</p><h3 className="mt-1 font-serif text-lg text-primary">New Delhi, India [SYS.LOC]</h3><p className="mt-1 font-code-sm text-on-surface-variant">28.6139° N, 77.2090° E</p><ElasticDivider variant="border" position="bottom" /></div>
+              <div className="relative py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Timezone &amp; Sync</p><p className="mt-1 font-body-md text-primary">IST (UTC+5:30)</p><p className="mt-1 font-body-md text-on-surface-variant">Active Collaboration Window: 09:00 — 19:00 IST</p><ElasticDivider variant="border" position="bottom" /></div>
               <div className="py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Operating Scope</p><p className="mt-1 font-body-md text-primary">Available for Remote Worldwide Contracts &amp; On-site Consulting</p></div>
               <a href="https://maps.google.com/?q=New+Delhi,+India" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-full items-center justify-between bg-surface-container px-4 font-code-sm font-semibold uppercase tracking-wide text-primary hover:bg-surface-container-high">Get Directions <Icon name="north_east" size={16} /></a>
             </div>
@@ -107,7 +108,10 @@ export default function ContactPage() {
               <a href={`mailto:${EMAIL}`} className="inline-flex min-h-12 items-center justify-center gap-2 border border-on-primary/30 px-5 font-code-sm uppercase tracking-wider text-on-primary hover:bg-on-primary/10">Contact Me <Icon name="mail" size={16} /></a>
             </div>
           </div>
-          <p className="mt-10 border-t border-on-primary/20 pt-4 text-center font-code-sm uppercase tracking-wide text-on-primary/70 md:hidden">End transmission // encrypted comms active</p>
+          <div className="relative mt-10 pt-4 md:hidden">
+            <ElasticDivider color="var(--on-primary)" opacity={0.2} position="top" />
+            <p className="text-center font-code-sm uppercase tracking-wide text-on-primary/70">End transmission // encrypted comms active</p>
+          </div>
         </div>
       </section>
     </div>

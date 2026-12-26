@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 
@@ -110,17 +111,18 @@ export default function JournalPage() {
 
   return (
     <main className="w-full bg-surface pt-16 text-on-surface">
-      <section className="border-b border-outline-variant px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
+      <section className="relative px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
           <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant md:mt-5">
             A curated collection of technical explorations, architectural deep-dives, developer experiences, and learnings from building production-grade web applications.
           </p>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="border-b border-outline-variant px-6 py-2 sm:px-8 md:pb-20 md:pt-2">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+      <section className="relative px-6 py-2 sm:px-8 md:pb-20 md:pt-2">
+        <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
           <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label="Filter journal articles">
             {CATEGORIES.map((item) => (
               <button key={item.value} type="button" onClick={() => setCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${category === item.value ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface hover:bg-surface-variant"}`}>
@@ -143,6 +145,7 @@ export default function JournalPage() {
             </label>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
       <section className="px-6 py-6 sm:px-8 md:py-12">

@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Button } from "../atoms/Button.jsx";
+import { ElasticDivider } from "../atoms/Divider.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Text } from "../atoms/Text.jsx";
 
@@ -43,7 +44,7 @@ export function Modal({
         className={`flex max-h-[90vh] w-full max-w-2xl flex-col rounded-md border border-mono-grey-200 bg-white shadow-mono-2 dark:border-mono-grey-700 dark:bg-mono-coal-600 ${className}`.trim()}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-space-3 border-b border-mono-grey-200 px-space-6 py-space-3 dark:border-mono-grey-700">
+        <div className="relative flex items-start justify-between gap-space-3 px-space-6 py-space-3">
           <div className="flex flex-col gap-space-1">
             <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               {title}
@@ -57,6 +58,9 @@ export function Modal({
           <Button variant="textOnly" size="sm" aria-label="Close dialog" onClick={onClose}>
             <Icon name="close" size={16} />
           </Button>
+          <div className="absolute inset-x-0 bottom-0 z-[1] text-mono-grey-200 dark:text-mono-grey-700">
+            <ElasticDivider color="currentColor" />
+          </div>
         </div>
 
         <div className="flex flex-col gap-space-3 overflow-y-auto px-space-6 py-space-6">

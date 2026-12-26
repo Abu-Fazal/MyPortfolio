@@ -1,4 +1,4 @@
-export { Text } from "./Text.jsx";
+export { FlipTextReveal, Text } from "./Text.jsx";
 export { default as TechText } from "./TechText.jsx";
 export { Button } from "./Button.jsx";
 export { Icon } from "./Icon.jsx";
@@ -9,4 +9,6 @@ export { Select } from "./Select.jsx";
 export { Tag } from "./Tag.jsx";
 export { Toggle } from "./Toggle.jsx";
 export { Spinner } from "./Spinner.jsx";
-export { Divider } from "./Divider.jsx";
+export { Divider, ElasticDivider } from "./Divider.jsx";
+export { ScrollTiltCard } from "./ScrollTiltCard.jsx";
+export { TiltCard } from "./TiltCard.jsx";
