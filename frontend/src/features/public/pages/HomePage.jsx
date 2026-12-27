@@ -1325,7 +1325,7 @@ function HomeCaseStudies() {
             <div className="relative mt-5 flex flex-wrap items-center justify-between gap-4 pt-4">
               <ElasticDivider variant="border" position="top" />
               <span className="font-code-sm text-on-surface-variant">{project.technologies}</span>
-              <Link to="/work" className="inline-flex items-center gap-1 font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">
+              <Link to={`/work/${project.id}`} className="inline-flex items-center gap-1 font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">
                 Explore Case <Icon name="arrow_forward" size={14} />
               </Link>
             </div>

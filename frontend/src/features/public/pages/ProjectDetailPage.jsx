@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "../../../design-system/atoms/Button.jsx";
@@ -11,6 +11,7 @@ import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { ProjectCard } from "../../../design-system/organisms/ProjectCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { ApiClientError } from "../../../services/api/client.js";
+import { findSampleProjectBySlug } from "./WorkPage.jsx";
 
 function ExternalLink({ href, children, className = "" }) {
   return (
@@ -22,54 +23,62 @@ function ExternalLink({ href, children, className = "" }) {
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [slug]);
+
   const projectQuery = useQuery({
     queryKey: ["project", slug],
     queryFn: async () => (await contentApi.getProject(slug)).data.data,
-    enabled: Boolean(slug)
+    enabled: Boolean(slug),
+    retry: false
   });
 
-  const project = projectQuery.data;
+  const fallbackProject = findSampleProjectBySlug(slug);
+  const project = projectQuery.data || (!projectQuery.isLoading ? fallbackProject : null);
 
   if (projectQuery.isLoading) {
     return (
-      <StateCard
-        state="loading"
-        title="Loading project"
-        description="Fetching the project details."
-      />
+      <div className="mx-auto w-full max-w-7xl px-6 pb-16 pt-24 sm:px-8">
+        <StateCard
+          state="loading"
+          title="Loading project"
+          description="Fetching the project details."
+        />
+      </div>
     );
   }
 
-  if (projectQuery.isError) {
-    const notFound = projectQuery.error instanceof ApiClientError && projectQuery.error.statusCode === 404;
-
-    if (notFound) {
+  if (!project) {
+    if (projectQuery.isError && !(projectQuery.error instanceof ApiClientError && projectQuery.error.statusCode === 404)) {
       return (
-        <div className="flex flex-col items-start gap-space-3 py-space-6">
-          <Tag tone="exclusive">404</Tag>
-          <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
-            Project not found
-          </Text>
-          <Text scale={400} className="max-w-2xl text-mono-grey-500 dark:text-mono-grey-300">
-            This project may have been removed or the link may be incorrect. Please browse the Work
-            page to see available projects.
-          </Text>
-          <Link to="/work">
-            <Button variant="solid">Back to work</Button>
-          </Link>
+        <div className="mx-auto w-full max-w-7xl px-6 pb-16 pt-24 sm:px-8">
+          <StateCard
+            state="error"
+            title="Unable to load project"
+            description="Please check your connection and try again."
+            actionLabel="Retry"
+            onAction={() => projectQuery.refetch()}
+          />
         </div>
       );
     }
 
     return (
-      <StateCard
-        state="error"
-        title="Unable to load project"
-        description="Please check your connection and try again."
-        actionLabel="Retry"
-        onAction={() => projectQuery.refetch()}
-        className="my-space-6"
-      />
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-space-3 px-6 pb-16 pt-24 sm:px-8">
+        <Tag tone="exclusive">404</Tag>
+        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
+          Project not found
+        </Text>
+        <Text scale={400} className="max-w-2xl text-mono-grey-500 dark:text-mono-grey-300">
+          This project may have been removed or the link may be incorrect. Please browse the Work
+          page to see available projects.
+        </Text>
+        <Link to="/work">
+          <Button variant="solid">Back to work</Button>
+        </Link>
+      </div>
     );
   }
 
@@ -77,7 +86,7 @@ export default function ProjectDetailPage() {
   const gallery = Array.isArray(project.gallery) ? project.gallery : [];
 
   return (
-    <div className="flex flex-col gap-space-6 py-space-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <div>
         <Link to="/work" className="inline-flex items-center gap-space-1 text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
           <Icon name="arrowLeft" size={14} />
