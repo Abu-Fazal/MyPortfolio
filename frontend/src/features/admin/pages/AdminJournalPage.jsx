@@ -9,13 +9,14 @@ const journalFields = [
   { name: "title", label: "Title", required: true },
   { name: "slug", label: "Slug", helperText: "Leave blank to generate a slug from the title." },
   { name: "excerpt", label: "Excerpt", type: "textarea", rows: 2, required: true },
-  { name: "content", label: "Content", type: "textarea", rows: 14, required: true },
+  { name: "content", label: "Content", type: "richtext", required: true },
+  { name: "scheduledFor", label: "Schedule publication", type: "datetime-local", helperText: "Set a future date and time to publish this article automatically." },
   { name: "postType", label: "Type", type: "select", options: ["article", "personal", "tutorial", "book", "note"] },
   { name: "categoryId", label: "Category", type: "select" },
   { name: "readingTime", label: "Reading time (minutes)", type: "number" },
-  { name: "coverImage", label: "Cover image URL", type: "url" },
+  { name: "coverImage", label: "Cover image", type: "upload" },
   { name: "isFeatured", label: "Featured", type: "checkbox" },
-  { name: "status", label: "Status", type: "select", options: ["draft", "published", "archived"] }
+  { name: "status", label: "Status", type: "select", options: ["draft", "scheduled", "published", "archived"] }
 ];
 
 const journalColumns = [
@@ -46,11 +47,11 @@ const resourceFields = [
   { name: "topic", label: "Topic" },
   { name: "category", label: "Category" },
   { name: "description", label: "Description", type: "textarea", rows: 4, required: true },
-  { name: "contentHtml", label: "Content HTML", type: "textarea", rows: 10 },
+  { name: "contentHtml", label: "Content HTML", type: "richtext" },
   { name: "accessType", label: "Access", type: "select", options: ["free", "paid"] },
   { name: "tableOfContents", label: "Table of contents (comma separated)" },
-  { name: "coverImage", label: "Cover image URL", type: "url" },
-  { name: "pdfUrl", label: "PDF URL", type: "url" },
+  { name: "coverImage", label: "Cover image", type: "upload" },
+  { name: "pdfUrl", label: "PDF file", type: "upload", resourceType: "raw" },
   { name: "fileType", label: "File type" },
   { name: "fileSize", label: "File size (bytes)", type: "number" },
   { name: "isFeatured", label: "Featured", type: "checkbox" },

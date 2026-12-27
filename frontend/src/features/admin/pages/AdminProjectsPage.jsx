@@ -19,7 +19,7 @@ const fields = [
   { name: "features", label: "Features (comma separated)", helperText: "Separate each feature with a comma." },
   { name: "technologies", label: "Technologies (comma separated)" },
   { name: "category", label: "Category", type: "select" },
-  { name: "coverImage", label: "Cover image URL", type: "url" },
+  { name: "coverImage", label: "Cover image", type: "upload" },
   { name: "githubUrl", label: "GitHub URL", type: "url" },
   { name: "liveUrl", label: "Live URL", type: "url" },
   { name: "results", label: "Results", type: "textarea", rows: 2 },

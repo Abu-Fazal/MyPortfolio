@@ -10,12 +10,14 @@ import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { Label } from "../../../design-system/atoms/Label.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
+import { RichTextEditor } from "./RichTextEditor.jsx";
+import { CloudinaryUploadField } from "./CloudinaryUploadField.jsx";
 
 const ARRAY_FIELDS = new Set(["features", "technologies", "tableOfContents"]);
 
 function emptyForm(fields) {
   return Object.fromEntries(
-    fields.map((field) => [field.name, field.type === "checkbox" ? false : ""])
+    fields.map((field) => [field.name, field.type === "checkbox" ? false : field.name === "coverImage" ? { url: "", publicId: "", alt: "" } : ""])
   );
 }
 
@@ -23,9 +25,12 @@ function formFromRecord(fields, record) {
   const result = {};
   for (const field of fields) {
     if (field.name === "coverImage") {
-      result[field.name] = record.coverImage?.url || "";
+      result[field.name] = record.coverImage || { url: "", publicId: "", alt: "" };
     } else if (ARRAY_FIELDS.has(field.name)) {
       result[field.name] = Array.isArray(record[field.name]) ? record[field.name].join(", ") : "";
+    } else if (field.type === "datetime-local") {
+      const date = record[field.name] ? new Date(record[field.name]) : null;
+      result[field.name] = date && !Number.isNaN(date.getTime()) ? new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "";
     } else if (field.type === "checkbox") {
       result[field.name] = Boolean(record[field.name]);
     } else {
@@ -44,9 +49,7 @@ function payloadFromForm(fields, form) {
     if (field.type === "checkbox") {
       payload[field.name] = Boolean(value);
     } else if (field.name === "coverImage") {
-      payload.coverImage = value
-        ? { url: value, publicId: "", alt: "" }
-        : {};
+      payload.coverImage = value?.url ? value : {};
     } else if (ARRAY_FIELDS.has(field.name)) {
       payload[field.name] = String(value || "")
         .split(",")
@@ -54,8 +57,11 @@ function payloadFromForm(fields, form) {
         .filter(Boolean);
     } else if (field.type === "number") {
       payload[field.name] = value === "" ? undefined : Number(value);
+    } else if (field.type === "datetime-local") {
+      payload[field.name] = value ? new Date(value).toISOString() : null;
     } else if (value === "") {
-      payload[field.name] = ["category", "categoryId"].includes(field.name) ? null : value;
+      if (field.name === "status") payload[field.name] = undefined;
+      else payload[field.name] = ["category", "categoryId", "scheduledFor"].includes(field.name) ? null : value;
     } else {
       payload[field.name] = value;
     }
@@ -258,6 +264,14 @@ export function AdminResourcePage({
           }}
         />
       );
+    }
+
+    if (field.type === "richtext") {
+      return <RichTextEditor key={field.name} id={commonProps.id} label={field.label || field.name} required={field.required} value={form[field.name] || ""} onChange={(value) => setField(field.name, value)} />;
+    }
+
+    if (field.type === "upload") {
+      return <CloudinaryUploadField key={field.name} id={commonProps.id} label={field.label || field.name} resourceType={field.resourceType || "image"} value={form[field.name]} onChange={(value) => setField(field.name, value)} />;
     }
 
     if (field.type === "checkbox") {

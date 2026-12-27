@@ -25,6 +25,16 @@ export function createContentApi(client = apiClient) {
       return response.data;
     },
 
+    async subscribeToJournal(email) {
+      const response = await client.post("/journal/newsletter/subscribe", { email });
+      return response.data;
+    },
+
+    async trackAnalyticsEvent(event) {
+      const response = await client.post("/analytics/events", event);
+      return response.data;
+    },
+
     async listCategories(params) {
       const response = await client.get("/categories", { params });
       return response.data;

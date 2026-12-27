@@ -16,6 +16,8 @@ export function createAdminApi(client = apiClient) {
       client.get("/admin/history", { params }).then((response) => singleData(response)),
     categories: () => client.get("/admin/categories").then((response) => singleData(response)),
     media: () => client.get("/admin/media").then((response) => singleData(response)),
+    mediaUploadSignature: (resourceType) =>
+      client.post("/admin/media/upload-signature", { resourceType }).then((response) => singleData(response)),
 
     users: (params = {}) =>
       client.get("/admin/users", { params }).then((response) => listData(response)),

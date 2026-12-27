@@ -38,11 +38,22 @@ function prepareArticleContent(dirtyContent) {
 }
 
 function NewsletterForm({ compact = false }) {
-  function onSubmit(event) {
+  const [status, setStatus] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("newsletter") === "confirmed" ? "Subscription confirmed. Thanks for joining." : "");
+  const [submitting, setSubmitting] = useState(false);
+  async function onSubmit(event) {
     event.preventDefault();
-    const email = new FormData(event.currentTarget).get("email");
+    const form = event.currentTarget;
+    const email = new FormData(form).get("email");
     if (typeof email !== "string" || !email.trim()) return;
-    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Journal Updates")}&body=${encodeURIComponent(`Please subscribe ${email.trim()} to journal updates.`)}`;
+    setSubmitting(true);
+    setStatus("");
+    try {
+      await contentApi.subscribeToJournal(email.trim());
+      setStatus("Check your inbox for a confirmation link.");
+      form.reset();
+    } catch (error) {
+      setStatus(error?.message || "Unable to submit right now.");
+    } finally { setSubmitting(false); }
   }
 
   return (
@@ -52,8 +63,9 @@ function NewsletterForm({ compact = false }) {
       <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
         <label htmlFor={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} className="sr-only">Your email</label>
         <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full bg-surface px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-        <button type="submit" className="h-11 w-full bg-surface font-code-sm font-semibold uppercase text-primary transition-colors hover:bg-surface-variant">Subscribe</button>
+        <button type="submit" disabled={submitting} className="h-11 w-full bg-surface font-code-sm font-semibold uppercase text-primary transition-colors hover:bg-surface-variant disabled:opacity-60">{submitting ? "Sending…" : "Subscribe"}</button>
       </form>
+      {status ? <p role="status" className="mt-3 font-body-sm text-on-primary">{status}</p> : null}
     </section>
   );
 }

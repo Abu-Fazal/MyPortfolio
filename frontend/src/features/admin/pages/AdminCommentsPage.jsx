@@ -8,9 +8,12 @@ import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 import { AdminPageHeader } from "../components/AdminPageHeader.jsx";
+import { Modal } from "../../../design-system/molecules/Modal.jsx";
+import { FormField } from "../../../design-system/molecules/FormField.jsx";
 
 const statusOptions = ["visible", "hidden", "deleted"];
 const appealOptions = ["none", "submitted", "under_review", "accepted", "rejected", "withdrawn"];
+const moderationReasons = ["spam", "abusive", "privacy", "misleading", "off_topic", "copyright", "other"];
 
 function formatDate(value) {
   if (!value) return "";
@@ -21,6 +24,9 @@ function formatDate(value) {
 export default function AdminCommentsPage() {
   const queryClient = useQueryClient();
   const [params, setParams] = useState({ page: 1, limit: 10, search: "", status: "" });
+  const [hideTarget, setHideTarget] = useState(null);
+  const [hideReason, setHideReason] = useState("other");
+  const [hideExplanation, setHideExplanation] = useState("");
 
   const query = useQuery({
     queryKey: ["admin-comments", params],
@@ -28,13 +34,13 @@ export default function AdminCommentsPage() {
   });
 
   const statusMutation = useMutation({
-    mutationFn: ({ id, status }) => adminApi.moderateComment(id, { status }),
+    mutationFn: ({ id, status, moderation }) => adminApi.moderateComment(id, { status, ...(moderation ? { moderation } : {}) }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-comments"] }),
     onError: (error) => window.alert(error?.message || "Unable to update comment.")
   });
 
   const appealMutation = useMutation({
-    mutationFn: ({ id, status }) => adminApi.updateCommentAppeal(id, { appeal: { status } }),
+    mutationFn: ({ id, status, adminExplanation }) => adminApi.updateCommentAppeal(id, { appeal: { status, ...(adminExplanation ? { adminExplanation } : {}) } }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-comments"] }),
     onError: (error) => window.alert(error?.message || "Unable to update appeal.")
   });
@@ -148,9 +154,10 @@ export default function AdminCommentsPage() {
                       <Select
                         aria-label="Comment status"
                         value={comment.status}
-                        onChange={(event) =>
-                          statusMutation.mutate({ id: comment._id, status: event.target.value })
-                        }
+                        onChange={(event) => {
+                          if (event.target.value === "hidden") { setHideTarget(comment); setHideReason("other"); setHideExplanation(""); }
+                          else statusMutation.mutate({ id: comment._id, status: event.target.value });
+                        }}
                         disabled={statusMutation.isPending}
                         className="w-auto py-nano text-xs"
                       >
@@ -166,9 +173,11 @@ export default function AdminCommentsPage() {
                         <Select
                           aria-label="Appeal status"
                           value={comment.appeal?.status || "none"}
-                          onChange={(event) =>
-                            appealMutation.mutate({ id: comment._id, status: event.target.value })
-                          }
+                          onChange={(event) => {
+                            const status = event.target.value;
+                            const adminExplanation = ["accepted", "rejected"].includes(status) ? window.prompt("Optional explanation for the author:") || "" : "";
+                            appealMutation.mutate({ id: comment._id, status, adminExplanation });
+                          }}
                           disabled={appealMutation.isPending}
                           className="w-auto py-nano text-xs"
                         >
@@ -208,6 +217,13 @@ export default function AdminCommentsPage() {
           />
         </div>
       ) : null}
+
+      <Modal open={Boolean(hideTarget)} onClose={() => setHideTarget(null)} title="Hide comment" description="Record the moderation reason and a short explanation for the author.">
+        <label htmlFor="moderation-reason" className="font-body-sm font-semibold text-mono-coal-500 dark:text-white">Reason</label>
+        <Select id="moderation-reason" value={hideReason} onChange={(event) => setHideReason(event.target.value)}>{moderationReasons.map((reason) => <option key={reason} value={reason}>{reason}</option>)}</Select>
+        <FormField id="moderation-explanation" label="Explanation" multiline rows={3} inputProps={{ value: hideExplanation, onChange: (event) => setHideExplanation(event.target.value), maxLength: 1000 }} />
+        <div className="flex justify-end gap-space-2"><Button variant="outline" onClick={() => setHideTarget(null)}>Cancel</Button><Button disabled={statusMutation.isPending} onClick={() => { statusMutation.mutate({ id: hideTarget._id, status: "hidden", moderation: { reason: hideReason, explanation: hideExplanation.trim() } }); setHideTarget(null); }}>Hide comment</Button></div>
+      </Modal>
     </section>
   );
 }

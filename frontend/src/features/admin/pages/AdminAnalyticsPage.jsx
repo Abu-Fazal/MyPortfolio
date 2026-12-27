@@ -56,12 +56,24 @@ export default function AdminAnalyticsPage() {
       />
 
       <div className="grid gap-space-3 sm:grid-cols-2 xl:grid-cols-3">
+        <Metric label="Page views · 400 day retention" value={summary.pageViews ?? 0} />
+        <Metric label="Section views" value={summary.sectionViews ?? 0} />
+        <Metric label="Clicks" value={summary.clicks ?? 0} />
         <Metric label="Comments" value={summary.comments ?? 0} />
         <Metric label="Enquiries" value={summary.enquiries ?? 0} />
         <Metric label="Issue reports" value={summary.issueReports ?? 0} />
         <Metric label="Users" value={summary.users ?? 0} />
         <Metric label="Projects" value={summary.projects ?? 0} />
         <Metric label="Journal posts" value={summary.journalPosts ?? 0} />
+      </div>
+
+      <div className="grid gap-space-3 lg:grid-cols-2">
+        {[{ title: "Top sections · 30 days", rows: data.topSections || [], countKey: "views", nameKey: "target" }, { title: "Top clicks · 30 days", rows: data.topClicks || [], countKey: "clicks", nameKey: "target" }].map((group) => <div key={group.title} className="flex flex-col gap-space-2 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"><Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">{group.title}</Text>{group.rows.length ? group.rows.map((row) => <div key={row[group.nameKey]} className="flex justify-between gap-space-3 border-b border-mono-grey-100 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:text-white"><span>{row[group.nameKey] || "Unlabelled section"}</span><span>{row[group.countKey]}</span></div>) : <Text scale={300}>No events collected yet.</Text>}</div>)}
+      </div>
+
+      <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">Top pages · last 30 days</Text>
+        {(data.topPages || []).length ? (data.topPages || []).map((page) => <div key={page.path} className="flex justify-between gap-space-3 border-b border-mono-grey-100 py-space-2 text-mono-coal-500 dark:border-mono-grey-700 dark:text-white"><span>{page.path}</span><span>{page.views}</span></div>) : <Text scale={300}>No page view events collected yet.</Text>}
       </div>
 
       <div className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">

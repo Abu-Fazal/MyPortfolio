@@ -5,6 +5,7 @@ import { Text } from "../../../design-system/atoms/Text.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { adminApi } from "../../../services/api/admin.api.js";
 import { AdminPageHeader } from "../components/AdminPageHeader.jsx";
+import { CloudinaryUploadField } from "../components/CloudinaryUploadField.jsx";
 
 export default function AdminMediaPage() {
   const query = useQuery({
@@ -39,6 +40,11 @@ export default function AdminMediaPage() {
         badge="CLOUDINARY"
         description="Approved media references from projects, journal posts, books, and notes. Uploads are managed through Cloudinary."
       />
+
+      <div className="rounded-lg border border-mono-grey-200 bg-white p-space-4 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+        <CloudinaryUploadField id="admin-media-upload" label="Upload an asset" value="" onChange={() => query.refetch()} />
+        <Text scale={100} className="mt-space-2 text-mono-grey-400 dark:text-mono-grey-300">Attach the uploaded URL to a content record to include it in this library.</Text>
+      </div>
 
       {items.length === 0 ? (
         <StateCard
