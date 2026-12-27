@@ -36,9 +36,10 @@ export function PublicLayout({ children }) {
             onToggleMobileMenu={toggleMobileMenu}
             onCloseMobileMenu={closeMobileMenu}
             LinkComponent={Link}
+            onOpenIssueReport={openIssueModal}
           />
         }
-        footer={<Footer LinkComponent={Link} />}
+        footer={<Footer LinkComponent={Link} onOpenIssueReport={openIssueModal} />}
       >
         {children || <Outlet />}
       </PublicPageTemplate>

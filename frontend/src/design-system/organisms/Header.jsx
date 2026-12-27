@@ -137,7 +137,8 @@ export function Header({
   isMobileMenuOpen = false,
   onToggleMobileMenu,
   onCloseMobileMenu,
-  LinkComponent = "a"
+  LinkComponent = "a",
+  onOpenIssueReport
 }) {
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
@@ -166,6 +167,17 @@ export function Header({
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            {onOpenIssueReport ? (
+              <button
+                type="button"
+                onClick={onOpenIssueReport}
+                className="hidden h-8 items-center gap-1.5 rounded-full border border-outline px-3 text-xs font-medium text-on-surface transition-colors hover:bg-surface-variant lg:inline-flex"
+              >
+                <Icon name="flag" size={14} />
+                <span>Report a Problem</span>
+              </button>
+            ) : null}
+
             <button
               type="button"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
@@ -238,6 +250,19 @@ export function Header({
             <span>Switch to {theme === "dark" ? "light" : "dark"} theme</span>
             <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
           </button>
+          {onOpenIssueReport ? (
+            <button
+              type="button"
+              className="relative z-[2] mt-3 flex w-full items-center justify-between text-sm text-on-surface"
+              onClick={() => {
+                onCloseMobileMenu?.();
+                onOpenIssueReport();
+              }}
+            >
+              <span>Report a Problem</span>
+              <Icon name="flag" size={17} />
+            </button>
+          ) : null}
         </div>
       </nav>
     </>

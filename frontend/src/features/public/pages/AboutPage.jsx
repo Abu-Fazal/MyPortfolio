@@ -128,7 +128,7 @@ export default function AboutPage() {
                   <h3 className="font-headline-sm text-primary">Lead Technical Instructor</h3>
                   <div className="font-code-sm text-on-surface-variant">Jamia Academy // New Delhi</div>
                 </div>
-                <div className="rounded bg-surface-variant px-space-sm py-space-xs font-code-sm">2021 � PRESENT</div>
+                <div className="rounded bg-surface-variant px-space-sm py-space-xs font-code-sm">2021 — PRESENT</div>
               </div>
               <p className="mt-space-md font-body-md text-on-surface-variant">
                 Designed and executed comprehensive full-stack development bootcamps covering modern JavaScript, system design, data structures, and enterprise software engineering practices. Mentored over 300+ students to successful placements in tech roles.
@@ -183,9 +183,9 @@ export default function AboutPage() {
             <blockquote className="flex flex-col justify-between rounded-lg bg-primary p-space-xl text-on-primary md:col-span-6">
               <div className="mb-space-lg font-code-sm tracking-widest">QUOTE // ARCHITECTURAL STANCE</div>
               <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent mb-space-xl font-headline-md">
-                �Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.�
+                “Simplicity is prerequisite for reliability. Strip away the superfluous until only the absolute necessary architecture remains.”
               </FlipTextReveal>
-              <footer className="font-code-sm">� Abu Fazal</footer>
+              <footer className="font-code-sm">— Abu Fazal</footer>
             </blockquote>
           </TiltCard>
         </div>
@@ -220,8 +220,8 @@ export default function AboutPage() {
           <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.28} ease="power4.out" className="mb-space-xl font-body-lg text-on-surface-variant">
             Whether you have a complex engineering challenge, need freelance development leadership, or want to discuss technical education.
           </FlipTextReveal>
-          <a href="mailto:abu.fazal@example.com" className="inline-flex items-center gap-space-sm bg-primary px-space-xl py-space-md font-headline-sm text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">
-            abu.fazal@example.com <Icon name="mail" size={18} />
+          <a href="mailto:abufazal460@gmail.com" className="inline-flex items-center gap-space-sm bg-primary px-space-xl py-space-md font-headline-sm text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">
+            abufazal460@gmail.com <Icon name="mail" size={18} />
           </a>
         </div>
       </section>

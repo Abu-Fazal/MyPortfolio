@@ -5,7 +5,10 @@ import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.jsx";
 
-const EMAIL = "abu.fazal@example.com";
+const EMAIL = "abufazal460@gmail.com";
+const LOCATION = "Alwar, Rajasthan, India";
+const COORDINATES = "27.1998° N, 76.6827° E";
+const DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=27.1998%2C76.6827";
 const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3633783.0680613755!2d76.68265955000001!3d27.199794633709452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1798354128461!5m2!1sen!2sin";
 
 export default function ContactPage() {
@@ -70,14 +73,14 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-5 flex flex-col gap-2 md:mb-6 md:flex-row md:items-end md:justify-between">
             <h2 className="font-serif text-3xl font-semibold uppercase text-primary md:font-sans md:text-3xl md:font-medium">Find Me Here</h2>
-            <p className="font-body-md text-on-surface-variant">Operating globally with core base located in New Delhi, India.</p>
+            <p className="font-body-md text-on-surface-variant">Operating globally with core base located in {LOCATION}.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
             <div className="order-2 bg-surface-container-lowest p-5 lg:order-1 lg:col-span-4 lg:p-6">
-              <div className="relative pb-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">City &amp; Region</p><h3 className="mt-1 font-serif text-lg text-primary">New Delhi, India [SYS.LOC]</h3><p className="mt-1 font-code-sm text-on-surface-variant">28.6139° N, 77.2090° E</p><ElasticDivider variant="border" position="bottom" /></div>
+              <div className="relative pb-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">City &amp; Region</p><h3 className="mt-1 font-serif text-lg text-primary">{LOCATION} [SYS.LOC]</h3><p className="mt-1 font-code-sm text-on-surface-variant">{COORDINATES}</p><ElasticDivider variant="border" position="bottom" /></div>
               <div className="relative py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Timezone &amp; Sync</p><p className="mt-1 font-body-md text-primary">IST (UTC+5:30)</p><p className="mt-1 font-body-md text-on-surface-variant">Active Collaboration Window: 09:00 — 19:00 IST</p><ElasticDivider variant="border" position="bottom" /></div>
               <div className="py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Operating Scope</p><p className="mt-1 font-body-md text-primary">Available for Remote Worldwide Contracts &amp; On-site Consulting</p></div>
-              <a href="https://maps.google.com/?q=New+Delhi,+India" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-full items-center justify-between bg-surface-container px-4 font-code-sm font-semibold uppercase tracking-wide text-primary hover:bg-surface-container-high">Get Directions <Icon name="north_east" size={16} /></a>
+              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-full items-center justify-between bg-surface-container px-4 font-code-sm font-semibold uppercase tracking-wide text-primary hover:bg-surface-container-high">Get Directions <Icon name="north_east" size={16} /></a>
             </div>
             <div className="relative order-1 h-64 overflow-hidden bg-surface-container-high lg:order-2 lg:col-span-8 lg:h-full lg:min-h-[360px]">
               <iframe

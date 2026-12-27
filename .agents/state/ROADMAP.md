@@ -198,3 +198,57 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Integrate `FlipTextReveal` selectively on `AboutPage.jsx` hero, section headings, Jamia Academy intro, Philosophy, quote, and CTA (keeping card grids clean).
 - [ ] Verify `npm run lint`, `npm run validate:design-system`, and `npm run build:frontend` after user command approval.
 
+---
+
+## Completed Fixes (2026-12-27)
+- [x] Contact page "Find Me Here" right-side Google Maps embed iframe added (`frontend/src/features/public/pages/ContactPage.jsx`) + `https://www.google.com` added to Nginx CSP `frame-src` (`docker/nginx/conf.d/security.conf`).
+- [x] Work page dynamic project slug routing fixed: "View Project" opens `/work/:slug` instead of preview modal; fallback project details wired for sample projects (`WorkPage.jsx`, `ProjectDetailPage.jsx`, `ProjectCard.jsx`, `HomePage.jsx`).
+- [x] Journal article slug routing fixed: sample article fallback content + TOC + Related Articles added so `/journal/:slug` opens without 404 error screen (`JournalPage.jsx`, `JournalDetailPage.jsx`).
+
+---
+
+## Production-Ready Audit Tracker (Phases 1–5)
+
+Status Legend: `[x]` = Done (`✅ Done`) | `[ ]` = Pending (`⬜ Pending`)
+
+| Phase | Kaam (Simple Hinglish) | Est. Time | Status |
+|---|---|:---:|:---:|
+| **Phase 1: Critical Bugs & Core Fixes** | `AdminDashboardPage.jsx` me `useQuery` import fix karo; `AboutPage.jsx` ke broken characters & dummy emails fix karo; `PublicLayout.jsx` me Footer/Header me "Report a Problem" button wire karo; `/account` test fail fix karo | 1–2 din | ✅ Done |
+| **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2–3 din | ⬜ Pending |
+| **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3–5 din | ⬜ Pending |
+| **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4–6 din | ⬜ Pending |
+| **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1–2 din | ⬜ Pending |
+
+### Phase 1: Critical Bugs & Core Fixes — ✅ Done
+- [x] Fix missing `useQuery` import in `frontend/src/features/admin/pages/AdminDashboardPage.jsx`.
+- [x] Fix broken replacement characters and placeholder email (`abu.fazal@example.com` → `abufazal460@gmail.com`) plus CTA link in `frontend/src/features/public/pages/AboutPage.jsx`.
+- [x] Wire `openIssueModal` to a visible "Report a Problem" button in Header (desktop + mobile drawer) and Footer via `frontend/src/app/layouts/PublicLayout.jsx`.
+- [x] Fix deferred `/account` router regression test (`tests/unit/frontend/sushi-components.test.js`); frontend unit suite passes 4/4.
+- [x] Align Contact page left-side location text, coordinates (`27.1998° N, 76.6827° E`), directions link, and email (`abufazal460@gmail.com`) with the real map embed and verified email.
+
+### Phase 2: Real Content (`content.md`)
+- [ ] Create owner-approved `content.md` with real bio, Jamia Academy details, verified stats/skills, and social/contact links.
+- [ ] Replace placeholder/demo project details, screenshots, GitHub URLs, and Live URLs (Sabr Studio, Jamia Academy, Unite for Nation).
+- [ ] Add approved resume PDF file/link and wire it on About page.
+- [ ] Add real initial Journal articles, Books, and Hinglish Notes content/PDFs.
+
+### Phase 3: Remaining Public & Journal Features
+- [ ] Connect `JournalPage.jsx` to live `contentApi.listJournal` API with Featured Article banner, working pagination, and Books/Notes section entry.
+- [ ] Add scroll-based Reading Progress bar and Code Block Copy button on `JournalDetailPage.jsx`.
+- [ ] Add separate Project Category Filter and Project Name Search controls on `WorkPage.jsx` (FR-FILTER-01 / FR-027).
+- [ ] Add Table of Contents, Role/Development Process sections, and project attribution in enquiry form on `ProjectDetailPage.jsx`.
+- [ ] Replace `/account` `ShellPage` placeholder with real User Account page (profile, liked articles, comments, account deletion flow).
+
+### Phase 4: Admin Panel Complete
+- [ ] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization).
+- [ ] Wire direct Cloudinary image/PDF upload in `AdminMediaPage.jsx` and content forms.
+- [ ] Implement Newsletter double opt-in (Resend API) and Scheduled Publishing workflow.
+- [ ] Add comment hide-reason UI, email notifications, and appeal review workflow in `AdminCommentsPage.jsx`.
+- [ ] Integrate real privacy-first website analytics tracking (page views, section engagement, clicks) into `AdminAnalyticsPage.jsx`.
+
+### Phase 5: SEO, Privacy & Legal
+- [ ] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, and Open Graph tags across all public pages.
+- [ ] Create `frontend/public/robots.txt` and `frontend/public/sitemap.xml`.
+- [ ] Update `PrivacyPolicyPage.jsx` with accurate Google Auth, analytics, data retention, and account deletion details (FR-PRIVACY-01).
+- [ ] Finalize owner open decisions (O1–O23): retention periods, backup/recovery plan, analytics provider, cookie consent, upload limits, and `www` vs root canonical redirect.
+

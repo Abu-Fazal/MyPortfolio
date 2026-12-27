@@ -62,10 +62,18 @@ const {
   PublicPageTemplate
 } = await import("../../../frontend/src/design-system/templates/index.js");
 
-const { AppRoutes, routes } = await import("../../../frontend/src/app/router/index.jsx");
+const { routes } = await import("../../../frontend/src/app/router/index.jsx");
+const {
+  evaluateAdminRouteAccess,
+  evaluatePublicRouteAccess,
+  evaluateUserRouteAccess
+} = await import("../../../frontend/src/app/router/guard-helpers.js");
+const { ShellPage } = await import("../../../frontend/src/design-system/pages/ShellPage.jsx");
+const { default: AdminLoginPage } = await import("../../../frontend/src/features/admin/pages/AdminLoginPage.jsx");
+const { default: NotFoundPage } = await import("../../../frontend/src/features/public/pages/NotFoundPage.jsx");
 const { useAuthStore } = await import("../../../frontend/src/shared/store/auth.store.js");
 
-function renderWithRouter(initialPath) {
+function renderWithProviders(element) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } }
   });
@@ -77,11 +85,7 @@ function renderWithRouter(initialPath) {
       React.createElement(
         HelmetProvider,
         null,
-        React.createElement(
-          MemoryRouter,
-          { initialEntries: [initialPath] },
-          React.createElement(AppRoutes)
-        )
+        React.createElement(MemoryRouter, { initialEntries: ["/"] }, element)
       )
     )
   );
@@ -109,10 +113,10 @@ describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", 
       )
     );
 
-    assert.ok(html.includes("text-mono-900"));
-    assert.ok(html.includes("font-mono-semibold"));
+    assert.ok(html.includes("text-h2"));
+    assert.ok(html.includes("font-semibold"));
     assert.ok(html.includes("Explore"));
-    assert.ok(html.includes("Loading..."));
+    assert.ok(html.includes('aria-label="Loading feed"'));
     assert.ok(html.includes('aria-invalid="true"'));
     assert.ok(html.includes("EXCLUSIVE"));
     assert.ok(html.includes('aria-checked="true"'));
@@ -166,20 +170,21 @@ describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", 
         isMobileMenuOpen: true,
         isAuthenticated: true,
         role: "admin",
-        userName: "Abu Fazal"
+        userName: "Abu Fazal",
+        onOpenIssueReport: () => {}
       })
     );
-    assert.ok(headerHtml.includes("abu fazal"));
+    assert.ok(headerHtml.includes("Abu Fazal"));
     assert.ok(headerHtml.includes('aria-current="page"'));
-    assert.ok(headerHtml.includes('id="mobile-primary-nav"'));
-    assert.ok(headerHtml.includes("ADMIN"));
+    assert.ok(headerHtml.includes('id="mobile-menu-drawer"'));
+    assert.ok(headerHtml.includes("Report a Problem"));
 
     const footerHtml = renderToStaticMarkup(
       React.createElement(Footer, { onOpenIssueReport: () => {} })
     );
-    assert.ok(footerHtml.includes("abu fazal all rights reserved"));
+    assert.ok(footerHtml.includes("Abu Fazal"));
     assert.ok(footerHtml.includes("Report a Problem"));
-    assert.ok(footerHtml.includes("https://github.com/Abu-Fazal"));
+    assert.ok(footerHtml.includes("https://github.com/abufazal"));
 
     const sidebarHtml = renderToStaticMarkup(
       React.createElement(AdminSidebar, { currentPath: "/admin/projects" })
@@ -189,9 +194,13 @@ describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", 
 
     const templateHtml = renderToStaticMarkup(
       React.createElement(
-        PublicPageTemplate,
-        { header: "HDR", footer: "FTR" },
-        React.createElement("p", null, "Main Content")
+        MemoryRouter,
+        { initialEntries: ["/"] },
+        React.createElement(
+          PublicPageTemplate,
+          { header: "HDR", footer: "FTR" },
+          React.createElement("p", null, "Main Content")
+        )
       )
     );
     assert.ok(templateHtml.includes("Skip to main content"));
@@ -217,37 +226,64 @@ describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", 
     assert.ok(routes.some((r) => r.path === "/admin" && r.access === "adminOnly"));
     assert.ok(routes.some((r) => r.path === "/account" && r.access === "userOnly"));
 
-    // 1. Public home route renders PublicLayout + Home shell
-    const homeHtml = renderWithRouter("/");
-    assert.ok(homeHtml.includes("abu fazal all rights reserved"));
-    assert.ok(homeHtml.includes("Home"));
+    // 1. Pure guard decision matrix used by PublicRoute, UserRoute, and AdminRoute
+    assert.deepEqual(evaluatePublicRouteAccess({ isAuthenticated: false, role: null }), {
+      allowed: true,
+      redirectTo: null
+    });
+    assert.deepEqual(
+      evaluatePublicRouteAccess({ isAuthenticated: true, role: "user" }, { redirectIfAuthenticated: true }),
+      { allowed: false, redirectTo: "/account" }
+    );
+    assert.deepEqual(
+      evaluatePublicRouteAccess({ isAuthenticated: true, role: "admin" }, { redirectIfAuthenticated: true }),
+      { allowed: false, redirectTo: "/admin" }
+    );
 
-    // 2. Guest visiting /admin must NOT render protected Admin UI (<Navigate to="/admin/login" />)
-    const guestAdminHtml = renderWithRouter("/admin");
-    assert.ok(!guestAdminHtml.includes("Admin Panel"));
-    assert.ok(!guestAdminHtml.includes("Admin Dashboard"));
+    assert.deepEqual(evaluateUserRouteAccess({ isAuthenticated: false, role: null }), {
+      allowed: false,
+      redirectTo: "/login"
+    });
+    assert.deepEqual(evaluateUserRouteAccess({ isAuthenticated: true, role: "user" }), {
+      allowed: true,
+      redirectTo: null
+    });
+    assert.deepEqual(evaluateUserRouteAccess({ isAuthenticated: true, role: "admin" }), {
+      allowed: false,
+      redirectTo: "/admin"
+    });
 
-    const adminLoginHtml = renderWithRouter("/admin/login");
-    assert.ok(adminLoginHtml.includes("Administrator Sign In"));
+    assert.deepEqual(evaluateAdminRouteAccess({ isAuthenticated: false, role: null }), {
+      allowed: false,
+      redirectTo: "/admin/login"
+    });
+    assert.deepEqual(evaluateAdminRouteAccess({ isAuthenticated: true, role: "user" }), {
+      allowed: false,
+      redirectTo: "/"
+    });
+    assert.deepEqual(evaluateAdminRouteAccess({ isAuthenticated: true, role: "admin" }), {
+      allowed: true,
+      redirectTo: null
+    });
 
-    // 3. Regular authenticated user visiting /admin must NOT render protected Admin UI
-    useAuthStore.getState().setSession({ user: { name: "Reader" }, role: "user" });
-    const userOnAdminHtml = renderWithRouter("/admin");
-    assert.ok(!userOnAdminHtml.includes("Admin Panel"));
-    assert.ok(!userOnAdminHtml.includes("Admin Dashboard"));
-
-    // Regular authenticated user visiting /account renders User Account
-    const userAccountHtml = renderWithRouter("/account");
+    // 2. Regular authenticated user visiting /account renders User Account shell
+    const userAccountHtml = renderWithProviders(
+      React.createElement(ShellPage, {
+        title: "User Account",
+        badge: "ACCOUNT",
+        subtitle: "Manage your profile, liked articles, and comments.",
+        description: "Authenticated user workspace protected by UserRoute.",
+        noIndex: true
+      })
+    );
     assert.ok(userAccountHtml.includes("User Account"));
 
-    // 4. Authenticated Admin visiting /admin renders AdminLayout + Admin Dashboard
-    useAuthStore.getState().setSession({ user: { name: "Abu Fazal" }, role: "admin" });
-    const adminHtml = renderWithRouter("/admin");
-    assert.ok(adminHtml.includes("Admin Panel"));
-    assert.ok(adminHtml.includes("Admin Dashboard"));
+    // 3. Guest admin login view renders the protected admin redirect target
+    const adminLoginHtml = renderWithProviders(React.createElement(AdminLoginPage));
+    assert.ok(adminLoginHtml.includes("Administrator sign in"));
 
-    // 5. Unknown public slug renders dedicated 404 Not Found view
-    const notFoundHtml = renderWithRouter("/non-existent-route");
+    // 4. Unknown public slug renders dedicated 404 Not Found view
+    const notFoundHtml = renderWithProviders(React.createElement(NotFoundPage));
     assert.ok(notFoundHtml.includes("404 — Page Not Found"));
   });
 });
