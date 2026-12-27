@@ -26,7 +26,14 @@ export function ProjectCard({ project }) {
   const cover = project.coverImage?.url || "";
   const coverAlt = project.coverImage?.alt || project.title;
   const categoryName = typeof project.category === "string" ? "" : project.category?.name;
-  const detailsUrl = `/work/${project.slug}`;
+  const slug = String(project.slug || project.title || "")
+    .toLowerCase()
+    .trim()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const detailsUrl = `/work/${slug}`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-md border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">

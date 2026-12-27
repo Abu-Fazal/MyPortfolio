@@ -1,0 +1,115 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 5241 >>
+stream
+BT 0.08 g /F2 22 Tf 1 0 0 1 56.00 790.00 Tm (Web Development Foundations) Tj ET
+BT 0.32 g /F1 11.5 Tf 1 0 0 1 56.00 760.00 Tm (HTML, CSS and JavaScript - A Practical Starter Guide) Tj ET
+q 0.55 G 1 w 56 739.33 m 539.28 739.33 l S Q
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 729.33 Tm (About This Book) Tj ET
+q 0.78 G 0.6 w 56 724.33 m 539.28 724.33 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 714.33 Tm (A practical beginner-friendly guide to HTML structure, CSS layout and responsive design, and JavaScript) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 699.73 Tm (interactivity.) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 681.13 Tm (Author: Abu Fazal. This is an initial free learning resource. Feedback and corrections are welcome at) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 668.52 Tm (abufazal460@gmail.com.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 651.92 Tm (Every website starts with a simple exchange: a browser asks for a page, a server responds with files and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 637.32 Tm (data, and the browser turns them into an interface you can see and use. Understanding this flow makes) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 622.72 Tm (HTML, CSS and JavaScript easier to reason about.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 603.12 Tm (HTML defines structure, CSS defines presentation and layout, and JavaScript adds behaviour. Keeping) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 588.52 Tm (these responsibilities clear helps you write code that is easier to maintain.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 561.92 Tm (2. HTML: Structure and Meaning) Tj ET
+q 0.78 G 0.6 w 56 556.92 m 539.28 556.92 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 546.92 Tm (HTML uses elements to describe content. A heading, paragraph, list, image, link and form should each use) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 532.32 Tm (the element that matches its meaning.) Tj ET
+q 0.93 G 56 440.22 483.28 74.50 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 502.72 Tm (<main>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 490.22 Tm (  <h1>My First Page</h1>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 477.72 Tm (  <p>Hello, world.</p>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 465.22 Tm (  <a href="/about">About</a>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 452.72 Tm (</main>) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 432.22 Tm (Prefer semantic elements such as header, nav, main, section and footer. They improve accessibility, help) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 417.62 Tm (search engines understand the page, and make your markup easier to navigate.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 391.02 Tm (3. CSS: Layout and Responsive Design) Tj ET
+q 0.78 G 0.6 w 56 386.02 m 539.28 386.02 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 376.02 Tm (CSS controls spacing, colour, typography and layout. Learn the box model first, then move to Flexbox and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 361.42 Tm (CSS Grid. Most responsive layouts are built by combining fluid widths with a small number of breakpoints.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 341.82 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 341.82 Tm (Use mobile-first styles and add enhancements at wider breakpoints.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 325.92 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 325.92 Tm (Use relative units such as rem for typography and spacing.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 310.02 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 310.02 Tm (Test layouts at narrow and wide widths instead of targeting only one device.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 294.12 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 294.12 Tm (Keep a small set of spacing and colour variables for consistency.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 274.22 Tm (JavaScript lets you respond to user actions, update the page and communicate with APIs. Start with) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 259.62 Tm (variables, functions, arrays, objects and events before moving to a framework.) Tj ET
+q 0.93 G 56 180.02 483.28 62.00 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 230.02 Tm (const button = document.querySelector\("button"\);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 217.52 Tm (button.addEventListener\("click", \(\) => {) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 205.02 Tm (  console.log\("Button clicked"\);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 192.52 Tm (}\);) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 172.02 Tm (When data comes from an API, handle loading and error states explicitly. A predictable interface is more) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 157.42 Tm (useful than one that looks busy while waiting.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 130.82 Tm (5. Practice Project) Tj ET
+q 0.78 G 0.6 w 56 125.82 m 539.28 125.82 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 115.82 Tm (Build a small personal profile page with a heading, short bio, list of skills and a contact link. Add a) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 101.22 Tm (responsive layout with CSS, then use JavaScript to toggle a dark and light theme.) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (Web Development Foundations - Abu Fazal - Free Learning Resource) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 837 >>
+stream
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 783.00 Tm (6. Next Steps) Tj ET
+q 0.78 G 0.6 w 56 778.00 m 539.28 778.00 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 768.00 Tm (After you are comfortable with the basics, learn React for component-based interfaces, Node.js and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 753.40 Tm (Express for backend APIs, and MongoDB with Mongoose for data storage. Build small projects at each) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 738.80 Tm (step and keep notes of what you learn.) Tj ET
+BT 0.18 g /F3 10.2 Tf 1 0 0 1 70.00 719.20 Tm ("Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.") Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (Web Development Foundations - Abu Fazal - Free Learning Resource) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000432 00000 n 
+0000000541 00000 n 
+0000005834 00000 n 
+0000005996 00000 n 
+0000006884 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+7047
+%%EOF

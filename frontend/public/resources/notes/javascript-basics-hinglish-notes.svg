@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="JavaScript Variables, Functions &amp; Loops">
+  <rect width="1200" height="675" fill="#101114"/>
+  <rect x="0" y="0" width="14" height="675" fill="#665BCB"/>
+  <circle cx="1020" cy="120" r="220" fill="#181A20"/>
+  <circle cx="1020" cy="120" r="140" fill="none" stroke="#30323A" stroke-width="2"/>
+  <path d="M760 675 L1040 395 L1200 555 L1200 675 Z" fill="#181A20"/>
+  <path d="M900 675 L1090 485 L1200 595 L1200 675 Z" fill="#22252D"/>
+  <text x="80" y="118" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#665BCB" letter-spacing="4">HINGLISH NOTES</text>
+  <line x1="80" y1="146" x2="360" y2="146" stroke="#665BCB" stroke-width="2"/>
+  <text x="80" y="315" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#EDEBE5" letter-spacing="-1.5">JavaScript</text>
+  <text x="80" y="393" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#EDEBE5" letter-spacing="-1.5">Variables, Functions &amp; Loops</text>
+  <line x1="80" y1="585" x2="660" y2="585" stroke="#30323A" stroke-width="1.5"/>
+  <text x="80" y="622" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#AAAAB5" letter-spacing="1.5">ABU FAZAL - STUDY NOTES</text>
+</svg>

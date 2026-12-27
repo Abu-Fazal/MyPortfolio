@@ -4,79 +4,202 @@ import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contentApi } from "../../../services/api/content.api.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FEATURE_IMAGE_DESKTOP = "https://lh3.googleusercontent.com/aida-public/AB6AXuCSM7Q-oiVcjst1g2Ay6B_W92eWQOiXveFLiluoOFBMYF92yzB4uqPwAveNH3jq0RlYHN-ciYYaeN7ebO1XWvVVELEKIuUVTXuL0Ah4DqP_Kp5Sv9k72ChTagt_3gVvozM7WwxhR7Tl3_iXbO3iBYeq0PtRe1jMuTDbUi8Qqf8UyuHUSpB5B0ZV11s31A8cCAKm9_tfe6khISYA9bZUxFLaj6sS4benAWGsOMxZCwA";
-const FEATURE_IMAGE_MOBILE = "https://lh3.googleusercontent.com/aida-public/AB6AXuCV9H7DhOT2-kKRjMHptT_4RPcpVZwwBxabvUrupIqnXRHeeIphwreOdgqOZUaRlKo66drJ99xDMrhu0EA2juaUSkWEfk_EaE84l_Q-D0JNodP-478UlbGw3t85Uqa6-UpAlnZvEnw1aYvHgz5C2jH3GOOG9e7ooMlBOC6WMv-cv-6ggNnT7aGuCRFl_pGWGn4e9LdYzVnM0qOcQmODiSrwg6asDvRg8iYEoIr4euE";
+const FEATURE_IMAGE_DESKTOP = "/projects/sabr-studio-desktop.png";
+const FEATURE_IMAGE_MOBILE = "/projects/sabr-studio-mobile.png";
 
-const sampleProjects = [
+export function toProjectSlug(value = "") {
+  return String(value)
+    .toLowerCase()
+    .trim()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function getProjectSlug(project) {
+  return toProjectSlug(project?.slug || project?.title || project?.id || "");
+}
+
+export const sampleProjects = [
   {
     id: "sabr-studio",
+    slug: "sabr-studio",
     title: "Sabr Studio",
-    year: "2024",
+    year: "",
     category: "sabr-studio",
+    categoryName: "Interior Design / Architecture / Retail Platform",
+    projectType: "Freelance Project",
+    role: "",
     badge: "FEATURED",
-    description: "Headless e-commerce platform with custom design system and lightning-fast edge rendering.",
-    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuCcvt6A0PEjxcObUjilyjJU4cVZ9fX5-0jyO2r-8iBPxFqsmJxVj1J4geGvCJCbgi8KDh5vQPtNMmYFS9fut0TxTa3ZL6mphKPu-dpiXb6ToYEWeH-cVpyjIFXVvjE09sFNdsj2o0_pkAKQ8HanAqyjzIoAiQoxHMKMmOp9UeswDNyGl6oQLIESsb0gXaUs33jjFlmLWpfZ7LlDb_ok95QxbFn7FqXZC5oChLUIzTI",
-    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcZIUlqRZDMl_CR8t1oMY4iNhbGWlWHyGWa8f6Ye1JMj16o2mogrYYw7w2sDjJLhqOjyVQHDR8hnB3XmiRIdcjmffxm4p6K0alIn7IgREQb9jev1E3fLTjFhPvKLzQyxc9kIE5NJYk7J8WhDtlCTc0FTGdLVuyrCA4-BNxDiZbn_Rh4lyhinnI9hFBTcFnBq8uiWGaGKMUGp25KyY5c0uazai0WqZu5VsWV5ABMcc"
+    isFeatured: true,
+    description: "Interior design and architecture platform with project showcases, retail products, cart and checkout, customer accounts, and an admin dashboard.",
+    overview: "Sabr Studio is a freelance project built as an interior design and architecture platform. It combines a public project showcase and retail catalogue with enquiry, customer account and admin workflows.",
+    challenge: "Presenting interior projects, retail products and service information in one consistent experience while supporting customer enquiries, shopping flows and an administrative dashboard.",
+    solution: "Built a responsive React frontend with a Node.js and Express API, MongoDB and Mongoose data models, Cloudinary media management and Razorpay integration across project showcase, retail and admin flows.",
+    features: [
+      "Project showcase and project detail pages",
+      "Retail products, categories and product detail pages",
+      "Shopping cart and checkout",
+      "Customer accounts",
+      "Admin dashboard",
+      "Enquiry management",
+      "Media management",
+      "Responsive interface"
+    ],
+    technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Mongoose", "Framer Motion", "Cloudinary", "Razorpay"],
+    results: "Live at sabrstudio.in. The platform brings project showcases, retail products, cart and checkout, customer accounts and admin management together in one responsive experience.",
+    desktopImage: "/projects/sabr-studio-desktop.png",
+    mobileImage: "/projects/sabr-studio-mobile.png",
+    githubUrl: "https://github.com/Abu-Fazal/Sabr-Studio",
+    liveUrl: "https://sabrstudio.in/",
+    gallery: [
+      { _id: "sabr-studio-projects", url: "/projects/sabr-studio-projects.png", alt: "Sabr Studio project showcase page" },
+      { _id: "sabr-studio-retail", url: "/projects/sabr-studio-retail.png", alt: "Sabr Studio retail catalogue page" },
+      { _id: "sabr-studio-product", url: "/projects/sabr-studio-product.png", alt: "Sabr Studio product detail page" },
+      { _id: "sabr-studio-mobile", url: "/projects/sabr-studio-mobile.png", alt: "Sabr Studio mobile homepage" }
+    ]
   },
   {
     id: "jamia-academy",
+    slug: "jamia-academy",
     title: "Jamia Academy",
-    year: "2023",
+    year: "",
     category: "jamia-academy",
-    badge: "LMS SYSTEM",
-    description: "Scalable learning management system built for high-throughput course delivery and interactive student portals.",
-    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuAFIGYlJrXwCPFwYku3MLm0p2YON4y8aIGRydtaz-runhkGcpC0GSrK28Y_byt1YipHKcliiMEXGdsZl7D59QRPB08wzXsClT_M4p17zALodWFQW70VMYIHeZjKjG7uHyjrjktkWIbwUs__W_SMG5xJhNmQ_-k1GulUcK7VsQME0Q9UNeeBNstbmLmnvR-OCx2uU61DOFZCNimvzrEls6oXiIrPxKGxD5lWKU6rxRw",
-    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuAEPztn0ujKiIHGrNbyZwqcvrBWYyqmGqcjLjK8BPPNIEC9B13ViYHO3ggAiVTrcb8Sf64j69IU6k8VhHu2J8b0qcYKvMBzb8bTRSnIZ2ckNLc36pllTpHNA08QIUhUBnYkcACy7yRKDvK5Snqf75Wfd0NqHQ7gi6dgGKVyjMaRo8osODpHn-f9ecAq41OSDzllPJXRX96YkkomLIOdSxhwDg4vS2VG18y7ssJ48KA"
-  },
-  {
-    id: "vostok-protocol",
-    title: "Vostok Protocol",
-    year: "2023",
-    category: "fullstack",
-    badge: "FINTECH",
-    description: "Decentralized finance liquidity pool manager with real-time websocket order book integration.",
-    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs",
-    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuC4-iBhUv4OwFwmSH_YjZ4SSrupEfmLwj-nvSH6AKsEucJq7X0HCnU3AXaRpv5q8FrHXP7Ex8M8fA7dmFc3nDkh97c3T6Axu1xDnS0ac4CgEZZyBoX7sHpMWZduKmeMMB2JriqYsXvc8gjow0rS-UrrDV8Y2fQoAFRstrOZzLhh7FOpc2hDsN5lkzaqzWcaNfPeQoyefiK99esNBhAfL5zdUmWiP-69rZXLcU0oE-o"
-  },
-  {
-    id: "kairo-headless-cms",
-    title: "Kairo Headless CMS",
-    year: "2022",
-    category: "brand-react",
-    badge: "TOOLING",
-    description: "Blazing fast editorial content management system designed for multi-channel publishing.",
-    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDKNWR5W-ZSbDsK32PNOEl3ZlI8S7GoimWnJHftWppqSBZg2o0NRDXs5z5s6oNE_Srl33QWls1EvxzcwKgbNoQiS7Br4wLdIUd_Er7iz0vOjnHul-S6yf-vxl_oKNko0F7wejf1l9GfukErUmThLqsJY0nv7S2q6FdPvj4ZvEQ3Ar3PU01WR9R3Pr6sPwcUP0LeusKJmwh_iwsjw3cC9HQW9bhveslErn5JDMaN0qg",
-    mobileImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuB_iTUKDlslFoNaFsTl_LWxENvIqUITqsxp4IxjjT7sNPIqJcD3MgiWLgDbTpp_bXDJRxDC2FyoIv5zjg0GMltQfgndIbrMtxsRXLGwGpY5caU6VTdBiE6qoh3Dz_K73twuPYiZtgtYe-0ir8u_5wgNhcsHgoEZ1GM8qOqMsnI0oxYfd51PLYPOf3t7W4rqMJ2DLevxzVDfNIUg5dMozPcncRE_fI2dtwBiUAJnuvk"
+    categoryName: "Educational Website",
+    projectType: "Freelance Project",
+    role: "",
+    badge: "EDUCATION",
+    isFeatured: true,
+    description: "Educational website for a computer and skills training institute with courses, learning facilities, gallery, contact details and WhatsApp enquiry.",
+    overview: "Jamia Academy is a website project for a computer and skills training institute. It presents institute information, courses, learning facilities, contact details and a WhatsApp enquiry option.",
+    challenge: "Organising institute information, course details, gallery content and enquiry options into a clear, responsive experience for prospective students.",
+    solution: "Built a responsive React website with React Router, Tailwind CSS and motion libraries, covering the homepage, about page, course catalogue and details, gallery, contact page and SEO foundations.",
+    features: [
+      "Homepage and about page",
+      "Course catalogue and course detail pages",
+      "WhatsApp enquiry",
+      "Gallery",
+      "Contact page",
+      "Responsive interface",
+      "SEO foundations"
+    ],
+    technologies: ["React", "Vite", "React Router", "Tailwind CSS", "Framer Motion / Motion", "GSAP", "Git", "Vercel"],
+    results: "Live at www.jamiaacademy.in. The website presents the institute's courses, facilities and contact options through a responsive interface with SEO foundations.",
+    desktopImage: "/projects/jamia-academy-desktop.png",
+    mobileImage: "/projects/jamia-academy-mobile.png",
+    githubUrl: "https://github.com/Abu-Fazal/Jamia-Academy",
+    liveUrl: "https://www.jamiaacademy.in/",
+    gallery: [
+      { _id: "jamia-academy-course", url: "/projects/jamia-academy-course.png", alt: "Jamia Academy course page" },
+      { _id: "jamia-academy-about", url: "/projects/jamia-academy-about.png", alt: "Jamia Academy about page" },
+      { _id: "jamia-academy-gallery", url: "/projects/jamia-academy-gallery.png", alt: "Jamia Academy gallery page" },
+      { _id: "jamia-academy-mobile", url: "/projects/jamia-academy-mobile.png", alt: "Jamia Academy mobile homepage" }
+    ]
   },
   {
     id: "unite-for-nation",
+    slug: "unite-for-nation",
     title: "Unite for Nation",
-    year: "2024",
+    year: "",
     category: "unite-for-nation",
-    badge: "CIVIC TECH",
-    description: "Nationwide civic mobilization and digital engagement infrastructure engineered for resilience, accessibility, and high concurrent throughput.",
-    desktopImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs",
-    mobileImage: FEATURE_IMAGE_MOBILE
-  },
-  {
-    id: "portfolio-analytics-dashboard",
-    title: "Portfolio Analytics Dashboard",
-    year: "2025",
-    category: "analytics",
-    badge: "DEMO",
-    description: "A sample analytics dashboard for tracking portfolio traffic, project engagement, and reporting in one interface.",
-    desktopImage: FEATURE_IMAGE_DESKTOP,
-    mobileImage: FEATURE_IMAGE_MOBILE
+    categoryName: "Human Rights / Organization Website",
+    projectType: "Organization Website",
+    role: "Author",
+    badge: "ORGANIZATION",
+    isFeatured: false,
+    description: "Web presence for a human rights organization featuring informational pages, a fieldwork gallery, contact options and donation functionality.",
+    overview: "Unite for Nation is a web presence for a human rights organization, including informational pages, a fieldwork gallery, contact options and donation functionality. Role: Author.",
+    challenge: "Giving the organization a clear public presence that can explain its work, show fieldwork through a gallery, and provide contact and donation paths.",
+    solution: "Built with React, Vite, Framer Motion, Lenis and JavaScript, focusing on clear informational pages, a fieldwork gallery, and accessible contact and donation sections.",
+    features: [
+      "Informational pages about the organization",
+      "Fieldwork gallery",
+      "Contact options",
+      "Donation functionality",
+      "Motion and smooth scrolling with Framer Motion and Lenis"
+    ],
+    technologies: ["React", "Vite", "Framer Motion", "Lenis", "JavaScript"],
+    results: "Live at unitefornation.com. The site provides a public web presence with organization information, a fieldwork gallery, contact options and donation functionality.",
+    desktopImage: "/projects/unite-for-nation-desktop.png",
+    mobileImage: "/projects/unite-for-nation-mobile.png",
+    githubUrl: "https://github.com/Abu-Fazal/Unite-for-Nation",
+    liveUrl: "https://unitefornation.com/",
+    gallery: [
+      { _id: "unite-for-nation-about", url: "/projects/unite-for-nation-about.png", alt: "Unite for Nation about page" },
+      { _id: "unite-for-nation-gallery", url: "/projects/unite-for-nation-gallery.png", alt: "Unite for Nation fieldwork gallery" },
+      { _id: "unite-for-nation-donate", url: "/projects/unite-for-nation-donate.png", alt: "Unite for Nation donation page" },
+      { _id: "unite-for-nation-mobile", url: "/projects/unite-for-nation-mobile.png", alt: "Unite for Nation mobile homepage" }
+    ]
   }
 ];
 
-const demoProjects = sampleProjects.map((project) => ({ ...project, isSample: true }));
+export function findSampleProjectBySlug(slug) {
+  const normalizedSlug = toProjectSlug(slug);
+  if (!normalizedSlug) return null;
+  const match = sampleProjects.find((project) => getProjectSlug(project) === normalizedSlug);
+  if (!match) return null;
+
+  return {
+    _id: match.id,
+    slug: getProjectSlug(match),
+    title: match.title,
+    shortDescription: match.description,
+    overview: match.overview,
+    challenge: match.challenge,
+    solution: match.solution,
+    features: match.features,
+    technologies: match.technologies,
+    results: match.results,
+    year: match.year,
+    projectType: match.projectType || "Project",
+    role: match.role || "",
+    category: { name: match.categoryName || match.badge || "Project" },
+    isFeatured: Boolean(match.isFeatured),
+    coverImage: {
+      url: match.desktopImage,
+      alt: `${match.title} project preview`
+    },
+    githubUrl: match.githubUrl || "",
+    liveUrl: match.liveUrl || "",
+    gallery: match.gallery || [],
+    relatedProjects: sampleProjects
+      .filter((item) => getProjectSlug(item) !== normalizedSlug)
+      .slice(0, 3)
+      .map((item) => ({
+        _id: item.id,
+        slug: getProjectSlug(item),
+        title: item.title,
+        shortDescription: item.description,
+        category: { name: item.categoryName || item.badge || "Project" },
+        isFeatured: Boolean(item.isFeatured),
+        coverImage: {
+          url: item.desktopImage,
+          alt: `${item.title} project preview`
+        },
+        githubUrl: item.githubUrl || "",
+        liveUrl: item.liveUrl || ""
+      }))
+  };
+}
+
+const fallbackProjects = sampleProjects.map((project) => {
+  const categoryName = project.categoryName || project.badge || "Project";
+  return {
+    ...project,
+    slug: getProjectSlug(project),
+    categoryName,
+    categorySlug: toProjectSlug(categoryName),
+    isSample: true
+  };
+});
 
 
 
@@ -93,18 +216,12 @@ function ProjectImage({ project }) {
 function WorkSplitSlider({ projects }) {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
-  const previewRef = useRef(null);
   const triggerRef = useRef(null);
   const timelineRef = useRef(null);
   const currentRef = useRef(0);
   const [index, setIndex] = useState(0);
-  const [preview, setPreview] = useState(null);
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const count = projects.length;
-
-  useEffect(() => {
-    if (preview && !previewRef.current?.open) previewRef.current?.showModal();
-  }, [preview]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -191,7 +308,7 @@ function WorkSplitSlider({ projects }) {
     }
   }
 
-  if (!count) return <p className="font-body-md text-on-surface-variant">No projects match this filter.</p>;
+  if (!count) return null;
   return (
     <>
     <div ref={trackRef} data-no-reveal className="work-split-track" style={{ "--split-length": reduced ? 1 : 1 + Math.max(0, count - 1) * 0.7 }}>
@@ -228,9 +345,7 @@ function WorkSplitSlider({ projects }) {
                   {[["GitHub", project.githubUrl], ["Live URL", project.liveUrl]].map(([label, href]) => href ? (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer" tabIndex={i === index ? 0 : -1}>{label}</a>
                   ) : <button key={label} type="button" disabled title="Link not available">{label}</button>)}
-                  {project.isSample ? (
-                    <button type="button" className="work-split-preview-button" tabIndex={i === index ? 0 : -1} onClick={() => setPreview(project)}>View Project <Icon name="arrow_forward" size={14} /></button>
-                  ) : <Link to={`/work/${project.id}`} tabIndex={i === index ? 0 : -1}>View Project <Icon name="arrow_forward" size={14} /></Link>}
+                  <Link to={`/work/${getProjectSlug(project)}`} tabIndex={i === index ? 0 : -1}>View Project <Icon name="arrow_forward" size={14} /></Link>
                 </div>
               </div>
             ))}
@@ -242,15 +357,6 @@ function WorkSplitSlider({ projects }) {
         </div>
       </section>
     </div>
-    <dialog ref={previewRef} onClose={() => setPreview(null)} className="max-h-[85vh] w-[min(90vw,640px)] overflow-auto rounded-xl border border-outline-variant bg-surface-container-lowest p-5 text-on-surface backdrop:bg-black/60">
-      {preview && <>
-        {preview.desktopImage && <img src={preview.desktopImage} alt={`${preview.title} preview`} className="mb-4 aspect-video w-full rounded-lg object-cover" />}
-        <h3 className="font-serif text-2xl text-primary">{preview.title}</h3>
-        <p className="mt-3 font-body-md text-on-surface-variant">{preview.description}</p>
-        <p className="mt-2 font-code-sm text-on-surface-variant">Demo project</p>
-        <button type="button" className="mt-4 border border-outline-variant px-4 py-2 font-code-sm" onClick={() => previewRef.current?.close()}>Close</button>
-      </>}
-    </dialog>
     </>
   );
 }
@@ -270,19 +376,64 @@ async function loadWorkProjects() {
 }
 
 export default function WorkPage() {
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const projectQuery = useQuery({ queryKey: ["work-project-slider"], queryFn: loadWorkProjects });
+
   const projects = useMemo(() => {
-    if (!projectQuery.data?.length) return demoProjects;
-    return projectQuery.data.map((project) => ({
-      id: project.slug,
-      title: project.title,
-      description: project.shortDescription,
-      desktopImage: project.coverImage?.url || FEATURE_IMAGE_DESKTOP,
-      mobileImage: project.coverImage?.url || FEATURE_IMAGE_MOBILE,
-      githubUrl: project.githubUrl,
-      liveUrl: project.liveUrl
-    }));
-  }, [projectQuery.data, projectQuery.isPending]);
+    if (!projectQuery.data?.length) return fallbackProjects;
+    return projectQuery.data.map((project) => {
+      const slug = getProjectSlug(project);
+      const categoryName =
+        (typeof project.category === "object" ? project.category?.name : "") || "Project";
+      const categorySlug = toProjectSlug(
+        (typeof project.category === "object" ? project.category?.slug : "") || categoryName
+      );
+      return {
+        id: slug || project._id,
+        slug,
+        title: project.title,
+        description: project.shortDescription,
+        categoryName,
+        categorySlug,
+        desktopImage: project.coverImage?.url || FEATURE_IMAGE_DESKTOP,
+        mobileImage: project.coverImage?.url || FEATURE_IMAGE_MOBILE,
+        githubUrl: project.githubUrl,
+        liveUrl: project.liveUrl
+      };
+    });
+  }, [projectQuery.data]);
+
+  const categories = useMemo(() => {
+    const map = new Map();
+    projects.forEach((project) => {
+      const value = project.categorySlug || toProjectSlug(project.categoryName || "Project");
+      if (!map.has(value)) {
+        map.set(value, { value, label: project.categoryName || "Project" });
+      }
+    });
+    return Array.from(map.values());
+  }, [projects]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const hasActiveFilters = categoryFilter !== "all" || Boolean(normalizedQuery);
+
+  const filteredProjects = useMemo(() => {
+    if (!hasActiveFilters) return projects;
+    return projects.filter((project) => {
+      const projectCategory =
+        project.categorySlug || toProjectSlug(project.categoryName || "Project");
+      const matchesCategory = categoryFilter === "all" || projectCategory === categoryFilter;
+      const matchesTitle =
+        !normalizedQuery || String(project.title || "").toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesTitle;
+    });
+  }, [categoryFilter, hasActiveFilters, normalizedQuery, projects]);
+
+  function clearFilters() {
+    setCategoryFilter("all");
+    setSearchQuery("");
+  }
 
   function handleContactSubmit(event) {
     event.preventDefault();
@@ -295,60 +446,137 @@ export default function WorkPage() {
     <main className="w-full bg-surface pt-16 text-on-surface">
       <section className="relative px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
-          <ParticleHeading>Selected Works &amp; Digital Architecture</ParticleHeading>
+          <ParticleHeading>Selected Works &amp; Case Studies</ParticleHeading>
           <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-on-surface-variant md:mt-6 md:text-base">
-            A curated collection of full-stack systems, high-performance web applications, and editorial brand identities engineered with uncompromising precision.
+            Freelance projects and web applications I have built, with live websites, source repositories, real screenshots, features and technology stacks.
           </p>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
+      {!hasActiveFilters ? (
       <section className="relative bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
           <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
             <h2 className="font-sans text-2xl font-semibold leading-tight text-primary md:font-serif md:text-4xl md:font-normal">
-              Sabr Studio — E-Commerce &amp; Editorial Platform
+              Sabr Studio — Interior Design / Architecture / Retail Platform
             </h2>
             <p className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              An ultra-minimalist digital flagship built for a contemporary design house. Features headless Shopify architecture, custom WebGL product viewers, and blazing-fast edge rendering via Next.js.
+              A freelance project for an interior design and architecture platform featuring project showcases, retail products and categories, cart and checkout, customer accounts, enquiry management and an admin dashboard.
             </p>
             <div className="hidden flex-wrap gap-2 md:flex">
-              {["Next.js", "GraphQL", "Tailwind CSS", "Shopify Storefront API"].map((tag) => <span key={tag} className="border border-outline-variant px-2 py-1 font-code-sm text-on-surface-variant">{tag}</span>)}
+              {["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"].map((tag) => <span key={tag} className="border border-outline-variant px-2 py-1 font-code-sm text-on-surface-variant">{tag}</span>)}
             </div>
             <div className="hidden items-center gap-3 pt-2 md:flex">
               <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 bg-primary px-5 py-3 font-semibold text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Explore Case Study <Icon name="arrow_forward" size={16} /></Link>
-              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 border border-outline px-5 py-3 font-semibold text-on-surface transition-colors hover:bg-surface-variant">Live Preview <Icon name="externalLink" size={16} /></Link>
+              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-outline px-5 py-3 font-semibold text-on-surface transition-colors hover:bg-surface-variant">Live Website <Icon name="externalLink" size={16} /></a>
             </div>
             <div className="mt-1 flex items-center justify-between bg-surface-container-low px-3 py-2 font-code-sm uppercase tracking-wide text-on-surface md:hidden">
-              <span>Performance</span><span className="font-semibold">100/100 | Lighthouse optimized</span>
+              <span>Stack</span><span className="font-semibold">React · Node.js · MongoDB</span>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-1.5 md:hidden">
-              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</Link>
-              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</Link>
+              <a href="https://github.com/Abu-Fazal/Sabr-Studio" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</a>
+              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</a>
               <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-primary font-code-sm text-on-primary"><Icon name="arrow_forward" size={14} /> View Project</Link>
             </div>
           </div>
           <Link to="/work/sabr-studio" className="group relative order-1 block aspect-[2/1] overflow-hidden rounded-xl border border-outline-variant md:order-2 md:col-span-5 md:aspect-[1.16/1]">
             <picture className="block h-full w-full">
               <source media="(max-width: 767px)" srcSet={FEATURE_IMAGE_MOBILE} />
-              <img src={FEATURE_IMAGE_DESKTOP} alt="Minimal architectural interior featured by Sabr Studio" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" fetchPriority="high" />
+              <img src={FEATURE_IMAGE_DESKTOP} alt="Sabr Studio interior design and architecture platform homepage" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" fetchPriority="high" />
             </picture>
-            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between bg-primary/85 px-2 py-1.5 font-code-sm uppercase tracking-widest text-on-primary md:hidden"><span>Flagship core</span><span>2024.01</span></div>
-            <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between border border-outline-variant bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-on-surface">Performance: 100/100</span><span className="font-code-sm text-on-surface-variant">Lighthouse optimized</span></div>
+            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between bg-primary/85 px-2 py-1.5 font-code-sm uppercase tracking-widest text-on-primary md:hidden"><span>Featured Project</span><span>sabrstudio.in</span></div>
+            <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between border border-outline-variant bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-on-surface">Live at sabrstudio.in</span><span className="font-code-sm text-on-surface-variant">React · Node.js · MongoDB</span></div>
           </Link>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
+      ) : null}
 
       <section className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Systems &amp; Works</h2>
-            <span className="font-code-sm text-on-surface-variant">Showing {projects.length} entries</span>
+            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Projects</h2>
+            <span className="font-code-sm text-on-surface-variant" role="status" aria-live="polite">
+              Showing {filteredProjects.length}
+              {hasActiveFilters ? ` of ${projects.length}` : ""} {projects.length === 1 ? "project" : "projects"}
+            </span>
           </div>
-          {!projectQuery.data?.length && <p role="status" className="font-body-sm text-on-surface-variant">Showing demo projects. {projectQuery.isError && <button type="button" onClick={() => projectQuery.refetch()} className="underline">Retry</button>}</p>}
-          <WorkSplitSlider projects={projects} />
+
+          <div
+            role="search"
+            aria-label="Filter projects"
+            className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] md:items-end"
+          >
+            <label className="flex min-w-0 flex-col gap-1">
+              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Search by project name
+              </span>
+              <span className="relative block">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+                  <Icon name="search" size={17} />
+                </span>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Type a project name..."
+                  aria-label="Search by project name"
+                  className="h-11 w-full border border-outline-variant bg-surface pl-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                />
+              </span>
+            </label>
+            <label className="flex min-w-0 flex-col gap-1">
+              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Project category
+              </span>
+              <select
+                value={categoryFilter}
+                onChange={(event) => setCategoryFilter(event.target.value)}
+                aria-label="Filter by project category"
+                className="h-11 w-full border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+              >
+                <option value="all">All categories</option>
+                {categories.map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={clearFilters}
+              disabled={!hasActiveFilters}
+              className="h-11 border border-outline-variant bg-surface px-4 font-code-sm uppercase tracking-wide text-primary transition-colors hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Clear filters
+            </button>
+          </div>
+
+          {!projectQuery.data?.length && (
+            <p role="status" className="font-body-sm text-on-surface-variant">
+              Showing portfolio highlights.{" "}
+              {projectQuery.isError && (
+                <button type="button" onClick={() => projectQuery.refetch()} className="underline">
+                  Retry
+                </button>
+              )}
+            </p>
+          )}
+
+          {filteredProjects.length === 0 ? (
+            <StateCard
+              state="empty"
+              title="No projects match your filters"
+              description="No project matches this category and project name combination. Clear the filters to see all projects again."
+              actionLabel="Clear filters"
+              onAction={clearFilters}
+            />
+          ) : (
+            <WorkSplitSlider projects={filteredProjects} />
+          )}
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
@@ -356,15 +584,15 @@ export default function WorkPage() {
       <section data-no-reveal className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="flex flex-col gap-2 md:max-w-2xl">
-            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">Engineered for Production Scale</h2>
-            <p className="font-body-md leading-relaxed text-on-surface-variant">Need a custom technical breakdown or architectural consultation? Every repository comes with complete documentation, stress-test logs, and scalable CI/CD configuration pipelines.</p>
+            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">From Idea to Live Website</h2>
+            <p className="font-body-md leading-relaxed text-on-surface-variant">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:flex md:items-center">
             <div className="flex flex-col gap-2 bg-surface-container-lowest p-3 font-code-sm text-on-surface md:min-w-64">
-              <div className="flex justify-between"><span>Average build SLA</span><span className="font-semibold">38.4s / Edge</span></div><div className="h-1.5 bg-surface-variant"><div className="h-full w-[92%] bg-primary" /></div>
-              <div className="flex justify-between"><span>Unit &amp; E2E coverage</span><span className="font-semibold">98.2% Strict</span></div><div className="h-1.5 bg-surface-variant"><div className="h-full w-[98%] bg-primary" /></div>
+              <div className="flex justify-between gap-3"><span>Approach</span><span className="font-semibold">Understand &amp; plan first</span></div>
+              <div className="flex justify-between gap-3"><span>Delivery</span><span className="font-semibold">Test, then deploy</span></div>
             </div>
-            <Link to="/contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:whitespace-nowrap"><Icon name="settings" size={17} /> Request System Audit</Link>
+            <Link to="/contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:whitespace-nowrap"><Icon name="settings" size={17} /> Start a Conversation</Link>
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -372,12 +600,12 @@ export default function WorkPage() {
 
       <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
-          <h2 className="font-sans text-2xl font-semibold uppercase leading-tight text-primary md:max-w-3xl md:text-3xl">Let's build resilient software together.</h2>
-          <p className="max-w-3xl font-body-md leading-relaxed text-on-surface-variant">Currently booking select engineering contracts and technical advisory roles for Q3/Q4.</p>
+          <h2 className="font-sans text-2xl font-semibold uppercase leading-tight text-primary md:max-w-3xl md:text-3xl">Let's build practical web experiences together.</h2>
+          <p className="max-w-3xl font-body-md leading-relaxed text-on-surface-variant">Have a project idea, collaboration, or teaching enquiry? Share your goals and timeline to discuss the next steps.</p>
           <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
             <label htmlFor="work-contact-email" className="sr-only">Your email address</label>
             <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 border border-outline bg-surface-container-lowest px-4 text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none" placeholder="Enter your email address" type="email" required />
-            <button type="submit" className="min-h-12 bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Initialize Contact</button>
+            <button type="submit" className="min-h-12 bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Send Enquiry</button>
           </form>
         </div>
       </section>

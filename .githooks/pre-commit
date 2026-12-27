@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+git log -5 --oneline --name-status#!/usr/bin/env sh
 
 # Check the required JavaScript stack before the shared checks.
 node scripts/validate-guardrails.mjs || exit 1

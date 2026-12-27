@@ -1,0 +1,124 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 5211 >>
+stream
+BT 0.08 g /F2 22 Tf 1 0 0 1 56.00 790.00 Tm (MERN Stack Starter Guide) Tj ET
+BT 0.32 g /F1 11.5 Tf 1 0 0 1 56.00 760.00 Tm (React, Express, Node.js and MongoDB - Building Your First Full-Stack App) Tj ET
+q 0.55 G 1 w 56 739.33 m 539.28 739.33 l S Q
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 729.33 Tm (About This Book) Tj ET
+q 0.78 G 0.6 w 56 724.33 m 539.28 724.33 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 714.33 Tm (An introductory guide to the MERN stack covering React components, Express APIs, MongoDB models) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 699.73 Tm (and how the pieces connect.) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 681.13 Tm (Author: Abu Fazal. This is an initial free learning resource. Feedback and corrections are welcome at) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 668.52 Tm (abufazal460@gmail.com.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 651.92 Tm (MERN stands for MongoDB, Express.js, React and Node.js. MongoDB stores data, Express provides the) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 637.32 Tm (API layer on top of Node.js, and React builds the user interface in the browser.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 617.72 Tm (A full-stack application usually has three clear boundaries: the database, the API and the client. Keeping) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 603.12 Tm (these boundaries explicit makes debugging and deployment much easier.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 576.52 Tm (2. React Frontend) Tj ET
+q 0.78 G 0.6 w 56 571.52 m 539.28 571.52 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 561.52 Tm (React organises interfaces into components. Props pass data into a component, state tracks values that) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 546.92 Tm (change inside it, and effects handle synchronisation with external systems such as API requests.) Tj ET
+q 0.93 G 56 417.32 483.28 112.00 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 517.32 Tm (function ProjectCard\({ title, summary }\) {) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 504.82 Tm (  return \() Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 492.32 Tm (    <article>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 479.82 Tm (      <h3>{title}</h3>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 467.32 Tm (      <p>{summary}</p>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 454.82 Tm (    </article>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 442.32 Tm (  \);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 429.82 Tm (}) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 409.32 Tm (Keep components focused and reusable. When a page needs remote data, show clear loading, empty and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 394.72 Tm (error states.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 368.12 Tm (3. Node.js and Express API) Tj ET
+q 0.78 G 0.6 w 56 363.12 m 539.28 363.12 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 353.12 Tm (Node.js runs JavaScript outside the browser, and Express makes it straightforward to define routes and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 338.52 Tm (middleware. A good API returns consistent response shapes and validates input before touching the) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 323.92 Tm (database.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 304.32 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 304.32 Tm (Group routes by feature, for example projects, journal and enquiries.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 288.42 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 288.42 Tm (Validate request bodies and query parameters.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 272.52 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 272.52 Tm (Return proper HTTP status codes for success, validation errors and missing resources.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 256.62 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 256.62 Tm (Keep secrets and connection strings in environment variables.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 236.72 Tm (MongoDB stores documents, and Mongoose adds schemas, validation and helpful query methods. Define) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 222.12 Tm (fields carefully, including required constraints and sensible defaults.) Tj ET
+q 0.93 G 56 130.02 483.28 74.50 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 192.52 Tm (const projectSchema = new Schema\({) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 180.02 Tm (  title: { type: String, required: true },) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 167.52 Tm (  slug: { type: String, required: true, unique: true },) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 155.02 Tm (  technologies: [String]) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 142.52 Tm (}, { timestamps: true }\);) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 122.02 Tm (Index fields you filter or sort by frequently, and avoid exposing internal database fields in public responses.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 95.42 Tm (5. Connecting the Pieces) Tj ET
+q 0.78 G 0.6 w 56 90.42 m 539.28 90.42 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 80.42 Tm (The React client calls the Express API, the API validates the request, reads or writes through Mongoose,) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (MERN Stack Starter Guide - Abu Fazal - Free Learning Resource) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1306 >>
+stream
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 790.00 Tm (and returns a JSON response. Use a single API client module in the frontend so base URLs, headers and) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 775.40 Tm (error handling stay consistent.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 748.80 Tm (6. Deployment Checklist) Tj ET
+q 0.78 G 0.6 w 56 743.80 m 539.28 743.80 l S Q
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 733.80 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 733.80 Tm (Set production environment variables.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 717.90 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 717.90 Tm (Confirm CORS and security headers.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 702.00 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 702.00 Tm (Test the production build locally before deploying.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 686.10 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 686.10 Tm (Verify public routes and API endpoints after deployment.) Tj ET
+BT 0.18 g /F3 10.2 Tf 1 0 0 1 70.00 666.20 Tm ("Start with a clear plan, build in small reviewable steps, and test each layer before moving on.") Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (MERN Stack Starter Guide - Abu Fazal - Free Learning Resource) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000432 00000 n 
+0000000541 00000 n 
+0000005804 00000 n 
+0000005966 00000 n 
+0000007324 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+7487
+%%EOF

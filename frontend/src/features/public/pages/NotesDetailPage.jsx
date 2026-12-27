@@ -9,6 +9,7 @@ import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
+import { findInitialNoteBySlug } from "../data/initialResources.js";
 
 export default function NotesDetailPage() {
   const { slug } = useParams();
@@ -16,21 +17,30 @@ export default function NotesDetailPage() {
   const noteQuery = useQuery({
     queryKey: ["note", slug],
     queryFn: async () => (await contentApi.getNote(slug)).data.data,
-    enabled: Boolean(slug)
+    enabled: Boolean(slug),
+    retry: false
   });
 
-  const note = noteQuery.data;
+  const initialNote = findInitialNoteBySlug(slug);
+  const usingInitialNote = Boolean(!noteQuery.data && noteQuery.isError && initialNote);
+  const note = noteQuery.data || (usingInitialNote ? initialNote : null);
   const isFree = note?.accessType === "free";
 
   const readQuery = useQuery({
     queryKey: ["note-read", slug],
     queryFn: async () => (await contentApi.readNote(slug)).data.data,
-    enabled: Boolean(slug && isFree),
+    enabled: Boolean(slug && isFree && !usingInitialNote),
     retry: false
   });
 
   const readContent = readQuery.data?.content ?? (isFree ? note?.contentHtml : "");
-  const readUrl = readQuery.data?.url ?? (isFree ? note?.pdfUrl : "");
+  const readUrl = usingInitialNote
+    ? isFree
+      ? note?.pdfUrl ?? ""
+      : ""
+    : readQuery.data?.url ?? (isFree ? note?.pdfUrl : "");
+  const readerLoading = !usingInitialNote && readQuery.isLoading;
+  const readerError = !usingInitialNote && readQuery.isError;
 
   if (noteQuery.isLoading) {
     return (
@@ -42,7 +52,7 @@ export default function NotesDetailPage() {
     );
   }
 
-  if (noteQuery.isError) {
+  if (!note) {
     const isNotFound = noteQuery.error?.statusCode === 404;
 
     return (
@@ -145,9 +155,9 @@ export default function NotesDetailPage() {
             </Text>
           </div>
 
-          {readQuery.isLoading ? (
+          {readerLoading ? (
             <StateCard state="loading" title="Preparing reader" description="Loading the note content." />
-          ) : readQuery.isError ? (
+          ) : readerError ? (
             <StateCard
               state="error"
               title="Unable to load the reader"

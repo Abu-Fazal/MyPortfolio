@@ -1,4 +1,4 @@
-# Project Development Roadmap
+﻿# Project Development Roadmap
 
 Master checklist shared across **Cline**, **Qoder**, and **Google Antigravity**. 
 Agents must update task checkboxes (`[x]` / `[ ]`) as work is completed.
@@ -39,8 +39,8 @@ Agents must update task checkboxes (`[x]` / `[ ]`) as work is completed.
 
 ---
 
-## Phase 3: Frontend Core & Design System (Monochrome Atomic Design — ADR-014)
-- [x] Monochrome Design System token definitions, Tailwind CSS tokens (`100`–`900` colors & typography), 5-layer Atomic Design directory (`atoms`, `molecules`, `organisms`, `templates`, `pages`), and automated anti-bypass validator.
+## Phase 3: Frontend Core & Design System (Monochrome Atomic Design â€” ADR-014)
+- [x] Monochrome Design System token definitions, Tailwind CSS tokens (`100`â€“`900` colors & typography), 5-layer Atomic Design directory (`atoms`, `molecules`, `organisms`, `templates`, `pages`), and automated anti-bypass validator.
 - [x] Core Monochrome `atoms` & `molecules` UI library implementation (buttons, inputs, labels, search box, tags, image frames, rating badges).
 - [x] Zustand stores setup (theme, auth, ui).
 - [x] Axios client setup with interceptors and error handlers.
@@ -110,10 +110,10 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 
 ---
 
-## Design System Migration: Sushi → Monochrome
-- [x] `frontend/src/design-system/foundations/tokens.js`: SUSHI_* → DESIGN_* monochrome tokens (coal/grey/white, typography 100–900 pt, spacing nano/mini/small/base/loose/alone, shadows 1–4).
-- [x] `frontend/tailwind.config.js`: sushi: → mono: prefix; DESIGN_COLORS/DESIGN_TYPOGRAPHY imports.
-- [x] `frontend/src/assets/styles/tailwind.css`: --sushi-* → --mono-* CSS variables.
+## Design System Migration: Sushi â†’ Monochrome
+- [x] `frontend/src/design-system/foundations/tokens.js`: SUSHI_* â†’ DESIGN_* monochrome tokens (coal/grey/white, typography 100â€“900 pt, spacing nano/mini/small/base/loose/alone, shadows 1â€“4).
+- [x] `frontend/tailwind.config.js`: sushi: â†’ mono: prefix; DESIGN_COLORS/DESIGN_TYPOGRAPHY imports.
+- [x] `frontend/src/assets/styles/tailwind.css`: --sushi-* â†’ --mono-* CSS variables.
 - [x] All `Sushi*.jsx` renamed to `*.jsx` with mono-* tokens across atoms/molecules/organisms.
 - [x] All `sushi-*` Tailwind classes replaced with `mono-*` across layouts, pages, and admin UI.
 - [x] `scripts/validate-design-system.js`: Updated to validate DESIGN_* tokens and Monochrome color families.
@@ -180,7 +180,7 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Remove previous font imports/declarations from frontend runtime and Nginx error pages; frontend build passes.
 
 ## Home Hero TechText Integration
-- [x] Integrate React Bits TechText on only the Home hero “Abu Fazal” heading.
+- [x] Integrate React Bits TechText on only the Home hero â€œAbu Fazalâ€ heading.
 - [x] Keep responsive word layout and Helvetica/Geist typography; frontend production build passes.
 - [x] Remove the temporary theme-aware box and restore the earlier hero heading style per owner request.
 - [x] Refine letter spacing and outline width for clearer B/F glyphs; frontend build passes.
@@ -197,4 +197,64 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Upgrade global `useAnimatedContent` in `design-system/templates/PublicPageTemplate.jsx` to run selectively on headings (`h1`, `h2`) and key paragraphs (`p`) across the site with `SplitText` clip masks (`yPercent: 130`), paused beat delays (`0.16s`/`0.28s`), `expo.out`/`power4.out` easing, and automatic `SplitText` cleanup.
 - [x] Integrate `FlipTextReveal` selectively on `AboutPage.jsx` hero, section headings, Jamia Academy intro, Philosophy, quote, and CTA (keeping card grids clean).
 - [ ] Verify `npm run lint`, `npm run validate:design-system`, and `npm run build:frontend` after user command approval.
+
+---
+
+## Completed Fixes (2026-12-27)
+- [x] Contact page "Find Me Here" right-side Google Maps embed iframe added (`frontend/src/features/public/pages/ContactPage.jsx`) + `https://www.google.com` added to Nginx CSP `frame-src` (`docker/nginx/conf.d/security.conf`).
+- [x] Work page dynamic project slug routing fixed: "View Project" opens `/work/:slug` instead of preview modal; fallback project details wired for sample projects (`WorkPage.jsx`, `ProjectDetailPage.jsx`, `ProjectCard.jsx`, `HomePage.jsx`).
+- [x] Journal article slug routing fixed: sample article fallback content + TOC + Related Articles added so `/journal/:slug` opens without 404 error screen (`JournalPage.jsx`, `JournalDetailPage.jsx`).
+
+---
+
+## Production-Ready Audit Tracker (Phases 1â€“5)
+
+Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`)
+
+| Phase | Kaam (Simple Hinglish) | Est. Time | Status |
+|---|---|:---:|:---:|
+| **Phase 1: Critical Bugs & Core Fixes** | `AdminDashboardPage.jsx` me `useQuery` import fix karo; `AboutPage.jsx` ke broken characters & dummy emails fix karo; `PublicLayout.jsx` me Footer/Header me "Report a Problem" button wire karo; `/account` test fail fix karo | 1â€“2 din | âœ… Done |
+| **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2â€“3 din | âœ… Done |
+| **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3â€“5 din | â¬œ Pending |
+| **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4â€“6 din | â¬œ Pending |
+| **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1â€“2 din | â¬œ Pending |
+
+### Phase 1: Critical Bugs & Core Fixes â€” âœ… Done
+- [x] Fix missing `useQuery` import in `frontend/src/features/admin/pages/AdminDashboardPage.jsx`.
+- [x] Fix broken replacement characters and placeholder email (`abu.fazal@example.com` â†’ `abufazal460@gmail.com`) plus CTA link in `frontend/src/features/public/pages/AboutPage.jsx`.
+- [x] Wire `openIssueModal` to a visible "Report a Problem" button in Header (desktop + mobile drawer) and Footer via `frontend/src/app/layouts/PublicLayout.jsx`.
+- [x] Fix deferred `/account` router regression test (`tests/unit/frontend/sushi-components.test.js`); frontend unit suite passes 4/4.
+- [x] Align Contact page left-side location text, coordinates (`27.1998Â° N, 76.6827Â° E`), directions link, and email (`abufazal460@gmail.com`) with the real map embed and verified email.
+
+### Phase 2: Real Content (`content.md`) â€” âœ… Done (2026-12-27)
+- [x] Create `content.md` with real bio, Jamia Academy teaching details, verified skills, services, projects, social/contact links, and a `To Confirm` checklist for owner-unconfirmed items.
+- [x] Replace placeholder/demo project details, screenshots, GitHub URLs, and Live URLs for Sabr Studio, Jamia Academy, and Unite for Nation (`WorkPage.jsx`, `ProjectDetailPage.jsx`, `HomePage.jsx`, `AboutPage.jsx`, `frontend/public/projects/`); removed demo projects and fabricated metrics/SLA/coverage claims.
+- [x] Add initial resume PDF at `frontend/public/resume.pdf` (verified facts only, unconfirmed items marked `To Confirm`) and wire it on About page and Contact/PlatformMatrix.
+- [x] Add initial Journal articles (6), Books (3 free PDFs), and Hinglish Notes (3 with inline HTML + PDFs) with local covers/PDFs under `frontend/public/journal/` and `frontend/public/resources/`; Books/Notes pages fall back to the initial collection when API data is empty/unavailable.
+- [x] Fix social/contact links and unverified copy in `Footer.jsx`, `PlatformMatrix.jsx`, `ContactPage.jsx`, `JournalDetailPage.jsx`, `public.routes.jsx`; removed sample testimonials and dead journal pagination.
+- [x] Verification: frontend unit tests 13/13 pass, oxlint 0 errors on changed files, `npm run build --workspace frontend` passes.
+- [ ] Owner review of `To Confirm` items in `content.md` (exact base city, official designation/start date/student count/certificates, education details/dates, project role/contribution, screenshot permission, resume approval, final resource titles/links, genuine testimonials, current availability).
+
+### Phase 3: Remaining Public & Journal Features
+- [x] Connect `JournalPage.jsx` to live `contentApi.listJournal` API with Featured Article banner, working pagination, and Books/Notes section entry.
+- [x] Add scroll-based Reading Progress bar and Code Block Copy button on `JournalDetailPage.jsx`.
+- [x] Add separate Project Category Filter and Project Name Search controls on `WorkPage.jsx` (FR-FILTER-01 / FR-027).
+- [x] Add Table of Contents, Role/Development Process sections, and project attribution in enquiry form on `ProjectDetailPage.jsx`.
+- [ ] Replace `/account` `ShellPage` placeholder with real User Account page (profile, liked articles, comments, account deletion flow).
+
+Phase 3 handover review (2026-12-27): the four public/journal items above were already present in source and are now marked done. `/account` now routes to a real profile screen with sign-out and email-based deletion request, but per-user liked-article/comment lists and a server-side deletion endpoint are still missing; leave this item pending until those capabilities are implemented.
+
+### Phase 4: Admin Panel Complete
+- [ ] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization).
+- [ ] Wire direct Cloudinary image/PDF upload in `AdminMediaPage.jsx` and content forms.
+- [ ] Implement Newsletter double opt-in (Resend API) and Scheduled Publishing workflow.
+- [ ] Add comment hide-reason UI, email notifications, and appeal review workflow in `AdminCommentsPage.jsx`.
+- [ ] Integrate real privacy-first website analytics tracking (page views, section engagement, clicks) into `AdminAnalyticsPage.jsx`.
+
+### Phase 5: SEO, Privacy & Legal
+- [ ] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, and Open Graph tags across all public pages.
+- [ ] Create `frontend/public/robots.txt` and `frontend/public/sitemap.xml`.
+- [ ] Update `PrivacyPolicyPage.jsx` with accurate Google Auth, analytics, data retention, and account deletion details (FR-PRIVACY-01).
+- [ ] Finalize owner open decisions (O1â€“O23): retention periods, backup/recovery plan, analytics provider, cookie consent, upload limits, and `www` vs root canonical redirect.
+
 

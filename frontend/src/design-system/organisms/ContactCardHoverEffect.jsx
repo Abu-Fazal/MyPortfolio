@@ -213,8 +213,6 @@ export function TestimonialCards({ testimonials }) {
     };
   }, [testimonials]);
 
-  if (!testimonials?.length) return null;
-
   return (
     <section id="testimonials" className="home-testimonials" data-no-reveal aria-labelledby="testimonials-title">
       <h2 ref={titleRef} id="testimonials-title" className="home-testimonials__title" aria-label="Trusted by clients">
@@ -223,7 +221,7 @@ export function TestimonialCards({ testimonials }) {
         ))}
       </h2>
       <p className="home-testimonials__note">Sample testimonials</p>
-      <div ref={cardsRef} className="home-testimonials__cards">
+      {testimonials?.length ? <div ref={cardsRef} className="home-testimonials__cards">
         {testimonials.map((item) => (
           <article className="home-testimonials__card" key={item.id}>
             <span className="home-testimonials__quote" aria-hidden="true">“</span>
@@ -233,7 +231,7 @@ export function TestimonialCards({ testimonials }) {
             <p className="home-testimonials__person">{item.name} · {item.role}</p>
           </article>
         ))}
-      </div>
+      </div> : null}
     </section>
   );
 }

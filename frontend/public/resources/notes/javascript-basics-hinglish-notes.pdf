@@ -1,0 +1,87 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 3970 >>
+stream
+BT 0.08 g /F2 20 Tf 1 0 0 1 56.00 790.00 Tm (JavaScript Basics - Hinglish Notes) Tj ET
+BT 0.32 g /F1 10.5 Tf 1 0 0 1 56.00 762.00 Tm (Subject: JavaScript | Topic: Variables, Functions & Loops) Tj ET
+q 0.55 G 1 w 56 742.77 m 539.28 742.77 l S Q
+BT 0.3 g /F3 10 Tf 1 0 0 1 56.00 736.77 Tm (JavaScript ke basic concepts simple Hinglish me: variables, data types, functions, conditions aur loops ke) Tj ET
+BT 0.3 g /F3 10 Tf 1 0 0 1 56.00 722.57 Tm (practical examples.) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 698.37 Tm (Variables aur Data Types) Tj ET
+q 0.78 G 0.6 w 56 693.37 m 539.28 693.37 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 684.37 Tm (JavaScript me variable banane ke liye let, const ya var use hota hai. Aaj ke code me let aur const prefer) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 669.77 Tm (karein: const un values ke liye jo change nahi hoti, aur let un values ke liye jo baad me update hoti hain.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 650.17 Tm (Common data types hain string, number, boolean, null, undefined, object aur array. Type samajhna zaroori) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 635.57 Tm (hai kyunki comparison aur calculations me isi se behaviour decide hota hai.) Tj ET
+q 0.93 G 56 555.97 483.28 62.00 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 605.97 Tm (const name = "Abu";) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 593.47 Tm (let score = 0;) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 580.97 Tm (const skills = ["HTML", "CSS", "JavaScript"];) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 568.47 Tm (score = score + 10;) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 541.97 Tm (Functions) Tj ET
+q 0.78 G 0.6 w 56 536.97 m 539.28 536.97 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 527.97 Tm (Function reusable code ka block hota hai. Aap function declaration ya arrow function use kar sakte hain.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 513.37 Tm (Parameters input hote hain aur return value output deta hai.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 493.77 Tm (Chhote, single-purpose functions likhna code ko test karna aur samajhna easy banata hai.) Tj ET
+q 0.93 G 56 401.67 483.28 74.50 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 464.17 Tm (function add\(a, b\) {) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 451.67 Tm (  return a + b;) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 439.17 Tm (}) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 426.67 Tm () Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 414.17 Tm (const greet = \(name\) => `Hello, ${name}`;) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 387.67 Tm (Conditions aur Loops) Tj ET
+q 0.78 G 0.6 w 56 382.67 m 539.28 382.67 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 373.67 Tm (if / else se conditions check hoti hain. Array ke har item par kaam karne ke liye for...of, map, filter ya) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 359.07 Tm (forEach use kar sakte hain.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 339.47 Tm (Loop me tab tak rukna chahiye jab tak condition false na ho jaye; warna infinite loop ho sakta hai.) Tj ET
+q 0.93 G 56 272.37 483.28 49.50 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 309.87 Tm (const numbers = [1, 2, 3, 4];) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 297.37 Tm (const doubled = numbers.map\(\(n\) => n * 2\);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 284.87 Tm (const even = numbers.filter\(\(n\) => n % 2 === 0\);) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 258.37 Tm (Practice) Tj ET
+q 0.78 G 0.6 w 56 253.37 m 539.28 253.37 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 244.37 Tm (Ek chhota program likhein jo student ke marks array se average nikaale aur bataye ki student pass hai ya) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 229.77 Tm (fail. Isme variables, function, loop aur condition ka use karein.) Tj ET
+BT 0.42 g /F1 8.8 Tf 1 0 0 1 56.00 210.17 Tm (Author: Abu Fazal. Feedback: abufazal460@gmail.com) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (JavaScript Basics - Hinglish Notes - Abu Fazal - Free Hinglish Study Notes) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000000534 00000 n 
+0000004556 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4718
+%%EOF

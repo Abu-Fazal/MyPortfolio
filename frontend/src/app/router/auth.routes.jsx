@@ -1,8 +1,8 @@
 import React from "react";
 
-const ShellPage = React.lazy(() => import("../../design-system/pages/ShellPage.jsx").then((module) => ({ default: module.ShellPage })));
 const AdminLoginPage = React.lazy(() => import("../../features/admin/pages/AdminLoginPage.jsx"));
 const LoginPage = React.lazy(() => import("../../features/public/pages/LoginPage.jsx"));
+const UserAccountPage = React.lazy(() => import("../../features/public/pages/UserAccountPage.jsx"));
 
 export const AUTH_ROUTE_DEFINITIONS = [
   {
@@ -44,13 +44,7 @@ export function buildAuthRouteElements() {
       ) : route.path === "/admin/login" ? (
         <AdminLoginPage />
       ) : (
-        <ShellPage
-          title={route.title}
-          badge={route.badge}
-          subtitle={route.subtitle}
-          description={route.description}
-          noIndex={route.noIndex}
-        />
+        <UserAccountPage />
       )
   }));
 }

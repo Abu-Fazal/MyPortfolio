@@ -1,105 +1,503 @@
 import React, { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
+import { Pagination } from "../../../design-system/molecules/Pagination.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { contentApi } from "../../../services/api/content.api.js";
 
-const CATEGORIES = [
-  { label: "All Articles", value: "all" },
-  { label: "Architecture", value: "Architecture" },
-  { label: "React & Node", value: "React & Node" },
-  { label: "Career & Freelancing", value: "Career & Freelancing" },
-  { label: "DevOps", value: "DevOps" }
-];
+const JOURNAL_PAGE_SIZE = 3;
 
-const ARTICLES = [
+export function toArticleSlug(value = "") {
+  return String(value)
+    .toLowerCase()
+    .trim()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export const ARTICLES = [
   {
-    slug: "microservices-vs-monolith",
-    title: "Microservices vs Monolith: Choosing the Right Path in 2025",
-    category: "Architecture",
-    date: "Oct 18, 2024",
-    dateValue: "2024-10-18",
+    slug: "my-web-development-journey",
+    title: "Meri Web Development Journey: HTML Se Full-Stack Tak",
+    category: "Learning Journey",
+    date: "Dec 27, 2026",
+    dateValue: "2026-12-27",
     readTime: "5 min read",
-    excerpt: "A pragmatic evaluation of when to break down your monolith and when distributed systems introduce unnecessary complexity.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1SxW3Mvpg7MK645M52pLJwdXlIUK7-4E84w8Osu1qepkdeIX514rsfcXujnEcukVtV9sN6oXl2Im4pKtB4FLmJ1c02otXRF-2oAQZAdm-dvwUA27jH411N2JwPQYli377ry0-Vj-A3kKDHs6j08vEFWfsFLcuOTZVkvKNHCl2KF_sYy9dH8wnIY3CwyAFC5rZso3AGY2JBU5KgqaNPm2omBq-ptwFY3E0YZUDxQU",
-    mobileImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Laptop screen displaying code for a microservices architecture article"
+    excerpt: "Kaise HTML aur CSS se shuru hokar frontend, full-stack development, APIs aur databases ko samajhne tak ka safar aage badha.",
+    image: "/journal/my-web-development-journey.svg",
+    imageAlt: "Cover illustration for Meri Web Development Journey: HTML Se Full-Stack Tak",
+    content: `
+      <h2>Shuruaat: HTML Aur CSS Se</h2>
+      <p>Meri web development journey ki shuruaat HTML aur CSS se hui. Pehle maine dekha ki ek simple page kaise banaya jata hai — headings, paragraphs, links aur images se structure kaise banta hai, aur CSS se usko layout aur style kaise diya jata hai.</p>
+      <p>Shuru me chhoti-chhoti cheezein practice karna sabse zyada useful lagi: ek personal profile page, ek simple landing page, aur responsive layout ko mobile aur desktop dono par test karna.</p>
+      <h2>Frontend Se Full-Stack Tak</h2>
+      <p>Jaise-jaise basics clear hue, JavaScript aur phir React ki taraf interest badha. Components, props aur state ko samajhne ke baad ye clear ho gaya ki UI ko chhote reusable parts me kaise todte hain.</p>
+      <p>Phir curiosity hui ki data aata kahan se hai. Isi curiosity ne Node.js, Express.js, MongoDB aur Mongoose tak pahunchaya — API kaise banti hai, database me data kaise store hota hai, aur frontend usse kaise connect hota hai.</p>
+      <ul>
+        <li>HTML aur CSS se structure aur responsive layout</li>
+        <li>JavaScript se interactivity</li>
+        <li>React se component-based UI</li>
+        <li>Node.js, Express aur MongoDB se backend aur database</li>
+      </ul>
+      <h2>Abhi Kya Seekh Raha Hoon</h2>
+      <p>Abhi main Data Structures &amp; Algorithms, System Design, full-stack development aur AI-assisted development par focus kar raha hoon. Saath hi teaching aur communication skills par bhi kaam kar raha hoon.</p>
+      <blockquote>Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.</blockquote>
+      <h2>Aage Ka Plan</h2>
+      <p>Mera goal simple hai: concepts ko aur gehra samajhna, chhote practical projects banana, aur jo seekha hai usko simple language me share karna.</p>
+    `
   },
   {
-    slug: "react-server-components",
-    title: "Mastering React Server Components & Streaming SSR",
-    category: "React & Node",
-    date: "Oct 12, 2024",
-    dateValue: "2024-10-12",
+    slug: "html-css-javascript-foundations",
+    title: "HTML, CSS Aur JavaScript: Web Ki Foundation",
+    category: "Web Development",
+    date: "Dec 24, 2026",
+    dateValue: "2026-12-24",
+    readTime: "5 min read",
+    excerpt: "Web development ke teen core pillars ko simple language me samajhiye aur ek chhote practice project se shuru kijiye.",
+    image: "/journal/html-css-javascript-foundations.svg",
+    imageAlt: "Cover illustration for HTML, CSS Aur JavaScript: Web Ki Foundation",
+    content: `
+      <h2>Web Ki Teen Buniyad</h2>
+      <p>HTML, CSS aur JavaScript web development ke teen core pillars hain. Inko alag-alag samajhna zaroori hai:</p>
+      <ul>
+        <li><strong>HTML</strong> page ka structure aur meaning define karta hai — headings, paragraphs, lists, links, images aur forms.</li>
+        <li><strong>CSS</strong> presentation sambhalta hai — colors, spacing, typography, layout aur responsive design.</li>
+        <li><strong>JavaScript</strong> behaviour add karta hai — clicks, form validation, animations aur API se data fetch karna.</li>
+      </ul>
+      <h2>HTML: Sahi Element Chuno</h2>
+      <p>Semantic elements jaise header, nav, main, section aur footer use karne se markup padhna easy hota hai aur accessibility bhi better hoti hai.</p>
+      <pre><code>&lt;main&gt;
+  &lt;h1&gt;My First Page&lt;/h1&gt;
+  &lt;p&gt;Hello, world.&lt;/p&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+      <h2>CSS: Layout Aur Responsive Design</h2>
+      <p>Box model clear hone ke baad Flexbox aur CSS Grid seekhna sabse useful hota hai. Mobile-first styles likhein aur zaroorat ke hisaab se wider screens ke liye breakpoints add karein. Relative units jaise rem typography aur spacing ke liye achhe hote hain.</p>
+      <h2>JavaScript: Interactivity</h2>
+      <p>Variables, functions, arrays, objects aur events se shuru karein. Jab API se data aaye, to loading aur error states ko explicitly handle karein.</p>
+      <pre><code>const button = document.querySelector("button");
+button.addEventListener("click", () =&gt; {
+  console.log("Button clicked");
+});</code></pre>
+      <h2>Practice Project</h2>
+      <p>Ek personal profile page banayein jisme heading, short bio, skills ki list aur contact link ho. CSS se responsive layout banayein aur JavaScript se light/dark theme toggle karein.</p>
+      <blockquote>Web development ki foundation strong karne ka sabse achha tarika hai chhote projects ko baar-baar banana aur improve karna.</blockquote>
+    `
+  },
+  {
+    slug: "mern-stack-overview",
+    title: "MERN Stack Explained: React Se MongoDB Tak",
+    category: "MERN Stack",
+    date: "Dec 20, 2026",
+    dateValue: "2026-12-20",
     readTime: "6 min read",
-    excerpt: "Deep dive into zero-bundle-size components, suspense boundaries, and streaming data effectively in modern web applications.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAOKpqo2XwHBtrTkuNlIaTAQwvRA1vsBTVfCpTeRIppzKKKt1GcQJYyU7rdPdQ7fsKPFE7yhvDg_9sMcjDl9iFBu1_N3mRGs8OrY7zMS6DkSYmTiOO3KAdvC2aDGUDxNb0LUG2benqheJPgvxuWK9KHuAE4tID5kVc34U7MYwRlqEZ-eguugjlOQKRwIYvJOh0uiGMQJX1qcK0oj9u0xchAG7rtu95qFR4gQbbQ_K4",
-    mobileImage: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "UX wireframe sketch illustrating React interface components"
+    excerpt: "MongoDB, Express, React aur Node.js kaise milkar ek full-stack application banate hain, iska practical overview.",
+    image: "/journal/mern-stack-overview.svg",
+    imageAlt: "Cover illustration for MERN Stack Explained: React Se MongoDB Tak",
+    content: `
+      <h2>MERN Kya Hai?</h2>
+      <p>MERN ka matlab hai MongoDB, Express.js, React aur Node.js. Ye chaar technologies milkar ek full-stack application banati hain:</p>
+      <ul>
+        <li><strong>MongoDB</strong> database hai jahan data documents ke roop me store hota hai.</li>
+        <li><strong>Express.js</strong> Node.js ke upar API routes aur middleware banata hai.</li>
+        <li><strong>React</strong> browser me component-based user interface banata hai.</li>
+        <li><strong>Node.js</strong> JavaScript ko server par run karta hai.</li>
+      </ul>
+      <h2>Application Ke Teen Hissa</h2>
+      <p>Ek full-stack app me teen clear boundaries hoti hain: database, API aur client. Inhe alag rakhna debugging aur deployment ko simple banata hai.</p>
+      <h2>React Frontend</h2>
+      <p>React me UI chhote components me divide hoti hai. Props se data upar se neeche jata hai, state component ke andar change hone wala data track karta hai, aur effects API requests jaise external kaam handle karte hain.</p>
+      <pre><code>function ProjectCard({ title, summary }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;{summary}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      <h2>Express Aur Node.js API</h2>
+      <p>Express me routes aur middleware define karna straightforward hota hai. Achhi API consistent response shape deti hai aur database ko touch karne se pehle input validate karti hai.</p>
+      <ul>
+        <li>Routes ko feature ke hisaab se group karein</li>
+        <li>Request body aur query parameters validate karein</li>
+        <li>Success, validation error aur missing resource ke liye sahi HTTP status codes use karein</li>
+        <li>Secrets aur connection strings environment variables me rakhein</li>
+      </ul>
+      <h2>MongoDB Aur Mongoose</h2>
+      <p>Mongoose schemas, validation aur helpful query methods provide karta hai. Fields ko carefully define karein aur public API me sirf zaroori data return karein.</p>
+      <h2>Sab Kaise Connect Hota Hai?</h2>
+      <p>React client Express API ko call karta hai, API request validate karke Mongoose ke through data read ya write karti hai, aur JSON response return karti hai. Frontend me ek hi API client module rakhein taaki base URL, headers aur error handling consistent rahein.</p>
+      <blockquote>Start with a clear plan, build in small reviewable steps, and test each layer before moving on.</blockquote>
+    `
   },
   {
-    slug: "zero-downtime-deployments",
-    title: "Zero-Downtime Deployments with Docker and GitHub Actions",
-    category: "DevOps",
-    date: "Sep 29, 2024",
-    dateValue: "2024-09-29",
-    readTime: "4 min read",
-    excerpt: "Automating CI/CD pipelines for Node.js backends with rolling updates and robust health checks.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAX8-9wD--9KUzQhwE7rtFysXakK00D_f6Lpqsls1tOLNcZMqNmVOQ8obRCZPbOAhBcXiRa8-z6Ml9HunWl-KiZAqSKue1ZJg2SrpZz6zOPL8e6xo6eVyxxu1ETqzwhtZQmdvetXKRj6vUs54BJyYqu0AiGja_UQjNy5qiqQsn-QxDNbJUb068E32Fxw8fkum_jlW2sbfm9P50cmTKCMEUshbSr-xfyrQmgkZ8ftD0",
-    mobileImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Colorful abstract gradient representing cloud deployment pipelines"
-  },
-  {
-    slug: "scaling-as-solo-freelancer",
-    title: "Scaling as a Solo Freelance Developer: Systems & Contracts",
-    category: "Career & Freelancing",
-    date: "Sep 15, 2024",
-    dateValue: "2024-09-15",
-    readTime: "7 min read",
-    excerpt: "How to transition from hourly billing to value-based pricing, manage client expectations, and automate your workflow.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDiLOuO0-XDmdNDEzKfRZP2qlBi9208UuE_v4Q-jSbPmS9HCvJ-fB83T2xXFDRjhcjFkHeL9gxrmWTmBo1T2OJZqlWzJ6JYutoRD2fCeXxUFQSAh3CKY_JuLz0c3wFJhWd-moDjQV5FMTbadlg3VvkOH80CnTgY0oup9lIo_KOC_1JsVy-m3fglJNQObrDiN1GxmNiLUGp1hm2sMdaij_echZBAVP4BmtumY6nWTpg",
-    mobileImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Developer working at a laptop on a bright desk"
-  },
-  {
-    slug: "optimizing-mongodb-pipelines",
-    title: "Optimizing MongoDB Aggregation Pipelines for High Throughput",
-    category: "Architecture",
-    date: "Sep 02, 2024",
-    dateValue: "2024-09-02",
+    slug: "prompt-engineering-ai-assisted-coding",
+    title: "Prompt Engineering Aur AI-Assisted Coding",
+    category: "AI-Assisted Development",
+    date: "Dec 16, 2026",
+    dateValue: "2026-12-16",
     readTime: "5 min read",
-    excerpt: "Techniques for indexing, stage ordering, and memory management to process millions of documents without hitting limits.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBLTUgAzYJ0t4dNlOV0AFNCvyea_-doFOvd3K5isoa9g7qnBHgHKGnuDtYXrQAyv4cbVjgqOhj8U92g-ohSpgmTTBsNkpAc8zSqTF20n1vh9aBIj_Zx5PNt7TL6adUfYJffpb6QVuBu0en0oE_vzioROY3BEdpQQ0-JzZ0fqGjCfRYPTUWauniod_bmkNfoAfnmrr1C2Upf2dmpHiyR6YrZ8edXoDfdi6SA0p-OpQE",
-    mobileImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Server racks representing database performance and scaling"
+    excerpt: "AI ko clear instructions kaise dein, generated code ko kaise review karein aur debugging me AI ka useful use kaise karein.",
+    image: "/journal/prompt-engineering-ai-assisted-coding.svg",
+    imageAlt: "Cover illustration for Prompt Engineering Aur AI-Assisted Coding",
+    content: `
+      <h2>Prompt Engineering Kya Hai?</h2>
+      <p>Prompt engineering ka matlab hai AI ko clear, specific aur useful instructions dena taaki output ko verify karna easy ho. Vague request se vague answer milta hai; specific request ke result check karna aasan hota hai.</p>
+      <h2>Achhe Prompt Ke Elements</h2>
+      <ul>
+        <li><strong>Goal:</strong> aap exactly kya banana ya solve karna chahte hain</li>
+        <li><strong>Context:</strong> framework, existing patterns, relevant files aur error message</li>
+        <li><strong>Constraints:</strong> kya change nahi hona chahiye aur kaunsi libraries allowed hain</li>
+        <li><strong>Output format:</strong> code, explanation ya step-by-step plan</li>
+      </ul>
+      <h2>AI-Assisted Coding Workflow</h2>
+      <p>Main AI ko draft aur exploration ke liye use karta hoon. Generated code ko blindly paste karne ke bajaye line by line padhna, edge cases check karna aur project conventions ke saath match karna zaroori hai.</p>
+      <ul>
+        <li>Ek time par ek focused change maangein</li>
+        <li>Error message aur reproduction steps prompt me include karein</li>
+        <li>Har change ke baad test karein</li>
+        <li>Secrets, API keys ya private user data kabhi prompt me na daalein</li>
+      </ul>
+      <h2>Debugging Me AI Ka Use</h2>
+      <p>Debugging prompt me batayein ki aap kya expect kar rahe the, actually kya hua, exact error kya hai, aur aapne kya try kiya. Pehle likely causes poochein, phir ek-ek hypothesis test karein.</p>
+      <blockquote>AI-assisted development works best when you can explain and verify the result.</blockquote>
+    `
   },
   {
-    slug: "state-management-2025",
-    title: "State Management in 2025: Context, Zustand, or Server State?",
-    category: "React & Node",
-    date: "Aug 21, 2024",
-    dateValue: "2024-08-21",
+    slug: "teaching-web-development-jamia-academy",
+    title: "Teaching Web Development At Jamia Academy",
+    category: "Teaching",
+    date: "Dec 12, 2026",
+    dateValue: "2026-12-12",
     readTime: "4 min read",
-    excerpt: "A practical breakdown of when to reach for global client state vs server caches like TanStack Query.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAZYk9jt8LALz0WcpxEwmJ2K4w4rttMdG44vaX0-C7EkKGatuYA6YeRT14lA_k88tA0nHWWUigdACnqi480OH_T8Zn4doskgVHhANxs0Refr4fwXJpBjXoI4bcJWjXVeHxWWoGdyQDYwPQ6tvclkY34bGIxkdMTuB2fnKVnGqrgNKNnpLabGKnsY4_xPBrfICqwJaYbTWPSQm8WcfdPYlX5jMENgDk2f9EyHGsvLaw",
-    mobileImage: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Laptop showing a clean digital design article"
+    excerpt: "Jamia Academy me computer fundamentals aur web development padhane ke approach, topics aur practical teaching learnings.",
+    image: "/journal/teaching-web-development-jamia-academy.svg",
+    imageAlt: "Cover illustration for Teaching Web Development At Jamia Academy",
+    content: `
+      <h2>Jamia Academy Me Teaching</h2>
+      <p>Main Jamia Academy me computer fundamentals aur web development padhata hoon. Teaching areas me Basic Computer Concepts, Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript aur Practical Website Development shamil hain.</p>
+      <h2>Kaise Padhata Hoon</h2>
+      <p>Mera focus simple explanations par hai. Concepts ko real examples ke saath jodna aur learners ko khud code likhkar practice karne dena sabse effective lagta hai.</p>
+      <ul>
+        <li>Pehle concept clear karna, phir chhota example dikhana</li>
+        <li>Har topic ke baad hands-on practice karana</li>
+        <li>Questions ko encourage karna aur step-by-step debug karna</li>
+        <li>Practical website projects se confidence build karna</li>
+      </ul>
+      <h2>Computer Fundamentals Se Web Development Tak</h2>
+      <p>Basic aur advanced computer concepts learners ke liye foundation banate hain. Uske baad HTML aur CSS se page structure aur styling aati hai, JavaScript se interactivity, aur Practical Website Development me poora chhota project banaya jata hai.</p>
+      <h2>Teaching Se Sikha</h2>
+      <p>Teaching ne mujhe concepts ko aur simple language me samjhane ki practice di hai. Jab kisi learner ko koi topic samajh aata hai, to usse apne basics bhi strong hote hain.</p>
+      <blockquote>Teaching computer fundamentals and web development, helping learners understand programming concepts and build practical web projects.</blockquote>
+    `
+  },
+  {
+    slug: "mongodb-mongoose-basics",
+    title: "MongoDB Aur Mongoose: Schema Se CRUD Tak",
+    category: "MERN Stack",
+    date: "Dec 8, 2026",
+    dateValue: "2026-12-08",
+    readTime: "5 min read",
+    excerpt: "MongoDB documents, Mongoose schema aur model, aur create, read, update, delete operations ke practical examples.",
+    image: "/journal/mongodb-mongoose-basics.svg",
+    imageAlt: "Cover illustration for MongoDB Aur Mongoose: Schema Se CRUD Tak",
+    content: `
+      <h2>MongoDB Basics</h2>
+      <p>MongoDB ek document database hai. Data collections me documents ke roop me store hota hai, aur documents JSON jaise structure rakhte hain. Relational database ke tables aur rows ki jagah yahan collections aur documents hote hain.</p>
+      <h2>Mongoose Schema Aur Model</h2>
+      <p>Mongoose MongoDB ke liye schema define karna easy banata hai. Schema fields, types, required constraints aur defaults batata hai, aur model us schema ka compiled version hota hai jise queries ke liye use karte hain.</p>
+      <pre><code>const mongoose = require("mongoose");
+
+const noteSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  slug: { type: String, required: true, unique: true },
+  content: String
+}, { timestamps: true });
+
+const Note = mongoose.model("Note", noteSchema);</code></pre>
+      <h2>CRUD Operations</h2>
+      <ul>
+        <li><strong>Create:</strong> <code>Model.create()</code> ya <code>new Model().save()</code></li>
+        <li><strong>Read:</strong> <code>find()</code>, <code>findOne()</code>, <code>findById()</code></li>
+        <li><strong>Update:</strong> <code>findByIdAndUpdate()</code></li>
+        <li><strong>Delete:</strong> <code>findByIdAndDelete()</code></li>
+      </ul>
+      <pre><code>const note = await Note.create({ title: "JS Notes", slug: "js-notes" });
+const list = await Note.find();
+await Note.findByIdAndUpdate(note._id, { content: "Updated" });</code></pre>
+      <h2>Practical Tips</h2>
+      <p>Connection string environment variable me rakhein, public APIs me sirf zaroori fields return karein, aur database errors ko handle karein. Production me indexes aur validation zaroor test karein.</p>
+      <blockquote>Good schemas and clear validation make database code easier to maintain as an application grows.</blockquote>
+    `
   }
 ];
 
+export function findSampleArticleBySlug(slug) {
+  const normalized = toArticleSlug(slug);
+  if (!normalized) return null;
+  const article = ARTICLES.find((item) => toArticleSlug(item.slug || item.title) === normalized);
+  if (!article) return null;
+
+  return {
+    _id: article.slug,
+    slug: article.slug,
+    title: article.title,
+    excerpt: article.excerpt,
+    content: article.content,
+    publishedAt: article.dateValue,
+    createdAt: article.dateValue,
+    categoryId: { name: article.category },
+    authorId: { name: "Abu Fazal" },
+    coverImage: {
+      url: article.image,
+      alt: article.imageAlt || article.title
+    },
+    likesCount: 0,
+    commentsCount: 0,
+    isSample: true
+  };
+}
+
+export function getSampleRelatedArticles(slug, limit = 3) {
+  const normalized = toArticleSlug(slug);
+  return ARTICLES
+    .filter((item) => toArticleSlug(item.slug || item.title) !== normalized)
+    .slice(0, limit)
+    .map((item) => ({
+      _id: item.slug,
+      slug: item.slug,
+      title: item.title,
+      excerpt: item.excerpt,
+      publishedAt: item.dateValue,
+      categoryId: { name: item.category }
+    }));
+}
+
+function formatArticleDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function getArticleCategoryName(article) {
+  if (!article) return "";
+  if (article.categoryId && typeof article.categoryId === "object" && article.categoryId.name) {
+    return article.categoryId.name;
+  }
+  return article.category || "";
+}
+
+function getArticleCategorySlug(article) {
+  if (!article) return "";
+  if (article.categoryId && typeof article.categoryId === "object" && article.categoryId.slug) {
+    return article.categoryId.slug;
+  }
+  return toArticleSlug(getArticleCategoryName(article));
+}
+
+export function getFallbackJournalArticles() {
+  return ARTICLES.map((article, index) => ({
+    _id: article.slug,
+    slug: article.slug,
+    title: article.title,
+    excerpt: article.excerpt,
+    content: article.content,
+    publishedAt: article.dateValue,
+    createdAt: article.dateValue,
+    postType: "article",
+    categoryId: {
+      name: article.category,
+      slug: toArticleSlug(article.category)
+    },
+    authorId: { name: "Abu Fazal" },
+    coverImage: {
+      url: article.image,
+      alt: article.imageAlt || article.title
+    },
+    readingTime: Number.parseInt(article.readTime, 10) || 5,
+    likesCount: 0,
+    commentsCount: 0,
+    isFeatured: index === 0,
+    isSample: true
+  }));
+}
+
+function toArticleCard(article) {
+  if (!article) return null;
+  const slug = article.slug || toArticleSlug(article.title);
+  return {
+    ...article,
+    slug,
+    href: `/journal/${slug}`,
+    categoryName: getArticleCategoryName(article) || "Journal",
+    categorySlug: getArticleCategorySlug(article),
+    image: article.coverImage?.url || article.image || "",
+    imageAlt: article.coverImage?.alt || article.imageAlt || article.title,
+    dateLabel: article.date || formatArticleDate(article.publishedAt || article.createdAt),
+    readTimeLabel: article.readTime || `${article.readingTime || 1} min read`
+  };
+}
+
+const FALLBACK_CATEGORIES = Array.from(
+  ARTICLES.reduce((map, article) => {
+    const slug = toArticleSlug(article.category);
+    if (!map.has(slug)) map.set(slug, { name: article.category, slug });
+    return map;
+  }, new Map()).values()
+);
+
 export default function JournalPage() {
+  const [page, setPage] = useState(1);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("latest");
   const [subscribed, setSubscribed] = useState(false);
 
-  const articles = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return ARTICLES
-      .filter((article) => category === "all" || article.category === category)
-      .filter((article) => !normalizedQuery || `${article.title} ${article.excerpt} ${article.category}`.toLowerCase().includes(normalizedQuery))
-      .sort((first, second) => sortOrder === "latest" ? second.dateValue.localeCompare(first.dateValue) : first.dateValue.localeCompare(second.dateValue));
-  }, [category, query, sortOrder]);
+  const activeCategory = category === "all" ? "" : category;
+  const trimmedQuery = query.trim();
+  const hasActiveFilters = Boolean(activeCategory || trimmedQuery);
+
+  const categoriesQuery = useQuery({
+    queryKey: ["journal-categories", "public", "journal"],
+    queryFn: async () => (await contentApi.listCategories()).data.data.items || [],
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const availabilityQuery = useQuery({
+    queryKey: ["journal", "availability"],
+    queryFn: async () => (await contentApi.listJournal({ page: 1, limit: 1 })).data.data,
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const journalQuery = useQuery({
+    queryKey: ["journal", "list", { page, category: activeCategory, q: trimmedQuery }],
+    queryFn: async () =>
+      (
+        await contentApi.listJournal({
+          page,
+          limit: JOURNAL_PAGE_SIZE,
+          category: activeCategory || undefined,
+          q: trimmedQuery || undefined
+        })
+      ).data.data,
+    placeholderData: (previousData) => previousData,
+    retry: false
+  });
+
+  const featuredQuery = useQuery({
+    queryKey: ["journal", "featured"],
+    queryFn: async () => {
+      const items = (await contentApi.listJournal({ page: 1, limit: 1, featured: "true" })).data.data.items || [];
+      return items[0] || null;
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const apiCategories = useMemo(
+    () =>
+      (categoriesQuery.data || [])
+        .filter((item) => item?.isActive !== false && item?.scope !== "project")
+        .map((item) => ({
+          name: item.name,
+          slug: item.slug || toArticleSlug(item.name)
+        })),
+    [categoriesQuery.data]
+  );
+  const categories = apiCategories.length > 0 ? apiCategories : FALLBACK_CATEGORIES;
+
+  const useFallback =
+    journalQuery.isError ||
+    (availabilityQuery.isSuccess && (availabilityQuery.data?.meta?.total ?? 0) === 0);
+
+  const fallbackArticles = useMemo(() => {
+    const normalizedQuery = trimmedQuery.toLowerCase();
+    return getFallbackJournalArticles()
+      .filter((article) => !activeCategory || getArticleCategorySlug(article) === activeCategory)
+      .filter(
+        (article) =>
+          !normalizedQuery ||
+          `${article.title} ${article.excerpt} ${getArticleCategoryName(article)}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+      )
+      .sort((first, second) =>
+        sortOrder === "latest"
+          ? String(second.publishedAt).localeCompare(String(first.publishedAt))
+          : String(first.publishedAt).localeCompare(String(second.publishedAt))
+      );
+  }, [activeCategory, trimmedQuery, sortOrder]);
+
+  const fallbackTotalPages = Math.max(1, Math.ceil(fallbackArticles.length / JOURNAL_PAGE_SIZE));
+  const fallbackCurrentPage = Math.min(page, fallbackTotalPages);
+  const fallbackPageItems = fallbackArticles.slice(
+    (fallbackCurrentPage - 1) * JOURNAL_PAGE_SIZE,
+    fallbackCurrentPage * JOURNAL_PAGE_SIZE
+  );
+
+  const apiItems = useMemo(() => {
+    const items = [...(journalQuery.data?.items || [])];
+    if (sortOrder === "oldest") {
+      items.sort(
+        (first, second) =>
+          new Date(first.publishedAt || first.createdAt || 0).getTime() -
+          new Date(second.publishedAt || second.createdAt || 0).getTime()
+      );
+    }
+    return items;
+  }, [journalQuery.data, sortOrder]);
+
+  const displayedItems = (useFallback ? fallbackPageItems : apiItems)
+    .map(toArticleCard)
+    .filter(Boolean);
+
+  const meta = useFallback
+    ? {
+        page: fallbackCurrentPage,
+        totalPages: fallbackTotalPages,
+        total: fallbackArticles.length
+      }
+    : journalQuery.data?.meta || { page, totalPages: 0, total: 0 };
+
+  const featuredArticle = useMemo(() => {
+    if (hasActiveFilters) return null;
+    if (useFallback) return toArticleCard(getFallbackJournalArticles()[0]);
+    if (featuredQuery.data) return toArticleCard(featuredQuery.data);
+    return toArticleCard(journalQuery.data?.items?.[0] || null);
+  }, [featuredQuery.data, hasActiveFilters, journalQuery.data, useFallback]);
+
+  const isLoading = journalQuery.isLoading && !useFallback;
+  const isFiltering = hasActiveFilters || sortOrder !== "latest";
+
+  function updateCategory(nextCategory) {
+    setCategory(nextCategory);
+    setPage(1);
+  }
+
+  function updateQuery(nextQuery) {
+    setQuery(nextQuery);
+    setPage(1);
+  }
+
+  function updateSortOrder(nextSortOrder) {
+    setSortOrder(nextSortOrder);
+    setPage(1);
+  }
+
+  function clearFilters() {
+    setCategory("all");
+    setQuery("");
+    setSortOrder("latest");
+    setPage(1);
+  }
 
   function handleSubscribe(event) {
     event.preventDefault();
@@ -115,30 +513,124 @@ export default function JournalPage() {
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
           <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant md:mt-5">
-            A curated collection of technical explorations, architectural deep-dives, developer experiences, and learnings from building production-grade web applications.
+            Notes from my learning journey, web development fundamentals, the MERN stack, AI-assisted development and teaching web development at Jamia Academy.
           </p>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="relative px-6 py-2 sm:px-8 md:pb-20 md:pt-2">
+      {featuredArticle ? (
+        <section className="px-6 pb-4 pt-8 sm:px-8 md:pb-8 md:pt-10" aria-labelledby="featured-article-title">
+          <div className="mx-auto max-w-7xl">
+            <article className="group grid overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low md:grid-cols-2">
+              <Link
+                to={featuredArticle.href}
+                className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[320px]"
+              >
+                {featuredArticle.image ? (
+                  <img
+                    src={featuredArticle.image}
+                    alt={featuredArticle.imageAlt}
+                    fetchPriority="high"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                    <Icon name="imageOff" size={32} />
+                  </div>
+                )}
+                <span className="absolute left-4 top-4 bg-primary px-2 py-1 font-code-sm uppercase tracking-wider text-on-primary">
+                  Featured Article
+                </span>
+              </Link>
+              <div className="flex flex-col justify-center gap-3 p-5 md:p-8">
+                <div className="flex flex-wrap items-center gap-2 font-code-sm uppercase tracking-wide text-on-surface-variant">
+                  <span>{featuredArticle.categoryName}</span>
+                  {featuredArticle.dateLabel ? <><span aria-hidden="true">·</span><span>{featuredArticle.dateLabel}</span></> : null}
+                  <span aria-hidden="true">·</span>
+                  <span>{featuredArticle.readTimeLabel}</span>
+                </div>
+                <h2
+                  id="featured-article-title"
+                  className="font-serif text-2xl font-semibold leading-tight text-primary md:text-3xl"
+                >
+                  <Link to={featuredArticle.href} className="hover:underline">
+                    {featuredArticle.title}
+                  </Link>
+                </h2>
+                <p className="font-body-md leading-relaxed text-on-surface-variant">
+                  {featuredArticle.excerpt}
+                </p>
+                <Link
+                  to={featuredArticle.href}
+                  className="inline-flex w-fit items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Read Featured Article <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="relative px-6 py-2 sm:px-8 md:pb-8 md:pt-2">
         <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
-          <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label="Filter journal articles">
-            {CATEGORIES.map((item) => (
-              <button key={item.value} type="button" onClick={() => setCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${category === item.value ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface hover:bg-surface-variant"}`}>
-                {item.label}
+          <div
+            className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
+            role="group"
+            aria-label="Filter journal articles by category"
+          >
+            <button
+              type="button"
+              onClick={() => updateCategory("all")}
+              aria-pressed={category === "all"}
+              className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
+                category === "all"
+                  ? "bg-primary text-on-primary"
+                  : "bg-surface-container text-on-surface hover:bg-surface-variant"
+              }`}
+            >
+              All Articles
+            </button>
+            {categories.map((item) => (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => updateCategory(item.slug)}
+                aria-pressed={category === item.slug}
+                className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
+                  category === item.slug
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container text-on-surface hover:bg-surface-variant"
+                }`}
+              >
+                {item.name}
               </button>
             ))}
           </div>
           <div className="flex w-full shrink-0 items-center gap-2 md:w-auto md:gap-4">
             <label className="relative min-w-0 flex-1 md:w-64 md:flex-none">
-              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant"><Icon name="search" size={17} /></span>
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+                <Icon name="search" size={17} />
+              </span>
               <span className="sr-only">Search articles</span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search articles..." type="search" className="h-11 w-full border border-outline-variant bg-surface px-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none" />
+              <input
+                value={query}
+                onChange={(event) => updateQuery(event.target.value)}
+                placeholder="Search articles..."
+                type="search"
+                aria-label="Search articles"
+                className="h-11 w-full border border-outline-variant bg-surface px-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+              />
             </label>
             <label className="shrink-0">
               <span className="sr-only">Sort articles</span>
-              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="h-11 border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none">
+              <select
+                value={sortOrder}
+                onChange={(event) => updateSortOrder(event.target.value)}
+                aria-label="Sort articles"
+                className="h-11 border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+              >
                 <option value="latest">Sort: Latest</option>
                 <option value="oldest">Sort: Oldest</option>
               </select>
@@ -148,56 +640,175 @@ export default function JournalPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="px-6 py-6 sm:px-8 md:py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {articles.map((article) => (
-            <article key={article.slug} className="group flex flex-col overflow-hidden rounded-xl bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded border border-outline-variant md:p-0">
-              <Link to={`/journal/${article.slug}`} className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none">
-                <picture className="block h-full w-full">
-                  <source media="(max-width: 767px)" srcSet={article.mobileImage} />
-                  <img src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                </picture>
-                <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">{article.category}</span>
-              </Link>
-              <div className="flex flex-1 flex-col gap-2 md:p-4">
-                <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
-                <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">{article.category}</span>
-                  <span className="md:normal-case">{article.date}</span><span aria-hidden="true">·</span><span>{article.readTime}</span>
-                </div>
-                <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">{article.title}</h2>
-                <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">{article.excerpt}</p>
-                <Link to={`/journal/${article.slug}`} className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:underline">
-                  Read Article <Icon name="arrow_forward" size={14} />
+      <section className="px-6 py-6 sm:px-8 md:py-10">
+        {isLoading ? (
+          <div className="mx-auto max-w-7xl">
+            <StateCard state="loading" title="Loading journal" description="Fetching articles from the journal." />
+          </div>
+        ) : displayedItems.length === 0 ? (
+          <div className="mx-auto max-w-7xl">
+            <StateCard
+              state="empty"
+              title={isFiltering ? "No matching articles" : "No articles yet"}
+              description={
+                isFiltering
+                  ? "No articles match your search or category filter. Try a different keyword or clear the filters."
+                  : "Published journal articles will appear here."
+              }
+              actionLabel={isFiltering ? "Clear filters" : undefined}
+              onAction={isFiltering ? clearFilters : undefined}
+            />
+          </div>
+        ) : (
+          <div
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
+            aria-busy={journalQuery.isFetching ? "true" : undefined}
+          >
+            {displayedItems.map((article) => (
+              <article
+                key={article._id || article.slug}
+                className="group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded md:p-0"
+              >
+                <Link
+                  to={article.href}
+                  className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none"
+                >
+                  {article.image ? (
+                    <img
+                      src={article.image}
+                      alt={article.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                      <Icon name="imageOff" size={28} />
+                    </div>
+                  )}
+                  <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">
+                    {article.categoryName}
+                  </span>
                 </Link>
-              </div>
-            </article>
-          ))}
-          {articles.length === 0 ? <p className="col-span-full py-12 text-center font-body-md text-on-surface-variant">No articles match this search.</p> : null}
-        </div>
+                <div className="flex flex-1 flex-col gap-2 md:p-4">
+                  <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
+                    <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">
+                      {article.categoryName}
+                    </span>
+                    {article.dateLabel ? <span className="md:normal-case">{article.dateLabel}</span> : null}
+                    <span aria-hidden="true">·</span>
+                    <span>{article.readTimeLabel}</span>
+                  </div>
+                  <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">
+                    <Link to={article.href}>{article.title}</Link>
+                  </h2>
+                  <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                    {article.excerpt}
+                  </p>
+                  <Link
+                    to={article.href}
+                    className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:underline"
+                  >
+                    Read Article <Icon name="arrow_forward" size={14} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="px-6 pb-4 sm:px-8 md:pb-6">
-        <nav aria-label="Article pages" className="mx-auto flex max-w-7xl items-center justify-center gap-2 font-code-sm">
-          <button type="button" disabled className="hidden min-h-10 border border-outline-variant px-4 text-on-surface-variant disabled:opacity-50 md:inline-flex">Previous</button>
-          <button type="button" aria-current="page" className="flex h-10 w-10 items-center justify-center bg-primary font-semibold text-on-primary">1</button>
-          <button type="button" disabled className="hidden h-10 w-10 items-center justify-center border border-outline-variant text-on-surface opacity-50 md:flex">2</button>
-          <button type="button" disabled className="hidden h-10 w-10 items-center justify-center border border-outline-variant text-on-surface opacity-50 md:flex">3</button>
-          <span className="px-4 text-on-surface-variant md:hidden">Page 1 of 1</span>
-          <button type="button" disabled className="hidden min-h-10 border border-outline-variant px-4 text-on-surface disabled:opacity-50 md:inline-flex">Next</button>
-        </nav>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4">
+          <p className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+            Showing {displayedItems.length} of {meta?.total ?? displayedItems.length} articles
+            {useFallback && !isLoading ? " · initial journal collection" : ""}
+          </p>
+          <Pagination
+            page={meta?.page ?? 1}
+            totalPages={meta?.totalPages ?? 1}
+            onPageChange={(nextPage) => setPage(nextPage)}
+          />
+        </div>
+      </section>
+
+      <section className="px-6 py-8 sm:px-8 md:py-12" aria-labelledby="journal-resources-title">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Learning Resources
+              </p>
+              <h2
+                id="journal-resources-title"
+                className="font-serif text-2xl font-semibold text-primary md:text-3xl"
+              >
+                Books &amp; Notes
+              </h2>
+            </div>
+            <p className="max-w-xl font-body-md text-on-surface-variant">
+              Read free Books and Hinglish study notes online, or download their PDFs for offline
+              practice.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
+              <div className="flex items-center gap-2 text-primary">
+                <Icon name="bookmark" size={18} />
+                <p className="font-code-sm uppercase tracking-wide">Books</p>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-primary">
+                Programming Books
+              </h3>
+              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                Practical programming guides with free online reading and PDF downloads, plus
+                details and Table of Contents previews for paid titles.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to="/books"
+                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Browse Books <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
+              <div className="flex items-center gap-2 text-primary">
+                <Icon name="fileText" size={18} />
+                <p className="font-code-sm uppercase tracking-wide">Notes</p>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-primary">
+                Hinglish Study Notes
+              </h3>
+              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                Topic-wise Hinglish notes covering web development fundamentals, React, MongoDB and
+                more, with online reading and downloadable PDFs.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to="/notes"
+                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Browse Notes <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section className="px-6 py-8 sm:px-8 md:py-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-xl bg-primary p-6 text-on-primary md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
           <div className="max-w-xl">
-            <p className="mb-2 font-code-sm uppercase tracking-wider text-on-primary/70">Newsletter</p>
-            <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get engineering insights delivered directly.</h2>
-            <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">No spam, just deep technical articles, architectural patterns, and production learnings bi-weekly.</p>
+            <p className="mb-2 font-code-sm uppercase tracking-wider text-on-primary/70">Journal Updates</p>
+            <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get journal updates by email.</h2>
+            <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
           </div>
           <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row md:max-w-xl md:flex-1">
             <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
             <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 bg-surface-container px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-            <button type="submit" className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant">{subscribed ? "Subscribe" : "Subscribe"}</button>
+            <button type="submit" className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant">{subscribed ? "Email Draft Opened" : "Subscribe"}</button>
           </form>
         </div>
       </section>

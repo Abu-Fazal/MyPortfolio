@@ -1,0 +1,90 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 4458 >>
+stream
+BT 0.08 g /F2 22 Tf 1 0 0 1 56.00 790.00 Tm (Prompt Engineering for Developers) Tj ET
+BT 0.32 g /F1 11.5 Tf 1 0 0 1 56.00 760.00 Tm (Practical Notes for AI-Assisted Coding) Tj ET
+q 0.55 G 1 w 56 739.33 m 539.28 739.33 l S Q
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 729.33 Tm (About This Book) Tj ET
+q 0.78 G 0.6 w 56 724.33 m 539.28 724.33 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 714.33 Tm (Practical notes on writing clear prompts, providing useful context, reviewing AI output and using AI tools) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 699.73 Tm (responsibly in development.) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 681.13 Tm (Author: Abu Fazal. This is an initial free learning resource. Feedback and corrections are welcome at) Tj ET
+BT 0.38 g /F3 9.2 Tf 1 0 0 1 56.00 668.52 Tm (abufazal460@gmail.com.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 651.92 Tm (A useful prompt describes the goal, the audience or environment, the constraints and the expected output) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 637.32 Tm (format. Vague requests produce vague answers; specific requests are easier to verify.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 617.72 Tm (Instead of asking "write my app", describe the part you need: the framework, the input and output, edge) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 603.12 Tm (cases and what should not change.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 576.52 Tm (2. Giving Context) Tj ET
+q 0.78 G 0.6 w 56 571.52 m 539.28 571.52 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 561.52 Tm (Share the relevant files, error messages and requirements. Keep context focused: the model does not) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 546.92 Tm (need the whole repository to fix one component, but it does need the contract that component must satisfy.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 527.32 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 527.32 Tm (State the stack and versions where relevant.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 511.42 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 511.42 Tm (Include the exact error message and reproduction steps.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 495.52 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 495.52 Tm (Describe existing patterns the new code should follow.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 479.62 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 479.62 Tm (Ask for small, reviewable changes rather than a full rewrite.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 459.72 Tm (Treat generated code as a draft. Read it line by line, check edge cases, run tests and confirm that it fits the) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 445.12 Tm (project's conventions.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 425.52 Tm (Never paste secrets, API keys or private user data into a prompt. Review dependencies and commands) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 410.92 Tm (before running them.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 384.32 Tm (4. Debugging with AI) Tj ET
+q 0.78 G 0.6 w 56 379.32 m 539.28 379.32 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 369.32 Tm (A good debugging prompt includes what you expected, what happened instead, the exact error, and what) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 354.72 Tm (you already tried. Ask for likely causes first, then test one hypothesis at a time.) Tj ET
+BT 0.08 g /F2 12.5 Tf 1 0 0 1 56.00 328.12 Tm (5. Good Practices) Tj ET
+q 0.78 G 0.6 w 56 323.12 m 539.28 323.12 l S Q
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 313.12 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 313.12 Tm (Use AI to explore options, then make the final engineering decision yourself.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 297.22 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 297.22 Tm (Keep changes small and test after each step.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 281.32 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 281.32 Tm (Write down what worked so you can reuse the prompt.) Tj ET
+BT 0.3 g /F1 10.2 Tf 1 0 0 1 58.00 265.42 Tm (-) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 71.00 265.42 Tm (Use AI as a learning aid rather than a replacement for understanding fundamentals.) Tj ET
+BT 0.18 g /F3 10.2 Tf 1 0 0 1 70.00 245.52 Tm ("AI-assisted development works best when you can explain and verify the result.") Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (Prompt Engineering for Developers - Abu Fazal - Free Learning Resource) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000000534 00000 n 
+0000005044 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5206
+%%EOF

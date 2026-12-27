@@ -10,10 +10,10 @@ export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
 ]);
 
 export const DEFAULT_SOCIAL_LINKS = Object.freeze([
-  { label: "GitHub", href: "https://github.com/abufazal", display: "(github.com/abufazal)" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/abufazal", display: "(linkedin.com/in/abufazal)" },
-  { label: "Instagram", href: "https://instagram.com/abufazal.dev", display: "(@abufazal.dev)" },
-  { label: "Fiverr", href: "https://fiverr.com/abufazal", display: "(fiverr.com/abufazal)" }
+  { label: "GitHub", href: "https://github.com/Abu-Fazal", display: "(github.com/Abu-Fazal)" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abu-fazal-1950703a6/", display: "(linkedin.com/in/abu-fazal-1950703a6)" },
+  { label: "Instagram", href: "https://www.instagram.com/fazal_shaikh.9/", display: "(@fazal_shaikh.9)" },
+  { label: "Fiverr", href: "https://www.fiverr.com/abufazal_460", display: "(fiverr.com/abufazal_460)" }
 ]);
 
 const footerStyles = `
@@ -43,7 +43,7 @@ const footerStyles = `
 .bf-credits p{margin:0}.bf-credits p+p{margin-top:2px}
 .bf-credits a{color:var(--on-surface);text-decoration:underline;text-underline-offset:3px}
 .bf-links{margin-top:13px;flex-direction:column}
-.bf-link{position:relative;display:inline-flex;align-items:center;gap:8px;padding:6px 0;font-size:14.5px;line-height:21px;color:var(--bf-muted)!important}
+.bf-link{position:relative;display:inline-flex;align-items:center;gap:8px;padding:6px 0;border:0;background:none;font-family:inherit;font-size:14.5px;line-height:21px;color:var(--bf-muted)!important;cursor:pointer;text-align:left}
 .bf-link span{display:inline-block;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
 .bf-link:before{content:'';position:absolute;left:0;top:50%;width:6px;height:1px;background:var(--bf-accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .bf-link svg{width:12px;height:12px;opacity:0;translate:-6px 0;color:var(--bf-accent);transition:opacity .25s,translate .35s}
@@ -88,7 +88,8 @@ function FooterLink({ href, LinkComponent, children, className }) {
 export function Footer({
   navLinks = DEFAULT_FOOTER_NAV_LINKS,
   socialLinks = DEFAULT_SOCIAL_LINKS,
-  LinkComponent = "a"
+  LinkComponent = "a",
+  onOpenIssueReport
 }) {
   const rootRef = React.useRef(null);
   const wordRef = React.useRef(null);
@@ -232,7 +233,8 @@ export function Footer({
       { label: "Contact", to: "/contact" },
       { label: "abufazal460@gmail.com", to: "mailto:abufazal460@gmail.com" },
       { label: "+91 9718162907", to: "tel:+919718162907" },
-      { label: "Privacy Policy", to: "/privacy-policy" }
+      { label: "Privacy Policy", to: "/privacy-policy" },
+      ...(onOpenIssueReport ? [{ label: "Report a Problem", action: "report-issue" }] : [])
     ] }
   ];
   let delay = 0;
@@ -265,8 +267,8 @@ export function Footer({
             </li>)}
           </ul>
           <div className="bf-credits">
-            <p className="bf-fade" style={stagger()}>Full Stack Developer · MERN Stack Developer</p>
-            <p className="bf-fade" style={stagger()}>Tech Educator · New Delhi, India</p>
+            <p className="bf-fade" style={stagger()}>Full Stack Developer · Freelance Builder</p>
+            <p className="bf-fade" style={stagger()}>Tech Educator · Delhi, India</p>
           </div>
         </div>
         {columns.map((column) => {
@@ -278,12 +280,21 @@ export function Footer({
                 <ElasticDivider position="bottom" delay={columnLabelDelay} gradient={labelGradient} />
               </div>
               <ul className="bf-links">
-                {column.links.map((link) => <li className="bf-fade" style={stagger()} key={link.to}>
-                  <FooterLink href={link.to} LinkComponent={LinkComponent} className="bf-link">
-                    <span>{link.label}</span>
-                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </FooterLink>
-                </li>)}
+                {column.links.map((link) => (
+                  <li className="bf-fade" style={stagger()} key={link.to || link.label}>
+                    {link.action === "report-issue" ? (
+                      <button type="button" onClick={onOpenIssueReport} className="bf-link">
+                        <span>{link.label}</span>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      </button>
+                    ) : (
+                      <FooterLink href={link.to} LinkComponent={LinkComponent} className="bf-link">
+                        <span>{link.label}</span>
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      </FooterLink>
+                    )}
+                  </li>
+                ))}
               </ul>
             </nav>
           );
