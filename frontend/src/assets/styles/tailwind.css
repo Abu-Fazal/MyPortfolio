@@ -130,8 +130,8 @@
   --color-bg-secondary: #EEECE6;
   --color-surface: #FFFFFF;
   --color-surface-elevated: #F9F8F4;
-  --color-text: #202127;
-  --color-text-secondary: #6C6B72;
+  --color-text: var(--mono-coal);
+  --color-text-secondary: var(--mono-grey);
   --color-text-muted: #929099;
   --color-primary: #665BCB;
   --color-secondary: #367F83;
@@ -176,8 +176,8 @@
   --on-error-container: #6D1E27;
 
   /* Neutral palette aliases used by existing components. */
-  --mono-coal: #202127;
-  --mono-grey: #6C6B72;
+  --mono-coal: #1C1C1C;
+  --mono-grey: #4F4F4F;
 
   /* Two-family typography system: Helvetica headings and Geist body text. */
   --font-primary: "Geist", sans-serif;
