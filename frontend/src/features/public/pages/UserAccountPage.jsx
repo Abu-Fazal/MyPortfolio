@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { Button } from "../../../design-system/atoms/Button.jsx";
@@ -6,6 +7,7 @@ import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Divider } from "../../../design-system/atoms/Divider.jsx";
 import { Modal } from "../../../design-system/molecules/Modal.jsx";
+import { authApi } from "../../../services/api/auth.api.js";
 import { useAuthStore } from "../../../shared/store/auth.store.js";
 
 function formatMemberSince(value) {
@@ -27,7 +29,18 @@ export default function UserAccountPage() {
   );
 
   const [deletionPending, setDeletionPending] = useState(false);
-  const [deletionRequested, setDeletionRequested] = useState(false);
+  const activityQuery = useQuery({
+    queryKey: ["user-account-activity"],
+    queryFn: async () => (await authApi.getCurrentUserActivity()).data,
+    retry: false
+  });
+  const deleteAccountMutation = useMutation({
+    mutationFn: () => authApi.deleteCurrentUser(),
+    onSuccess: () => {
+      logout();
+      navigate("/", { replace: true });
+    }
+  });
 
   const memberSince = formatMemberSince(user?.createdAt);
 
@@ -65,15 +78,11 @@ export default function UserAccountPage() {
 
   function handleCancelDeletion() {
     setDeletionPending(false);
-    setDeletionRequested(false);
   }
 
   function handleConfirmDeletion() {
-    const subject = encodeURIComponent("Account deletion request");
-    const body = encodeURIComponent(`Please delete the account associated with ${user?.email || "my email address"}.`);
-    window.location.href = `mailto:abufazal460@gmail.com?subject=${subject}&body=${body}`;
-    setDeletionRequested(true);
     setDeletionPending(false);
+    deleteAccountMutation.mutate();
   }
 
   return (
@@ -107,14 +116,49 @@ export default function UserAccountPage() {
 
         <section aria-labelledby="account-activity-title" className="mt-6 border border-outline-variant p-5 sm:p-7">
           <h2 id="account-activity-title" className="font-serif text-xl font-semibold text-primary">Journal activity</h2>
-          <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Your likes and comments are saved with your account. Open the journal to view articles and continue the conversation.</p>
-          <Link to="/journal" className="mt-4 inline-flex font-code-sm font-semibold uppercase text-primary underline underline-offset-4">Browse journal</Link>
+          {activityQuery.isLoading ? <p className="mt-3 font-body-md text-on-surface-variant">Loading your activity…</p> : null}
+          {activityQuery.isError ? (
+            <div className="mt-3">
+              <p role="alert" className="font-body-md text-on-surface-variant">Unable to load your journal activity.</p>
+              <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => activityQuery.refetch()}>Retry</Button>
+            </div>
+          ) : null}
+          {!activityQuery.isLoading && !activityQuery.isError ? (
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="font-code-sm font-semibold uppercase text-on-surface">Liked articles</h3>
+                {activityQuery.data?.likedArticles?.length ? (
+                  <ul className="mt-3 flex flex-col gap-3">
+                    {activityQuery.data.likedArticles.map((article) => (
+                      <li key={article._id} className="border border-outline-variant p-4">
+                        <Link to={`/journal/${article.slug}`} className="font-body-md font-semibold text-primary underline underline-offset-4">{article.title}</Link>
+                        {article.excerpt ? <p className="mt-2 line-clamp-2 font-body-sm text-on-surface-variant">{article.excerpt}</p> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p className="mt-3 font-body-sm text-on-surface-variant">You have not liked any articles yet.</p>}
+              </div>
+              <div>
+                <h3 className="font-code-sm font-semibold uppercase text-on-surface">Your comments</h3>
+                {activityQuery.data?.comments?.length ? (
+                  <ul className="mt-3 flex flex-col gap-3">
+                    {activityQuery.data.comments.map((comment) => (
+                      <li key={comment.id} className="border border-outline-variant p-4">
+                        <Link to={`/journal/${comment.post.slug}`} className="font-body-sm font-semibold text-primary underline underline-offset-4">{comment.post.title}</Link>
+                        <p className="mt-2 line-clamp-3 font-body-sm text-on-surface-variant">{comment.content}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p className="mt-3 font-body-sm text-on-surface-variant">You have not commented on any articles yet.</p>}
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <section aria-labelledby="account-delete-title" className="mt-6 border border-outline-variant p-5 sm:p-7">
           <h2 id="account-delete-title" className="font-serif text-xl font-semibold text-primary">Account deletion</h2>
-          <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Send a deletion request from your account email. The account will remain active until the request is reviewed.</p>
-          {deletionRequested ? <p role="status" className="mt-3 font-body-md text-on-surface-variant">Your email app was opened with a deletion request. Send it to complete the request.</p> : null}
+          <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Deleting your account disables sign-in and revokes all active sessions. Existing likes and comments remain on their journal posts.</p>
+          {deleteAccountMutation.isError ? <p role="alert" className="mt-3 font-body-sm text-on-surface-variant">Unable to delete your account. Please try again.</p> : null}
           <Button type="button" variant="outline" className="mt-4" onClick={handleDeleteAccount}>Request account deletion</Button>
         </section>
 
@@ -123,10 +167,10 @@ export default function UserAccountPage() {
         </div>
 
         <Modal open={deletionPending} onClose={handleCancelDeletion} title="Request account deletion">
-          <p className="font-body-md leading-relaxed text-on-surface-variant">This opens an email addressed to Abu Fazal with your account email included. Your account will not be deleted until the request is reviewed.</p>
+          <p className="font-body-md leading-relaxed text-on-surface-variant">Your account will be marked deleted and all active sessions will be revoked. Existing likes and comments will remain visible on journal posts.</p>
           <div className="mt-5 flex justify-end gap-3">
             <Button type="button" variant="outline" onClick={handleCancelDeletion}>Cancel</Button>
-            <Button type="button" variant="solid" onClick={handleConfirmDeletion}>Continue to email</Button>
+            <Button type="button" variant="solid" onClick={handleConfirmDeletion} loading={deleteAccountMutation.isPending}>Delete account</Button>
           </div>
         </Modal>
       </div>

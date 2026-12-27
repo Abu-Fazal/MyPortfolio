@@ -3,6 +3,9 @@ import { config } from "../../../app/config/env.js";
 import { AppError } from "../../../app/errors/AppError.js";
 import { ERROR_CODES } from "../../../app/errors/error-codes.js";
 import { User } from "../../users/models/User.model.js";
+import { Comment } from "../../journal/models/Comment.model.js";
+import { JournalPost } from "../../journal/models/JournalPost.model.js";
+import { Like } from "../../journal/models/Like.model.js";
 import { parseDurationToMs } from "./cookie.service.js";
 import { verifyGoogleIdToken } from "./google-auth.service.js";
 import {
@@ -12,6 +15,7 @@ import {
 } from "./jwt.service.js";
 import {
   createSessionRecord,
+  revokeAllSubjectSessions,
   revokeSessionRecord,
   rotateSessionRecord
 } from "./session.service.js";
@@ -182,4 +186,64 @@ export async function getCurrentUserProfile(userId, { UserModel = User, findUser
     throw new AppError("Authenticated user account is unavailable.", 401, ERROR_CODES.UNAUTHORIZED);
   }
   return formatPublicUser(user);
+}
+
+/** Returns the authenticated user's published journal likes and visible comments. */
+export async function getUserJournalActivity(userId, deps = {}) {
+  const {
+    LikeModel = Like,
+    CommentModel = Comment,
+    JournalPostModel = JournalPost
+  } = deps;
+  const [likedRecords, commentRecords] = await Promise.all([
+    LikeModel.find({ userId, contentType: "journal" })
+      .sort({ createdAt: -1 })
+      .populate({
+        path: "contentId",
+        model: JournalPostModel,
+        select: "title slug excerpt coverImage publishedAt",
+        match: { status: "published", isDeleted: false }
+      })
+      .lean(),
+    CommentModel.find({ userId, status: "visible", isDeleted: false })
+      .sort({ createdAt: -1 })
+      .populate({
+        path: "postId",
+        select: "title slug",
+        match: { status: "published", isDeleted: false }
+      })
+      .lean()
+  ]);
+
+  return {
+    likedArticles: likedRecords
+      .filter((item) => item.contentId)
+      .map((item) => ({ ...item.contentId, likedAt: item.createdAt })),
+    comments: commentRecords
+      .filter((item) => item.postId)
+      .map((item) => ({
+        id: String(item._id),
+        content: item.content,
+        createdAt: item.createdAt,
+        post: item.postId
+      }))
+  };
+}
+
+/** Soft-deletes a user account and revokes every active user session. */
+export async function deleteCurrentUserAccount(userId, deps = {}) {
+  const { UserModel = User, sessionDeps = {} } = deps;
+  const deletedAt = new Date();
+  const result = await UserModel.updateOne(
+    { _id: userId, status: "active", isDeleted: false },
+    { $set: { status: "deleted", isDeleted: true, deletedAt } }
+  );
+  if (!result.matchedCount) {
+    throw new AppError("Authenticated user account is unavailable.", 404, ERROR_CODES.NOT_FOUND);
+  }
+  await revokeAllSubjectSessions(
+    { subjectId: userId, subjectType: "user", reason: "account_deleted" },
+    sessionDeps
+  );
+  return { deleted: true, deletedAt };
 }

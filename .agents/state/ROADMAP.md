@@ -215,7 +215,7 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 |---|---|:---:|:---:|
 | **Phase 1: Critical Bugs & Core Fixes** | `AdminDashboardPage.jsx` me `useQuery` import fix karo; `AboutPage.jsx` ke broken characters & dummy emails fix karo; `PublicLayout.jsx` me Footer/Header me "Report a Problem" button wire karo; `/account` test fail fix karo | 1â€“2 din | âœ… Done |
 | **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2â€“3 din | âœ… Done |
-| **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3â€“5 din | â¬œ Pending |
+| **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3â€“5 din | âœ… Done |
 | **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4â€“6 din | â¬œ Pending |
 | **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1â€“2 din | â¬œ Pending |
 
@@ -240,9 +240,9 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 - [x] Add scroll-based Reading Progress bar and Code Block Copy button on `JournalDetailPage.jsx`.
 - [x] Add separate Project Category Filter and Project Name Search controls on `WorkPage.jsx` (FR-FILTER-01 / FR-027).
 - [x] Add Table of Contents, Role/Development Process sections, and project attribution in enquiry form on `ProjectDetailPage.jsx`.
-- [ ] Replace `/account` `ShellPage` placeholder with real User Account page (profile, liked articles, comments, account deletion flow).
+- [x] Replace `/account` `ShellPage` placeholder with real User Account page (profile, liked articles, comments, account deletion flow).
 
-Phase 3 handover review (2026-12-27): the four public/journal items above were already present in source and are now marked done. `/account` now routes to a real profile screen with sign-out and email-based deletion request, but per-user liked-article/comment lists and a server-side deletion endpoint are still missing; leave this item pending until those capabilities are implemented.
+Phase 3 handover review (2026-12-27): Journal list/detail, Work filters, and Project Detail requirements were already implemented. `/account` now provides profile data, authenticated liked-article/comment lists, and a confirmed server-side soft-delete that revokes active sessions. Existing likes and comments remain on journal posts after account deletion.
 
 ### Phase 4: Admin Panel Complete
 - [ ] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization).
