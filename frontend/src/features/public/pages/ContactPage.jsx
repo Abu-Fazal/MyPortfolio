@@ -6,7 +6,7 @@ import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.jsx";
 
 const EMAIL = "abu.fazal@example.com";
-const MAP_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuAdlnAtUv2rPo_O6yKXWJ7mCc5BdIsRJ_Fiw87mhFLWUFwvZVZ73KTFzQDIlJvXfj7DZd-c-AEKN9LkVlc0yyt7UPSIboHfOS-ZQqaH-CJKLZEQVVw4DFJ9agut-9wfj8RR2GZuj6zEMnhcpy0jVFdg9LZ0mzsGYUoqqeP4Eec_xw8c5tc1oRm8WEEES6ltAfs83zLf47LBfrA1E_6RRHfFdzzGyNuOUmTep4RqdZw";
+const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3633783.0680613755!2d76.68265955000001!3d27.199794633709452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1798354128461!5m2!1sen!2sin";
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -79,17 +79,15 @@ export default function ContactPage() {
               <div className="py-4"><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Operating Scope</p><p className="mt-1 font-body-md text-primary">Available for Remote Worldwide Contracts &amp; On-site Consulting</p></div>
               <a href="https://maps.google.com/?q=New+Delhi,+India" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-full items-center justify-between bg-surface-container px-4 font-code-sm font-semibold uppercase tracking-wide text-primary hover:bg-surface-container-high">Get Directions <Icon name="north_east" size={16} /></a>
             </div>
-            <div className="relative order-1 h-64 overflow-hidden bg-surface-container-high lg:order-2 lg:col-span-8 lg:h-[360px]">
-              <img src={MAP_IMAGE} alt="Map showing New Delhi, India" loading="lazy" className="h-full w-full object-cover lg:hidden" />
-              <div className="absolute inset-0 hidden text-outline-variant lg:block">
-                <svg className="h-full w-full" aria-hidden="true" viewBox="0 0 800 360" preserveAspectRatio="none"><defs><pattern id="contact-map-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" /></pattern></defs><rect width="100%" height="100%" fill="url(#contact-map-grid)" /><path d="M0 180H800M400 0V360" stroke="currentColor" strokeDasharray="5 6" /></svg>
-              </div>
-              <div className="absolute inset-x-3 top-3 flex items-center justify-between bg-surface/90 px-3 py-2 font-code-sm uppercase text-on-surface-variant"><span className="hidden lg:inline">Grid system: EPSG 4326 // New Delhi</span><span className="lg:hidden">New Delhi, India</span><span>Zoom: 12.4x</span></div>
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg"><Icon name="location_on" size={20} /></span>
-                <span className="mt-2 bg-surface px-4 py-2 text-center shadow"><span className="block font-serif text-base font-semibold text-primary">NEW DELHI</span><span className="font-code-sm text-on-surface-variant">28.6139° N, 77.2090° E</span></span>
-              </div>
-              <div className="absolute inset-x-3 bottom-3 hidden items-center justify-between bg-surface/90 px-3 py-2 font-code-sm uppercase text-on-surface-variant lg:flex"><span>Lat: 28°36'49.8&quot; N · Lon: 77°12'32.4&quot; E</span><span>Signal status: Active 24/7</span></div>
+            <div className="relative order-1 h-64 overflow-hidden bg-surface-container-high lg:order-2 lg:col-span-8 lg:h-full lg:min-h-[360px]">
+              <iframe
+                src={MAP_EMBED_URL}
+                title="Location map"
+                className="h-full w-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
           </div>
         </div>
