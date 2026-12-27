@@ -11,7 +11,7 @@ export const DESIGN_ATOMIC_LAYERS = Object.freeze([
 export const DESIGN_THEME_PALETTE = Object.freeze({
   light: Object.freeze({
     bg: "#F4F1EA", bgSecondary: "#EEECE6", surface: "#FFFFFF", surfaceElevated: "#F9F8F4",
-    text: "#202127", textSecondary: "#6C6B72", textMuted: "#929099", primary: "#665BCB",
+    text: "#1C1C1C", textSecondary: "#4F4F4F", textMuted: "#929099", primary: "#665BCB",
     secondary: "#367F83", accentGold: "#C7A878", border: "#D9D6CE",
     glassBg: "rgba(255,255,255,.58)", glassBorder: "rgba(32,33,39,.10)", glassHighlight: "rgba(255,255,255,.85)",
     glowViolet: "rgba(112,102,217,.13)", glowCyan: "rgba(140,206,208,.15)"
@@ -30,30 +30,30 @@ export const DESIGN_THEME_PALETTE = Object.freeze({
  */
 export const DESIGN_COLORS = Object.freeze({
   red: Object.freeze({
-    100: "#FDECEE", 200: "#FAD3D8", 300: "#F5B9C1", 400: "#F09FA6",
+    100: "#FCE9EB", 200: "#F8CDD1", 300: "#F2A8AE", 400: "#EA7D87",
     500: "#E23744", 600: "#C52F3A", 700: "#A82730", 800: "#8B1F26", 900: "#6E181C"
   }),
   yellow: Object.freeze({
-    100: "#F7F1E7", 200: "#EDE2CF", 300: "#E2D2B8", 400: "#D5C09A",
-    500: "#C7A878", 600: "#A98B5F", 700: "#866C49", 800: "#655139", 900: "#443728"
+    100: "#FFF9E5", 200: "#FFF0C2", 300: "#FFE89A", 400: "#F9DE75",
+    500: "#F8D149", 600: "#D8B43E", 700: "#B39533", 800: "#8D7628", 900: "#66551D"
   }),
   blue: Object.freeze({
-    100: "#F0EEFC", 200: "#DDD9F8", 300: "#C7C1F2", 400: "#AAA1EB",
-    500: "#665BCB", 600: "#554AB5", 700: "#443A96", 800: "#342D73", 900: "#24204E"
+    100: "#E7F1FD", 200: "#CDE0FA", 300: "#A9C9F2", 400: "#70A8EE",
+    500: "#2781E7", 600: "#206BC2", 700: "#1A559D", 800: "#134078", 900: "#0D2B52"
   }),
   teal: Object.freeze({
-    100: "#EAF5F4", 200: "#D2EAE8", 300: "#B7DDDB", 400: "#9ACFCE",
-    500: "#367F83", 600: "#2D6E72", 700: "#255B5E", 800: "#1D484B", 900: "#153638"
+    100: "#E5F5F5", 200: "#C2E8E8", 300: "#99D7D7", 400: "#66BFBF",
+    500: "#009999", 600: "#008282", 700: "#006B6B", 800: "#005454", 900: "#003D3D"
   }),
   coal: Object.freeze({
     50: "#F4F1EA",
     100: "#F9F8F4", 200: "#EEECE6", 300: "#D9D6CE", 400: "#929099",
-    500: "#202127", 600: "#181A20", 700: "#14161B", 800: "#101114", 900: "#090A0C"
+    500: "#1C1C1C", 600: "#171717", 700: "#121212", 800: "#0D0D0D", 900: "#080808"
   }),
   grey: Object.freeze({
     50: "#F4F1EA",
-    100: "#F4F1EA", 200: "#EEECE6", 300: "#D9D6CE", 400: "#929099",
-    500: "#6C6B72", 600: "#55545B", 700: "#3E3F47", 800: "#30323A", 900: "#22252D"
+    100: "#F5F5F5", 200: "#EBEBEB", 300: "#D6D6D6", 400: "#A8A8A8",
+    500: "#4F4F4F", 600: "#424242", 700: "#363636", 800: "#292929", 900: "#1D1D1D"
   }),
   white: Object.freeze({
     100: "#FFFFFF", 200: "#FFFFFF", 300: "#FFFFFF", 400: "#FFFFFF",
@@ -77,8 +77,8 @@ export const DESIGN_FIGMA_COLORS = Object.freeze({
   surfaceContainer: Object.freeze({ 500: "#EEECE6" }),
   surfaceContainerHigh: Object.freeze({ 500: "#E7E4DC" }),
   surfaceContainerHighest: Object.freeze({ 500: "#D9D6CE" }),
-  onSurface: Object.freeze({ 500: "#202127" }),
-  onSurfaceVariant: Object.freeze({ 500: "#6C6B72" }),
+  onSurface: Object.freeze({ 500: "#1C1C1C" }),
+  onSurfaceVariant: Object.freeze({ 500: "#4F4F4F" }),
   inverseSurface: Object.freeze({ 500: "#181A20" }),
   inverseOnSurface: Object.freeze({ 500: "#EDEBE5" }),
   outline: Object.freeze({ 500: "#929099" }),
@@ -89,7 +89,7 @@ export const DESIGN_FIGMA_COLORS = Object.freeze({
   errorContainer: Object.freeze({ 500: "#FFDAD6" }),
   onErrorContainer: Object.freeze({ 500: "#93000A" }),
   background: Object.freeze({ 500: "#F4F1EA" }),
-  onBackground: Object.freeze({ 500: "#202127" }),
+  onBackground: Object.freeze({ 500: "#1C1C1C" }),
   surfaceVariant: Object.freeze({ 500: "#EEECE6" })
 });
 
@@ -97,8 +97,8 @@ export const DESIGN_FIGMA_COLORS = Object.freeze({
  * Neutral palette anchors for components.
  */
 export const DESIGN_BASE_COLORS = Object.freeze({
-  coal: "#202127",
-  grey: "#6C6B72",
+  coal: "#1C1C1C",
+  grey: "#4F4F4F",
   white: "#FFFFFF"
 });
 
@@ -119,6 +119,8 @@ export const DESIGN_DARK_COLORS = Object.freeze({
 
 /** Typography aliases mapped to Helvetica headings and Geist body text. */
 export const DESIGN_TYPOGRAPHY = Object.freeze({
+  100: "11pt", 200: "12pt", 300: "13pt", 400: "15pt", 500: "17pt",
+  600: "19pt", 700: "21pt", 800: "24pt", 900: "27pt",
   "display-1": "var(--text-display-1)", "display-2": "var(--text-display-2)", "display-3": "var(--text-display-3)",
   h1: "var(--text-h1)", h2: "var(--text-h2)", h3: "var(--text-h3)", h4: "var(--text-h4)", h5: "var(--text-h5)", h6: "var(--text-h6)",
   "headline-lg": "var(--text-h1)", "headline-md": "var(--text-h2)", "headline-sm": "var(--text-h4)",

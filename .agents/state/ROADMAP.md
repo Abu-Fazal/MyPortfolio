@@ -251,7 +251,7 @@ Phase 3 handover review (2026-12-27): Journal list/detail, Work filters, and Pro
 - [x] Add comment hide-reason UI, author email notices, and appeal review notifications in `AdminCommentsPage.jsx`.
 - [x] Integrate first-party privacy-first page view, section view, and click analytics into `AdminAnalyticsPage.jsx`.
 
-Phase 4 handover (2026-12-27): Admin rich text, signed media uploads, Resend confirmation, scheduled journal publishing, moderation reasons/notices/appeal review, and first-party aggregate analytics are implemented. Deployment requires Cloudinary/Resend credentials and `CRON_SECRET`; no analytics cookies, IPs, or user identifiers are stored.
+Phase 4 handover (2026-12-27): Admin rich text, signed media uploads, Resend confirmation, scheduled journal publishing, moderation reasons/notices/appeal review, and first-party aggregate analytics are implemented. Hobby deployments publish due articles in the daily UTC cron window. Deployment requires Cloudinary/Resend credentials and `CRON_SECRET`; no analytics cookies, IPs, or user identifiers are stored.
 
 ### Phase 5: SEO, Privacy & Legal
 - [ ] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, and Open Graph tags across all public pages.
