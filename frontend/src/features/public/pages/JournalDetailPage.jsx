@@ -42,13 +42,13 @@ function NewsletterForm({ compact = false }) {
     event.preventDefault();
     const email = new FormData(event.currentTarget).get("email");
     if (typeof email !== "string" || !email.trim()) return;
-    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Engineering Dispatch")}&body=${encodeURIComponent(`Please subscribe ${email.trim()} to the Engineering Dispatch.`)}`;
+    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Journal Updates")}&body=${encodeURIComponent(`Please subscribe ${email.trim()} to journal updates.`)}`;
   }
 
   return (
     <section className={`bg-primary text-on-primary ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
-      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold">Engineering Dispatch</h2>
-      <p className="mt-3 font-body-md leading-relaxed text-on-primary/75">Get weekly deep-dives on full-stack systems delivered straight to your inbox.</p>
+      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold">Journal Updates</h2>
+      <p className="mt-3 font-body-md leading-relaxed text-on-primary/75">Get occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
       <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
         <label htmlFor={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} className="sr-only">Your email</label>
         <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full bg-surface px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
@@ -145,7 +145,6 @@ export default function JournalDetailPage() {
   }
 
   const cover = post.coverImage?.url || "";
-  const date = formatDate(post.publishedAt || post.createdAt);
   const authorName = post.authorId?.name || "Abu Fazal";
   const apiRelated = (relatedQuery.data || []).filter((item) => item.slug !== post.slug).slice(0, 3);
   const relatedArticles = apiRelated.length > 0 ? apiRelated : getSampleRelatedArticles(post.slug, 3);
@@ -197,8 +196,8 @@ export default function JournalDetailPage() {
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary font-serif text-lg text-on-primary">AF</span>
                 <div><h2 id="author-card-title" className="font-sans text-lg font-semibold text-primary">About the Author</h2><p className="font-body-md text-on-surface-variant">{authorName}</p></div>
               </div>
-              <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">Abu Fazal is a Senior Full Stack Developer and MERN Architect specializing in high-performance web applications, distributed backend infrastructure, and advanced developer tooling.</p>
-              <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:abufazal460@gmail.com">Website</a></div>
+              <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">Abu Fazal is a Full Stack Developer, Freelance Builder and Tech Educator. He builds web applications, works on freelance projects, explores AI-assisted development, and teaches computer fundamentals and web development at Jamia Academy.</p>
+              <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com/Abu-Fazal" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://abufazal.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
             </section>
 
             <section id="article-share" className="relative mt-8 py-4" aria-labelledby="share-title">

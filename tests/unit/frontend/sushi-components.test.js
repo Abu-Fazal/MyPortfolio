@@ -184,7 +184,7 @@ describe("Monochrome UI Library, Organisms, Templates & React Router v7 Tests", 
     );
     assert.ok(footerHtml.includes("Abu Fazal"));
     assert.ok(footerHtml.includes("Report a Problem"));
-    assert.ok(footerHtml.includes("https://github.com/abufazal"));
+    assert.ok(footerHtml.includes("https://github.com/Abu-Fazal"));
 
     const sidebarHtml = renderToStaticMarkup(
       React.createElement(AdminSidebar, { currentPath: "/admin/projects" })

@@ -8,6 +8,7 @@ import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
+import { findInitialBookBySlug } from "../data/initialResources.js";
 
 export default function BookDetailPage() {
   const { slug } = useParams();
@@ -15,20 +16,25 @@ export default function BookDetailPage() {
   const bookQuery = useQuery({
     queryKey: ["book", slug],
     queryFn: async () => (await contentApi.getBook(slug)).data.data,
-    enabled: Boolean(slug)
+    enabled: Boolean(slug),
+    retry: false
   });
 
-  const book = bookQuery.data;
+  const initialBook = findInitialBookBySlug(slug);
+  const usingInitialBook = Boolean(!bookQuery.data && bookQuery.isError && initialBook);
+  const book = bookQuery.data || (usingInitialBook ? initialBook : null);
   const isFree = book?.accessType === "free";
 
   const readQuery = useQuery({
     queryKey: ["book-read", slug],
     queryFn: async () => (await contentApi.readBook(slug)).data.data,
-    enabled: Boolean(slug && isFree),
+    enabled: Boolean(slug && isFree && !usingInitialBook),
     retry: false
   });
 
-  const readUrl = readQuery.data?.url ?? book?.pdfUrl ?? "";
+  const readUrl = usingInitialBook ? book?.pdfUrl ?? "" : readQuery.data?.url ?? book?.pdfUrl ?? "";
+  const readerLoading = !usingInitialBook && readQuery.isLoading;
+  const readerError = !usingInitialBook && readQuery.isError;
 
   if (bookQuery.isLoading) {
     return (
@@ -40,7 +46,7 @@ export default function BookDetailPage() {
     );
   }
 
-  if (bookQuery.isError) {
+  if (!book) {
     const isNotFound = bookQuery.error?.statusCode === 404;
 
     return (
@@ -146,9 +152,9 @@ export default function BookDetailPage() {
             </Text>
           </div>
 
-          {readQuery.isLoading ? (
+          {readerLoading ? (
             <StateCard state="loading" title="Preparing reader" description="Loading the book PDF." />
-          ) : readQuery.isError ? (
+          ) : readerError ? (
             <StateCard
               state="error"
               title="Unable to load the reader"

@@ -7,6 +7,7 @@ import { Pagination } from "../../../design-system/molecules/Pagination.jsx";
 import { SearchBox } from "../../../design-system/molecules/SearchBox.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
+import { getInitialBookCategories, listInitialBooks } from "../data/initialResources.js";
 
 export default function BooksPage() {
   const [page, setPage] = useState(1);
@@ -30,9 +31,12 @@ export default function BooksPage() {
   });
 
   const data = booksQuery.data;
-  const items = data?.items ?? [];
-  const meta = data?.meta;
-  const categories = meta?.categories ?? [];
+  const hasApiItems = Boolean(data?.items?.length);
+  const usingInitialBooks = !booksQuery.isLoading && !hasApiItems;
+  const initialData = usingInitialBooks ? listInitialBooks({ page, q, accessType, category }) : null;
+  const items = hasApiItems ? data.items : initialData?.items ?? [];
+  const meta = hasApiItems ? data?.meta : initialData?.meta;
+  const categories = hasApiItems ? data?.meta?.categories ?? [] : getInitialBookCategories();
   const isFiltering = Boolean(q || accessType || category);
 
   const resetFilters = () => {
@@ -103,14 +107,6 @@ export default function BooksPage() {
 
       {booksQuery.isLoading ? (
         <StateCard state="loading" title="Loading books" description="Fetching the books catalog." />
-      ) : booksQuery.isError ? (
-        <StateCard
-          state="error"
-          title="Unable to load books"
-          description="Please check your connection and try again."
-          actionLabel="Retry"
-          onAction={() => booksQuery.refetch()}
-        />
       ) : items.length === 0 ? (
         <StateCard
           state="empty"
@@ -127,6 +123,7 @@ export default function BooksPage() {
         <>
           <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             {items.length} {items.length === 1 ? "book" : "books"}
+            {usingInitialBooks ? " · initial collection" : ""}
           </Text>
           <div className="grid gap-space-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((book) => (

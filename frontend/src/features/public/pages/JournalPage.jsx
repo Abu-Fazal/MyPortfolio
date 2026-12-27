@@ -6,10 +6,11 @@ import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 
 const CATEGORIES = [
   { label: "All Articles", value: "all" },
-  { label: "Architecture", value: "Architecture" },
-  { label: "React & Node", value: "React & Node" },
-  { label: "Career & Freelancing", value: "Career & Freelancing" },
-  { label: "DevOps", value: "DevOps" }
+  { label: "Learning Journey", value: "Learning Journey" },
+  { label: "Web Development", value: "Web Development" },
+  { label: "MERN Stack", value: "MERN Stack" },
+  { label: "AI-Assisted Development", value: "AI-Assisted Development" },
+  { label: "Teaching", value: "Teaching" }
 ];
 
 export function toArticleSlug(value = "") {
@@ -24,164 +25,217 @@ export function toArticleSlug(value = "") {
 
 export const ARTICLES = [
   {
-    slug: "microservices-vs-monolith",
-    title: "Microservices vs Monolith: Choosing the Right Path in 2025",
-    category: "Architecture",
-    date: "Oct 18, 2024",
-    dateValue: "2024-10-18",
+    slug: "my-web-development-journey",
+    title: "Meri Web Development Journey: HTML Se Full-Stack Tak",
+    category: "Learning Journey",
+    date: "Dec 27, 2026",
+    dateValue: "2026-12-27",
     readTime: "5 min read",
-    excerpt: "A pragmatic evaluation of when to break down your monolith and when distributed systems introduce unnecessary complexity.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1SxW3Mvpg7MK645M52pLJwdXlIUK7-4E84w8Osu1qepkdeIX514rsfcXujnEcukVtV9sN6oXl2Im4pKtB4FLmJ1c02otXRF-2oAQZAdm-dvwUA27jH411N2JwPQYli377ry0-Vj-A3kKDHs6j08vEFWfsFLcuOTZVkvKNHCl2KF_sYy9dH8wnIY3CwyAFC5rZso3AGY2JBU5KgqaNPm2omBq-ptwFY3E0YZUDxQU",
-    mobileImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Laptop screen displaying code for a microservices architecture article",
+    excerpt: "Kaise HTML aur CSS se shuru hokar frontend, full-stack development, APIs aur databases ko samajhne tak ka safar aage badha.",
+    image: "/journal/my-web-development-journey.svg",
+    imageAlt: "Cover illustration for Meri Web Development Journey: HTML Se Full-Stack Tak",
     content: `
-      <h2>Why This Choice Still Matters</h2>
-      <p>Every growing product eventually hits an architectural crossroads: keep refining a well-structured monolith or split capabilities into independent microservices. The right answer depends far more on team size, deployment maturity, and failure tolerance than on industry hype.</p>
-      <h2>When a Modular Monolith Wins</h2>
-      <p>A modular monolith gives you clear domain boundaries inside a single codebase and deployment pipeline. You get fast local development, simple transactional integrity, and straightforward debugging without paying the network tax.</p>
+      <h2>Shuruaat: HTML Aur CSS Se</h2>
+      <p>Meri web development journey ki shuruaat HTML aur CSS se hui. Pehle maine dekha ki ek simple page kaise banaya jata hai — headings, paragraphs, links aur images se structure kaise banta hai, aur CSS se usko layout aur style kaise diya jata hai.</p>
+      <p>Shuru me chhoti-chhoti cheezein practice karna sabse zyada useful lagi: ek personal profile page, ek simple landing page, aur responsive layout ko mobile aur desktop dono par test karna.</p>
+      <h2>Frontend Se Full-Stack Tak</h2>
+      <p>Jaise-jaise basics clear hue, JavaScript aur phir React ki taraf interest badha. Components, props aur state ko samajhne ke baad ye clear ho gaya ki UI ko chhote reusable parts me kaise todte hain.</p>
+      <p>Phir curiosity hui ki data aata kahan se hai. Isi curiosity ne Node.js, Express.js, MongoDB aur Mongoose tak pahunchaya — API kaise banti hai, database me data kaise store hota hai, aur frontend usse kaise connect hota hai.</p>
       <ul>
-        <li>Early-stage products iterating rapidly on core features</li>
-        <li>Small engineering teams without dedicated platform operations</li>
-        <li>Workloads where ACID transactions across domains are critical</li>
+        <li>HTML aur CSS se structure aur responsive layout</li>
+        <li>JavaScript se interactivity</li>
+        <li>React se component-based UI</li>
+        <li>Node.js, Express aur MongoDB se backend aur database</li>
       </ul>
-      <h2>When Microservices Make Sense</h2>
-      <p>Splitting a service pays off when a specific boundary has genuinely independent scaling requirements, distinct compliance rules, or separate release cadences owned by autonomous teams.</p>
-      <blockquote>Start modular, measure bottlenecks in production, and extract services only when the operational trade-off is justified by real constraints.</blockquote>
-      <h2>Practical Migration Checklist</h2>
-      <h3>1. Establish Observability First</h3>
-      <p>Before extracting any service, ensure structured logging, request tracing, and health checks are reliable across your system.</p>
-      <h3>2. Own Data Boundaries Cleanly</h3>
-      <p>Shared databases between services erase most benefits of independence. Define explicit API contracts and ownership from day one.</p>
+      <h2>Abhi Kya Seekh Raha Hoon</h2>
+      <p>Abhi main Data Structures &amp; Algorithms, System Design, full-stack development aur AI-assisted development par focus kar raha hoon. Saath hi teaching aur communication skills par bhi kaam kar raha hoon.</p>
+      <blockquote>Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.</blockquote>
+      <h2>Aage Ka Plan</h2>
+      <p>Mera goal simple hai: concepts ko aur gehra samajhna, chhote practical projects banana, aur jo seekha hai usko simple language me share karna.</p>
     `
   },
   {
-    slug: "react-server-components",
-    title: "Mastering React Server Components & Streaming SSR",
-    category: "React & Node",
-    date: "Oct 12, 2024",
-    dateValue: "2024-10-12",
+    slug: "html-css-javascript-foundations",
+    title: "HTML, CSS Aur JavaScript: Web Ki Foundation",
+    category: "Web Development",
+    date: "Dec 24, 2026",
+    dateValue: "2026-12-24",
+    readTime: "5 min read",
+    excerpt: "Web development ke teen core pillars ko simple language me samajhiye aur ek chhote practice project se shuru kijiye.",
+    image: "/journal/html-css-javascript-foundations.svg",
+    imageAlt: "Cover illustration for HTML, CSS Aur JavaScript: Web Ki Foundation",
+    content: `
+      <h2>Web Ki Teen Buniyad</h2>
+      <p>HTML, CSS aur JavaScript web development ke teen core pillars hain. Inko alag-alag samajhna zaroori hai:</p>
+      <ul>
+        <li><strong>HTML</strong> page ka structure aur meaning define karta hai — headings, paragraphs, lists, links, images aur forms.</li>
+        <li><strong>CSS</strong> presentation sambhalta hai — colors, spacing, typography, layout aur responsive design.</li>
+        <li><strong>JavaScript</strong> behaviour add karta hai — clicks, form validation, animations aur API se data fetch karna.</li>
+      </ul>
+      <h2>HTML: Sahi Element Chuno</h2>
+      <p>Semantic elements jaise header, nav, main, section aur footer use karne se markup padhna easy hota hai aur accessibility bhi better hoti hai.</p>
+      <pre><code>&lt;main&gt;
+  &lt;h1&gt;My First Page&lt;/h1&gt;
+  &lt;p&gt;Hello, world.&lt;/p&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+      <h2>CSS: Layout Aur Responsive Design</h2>
+      <p>Box model clear hone ke baad Flexbox aur CSS Grid seekhna sabse useful hota hai. Mobile-first styles likhein aur zaroorat ke hisaab se wider screens ke liye breakpoints add karein. Relative units jaise rem typography aur spacing ke liye achhe hote hain.</p>
+      <h2>JavaScript: Interactivity</h2>
+      <p>Variables, functions, arrays, objects aur events se shuru karein. Jab API se data aaye, to loading aur error states ko explicitly handle karein.</p>
+      <pre><code>const button = document.querySelector("button");
+button.addEventListener("click", () =&gt; {
+  console.log("Button clicked");
+});</code></pre>
+      <h2>Practice Project</h2>
+      <p>Ek personal profile page banayein jisme heading, short bio, skills ki list aur contact link ho. CSS se responsive layout banayein aur JavaScript se light/dark theme toggle karein.</p>
+      <blockquote>Web development ki foundation strong karne ka sabse achha tarika hai chhote projects ko baar-baar banana aur improve karna.</blockquote>
+    `
+  },
+  {
+    slug: "mern-stack-overview",
+    title: "MERN Stack Explained: React Se MongoDB Tak",
+    category: "MERN Stack",
+    date: "Dec 20, 2026",
+    dateValue: "2026-12-20",
     readTime: "6 min read",
-    excerpt: "Deep dive into zero-bundle-size components, suspense boundaries, and streaming data effectively in modern web applications.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAOKpqo2XwHBtrTkuNlIaTAQwvRA1vsBTVfCpTeRIppzKKKt1GcQJYyU7rdPdQ7fsKPFE7yhvDg_9sMcjDl9iFBu1_N3mRGs8OrY7zMS6DkSYmTiOO3KAdvC2aDGUDxNb0LUG2benqheJPgvxuWK9KHuAE4tID5kVc34U7MYwRlqEZ-eguugjlOQKRwIYvJOh0uiGMQJX1qcK0oj9u0xchAG7rtu95qFR4gQbbQ_K4",
-    mobileImage: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "UX wireframe sketch illustrating React interface components",
+    excerpt: "MongoDB, Express, React aur Node.js kaise milkar ek full-stack application banate hain, iska practical overview.",
+    image: "/journal/mern-stack-overview.svg",
+    imageAlt: "Cover illustration for MERN Stack Explained: React Se MongoDB Tak",
     content: `
-      <h2>Understanding React Server Components</h2>
-      <p>React Server Components (RSC) move rendering and heavy data-fetching logic onto the server while sending only the serialized UI output to the browser. Heavy dependencies used strictly for formatting, markdown parsing, or database queries stay completely out of the client bundle.</p>
-      <h2>Pairing Server Components with Client Interactivity</h2>
-      <p>Not every component needs browser state. Keeping layout shells, content sections, and data loaders on the server lets you isolate interactivity inside focused leaf components.</p>
+      <h2>MERN Kya Hai?</h2>
+      <p>MERN ka matlab hai MongoDB, Express.js, React aur Node.js. Ye chaar technologies milkar ek full-stack application banati hain:</p>
       <ul>
-        <li>Fetch data directly closer to its source without waterfall chains</li>
-        <li>Keep bundle sizes lean as application complexity grows</li>
-        <li>Reserve client bundles for interactive controls, forms, and animations</li>
+        <li><strong>MongoDB</strong> database hai jahan data documents ke roop me store hota hai.</li>
+        <li><strong>Express.js</strong> Node.js ke upar API routes aur middleware banata hai.</li>
+        <li><strong>React</strong> browser me component-based user interface banata hai.</li>
+        <li><strong>Node.js</strong> JavaScript ko server par run karta hai.</li>
       </ul>
-      <h2>Streaming SSR with Suspense Boundaries</h2>
-      <p>Streaming lets the server send critical page structure immediately while slower sections resolve independently inside <code>&lt;Suspense&gt;</code> boundaries. Users see meaningful UI faster instead of staring at a blank screen waiting on the slowest query.</p>
-      <h3>Designing Thoughtful Fallbacks</h3>
-      <p>Match skeleton dimensions to the final content layout to avoid disruptive layout shifts when streamed chunks arrive.</p>
-      <blockquote>The best performance optimization is often shipping less JavaScript to the browser in the first place.</blockquote>
-      <h2>Key Takeaways for Production Apps</h2>
-      <p>Measure client bundle impact, colocate data fetching with the components that need it, and place suspense boundaries intentionally so fast content never gets blocked by slower secondary panels.</p>
+      <h2>Application Ke Teen Hissa</h2>
+      <p>Ek full-stack app me teen clear boundaries hoti hain: database, API aur client. Inhe alag rakhna debugging aur deployment ko simple banata hai.</p>
+      <h2>React Frontend</h2>
+      <p>React me UI chhote components me divide hoti hai. Props se data upar se neeche jata hai, state component ke andar change hone wala data track karta hai, aur effects API requests jaise external kaam handle karte hain.</p>
+      <pre><code>function ProjectCard({ title, summary }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;{summary}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      <h2>Express Aur Node.js API</h2>
+      <p>Express me routes aur middleware define karna straightforward hota hai. Achhi API consistent response shape deti hai aur database ko touch karne se pehle input validate karti hai.</p>
+      <ul>
+        <li>Routes ko feature ke hisaab se group karein</li>
+        <li>Request body aur query parameters validate karein</li>
+        <li>Success, validation error aur missing resource ke liye sahi HTTP status codes use karein</li>
+        <li>Secrets aur connection strings environment variables me rakhein</li>
+      </ul>
+      <h2>MongoDB Aur Mongoose</h2>
+      <p>Mongoose schemas, validation aur helpful query methods provide karta hai. Fields ko carefully define karein aur public API me sirf zaroori data return karein.</p>
+      <h2>Sab Kaise Connect Hota Hai?</h2>
+      <p>React client Express API ko call karta hai, API request validate karke Mongoose ke through data read ya write karti hai, aur JSON response return karti hai. Frontend me ek hi API client module rakhein taaki base URL, headers aur error handling consistent rahein.</p>
+      <blockquote>Start with a clear plan, build in small reviewable steps, and test each layer before moving on.</blockquote>
     `
   },
   {
-    slug: "zero-downtime-deployments",
-    title: "Zero-Downtime Deployments with Docker and GitHub Actions",
-    category: "DevOps",
-    date: "Sep 29, 2024",
-    dateValue: "2024-09-29",
-    readTime: "4 min read",
-    excerpt: "Automating CI/CD pipelines for Node.js backends with rolling updates and robust health checks.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAX8-9wD--9KUzQhwE7rtFysXakK00D_f6Lpqsls1tOLNcZMqNmVOQ8obRCZPbOAhBcXiRa8-z6Ml9HunWl-KiZAqSKue1ZJg2SrpZz6zOPL8e6xo6eVyxxu1ETqzwhtZQmdvetXKRj6vUs54BJyYqu0AiGja_UQjNy5qiqQsn-QxDNbJUb068E32Fxw8fkum_jlW2sbfm9P50cmTKCMEUshbSr-xfyrQmgkZ8ftD0",
-    mobileImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Colorful abstract gradient representing cloud deployment pipelines",
-    content: `
-      <h2>Building Confidence Into Every Release</h2>
-      <p>Shipping frequently only feels safe when deployments never interrupt active users. Combining immutable Docker images, automated CI verification, and reverse-proxy health checks removes downtime from routine releases.</p>
-      <h2>Structuring the CI/CD Pipeline</h2>
-      <p>A dependable GitHub Actions workflow runs lint checks, automated tests, and production builds before pushing a versioned container image to your registry.</p>
-      <ul>
-        <li>Pin base images and lock dependency installs for reproducible builds</li>
-        <li>Expose a lightweight <code>/api/health</code> endpoint that verifies service readiness</li>
-        <li>Wait for the new container to pass health checks before shifting traffic</li>
-      </ul>
-      <h2>Graceful Shutdown in Node.js</h2>
-      <p>Listen for <code>SIGTERM</code> so your server stops accepting new requests, lets in-flight requests finish, and cleanly closes database connections before exiting.</p>
-      <blockquote>Zero-downtime deployment is less about fancy tooling and more about predictable health checks and graceful shutdowns.</blockquote>
-    `
-  },
-  {
-    slug: "scaling-as-solo-freelancer",
-    title: "Scaling as a Solo Freelance Developer: Systems & Contracts",
-    category: "Career & Freelancing",
-    date: "Sep 15, 2024",
-    dateValue: "2024-09-15",
-    readTime: "7 min read",
-    excerpt: "How to transition from hourly billing to value-based pricing, manage client expectations, and automate your workflow.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDiLOuO0-XDmdNDEzKfRZP2qlBi9208UuE_v4Q-jSbPmS9HCvJ-fB83T2xXFDRjhcjFkHeL9gxrmWTmBo1T2OJZqlWzJ6JYutoRD2fCeXxUFQSAh3CKY_JuLz0c3wFJhWd-moDjQV5FMTbadlg3VvkOH80CnTgY0oup9lIo_KOC_1JsVy-m3fglJNQObrDiN1GxmNiLUGp1hm2sMdaij_echZBAVP4BmtumY6nWTpg",
-    mobileImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Developer working at a laptop on a bright desk",
-    content: `
-      <h2>Moving Beyond Trading Hours for Money</h2>
-      <p>As a solo developer, your calendar has a hard ceiling. Sustainable growth comes from repeatable discovery systems, clear project scoping, and pricing anchored to business outcomes rather than raw hours logged.</p>
-      <h2>Writing Clear Scope &amp; Contracts</h2>
-      <p>Most client friction starts from ambiguity. Define deliverables, revision limits, milestone payment dates, and ownership terms in plain language before writing the first line of code.</p>
-      <ul>
-        <li>Separate discovery and architecture from full implementation</li>
-        <li>Document out-of-scope requests with quick change-order estimates</li>
-        <li>Share predictable weekly progress updates to build lasting trust</li>
-      </ul>
-      <h2>Automating Your Admin Work</h2>
-      <p>Reuse starter templates for proposals, onboarding checklists, and invoices so the majority of your weekly energy stays focused on engineering and client communication.</p>
-    `
-  },
-  {
-    slug: "optimizing-mongodb-pipelines",
-    title: "Optimizing MongoDB Aggregation Pipelines for High Throughput",
-    category: "Architecture",
-    date: "Sep 02, 2024",
-    dateValue: "2024-09-02",
+    slug: "prompt-engineering-ai-assisted-coding",
+    title: "Prompt Engineering Aur AI-Assisted Coding",
+    category: "AI-Assisted Development",
+    date: "Dec 16, 2026",
+    dateValue: "2026-12-16",
     readTime: "5 min read",
-    excerpt: "Techniques for indexing, stage ordering, and memory management to process millions of documents without hitting limits.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBLTUgAzYJ0t4dNlOV0AFNCvyea_-doFOvd3K5isoa9g7qnBHgHKGnuDtYXrQAyv4cbVjgqOhj8U92g-ohSpgmTTBsNkpAc8zSqTF20n1vh9aBIj_Zx5PNt7TL6adUfYJffpb6QVuBu0en0oE_vzioROY3BEdpQQ0-JzZ0fqGjCfRYPTUWauniod_bmkNfoAfnmrr1C2Upf2dmpHiyR6YrZ8edXoDfdi6SA0p-OpQE",
-    mobileImage: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Server racks representing database performance and scaling",
+    excerpt: "AI ko clear instructions kaise dein, generated code ko kaise review karein aur debugging me AI ka useful use kaise karein.",
+    image: "/journal/prompt-engineering-ai-assisted-coding.svg",
+    imageAlt: "Cover illustration for Prompt Engineering Aur AI-Assisted Coding",
     content: `
-      <h2>Start by Shrinking the Working Set</h2>
-      <p>MongoDB aggregation pipelines perform best when early stages discard unnecessary documents and fields. Always place selective <code>$match</code> and <code>$project</code> stages near the front of your pipeline so indexes can do the heavy lifting.</p>
-      <h2>Stage Ordering Best Practices</h2>
+      <h2>Prompt Engineering Kya Hai?</h2>
+      <p>Prompt engineering ka matlab hai AI ko clear, specific aur useful instructions dena taaki output ko verify karna easy ho. Vague request se vague answer milta hai; specific request ke result check karna aasan hota hai.</p>
+      <h2>Achhe Prompt Ke Elements</h2>
       <ul>
-        <li>Filter with indexed fields using <code>$match</code> before <code>$lookup</code> or <code>$group</code></li>
-        <li>Project only the fields downstream stages truly require</li>
-        <li>Sort on indexed fields early to avoid in-memory sort caps</li>
+        <li><strong>Goal:</strong> aap exactly kya banana ya solve karna chahte hain</li>
+        <li><strong>Context:</strong> framework, existing patterns, relevant files aur error message</li>
+        <li><strong>Constraints:</strong> kya change nahi hona chahiye aur kaunsi libraries allowed hain</li>
+        <li><strong>Output format:</strong> code, explanation ya step-by-step plan</li>
       </ul>
-      <h2>Inspecting Real Execution Plans</h2>
-      <p>Run <code>explain("executionStats")</code> against representative data volumes to spot full collection scans, inefficient lookups, and excessive memory usage before traffic spikes hit production.</p>
-      <blockquote>Good indexing turns expensive multi-second aggregations into predictable millisecond queries.</blockquote>
+      <h2>AI-Assisted Coding Workflow</h2>
+      <p>Main AI ko draft aur exploration ke liye use karta hoon. Generated code ko blindly paste karne ke bajaye line by line padhna, edge cases check karna aur project conventions ke saath match karna zaroori hai.</p>
+      <ul>
+        <li>Ek time par ek focused change maangein</li>
+        <li>Error message aur reproduction steps prompt me include karein</li>
+        <li>Har change ke baad test karein</li>
+        <li>Secrets, API keys ya private user data kabhi prompt me na daalein</li>
+      </ul>
+      <h2>Debugging Me AI Ka Use</h2>
+      <p>Debugging prompt me batayein ki aap kya expect kar rahe the, actually kya hua, exact error kya hai, aur aapne kya try kiya. Pehle likely causes poochein, phir ek-ek hypothesis test karein.</p>
+      <blockquote>AI-assisted development works best when you can explain and verify the result.</blockquote>
     `
   },
   {
-    slug: "state-management-2025",
-    title: "State Management in 2025: Context, Zustand, or Server State?",
-    category: "React & Node",
-    date: "Aug 21, 2024",
-    dateValue: "2024-08-21",
+    slug: "teaching-web-development-jamia-academy",
+    title: "Teaching Web Development At Jamia Academy",
+    category: "Teaching",
+    date: "Dec 12, 2026",
+    dateValue: "2026-12-12",
     readTime: "4 min read",
-    excerpt: "A practical breakdown of when to reach for global client state vs server caches like TanStack Query.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAZYk9jt8LALz0WcpxEwmJ2K4w4rttMdG44vaX0-C7EkKGatuYA6YeRT14lA_k88tA0nHWWUigdACnqi480OH_T8Zn4doskgVHhANxs0Refr4fwXJpBjXoI4bcJWjXVeHxWWoGdyQDYwPQ6tvclkY34bGIxkdMTuB2fnKVnGqrgNKNnpLabGKnsY4_xPBrfICqwJaYbTWPSQm8WcfdPYlX5jMENgDk2f9EyHGsvLaw",
-    mobileImage: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Laptop showing a clean digital design article",
+    excerpt: "Jamia Academy me computer fundamentals aur web development padhane ke approach, topics aur practical teaching learnings.",
+    image: "/journal/teaching-web-development-jamia-academy.svg",
+    imageAlt: "Cover illustration for Teaching Web Development At Jamia Academy",
     content: `
-      <h2>Separate Server State from Client State</h2>
-      <p>Most React state complexity disappears once you stop storing remote API data inside global client stores. Server state belongs in a dedicated cache with built-in loading states, deduplication, and invalidation like TanStack Query.</p>
-      <h2>Choosing the Right Tool</h2>
+      <h2>Jamia Academy Me Teaching</h2>
+      <p>Main Jamia Academy me computer fundamentals aur web development padhata hoon. Teaching areas me Basic Computer Concepts, Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript aur Practical Website Development shamil hain.</p>
+      <h2>Kaise Padhata Hoon</h2>
+      <p>Mera focus simple explanations par hai. Concepts ko real examples ke saath jodna aur learners ko khud code likhkar practice karne dena sabse effective lagta hai.</p>
       <ul>
-        <li><strong>Local state (<code>useState</code>):</strong> UI toggles, draft form values, and component-scoped interactions</li>
-        <li><strong>React Context:</strong> Low-frequency app configuration such as theme or current locale</li>
-        <li><strong>Zustand:</strong> Shared interactive client state that updates often without unnecessary provider nesting</li>
-        <li><strong>TanStack Query:</strong> Remote fetching, caching, background refresh, and mutation synchronization</li>
+        <li>Pehle concept clear karna, phir chhota example dikhana</li>
+        <li>Har topic ke baad hands-on practice karana</li>
+        <li>Questions ko encourage karna aur step-by-step debug karna</li>
+        <li>Practical website projects se confidence build karna</li>
       </ul>
-      <blockquote>The simplest state architecture puts every piece of data in the smallest tool built for its lifecycle.</blockquote>
+      <h2>Computer Fundamentals Se Web Development Tak</h2>
+      <p>Basic aur advanced computer concepts learners ke liye foundation banate hain. Uske baad HTML aur CSS se page structure aur styling aati hai, JavaScript se interactivity, aur Practical Website Development me poora chhota project banaya jata hai.</p>
+      <h2>Teaching Se Sikha</h2>
+      <p>Teaching ne mujhe concepts ko aur simple language me samjhane ki practice di hai. Jab kisi learner ko koi topic samajh aata hai, to usse apne basics bhi strong hote hain.</p>
+      <blockquote>Teaching computer fundamentals and web development, helping learners understand programming concepts and build practical web projects.</blockquote>
+    `
+  },
+  {
+    slug: "mongodb-mongoose-basics",
+    title: "MongoDB Aur Mongoose: Schema Se CRUD Tak",
+    category: "MERN Stack",
+    date: "Dec 8, 2026",
+    dateValue: "2026-12-08",
+    readTime: "5 min read",
+    excerpt: "MongoDB documents, Mongoose schema aur model, aur create, read, update, delete operations ke practical examples.",
+    image: "/journal/mongodb-mongoose-basics.svg",
+    imageAlt: "Cover illustration for MongoDB Aur Mongoose: Schema Se CRUD Tak",
+    content: `
+      <h2>MongoDB Basics</h2>
+      <p>MongoDB ek document database hai. Data collections me documents ke roop me store hota hai, aur documents JSON jaise structure rakhte hain. Relational database ke tables aur rows ki jagah yahan collections aur documents hote hain.</p>
+      <h2>Mongoose Schema Aur Model</h2>
+      <p>Mongoose MongoDB ke liye schema define karna easy banata hai. Schema fields, types, required constraints aur defaults batata hai, aur model us schema ka compiled version hota hai jise queries ke liye use karte hain.</p>
+      <pre><code>const mongoose = require("mongoose");
+
+const noteSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  slug: { type: String, required: true, unique: true },
+  content: String
+}, { timestamps: true });
+
+const Note = mongoose.model("Note", noteSchema);</code></pre>
+      <h2>CRUD Operations</h2>
+      <ul>
+        <li><strong>Create:</strong> <code>Model.create()</code> ya <code>new Model().save()</code></li>
+        <li><strong>Read:</strong> <code>find()</code>, <code>findOne()</code>, <code>findById()</code></li>
+        <li><strong>Update:</strong> <code>findByIdAndUpdate()</code></li>
+        <li><strong>Delete:</strong> <code>findByIdAndDelete()</code></li>
+      </ul>
+      <pre><code>const note = await Note.create({ title: "JS Notes", slug: "js-notes" });
+const list = await Note.find();
+await Note.findByIdAndUpdate(note._id, { content: "Updated" });</code></pre>
+      <h2>Practical Tips</h2>
+      <p>Connection string environment variable me rakhein, public APIs me sirf zaroori fields return karein, aur database errors ko handle karein. Production me indexes aur validation zaroor test karein.</p>
+      <blockquote>Good schemas and clear validation make database code easier to maintain as an application grows.</blockquote>
     `
   }
 ];
@@ -255,7 +309,7 @@ export default function JournalPage() {
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
           <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant md:mt-5">
-            A curated collection of technical explorations, architectural deep-dives, developer experiences, and learnings from building production-grade web applications.
+            Notes from my learning journey, web development fundamentals, the MERN stack, AI-assisted development and teaching web development at Jamia Academy.
           </p>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -293,10 +347,7 @@ export default function JournalPage() {
           {articles.map((article) => (
             <article key={article.slug} className="group flex flex-col overflow-hidden rounded-xl bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded border border-outline-variant md:p-0">
               <Link to={`/journal/${article.slug}`} className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none">
-                <picture className="block h-full w-full">
-                  <source media="(max-width: 767px)" srcSet={article.mobileImage} />
-                  <img src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                </picture>
+                <img src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">{article.category}</span>
               </Link>
               <div className="flex flex-1 flex-col gap-2 md:p-4">
@@ -317,27 +368,22 @@ export default function JournalPage() {
       </section>
 
       <section className="px-6 pb-4 sm:px-8 md:pb-6">
-        <nav aria-label="Article pages" className="mx-auto flex max-w-7xl items-center justify-center gap-2 font-code-sm">
-          <button type="button" disabled className="hidden min-h-10 border border-outline-variant px-4 text-on-surface-variant disabled:opacity-50 md:inline-flex">Previous</button>
-          <button type="button" aria-current="page" className="flex h-10 w-10 items-center justify-center bg-primary font-semibold text-on-primary">1</button>
-          <button type="button" disabled className="hidden h-10 w-10 items-center justify-center border border-outline-variant text-on-surface opacity-50 md:flex">2</button>
-          <button type="button" disabled className="hidden h-10 w-10 items-center justify-center border border-outline-variant text-on-surface opacity-50 md:flex">3</button>
-          <span className="px-4 text-on-surface-variant md:hidden">Page 1 of 1</span>
-          <button type="button" disabled className="hidden min-h-10 border border-outline-variant px-4 text-on-surface disabled:opacity-50 md:inline-flex">Next</button>
-        </nav>
+        <p className="mx-auto max-w-7xl font-code-sm uppercase tracking-wide text-on-surface-variant">
+          Showing {articles.length} of {ARTICLES.length} articles
+        </p>
       </section>
 
       <section className="px-6 py-8 sm:px-8 md:py-12">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-xl bg-primary p-6 text-on-primary md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
           <div className="max-w-xl">
-            <p className="mb-2 font-code-sm uppercase tracking-wider text-on-primary/70">Newsletter</p>
-            <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get engineering insights delivered directly.</h2>
-            <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">No spam, just deep technical articles, architectural patterns, and production learnings bi-weekly.</p>
+            <p className="mb-2 font-code-sm uppercase tracking-wider text-on-primary/70">Journal Updates</p>
+            <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get journal updates by email.</h2>
+            <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
           </div>
           <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row md:max-w-xl md:flex-1">
             <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
             <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 bg-surface-container px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-            <button type="submit" className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant">{subscribed ? "Subscribe" : "Subscribe"}</button>
+            <button type="submit" className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant">{subscribed ? "Email Draft Opened" : "Subscribe"}</button>
           </form>
         </div>
       </section>

@@ -1,0 +1,93 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 4344 >>
+stream
+BT 0.08 g /F2 20 Tf 1 0 0 1 56.00 790.00 Tm (React Fundamentals - Hinglish Notes) Tj ET
+BT 0.32 g /F1 10.5 Tf 1 0 0 1 56.00 762.00 Tm (Subject: React | Topic: Components, Props & State) Tj ET
+q 0.55 G 1 w 56 742.77 m 539.28 742.77 l S Q
+BT 0.3 g /F3 10 Tf 1 0 0 1 56.00 736.77 Tm (React ke fundamentals Hinglish me: components, props, state, events aur lists ke saath practical examples.) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 712.57 Tm (Components) Tj ET
+q 0.78 G 0.6 w 56 707.57 m 539.28 707.57 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 698.57 Tm (React me UI chhote components me divide hoti hai. Har component ek function hota hai jo JSX return) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 683.97 Tm (karta hai. Component ka naam Capital letter se start hota hai.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 664.37 Tm (Ek accha component ek clear kaam karta hai aur reusable hota hai, jaise Button, Card ya ProjectList.) Tj ET
+q 0.93 G 56 597.27 483.28 49.50 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 634.77 Tm (function Welcome\({ name }\) {) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 622.27 Tm (  return <h2>Hello, {name}</h2>;) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 609.77 Tm (}) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 583.27 Tm (Props) Tj ET
+q 0.78 G 0.6 w 56 578.27 m 539.28 578.27 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 569.27 Tm (Props parent component se child component me data bhejne ka tarika hai. Props read-only hote hain; child) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 554.67 Tm (unhe change nahi karta.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 535.07 Tm (Agar same component ko different data ke saath use karna ho, to props best option hai.) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 509.47 Tm (State aur Events) Tj ET
+q 0.78 G 0.6 w 56 504.47 m 539.28 504.47 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 495.47 Tm (State component ke andar change hone wala data hai. useState hook se state banate hain aur setter) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 480.87 Tm (function se update karte hain.) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 461.27 Tm (Button click, input change jaise events par handler function call hota hai. State update hone par React UI) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 446.67 Tm (ko re-render karta hai.) Tj ET
+q 0.93 G 56 292.07 483.28 137.00 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 417.07 Tm (import { useState } from "react";) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 404.57 Tm () Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 392.07 Tm (function Counter\(\) {) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 379.57 Tm (  const [count, setCount] = useState\(0\);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 367.07 Tm (  return \() Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 354.57 Tm (    <button onClick={\(\) => setCount\(count + 1\)}>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 342.07 Tm (      Count: {count}) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 329.57 Tm (    </button>) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 317.07 Tm (  \);) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 304.57 Tm (}) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 278.07 Tm (Lists aur Keys) Tj ET
+q 0.78 G 0.6 w 56 273.07 m 539.28 273.07 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 264.07 Tm (Array ko UI me dikhane ke liye map use karte hain. Har item ko stable key dena chahiye, jaise item ka id,) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 249.47 Tm (taaki React updates ko efficiently track kar sake.) Tj ET
+q 0.93 G 56 194.87 483.28 37.00 re f Q
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 219.87 Tm (const projects = [{ id: 1, title: "Sabr Studio" }];) Tj ET
+BT 0.15 g /F3 9 Tf 1 0 0 1 65.00 207.37 Tm (projects.map\(\(project\) => <li key={project.id}>{project.title}</li>\);) Tj ET
+BT 0.08 g /F2 12 Tf 1 0 0 1 56.00 180.87 Tm (Practice) Tj ET
+q 0.78 G 0.6 w 56 175.87 m 539.28 175.87 l S Q
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 166.87 Tm (Ek todo list banayein jisme input se naya item add ho, item complete mark ho sake aur list empty hone par) Tj ET
+BT 0.22 g /F1 10.2 Tf 1 0 0 1 56.00 152.27 Tm (message dikhe. Isse state, events aur lists ki practice ho jayegi.) Tj ET
+BT 0.42 g /F1 8.8 Tf 1 0 0 1 56.00 132.67 Tm (Author: Abu Fazal. Feedback: abufazal460@gmail.com) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 56 30 Tm (React Fundamentals - Hinglish Notes - Abu Fazal - Free Hinglish Study Notes) Tj ET
+BT 0.48 g /F1 8.5 Tf 1 0 0 1 495.80 30 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000425 00000 n 
+0000000534 00000 n 
+0000004930 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5092
+%%EOF

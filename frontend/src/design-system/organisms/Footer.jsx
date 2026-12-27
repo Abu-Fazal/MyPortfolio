@@ -10,10 +10,10 @@ export const DEFAULT_FOOTER_NAV_LINKS = Object.freeze([
 ]);
 
 export const DEFAULT_SOCIAL_LINKS = Object.freeze([
-  { label: "GitHub", href: "https://github.com/abufazal", display: "(github.com/abufazal)" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/abufazal", display: "(linkedin.com/in/abufazal)" },
-  { label: "Instagram", href: "https://instagram.com/abufazal.dev", display: "(@abufazal.dev)" },
-  { label: "Fiverr", href: "https://fiverr.com/abufazal", display: "(fiverr.com/abufazal)" }
+  { label: "GitHub", href: "https://github.com/Abu-Fazal", display: "(github.com/Abu-Fazal)" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abu-fazal-1950703a6/", display: "(linkedin.com/in/abu-fazal-1950703a6)" },
+  { label: "Instagram", href: "https://www.instagram.com/fazal_shaikh.9/", display: "(@fazal_shaikh.9)" },
+  { label: "Fiverr", href: "https://www.fiverr.com/abufazal_460", display: "(fiverr.com/abufazal_460)" }
 ]);
 
 const footerStyles = `
@@ -267,8 +267,8 @@ export function Footer({
             </li>)}
           </ul>
           <div className="bf-credits">
-            <p className="bf-fade" style={stagger()}>Full Stack Developer · MERN Stack Developer</p>
-            <p className="bf-fade" style={stagger()}>Tech Educator · New Delhi, India</p>
+            <p className="bf-fade" style={stagger()}>Full Stack Developer · Freelance Builder</p>
+            <p className="bf-fade" style={stagger()}>Tech Educator · Delhi, India</p>
           </div>
         </div>
         {columns.map((column) => {

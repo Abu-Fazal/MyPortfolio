@@ -19,7 +19,7 @@ export const PUBLIC_ROUTE_DEFINITIONS = [
     path: "/",
     title: "Home",
     badge: "PORTFOLIO",
-    subtitle: "Full Stack Developer, MERN Architect, and Tech Educator.",
+    subtitle: "Full Stack Developer, Freelance Builder, and Tech Educator.",
     description: "Home page with featured projects, services, tech stack, journey, and an enquiry section."
   },
   {
@@ -33,7 +33,7 @@ export const PUBLIC_ROUTE_DEFINITIONS = [
     path: "/work",
     title: "Work & Projects",
     badge: "PROJECTS",
-    subtitle: "Published engineering projects, case studies, and live deployments.",
+    subtitle: "Selected projects, case studies, and live websites.",
     description: "Projects listing with search and category filters."
   },
   {
@@ -89,7 +89,7 @@ export const PUBLIC_ROUTE_DEFINITIONS = [
     path: "/contact",
     title: "Contact",
     badge: "ENQUIRY",
-    subtitle: "Get in touch for freelance contracts, collaborations, or hiring.",
+    subtitle: "Get in touch for project enquiries, collaborations, or teaching discussions.",
     description: "Contact channels and an enquiry form backed by the public enquiries API."
   },
   {

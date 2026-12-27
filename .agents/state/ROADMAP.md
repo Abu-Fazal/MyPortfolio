@@ -214,7 +214,7 @@ Status Legend: `[x]` = Done (`✅ Done`) | `[ ]` = Pending (`⬜ Pending`)
 | Phase | Kaam (Simple Hinglish) | Est. Time | Status |
 |---|---|:---:|:---:|
 | **Phase 1: Critical Bugs & Core Fixes** | `AdminDashboardPage.jsx` me `useQuery` import fix karo; `AboutPage.jsx` ke broken characters & dummy emails fix karo; `PublicLayout.jsx` me Footer/Header me "Report a Problem" button wire karo; `/account` test fail fix karo | 1–2 din | ✅ Done |
-| **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2–3 din | ⬜ Pending |
+| **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2–3 din | ✅ Done |
 | **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3–5 din | ⬜ Pending |
 | **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4–6 din | ⬜ Pending |
 | **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1–2 din | ⬜ Pending |
@@ -226,11 +226,14 @@ Status Legend: `[x]` = Done (`✅ Done`) | `[ ]` = Pending (`⬜ Pending`)
 - [x] Fix deferred `/account` router regression test (`tests/unit/frontend/sushi-components.test.js`); frontend unit suite passes 4/4.
 - [x] Align Contact page left-side location text, coordinates (`27.1998° N, 76.6827° E`), directions link, and email (`abufazal460@gmail.com`) with the real map embed and verified email.
 
-### Phase 2: Real Content (`content.md`)
-- [ ] Create owner-approved `content.md` with real bio, Jamia Academy details, verified stats/skills, and social/contact links.
-- [ ] Replace placeholder/demo project details, screenshots, GitHub URLs, and Live URLs (Sabr Studio, Jamia Academy, Unite for Nation).
-- [ ] Add approved resume PDF file/link and wire it on About page.
-- [ ] Add real initial Journal articles, Books, and Hinglish Notes content/PDFs.
+### Phase 2: Real Content (`content.md`) — ✅ Done (2026-12-27)
+- [x] Create `content.md` with real bio, Jamia Academy teaching details, verified skills, services, projects, social/contact links, and a `To Confirm` checklist for owner-unconfirmed items.
+- [x] Replace placeholder/demo project details, screenshots, GitHub URLs, and Live URLs for Sabr Studio, Jamia Academy, and Unite for Nation (`WorkPage.jsx`, `ProjectDetailPage.jsx`, `HomePage.jsx`, `AboutPage.jsx`, `frontend/public/projects/`); removed demo projects and fabricated metrics/SLA/coverage claims.
+- [x] Add initial resume PDF at `frontend/public/resume.pdf` (verified facts only, unconfirmed items marked `To Confirm`) and wire it on About page and Contact/PlatformMatrix.
+- [x] Add initial Journal articles (6), Books (3 free PDFs), and Hinglish Notes (3 with inline HTML + PDFs) with local covers/PDFs under `frontend/public/journal/` and `frontend/public/resources/`; Books/Notes pages fall back to the initial collection when API data is empty/unavailable.
+- [x] Fix social/contact links and unverified copy in `Footer.jsx`, `PlatformMatrix.jsx`, `ContactPage.jsx`, `JournalDetailPage.jsx`, `public.routes.jsx`; removed sample testimonials and dead journal pagination.
+- [x] Verification: frontend unit tests 13/13 pass, oxlint 0 errors on changed files, `npm run build --workspace frontend` passes.
+- [ ] Owner review of `To Confirm` items in `content.md` (exact base city, official designation/start date/student count/certificates, education details/dates, project role/contribution, screenshot permission, resume approval, final resource titles/links, genuine testimonials, current availability).
 
 ### Phase 3: Remaining Public & Journal Features
 - [ ] Connect `JournalPage.jsx` to live `contentApi.listJournal` API with Featured Article banner, working pagination, and Books/Notes section entry.

@@ -1,11 +1,11 @@
 import React, { Children, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiDocker, SiGithub, SiJavascript, SiExpress } from "react-icons/si";
+import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
-import { CardHoverEffect, FaqAccordion, TestimonialCards, ScrollWordText } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
+import { CardHoverEffect, FaqAccordion, ScrollWordText } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
 import Lanyard from "../../../components/ui/Lanyard.jsx";
@@ -26,57 +26,51 @@ const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
 const serverDesktop = () => false;
 
 const HOME_FAQ = [
-  { id: "services", question: "What services do you offer?", answer: ["I build full-stack web applications, responsive interfaces, backend APIs and custom digital experiences. I also offer technical guidance and developer education."] },
-  { id: "process", question: "What does your project process look like?", answer: ["We start by discussing your goals, users and scope. I then plan the architecture, build in reviewable stages and test the finished experience before handover."] },
-  { id: "stack", question: "Which technologies do you work with?", answer: ["My usual stack includes React, JavaScript, Node.js, Express and MongoDB. I choose supporting tools based on the needs of each project."] },
+  { id: "services", question: "What services do you offer?", answer: ["I build full-stack web applications with React, Node.js, Express, MongoDB and Mongoose, develop responsive interfaces and REST APIs, explore AI-assisted development, and teach computer fundamentals and web development."] },
+  { id: "process", question: "What does your project process look like?", answer: ["We start by discussing your goals, users and scope. I then plan the work, build in reviewable stages and test the finished experience before handover."] },
+  { id: "stack", question: "Which technologies do you work with?", answer: ["My core stack includes HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, Express, MongoDB and Mongoose. I choose supporting tools based on the needs of each project."] },
   { id: "timeline", question: "How long does a typical project take?", answer: ["The timeline depends on the scope and integrations. After an initial discussion, I can outline milestones and share an estimated schedule."] },
   { id: "remote", question: "Do you work with remote clients?", answer: ["Yes, remote collaboration can be arranged. We can agree on a communication schedule and regular progress reviews before starting."] },
   { id: "contact", question: "How can I get started with a project?", answer: ["Use the enquiry form below to share your idea, goals and expected timeline. I can review the details and discuss the next steps with you."] }
-];
-
-// Replace these clearly marked samples with approved client testimonials.
-const HOME_TESTIMONIALS = [
-  { id: "sample-1", name: "Founder name", role: "Founder", company: "Jamia Academy", quote: "The team brought a clear structure to our product and made the development process easy to follow from the first discussion." },
-  { id: "sample-2", name: "Founder name", role: "Founder", company: "Sabr Studio", quote: "The final experience was fast, thoughtful, and easy to maintain. Communication stayed clear throughout the project." },
-  { id: "sample-3", name: "Client name", role: "Project Lead", company: "Unite for Nation", quote: "Our ideas were translated into a polished interface with careful attention to the details that matter to our users." },
-  { id: "sample-4", name: "Client name", role: "Product Lead", company: "Product Team", quote: "The technical guidance helped us make confident decisions and gave our team a solid foundation for the next phase." },
-  { id: "sample-5", name: "Client name", role: "Project Lead", company: "Education Team", quote: "We appreciated the collaborative approach, consistent updates, and the focus on delivering a reliable product." }
 ];
 
 const PROJECTS = [
   {
     id: "sabr-studio",
     client: "SABR STUDIO",
-    category: "FULL STACK / MERN",
-    title: "Design System & E-Commerce Architecture",
-    description: "A high-performance digital flagship for an independent architectural practice, featuring custom headless CMS integration, instantaneous page transitions, and an optimized MongoDB backend.",
-    technologies: "React • Node.js • Tailwind",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCdgfzM6rhg042LRjqXY0Y3fK7YEbf_rrU8vX_5O1Ir_dchvDaPvLGG3vJAmaKIMV0lyKcTYkv1G5XF4jRNGCLvOET2alarmPumFTegQjHBgEm4W2jdB7BGC3OBE925M94LjCAjSwlNcplKHAMeLCVfFPxawQxoWvNQsl-nBtCstGPoFnyWavwgAiAZDmLVJebb4dHD2HwwUSj8z_0kQsxWUQoKrWOs654QOm_CgyY"
+    category: "FREELANCE PROJECT / INTERIOR DESIGN & RETAIL PLATFORM",
+    title: "Sabr Studio",
+    description: "Interior design and architecture platform featuring project showcases, retail products, cart and checkout, customer accounts, enquiry management and an admin dashboard.",
+    technologies: "React • Vite • Tailwind CSS • Node.js • Express • MongoDB",
+    image: "/projects/sabr-studio-desktop.png"
   },
   {
     id: "jamia-academy",
     client: "JAMIA ACADEMY",
-    category: "EDTECH / AI PLATFORM",
-    title: "Next-Gen EdTech Learning Ecosystem",
-    description: "A comprehensive learning platform serving thousands of students globally, integrating automated code evaluation sandboxes, AI-powered tutoring prompts, and ultra-low latency video streaming.",
-    technologies: "Next.js • TypeScript • GraphQL",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCBOgLfKefgPMjBgevLBTMqQKzMizYJeUbII9OCKOX9i8sYlrFRBkUjrR4O9DalDqpPIePZpUFe1nIWg921yZjLkXcnVM8aas4xV_W_7Hyi9qkgUUX_1nV_rH-b7UwGAcGIXYaYvRLD3oKAvMde8hz35ALLSS6Drgbu4VgBsuJJD3uCQHgrm8N_HJ6UmHq8pcMD3ciupJSRMwp4zoDTuet7JgokLtkcqXr8YY8Bhqs"
+    category: "FREELANCE PROJECT / EDUCATIONAL WEBSITE",
+    title: "Jamia Academy",
+    description: "Educational website for a computer and skills training institute with a course catalogue, course details, WhatsApp enquiry, gallery, contact page and SEO foundations.",
+    technologies: "React • Vite • Tailwind CSS • Framer Motion • GSAP",
+    image: "/projects/jamia-academy-desktop.png"
   },
   {
     id: "unite-for-nation",
     client: "UNITE FOR NATION",
-    category: "CIVIC TECH",
+    category: "HUMAN RIGHTS / ORGANIZATION WEBSITE",
     title: "Unite for Nation",
-    description: "Nationwide civic mobilization and digital engagement infrastructure engineered for resilience, accessibility, and high concurrent throughput.",
-    technologies: "Civic Tech",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQiR2ecQLUcP3jnLYOS2Nzgj7uFSFK8i0H-Gm8N9NhK19A9Xf933mbVP1HcqC4fHq26aGfNfYR1A1Kq8wWd6l47JPakv6oEST_QgLQaaPaDrEJvgj_nczi5_5BcFVCzRIZYkC_JIwbpQNZ6D2oAqxipfSYetdNyWPqjTxLfExzSPsW-nH4W6Nx2mgisSM9mmJ6ZZdl9nhDz7VLTzvCPfxrwcYG8vqvF1pm_tKu2zs"
+    description: "Web presence for a human rights organization including informational pages, a fieldwork gallery, contact options and donation functionality.",
+    technologies: "React • Vite • Framer Motion • Lenis • JavaScript",
+    image: "/projects/unite-for-nation-desktop.png"
   }
 ];
 
 const TECHNOLOGY_GROUPS = [
-  { title: "01 / FRONTEND ENGINEERING", items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 / CSS3", "Redux Toolkit"] },
-  { title: "02 / BACKEND & DATABASES", items: ["Node.js", "Express.js", "MongoDB", "PostgreSQL", "GraphQL", "REST APIs"] },
-  { title: "03 / TOOLS, AI & DEVOPS", items: ["Git / GitHub", "Docker", "AWS / Vercel", "OpenAI API", "CI/CD Pipelines", "Jest / Testing"] }
+  { title: "01 / FRONTEND", items: ["HTML", "CSS", "JavaScript", "React", "Responsive UI", "Tailwind CSS", "Framer Motion"] },
+  { title: "02 / BACKEND & DATABASE", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"] },
+  {
+    title: "03 / TOOLS, DEPLOYMENT & AI",
+    items: ["Git", "GitHub", "VS Code", "Postman", "Figma", "Vercel", "Netlify", "Hostinger", "Prompt Engineering", "AI-Assisted Coding", "Vibe Coding"]
+  }
 ];
 
 const TECH_GALLERY_ITEMS = TECHNOLOGY_GROUPS.map((group) => ({
@@ -99,39 +93,42 @@ const TECH_LOGOS = [
   { node: <SiExpress />, title: "Express", href: "https://expressjs.com", hoverColor: "#000000" },
   { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com", hoverColor: "#06B6D4" },
   { node: <SiMongodb />, title: "MongoDB", href: "https://www.mongodb.com", hoverColor: "#47A248" },
-  { node: <SiPostgresql />, title: "PostgreSQL", href: "https://www.postgresql.org", hoverColor: "#4169E1" },
-  { node: <SiGraphql />, title: "GraphQL", href: "https://graphql.org", hoverColor: "#E10098" },
-  { node: <SiDocker />, title: "Docker", href: "https://www.docker.com", hoverColor: "#2496ED" },
-  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: "#181717" }
+  { node: <SiGit />, title: "Git", href: "https://git-scm.com", hoverColor: "#F05032" },
+  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: "#181717" },
+  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com", hoverColor: "#000000" },
+  { node: <SiFigma />, title: "Figma", href: "https://www.figma.com", hoverColor: "#F24E1E" }
 ];
 
 const SERVICES = [
-  { title: "Full Stack Development", description: "Building resilient, end-to-end web applications using the MERN stack and modern cloud infrastructure." },
-  { title: "Web Design & Development", description: "Creating responsive websites with clear interfaces, thoughtful interactions and reliable frontend architecture." },
-  { title: "Freelance Building", description: "Partnering with ambitious founders and agencies to deliver production-ready MVPs and custom software." },
-  { title: "Tech Education", description: "Authoring technical curricula, conducting live workshops, and mentoring developers to master modern web stacks." },
-  { title: "AI Integration", description: "Leveraging LLMs and AI-driven tooling to accelerate development velocity and build intelligent features." }
+  { title: "Full Stack & MERN Development", description: "Building end-to-end web applications with React, Node.js, Express, MongoDB and Mongoose." },
+  { title: "Frontend & Responsive UI", description: "Creating responsive websites with clear interfaces, Tailwind CSS, Framer Motion and practical UI implementation." },
+  { title: "Backend APIs & Database Integration", description: "Developing REST APIs with Express.js and integrating MongoDB databases with Mongoose." },
+  { title: "AI-Assisted Development", description: "Using prompt engineering and AI-assisted coding tools as part of the development workflow." },
+  { title: "Technical Instruction", description: "Teaching computer fundamentals and web development, including HTML, CSS, JavaScript and practical website projects." }
 ];
 
 const JOURNAL_ARTICLES = [
   {
-    date: "OCTOBER 14, 2024 / 5 MIN READ",
-    title: "Scaling Node.js Microservices Under Heavy Load",
-    excerpt: "Practical strategies for optimizing memory management, event loop performance, and database indexing in production Node environments."
+    slug: "my-web-development-journey",
+    date: "DEC 27, 2026 / 5 MIN READ",
+    title: "Meri Web Development Journey: HTML Se Full-Stack Tak",
+    excerpt: "Kaise HTML aur CSS se shuru hokar frontend, full-stack development, APIs aur databases ko samajhne tak ka safar aage badha."
   },
   {
-    date: "SEPTEMBER 28, 2024 / 7 MIN READ",
-    title: "The AI-Powered Developer Workflow in 2024",
-    excerpt: "How integrating LLM copilots and custom prompt pipelines has transformed daily engineering velocity without compromising code quality."
+    slug: "html-css-javascript-foundations",
+    date: "DEC 24, 2026 / 5 MIN READ",
+    title: "HTML, CSS Aur JavaScript: Web Ki Foundation",
+    excerpt: "Web development ke teen core pillars ko simple language me samajhiye aur ek chhote practice project se shuru kijiye."
   },
   {
-    date: "SEPTEMBER 12, 2024 / 4 MIN READ",
-    title: "Why Brutalist UI Design Dominates Modern Portfolios",
-    excerpt: "An exploration of monochromatic contrast, raw typography, and structural whitespace in modern web design systems."
+    slug: "mern-stack-overview",
+    date: "DEC 20, 2026 / 6 MIN READ",
+    title: "MERN Stack Explained: React Se MongoDB Tak",
+    excerpt: "MongoDB, Express, React aur Node.js kaise milkar ek full-stack application banate hain, iska practical overview."
   }
 ];
 
-const PROFILE_IMAGE = "https://lh3.googleusercontent.com/aida-public/AB6AXuBoQVUMP9Lgcz6tVzl2B1oTXAEglTp0Sa6tu2qIeQ1jbaXGkKAqiT24Zt2vfYut61spgrzxWBPhAUceWiTaR-Rn2gBMQv-DfDCMnFOVrW1DXcyagJyYZLwM2cjH3TC5GBXhjqdovqj_CW62IHz-cVKAYeHzHGHmOHMuTln6Eyw9elWzSc5Ecbj3yTYQyotGS2QSzqYO1sakSpPCzL21-H4eCu3Mu090eBApucWooKM";
+const PROFILE_IMAGE = "/projects/sabr-studio-projects.png";
 const HERO_GARDEN_IMAGE = "https://assets.aceternity.com/components/garden.webp";
 const HERO_GARDEN_POSTER = "https://assets.aceternity.com/components/garden-still.webp";
 
@@ -1450,7 +1447,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
-            Full Stack Developer, MERN Stack Specialist, Freelance Builder, Tech Educator, and AI-Powered Developer crafting high-performance web architecture.
+            Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-16 md:gap-4">
             <a href="#work" className="inline-flex min-h-12 items-center justify-center bg-primary px-6 py-3 font-serif text-sm uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:min-h-14 md:px-7">
@@ -1466,21 +1463,21 @@ export default function HomePage() {
       <section id="intro" className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           <h2 className="font-serif text-2xl font-semibold leading-tight text-primary md:col-span-4 md:self-center md:text-3xl">
-            Engineering digital rigor with absolute clarity.
+            Turning ideas into practical digital experiences.
           </h2>
           <div className="md:col-span-8">
             <p className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              I am a senior full-stack developer and technical educator who bridges the gap between deep systems architecture and immaculate front-end execution. Specializing in the MERN stack and modern TypeScript ecosystems, I build scalable web applications that prioritize performance, maintainability, and brutalist design clarity.
+              I'm Abu Fazal, a Full Stack Developer, Freelance Builder, and Tech Educator. I build web applications, work on freelance projects, and explore AI-assisted development to turn ideas into practical digital experiences.
             </p>
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              Whether architecting high-throughput SaaS backends, mentoring aspiring engineers, or integrating state-of-the-art AI workflows, my approach is rooted in uncompromising standards and meticulous craftsmanship.
+              I focus on full-stack web development, MERN Stack applications, responsive frontend experiences, backend APIs, database integration, and AI-assisted development. Alongside development, I teach web development and computer concepts at Jamia Academy.
             </p>
             <div className="relative mt-6 grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3 sm:gap-4 md:mt-6 md:grid-cols-3">
               <ElasticDivider variant="border" position="top" />
               {[
-                ["06+", "Years Experience"],
-                ["40+", "Projects Shipped"],
-                ["15k+", "Students Taught"]
+                ["Full Stack", "Developer & Builder"],
+                ["Jamia Academy", "Tech Educator"],
+                ["AI-Assisted", "Development Workflow"]
               ].map(([value, label]) => (
                 <div key={label} className="border border-outline-variant bg-background p-4 md:border-0 md:bg-transparent md:p-0">
                   <div data-home-reveal className="font-serif text-lg text-primary">{value}</div>
@@ -1500,12 +1497,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ScrollWordText text="When starting a new project, it's crucial to choose the appropriate tools. With prior experience in this area, I am confident in selecting the tools that will guide us to success." />
+      <ScrollWordText text="Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly." />
 
       <section id="skills" className="relative bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
-          <SectionHeading title="Technical Arsenal" />
+          <SectionHeading title="Skills & Technologies" />
           <ExpandableGallery items={TECH_GALLERY_ITEMS} renderDescription={renderTechnologyDescription} itemLabel="technology" />
           <div className="mt-6 text-on-surface-variant" data-no-reveal>
             <LogoLoop logos={TECH_LOGOS} speed={75} direction="left" logoHeight={30} gap={44} hoverSpeed={0} scaleOnHover labels="inline" ariaLabel="Technology logos" />
@@ -1530,15 +1527,15 @@ export default function HomePage() {
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
           <div className="home-bio__image aspect-[2/1] w-full overflow-hidden border border-outline-variant md:col-span-5 md:aspect-[3/2]">
-            <img src={PROFILE_IMAGE} alt="Abu Fazal working at a software development desk" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
+            <img src={PROFILE_IMAGE} alt="Sabr Studio project showcase interface" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
           </div>
           <div className="home-bio__copy md:col-span-7">
             <h2 className="font-serif text-2xl font-semibold uppercase leading-tight text-primary md:text-3xl">Driven by code, grounded in purpose.</h2>
             <p className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              My journey in software engineering is defined by continuous curiosity and rigorous discipline. I believe that exceptional code is not merely functional. It is readable, robust, and designed to scale seamlessly.
+              My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
             </p>
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              When I am not writing code or mentoring students, you can find me studying system design patterns, contributing to open-source repositories, or writing about the intersection of AI and web architecture.
+              Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
             </p>
             <Link to="/about" className="home-bio__link mt-6 inline-flex items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:text-on-surface-variant">
               <span>Read Full Bio</span> <Icon name="arrow_forward" size={15} />
@@ -1563,15 +1560,13 @@ export default function HomePage() {
                 <p className="font-code-sm uppercase text-on-surface-variant">{article.date}</p>
                 <h3 className="mt-3 font-serif text-base leading-snug text-primary">{article.title}</h3>
                 <p className="mt-3 flex-1 font-body-md leading-relaxed text-on-surface-variant">{article.excerpt}</p>
-                <Link to="/journal" className="mt-5 w-fit font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">Read Article →</Link>
+                <Link to={`/journal/${article.slug}`} className="mt-5 w-fit font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">Read Article →</Link>
               </article>
             )}
           />
         </div>
       </section>
 
-
-      <TestimonialCards testimonials={HOME_TESTIMONIALS} />
 
       <FaqAccordion items={HOME_FAQ} />
 
@@ -1581,13 +1576,13 @@ export default function HomePage() {
             Let's build something exceptional together.
           </h2>
           <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-on-primary/70 md:text-base">
-            Currently accepting select freelance contracts, engineering advisory roles, and technical workshops. Let's discuss your next project.
+            Have a project idea, collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </p>
           <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
             <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center bg-background px-5 py-3 font-serif text-sm uppercase text-primary transition-colors hover:bg-surface-variant md:flex-none">
               abufazal460@gmail.com
             </a>
-            <a href="https://linkedin.com/in/abufazal" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center border border-on-primary px-5 py-3 font-serif text-sm uppercase text-on-primary transition-colors hover:bg-background hover:text-primary md:flex-none">
+            <a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center border border-on-primary px-5 py-3 font-serif text-sm uppercase text-on-primary transition-colors hover:bg-background hover:text-primary md:flex-none">
               Connect on LinkedIn
             </a>
           </div>
