@@ -19,9 +19,11 @@ import {
   updateProjectBodySchema,
   updateNoteBodySchema,
   adminCommentsQuerySchema,
-  adminListQuerySchema
+  adminListQuerySchema,
+  journalStatusBodySchema
 } from "./admin.validators.js";
 import { createAdminController } from "./admin.controller.js";
+import { mediaUploadSignatureSchema } from "./admin.validators.js";
 
 export function createAdminRouter(deps = {}) {
   const router = Router();
@@ -43,6 +45,7 @@ export function createAdminRouter(deps = {}) {
   router.get("/history", controller.history);
   router.get("/categories", controller.listCategories);
   router.get("/media", controller.listMedia);
+  router.post("/media/upload-signature", validate({ body: mediaUploadSignatureSchema }), controller.createMediaUploadSignature);
 
   router.get("/users", validate({ query: adminListQuerySchema }), controller.listUsers);
   router.get("/users/:id", validate({ params: idParamSchema }), controller.getUser);
@@ -72,7 +75,7 @@ export function createAdminRouter(deps = {}) {
   );
   router.patch(
     "/journal/:id/status",
-    validate({ params: idParamSchema, body: contentStatusBodySchema }),
+    validate({ params: idParamSchema, body: journalStatusBodySchema }),
     controller.updateJournalStatus
   );
   router.delete("/journal/:id", validate({ params: idParamSchema }), controller.deleteJournal);

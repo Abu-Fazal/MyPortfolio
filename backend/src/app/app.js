@@ -20,6 +20,10 @@ import { createJournalInteractionsRouter } from "../features/journal/journal-int
 import { createIssueReportRouter } from "../features/issue-reports/issue-reports.routes.js";
 import { createBooksPublicRouter } from "../features/books/books-public.routes.js";
 import { createNotesPublicRouter } from "../features/notes/notes-public.routes.js";
+import { createAnalyticsRouter } from "../features/analytics/analytics.routes.js";
+import { JournalPost } from "../features/journal/models/JournalPost.model.js";
+import { timingSafeEqual } from "node:crypto";
+import { ensureDatabaseConnection } from "./database/connection.js";
 
 /**
  * Creates and configures the Express 5 application instance.
@@ -104,6 +108,19 @@ export function createApp(options = {}) {
   app.use("/api/issue-reports", createIssueReportRouter());
   app.use("/api/books", createBooksPublicRouter());
   app.use("/api/notes", createNotesPublicRouter());
+  app.use("/api/analytics", createAnalyticsRouter());
+  app.get("/api/cron/publish", ensureDatabaseConnection, async (req, res, next) => {
+    try {
+      const expected = config.cronSecret;
+      const supplied = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+      if (!expected || supplied.length !== expected.length || !timingSafeEqual(Buffer.from(supplied), Buffer.from(expected))) {
+        return res.status(401).json({ success: false, message: "Unauthorized" });
+      }
+      const now = new Date();
+      const result = await JournalPost.updateMany({ status: "scheduled", scheduledFor: { $lte: now }, isDeleted: false }, { $set: { status: "published", publishedAt: now, scheduledFor: null } });
+      return res.json({ success: true, published: result.modifiedCount });
+    } catch (error) { return next(error); }
+  });
 
   // Fallback 404 handler for unknown API routes (Express 5 compatible)
   app.use("/api", notFoundHandler);

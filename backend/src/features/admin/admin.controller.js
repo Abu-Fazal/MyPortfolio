@@ -1,4 +1,7 @@
 import { AppError } from "../../app/errors/AppError.js";
+import { config } from "../../app/config/env.js";
+import { v2 as cloudinary } from "cloudinary";
+import DOMPurify from "isomorphic-dompurify";
 import { ERROR_CODES } from "../../app/errors/error-codes.js";
 import { sendSuccess } from "../../shared/utils/api-response.js";
 import { Project } from "../projects/models/Project.model.js";
@@ -10,6 +13,8 @@ import { Note } from "../notes/models/Note.model.js";
 import { Enquiry } from "../enquiries/models/Enquiry.model.js";
 import { IssueReport } from "../issue-reports/models/IssueReport.model.js";
 import { User } from "../users/models/User.model.js";
+import { AnalyticsEvent } from "../analytics/AnalyticsEvent.model.js";
+import { Resend } from "resend";
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -76,8 +81,15 @@ function applyPublication(doc, status) {
 async function createResource(model, body, { authorId } = {}) {
   const slug = body.slug || slugify(body.title);
   const status = body.status || "draft";
+  const safeBody = { ...body };
+  if (status === "scheduled" && (!body.scheduledFor || new Date(body.scheduledFor) <= new Date())) {
+    throw new AppError("Choose a future publication date and time.", 400, ERROR_CODES.VALIDATION_ERROR);
+  }
+  for (const field of ["content", "contentHtml"]) {
+    if (typeof safeBody[field] === "string") safeBody[field] = DOMPurify.sanitize(safeBody[field]);
+  }
   const doc = await model.create({
-    ...body,
+    ...safeBody,
     slug,
     ...(authorId ? { authorId } : {}),
     publishedAt: status === "published" ? new Date() : null
@@ -92,7 +104,15 @@ async function updateResource(model, id, body) {
     throw new AppError("Resource not found", 404, ERROR_CODES.NOT_FOUND);
   }
 
-  Object.assign(doc, body);
+  const safeBody = { ...body };
+  const effectiveSchedule = body.scheduledFor !== undefined ? body.scheduledFor : doc.scheduledFor;
+  if ((body.status || doc.status) === "scheduled" && (!effectiveSchedule || new Date(effectiveSchedule) <= new Date())) {
+    throw new AppError("Choose a future publication date and time.", 400, ERROR_CODES.VALIDATION_ERROR);
+  }
+  for (const field of ["content", "contentHtml"]) {
+    if (typeof safeBody[field] === "string") safeBody[field] = DOMPurify.sanitize(safeBody[field]);
+  }
+  Object.assign(doc, safeBody);
   if (body.status) {
     applyPublication(doc, body.status);
   }
@@ -134,11 +154,11 @@ async function statusCounts(model, filter) {
   }, {});
 }
 
-async function periodCounts(model, since7, since30) {
+async function periodCounts(model, since7, since30, filter = { isDeleted: false }) {
   const [total, last7, last30] = await Promise.all([
-    model.countDocuments({ isDeleted: false }),
-    model.countDocuments({ isDeleted: false, createdAt: { $gte: since7 } }),
-    model.countDocuments({ isDeleted: false, createdAt: { $gte: since30 } })
+    model.countDocuments(filter),
+    model.countDocuments({ ...filter, createdAt: { $gte: since7 } }),
+    model.countDocuments({ ...filter, createdAt: { $gte: since30 } })
   ]);
 
   return { total, last7, last30 };
@@ -146,6 +166,18 @@ async function periodCounts(model, since7, since30) {
 
 export function createAdminController() {
   return {
+    async createMediaUploadSignature(req, res) {
+      const { cloudName, apiKey, apiSecret } = config.cloudinary;
+      if (!cloudName || !apiKey || !apiSecret) {
+        throw new AppError("Cloudinary uploads are not configured.", 503, ERROR_CODES.SERVICE_UNAVAILABLE);
+      }
+      const timestamp = Math.floor(Date.now() / 1000);
+      const folder = "myportfolio/admin";
+      const signature = cloudinary.utils.api_sign_request({ timestamp, folder }, apiSecret);
+      return sendSuccess(res, {
+        data: { cloudName, apiKey, timestamp, folder, signature, resourceType: req.body.resourceType }
+      });
+    },
     async dashboard(_req, res) {
       const [
         projectCounts,
@@ -247,13 +279,30 @@ export function createAdminController() {
       const since7 = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
       const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
 
-      const [comments, enquiries, issues, users, projects, journalPosts] = await Promise.all([
+      const [comments, enquiries, issues, users, projects, journalPosts, pageViews, sectionViews, clicks, topPages, topSections, topClicks] = await Promise.all([
         periodCounts(Comment, since7, since30),
         periodCounts(Enquiry, since7, since30),
         periodCounts(IssueReport, since7, since30),
         periodCounts(User, since7, since30),
         periodCounts(Project, since7, since30),
-        periodCounts(JournalPost, since7, since30)
+        periodCounts(JournalPost, since7, since30),
+        periodCounts(AnalyticsEvent, since7, since30, { type: "page_view" }),
+        periodCounts(AnalyticsEvent, since7, since30, { type: "section_view" }),
+        periodCounts(AnalyticsEvent, since7, since30, { type: "click" }),
+        AnalyticsEvent.aggregate([
+          { $match: { type: "page_view", createdAt: { $gte: since30 } } },
+          { $group: { _id: "$path", views: { $sum: 1 } } },
+          { $sort: { views: -1 } },
+          { $limit: 8 }
+        ]),
+        AnalyticsEvent.aggregate([
+          { $match: { type: "section_view", createdAt: { $gte: since30 } } },
+          { $group: { _id: "$target", views: { $sum: 1 } } }, { $sort: { views: -1 } }, { $limit: 8 }
+        ]),
+        AnalyticsEvent.aggregate([
+          { $match: { type: "click", createdAt: { $gte: since30 } } },
+          { $group: { _id: "$target", clicks: { $sum: 1 } } }, { $sort: { clicks: -1 } }, { $limit: 8 }
+        ])
       ]);
 
       return sendSuccess(res, {
@@ -264,10 +313,16 @@ export function createAdminController() {
             issueReports: issues.total,
             users: users.total,
             projects: projects.total,
-            journalPosts: journalPosts.total
+            journalPosts: journalPosts.total,
+            pageViews: pageViews.total,
+            sectionViews: sectionViews.total,
+            clicks: clicks.total
           },
-          periods: { comments, enquiries, issues, users, projects, journalPosts },
-          note: "Analytics are derived from approved portfolio records; no third-party tracking is enabled."
+          periods: { comments, enquiries, issues, users, projects, journalPosts, pageViews },
+          topPages: topPages.map(({ _id, views }) => ({ path: _id, views })),
+          topSections: topSections.map(({ _id, views }) => ({ target: _id, views })),
+          topClicks: topClicks.map(({ _id, clicks: count }) => ({ target: _id, clicks: count })),
+          note: "First-party aggregate page, section, and click events. No cookies, fingerprinting, IP storage, or third-party tracking."
         }
       });
     },
@@ -594,6 +649,9 @@ export function createAdminController() {
       }
 
       post.status = req.body.status;
+      if (req.body.status === "scheduled" && (!post.scheduledFor || post.scheduledFor <= new Date())) {
+        throw new AppError("Choose a future publication date and time before scheduling.", 400, ERROR_CODES.VALIDATION_ERROR);
+      }
       applyPublication(post, req.body.status);
       await post.save();
 
@@ -792,6 +850,19 @@ export function createAdminController() {
       }
 
       await comment.save();
+      if (req.body.status === "hidden" && config.email.resendApiKey && config.email.from) {
+        const user = await User.findById(comment.userId).select("email name").lean();
+        if (user?.email) {
+          try {
+            await new Resend(config.email.resendApiKey).emails.send({
+              from: config.email.from,
+              to: user.email,
+              subject: "An update about your comment",
+              text: `Your comment was hidden for: ${req.body.moderation?.reason || "community guidelines"}. ${req.body.moderation?.explanation || "You can submit an appeal from your account."}`
+            });
+          } catch (error) { console.error("Comment notice email failed", error); }
+        }
+      }
       return sendSuccess(res, {
         message: "Comment moderation updated successfully",
         data: comment
@@ -815,6 +886,14 @@ export function createAdminController() {
       }
 
       await comment.save();
+      if (["accepted", "rejected"].includes(req.body.appeal?.status) && config.email.resendApiKey && config.email.from) {
+        const user = await User.findById(comment.userId).select("email").lean();
+        if (user?.email) {
+          try {
+            await new Resend(config.email.resendApiKey).emails.send({ from: config.email.from, to: user.email, subject: "Your comment appeal was reviewed", text: `Your appeal was ${req.body.appeal.status}.${req.body.appeal.adminExplanation ? ` ${req.body.appeal.adminExplanation}` : ""}` });
+          } catch (error) { console.error("Appeal notice email failed", error); }
+        }
+      }
       return sendSuccess(res, {
         message: "Comment appeal updated successfully",
         data: comment

@@ -57,7 +57,7 @@ const journalFields = {
     })
     .partial()
     .optional(),
-  status: z.enum(["draft", "published", "archived"]).optional(),
+  status: z.enum(["draft", "published", "archived", "scheduled"]).optional(),
   scheduledFor: z.coerce.date().nullable().optional()
 };
 
@@ -97,11 +97,16 @@ export const adminCommentsQuerySchema = adminListQuerySchema.extend({
   userId: objectIdSchema.optional()
 });
 
+export const mediaUploadSignatureSchema = z.object({
+  resourceType: z.enum(["image", "raw"])
+}).strict();
+
 export const createProjectBodySchema = z.object(projectFields).strict();
 export const updateProjectBodySchema = z.object(projectFields).partial();
 
 export const createJournalBodySchema = z.object(journalFields).strict();
 export const updateJournalBodySchema = z.object(journalFields).partial();
+export const journalStatusBodySchema = z.object({ status: z.enum(["draft", "published", "archived", "scheduled"]) });
 
 export const createBookBodySchema = z.object(bookNoteFields).strict();
 export const updateBookBodySchema = z.object(bookNoteFields).partial();

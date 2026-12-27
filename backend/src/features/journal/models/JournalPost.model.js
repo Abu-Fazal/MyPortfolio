@@ -86,7 +86,7 @@ const journalPostSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["draft", "published", "archived"],
+      enum: ["draft", "published", "archived", "scheduled"],
       default: "draft",
       index: true
     },

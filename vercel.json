@@ -9,6 +9,9 @@
       "root": "frontend"
     }
   },
+  "crons": [
+    { "path": "/api/cron/publish", "schedule": "* * * * *" }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

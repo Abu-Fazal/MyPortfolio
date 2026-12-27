@@ -37,8 +37,19 @@ export const config = {
   isDevelopment: nodeEnv === "development",
   isTest: nodeEnv === "test",
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  cronSecret: process.env.CRON_SECRET || "",
+  email: {
+    resendApiKey: process.env.RESEND_API_KEY || "",
+    from: process.env.RESEND_FROM_EMAIL || process.env.SENDER_EMAIL || "",
+    adminNotification: process.env.ADMIN_NOTIFICATION_EMAIL || ""
+  },
   allowedOrigins: parseAllowedOrigins(process.env.CLIENT_URL),
   mongodbUri: process.env.MONGODB_URI || "",
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
+    apiKey: process.env.CLOUDINARY_API_KEY || "",
+    apiSecret: process.env.CLOUDINARY_API_SECRET || ""
+  },
   db: {
     maxPoolSize: Number(process.env.MONGODB_MAX_POOL_SIZE) || 10,
     minPoolSize: Number(process.env.MONGODB_MIN_POOL_SIZE) || 1,

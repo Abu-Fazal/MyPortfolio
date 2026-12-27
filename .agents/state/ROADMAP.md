@@ -216,7 +216,7 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 | **Phase 1: Critical Bugs & Core Fixes** | `AdminDashboardPage.jsx` me `useQuery` import fix karo; `AboutPage.jsx` ke broken characters & dummy emails fix karo; `PublicLayout.jsx` me Footer/Header me "Report a Problem" button wire karo; `/account` test fail fix karo | 1â€“2 din | âœ… Done |
 | **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2â€“3 din | âœ… Done |
 | **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3â€“5 din | âœ… Done |
-| **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4â€“6 din | â¬œ Pending |
+| **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4â€“6 din | âœ… Done |
 | **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1â€“2 din | â¬œ Pending |
 
 ### Phase 1: Critical Bugs & Core Fixes â€” âœ… Done
@@ -245,11 +245,13 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 Phase 3 handover review (2026-12-27): Journal list/detail, Work filters, and Project Detail requirements were already implemented. `/account` now provides profile data, authenticated liked-article/comment lists, and a confirmed server-side soft-delete that revokes active sessions. Existing likes and comments remain on journal posts after account deletion.
 
 ### Phase 4: Admin Panel Complete
-- [ ] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization).
-- [ ] Wire direct Cloudinary image/PDF upload in `AdminMediaPage.jsx` and content forms.
-- [ ] Implement Newsletter double opt-in (Resend API) and Scheduled Publishing workflow.
-- [ ] Add comment hide-reason UI, email notifications, and appeal review workflow in `AdminCommentsPage.jsx`.
-- [ ] Integrate real privacy-first website analytics tracking (page views, section engagement, clicks) into `AdminAnalyticsPage.jsx`.
+- [x] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization on edit and save).
+- [x] Wire signed direct Cloudinary image/PDF upload in `AdminMediaPage.jsx` and content forms.
+- [x] Implement Newsletter double opt-in (Resend API) and scheduled journal publishing via protected Vercel cron.
+- [x] Add comment hide-reason UI, author email notices, and appeal review notifications in `AdminCommentsPage.jsx`.
+- [x] Integrate first-party privacy-first page view, section view, and click analytics into `AdminAnalyticsPage.jsx`.
+
+Phase 4 handover (2026-12-27): Admin rich text, signed media uploads, Resend confirmation, scheduled journal publishing, moderation reasons/notices/appeal review, and first-party aggregate analytics are implemented. Deployment requires Cloudinary/Resend credentials and `CRON_SECRET`; no analytics cookies, IPs, or user identifiers are stored.
 
 ### Phase 5: SEO, Privacy & Legal
 - [ ] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, and Open Graph tags across all public pages.
