@@ -25,6 +25,16 @@ export function createAuthApi(client = apiClient) {
       return response.data;
     },
 
+    async getCurrentUserActivity() {
+      const response = await client.get("/auth/me/activity");
+      return response.data;
+    },
+
+    async deleteCurrentUser() {
+      const response = await client.delete("/auth/me");
+      return response.data;
+    },
+
     async loginAdmin({ username, password }) {
       const response = await client.post("/admin/auth/login", { username, password });
       return response.data;

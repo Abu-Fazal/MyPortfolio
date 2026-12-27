@@ -43,6 +43,8 @@ export function createAuthRouter(deps = {}) {
   router.post("/refresh", ensureDb, controller.refresh);
   router.post("/logout", ensureDb, controller.logout);
   router.get("/me", verifyUserMiddleware, ensureDb, controller.me);
+  router.get("/me/activity", verifyUserMiddleware, ensureDb, controller.activity);
+  router.delete("/me", verifyUserMiddleware, ensureDb, controller.deleteAccount);
 
   return router;
 }

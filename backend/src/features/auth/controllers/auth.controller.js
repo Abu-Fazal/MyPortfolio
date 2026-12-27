@@ -7,6 +7,8 @@ import {
 } from "../services/cookie.service.js";
 import {
   getCurrentUserProfile,
+  getUserJournalActivity,
+  deleteCurrentUserAccount,
   loginUserWithGoogle,
   logoutUserSession,
   refreshUserSession
@@ -86,6 +88,23 @@ export function createUserAuthController(deps = {}) {
         statusCode: 200,
         message: "Authenticated user retrieved successfully",
         data: { user }
+      });
+    },
+
+    async activity(req, res) {
+      const activity = await getUserJournalActivity(req.user.id, deps);
+      return sendSuccess(res, {
+        message: "User journal activity retrieved successfully",
+        data: activity
+      });
+    },
+
+    async deleteAccount(req, res) {
+      const result = await deleteCurrentUserAccount(req.user.id, deps);
+      clearUserAuthCookies(res);
+      return sendSuccess(res, {
+        message: "User account deleted successfully",
+        data: result
       });
     }
   };

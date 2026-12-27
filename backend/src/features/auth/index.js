@@ -23,6 +23,8 @@ export {
 export {
   formatPublicUser,
   getCurrentUserProfile,
+  getUserJournalActivity,
+  deleteCurrentUserAccount,
   loginUserWithGoogle,
   logoutUserSession,
   refreshUserSession
