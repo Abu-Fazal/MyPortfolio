@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contentApi } from "../../../services/api/content.api.js";
@@ -35,6 +36,8 @@ export const sampleProjects = [
     year: "",
     category: "sabr-studio",
     categoryName: "Interior Design / Architecture / Retail Platform",
+    projectType: "Freelance Project",
+    role: "",
     badge: "FEATURED",
     isFeatured: true,
     description: "Interior design and architecture platform with project showcases, retail products, cart and checkout, customer accounts, and an admin dashboard.",
@@ -71,6 +74,8 @@ export const sampleProjects = [
     year: "",
     category: "jamia-academy",
     categoryName: "Educational Website",
+    projectType: "Freelance Project",
+    role: "",
     badge: "EDUCATION",
     isFeatured: true,
     description: "Educational website for a computer and skills training institute with courses, learning facilities, gallery, contact details and WhatsApp enquiry.",
@@ -106,6 +111,8 @@ export const sampleProjects = [
     year: "",
     category: "unite-for-nation",
     categoryName: "Human Rights / Organization Website",
+    projectType: "Organization Website",
+    role: "Author",
     badge: "ORGANIZATION",
     isFeatured: false,
     description: "Web presence for a human rights organization featuring informational pages, a fieldwork gallery, contact options and donation functionality.",
@@ -152,6 +159,8 @@ export function findSampleProjectBySlug(slug) {
     technologies: match.technologies,
     results: match.results,
     year: match.year,
+    projectType: match.projectType || "Project",
+    role: match.role || "",
     category: { name: match.categoryName || match.badge || "Project" },
     isFeatured: Boolean(match.isFeatured),
     coverImage: {
@@ -181,11 +190,16 @@ export function findSampleProjectBySlug(slug) {
   };
 }
 
-const fallbackProjects = sampleProjects.map((project) => ({
-  ...project,
-  slug: getProjectSlug(project),
-  isSample: true
-}));
+const fallbackProjects = sampleProjects.map((project) => {
+  const categoryName = project.categoryName || project.badge || "Project";
+  return {
+    ...project,
+    slug: getProjectSlug(project),
+    categoryName,
+    categorySlug: toProjectSlug(categoryName),
+    isSample: true
+  };
+});
 
 
 
@@ -294,7 +308,7 @@ function WorkSplitSlider({ projects }) {
     }
   }
 
-  if (!count) return <p className="font-body-md text-on-surface-variant">No projects match this filter.</p>;
+  if (!count) return null;
   return (
     <>
     <div ref={trackRef} data-no-reveal className="work-split-track" style={{ "--split-length": reduced ? 1 : 1 + Math.max(0, count - 1) * 0.7 }}>
@@ -362,16 +376,26 @@ async function loadWorkProjects() {
 }
 
 export default function WorkPage() {
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const projectQuery = useQuery({ queryKey: ["work-project-slider"], queryFn: loadWorkProjects });
+
   const projects = useMemo(() => {
     if (!projectQuery.data?.length) return fallbackProjects;
     return projectQuery.data.map((project) => {
       const slug = getProjectSlug(project);
+      const categoryName =
+        (typeof project.category === "object" ? project.category?.name : "") || "Project";
+      const categorySlug = toProjectSlug(
+        (typeof project.category === "object" ? project.category?.slug : "") || categoryName
+      );
       return {
         id: slug || project._id,
         slug,
         title: project.title,
         description: project.shortDescription,
+        categoryName,
+        categorySlug,
         desktopImage: project.coverImage?.url || FEATURE_IMAGE_DESKTOP,
         mobileImage: project.coverImage?.url || FEATURE_IMAGE_MOBILE,
         githubUrl: project.githubUrl,
@@ -379,6 +403,37 @@ export default function WorkPage() {
       };
     });
   }, [projectQuery.data]);
+
+  const categories = useMemo(() => {
+    const map = new Map();
+    projects.forEach((project) => {
+      const value = project.categorySlug || toProjectSlug(project.categoryName || "Project");
+      if (!map.has(value)) {
+        map.set(value, { value, label: project.categoryName || "Project" });
+      }
+    });
+    return Array.from(map.values());
+  }, [projects]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const hasActiveFilters = categoryFilter !== "all" || Boolean(normalizedQuery);
+
+  const filteredProjects = useMemo(() => {
+    if (!hasActiveFilters) return projects;
+    return projects.filter((project) => {
+      const projectCategory =
+        project.categorySlug || toProjectSlug(project.categoryName || "Project");
+      const matchesCategory = categoryFilter === "all" || projectCategory === categoryFilter;
+      const matchesTitle =
+        !normalizedQuery || String(project.title || "").toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesTitle;
+    });
+  }, [categoryFilter, hasActiveFilters, normalizedQuery, projects]);
+
+  function clearFilters() {
+    setCategoryFilter("all");
+    setSearchQuery("");
+  }
 
   function handleContactSubmit(event) {
     event.preventDefault();
@@ -400,6 +455,7 @@ export default function WorkPage() {
       </section>
 
 
+      {!hasActiveFilters ? (
       <section className="relative bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
           <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
@@ -436,15 +492,91 @@ export default function WorkPage() {
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
+      ) : null}
 
       <section className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Projects</h2>
-            <span className="font-code-sm text-on-surface-variant">Showing {projects.length} {projects.length === 1 ? "project" : "projects"}</span>
+            <span className="font-code-sm text-on-surface-variant" role="status" aria-live="polite">
+              Showing {filteredProjects.length}
+              {hasActiveFilters ? ` of ${projects.length}` : ""} {projects.length === 1 ? "project" : "projects"}
+            </span>
           </div>
-          {!projectQuery.data?.length && <p role="status" className="font-body-sm text-on-surface-variant">Showing portfolio highlights. {projectQuery.isError && <button type="button" onClick={() => projectQuery.refetch()} className="underline">Retry</button>}</p>}
-          <WorkSplitSlider projects={projects} />
+
+          <div
+            role="search"
+            aria-label="Filter projects"
+            className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] md:items-end"
+          >
+            <label className="flex min-w-0 flex-col gap-1">
+              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Search by project name
+              </span>
+              <span className="relative block">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+                  <Icon name="search" size={17} />
+                </span>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Type a project name..."
+                  aria-label="Search by project name"
+                  className="h-11 w-full border border-outline-variant bg-surface pl-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                />
+              </span>
+            </label>
+            <label className="flex min-w-0 flex-col gap-1">
+              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Project category
+              </span>
+              <select
+                value={categoryFilter}
+                onChange={(event) => setCategoryFilter(event.target.value)}
+                aria-label="Filter by project category"
+                className="h-11 w-full border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+              >
+                <option value="all">All categories</option>
+                {categories.map((category) => (
+                  <option key={category.value} value={category.value}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={clearFilters}
+              disabled={!hasActiveFilters}
+              className="h-11 border border-outline-variant bg-surface px-4 font-code-sm uppercase tracking-wide text-primary transition-colors hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Clear filters
+            </button>
+          </div>
+
+          {!projectQuery.data?.length && (
+            <p role="status" className="font-body-sm text-on-surface-variant">
+              Showing portfolio highlights.{" "}
+              {projectQuery.isError && (
+                <button type="button" onClick={() => projectQuery.refetch()} className="underline">
+                  Retry
+                </button>
+              )}
+            </p>
+          )}
+
+          {filteredProjects.length === 0 ? (
+            <StateCard
+              state="empty"
+              title="No projects match your filters"
+              description="No project matches this category and project name combination. Clear the filters to see all projects again."
+              actionLabel="Clear filters"
+              onAction={clearFilters}
+            />
+          ) : (
+            <WorkSplitSlider projects={filteredProjects} />
+          )}
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>

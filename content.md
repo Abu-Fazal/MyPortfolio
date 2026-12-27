@@ -256,7 +256,7 @@ All notes are free Hinglish study notes with inline HTML content and downloadabl
 - Removed fabricated metrics: `06+ Years Experience`, `40+ Projects Shipped`, `15k+ Students Taught`, `300+ students`, `100/100 Lighthouse`, `38.4s / Edge`, `98.2% Strict coverage`.
 - Removed fabricated roles/claims: “Senior Full Stack Developer”, “MERN Architect”, “Lead Technical Instructor”, “2021 — Present”, “Next.js/TypeScript/GraphQL/PostgreSQL/Docker/AWS” expertise claims, “bootcamps/placements”, “open-source mentorship”.
 - Removed sample/demo projects: Vostok Protocol, Kairo Headless CMS, Portfolio Analytics Dashboard.
-- Removed fake testimonials (`Founder name`, `Client name`) and the “Sample testimonials” section.
+- Restored the original five clearly labeled sample testimonial cards from the GitHub version; they remain marked as samples pending owner-approved genuine testimonials.
 - Removed wrong social URLs (`github.com/abufazal`, `linkedin.com/in/abufazal`, `instagram.com/abufazal.dev`, `fiverr.com/abufazal`) and placeholder WhatsApp/SLA/NDA/encrypted-comms copy.
 - Removed fake 2024 journal articles and dead pagination UI.
 

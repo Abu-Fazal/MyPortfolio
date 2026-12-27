@@ -5,7 +5,7 @@ import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
-import { CardHoverEffect, FaqAccordion, ScrollWordText } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
+import { CardHoverEffect, FaqAccordion, ScrollWordText, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
 import Lanyard from "../../../components/ui/Lanyard.jsx";
@@ -32,6 +32,15 @@ const HOME_FAQ = [
   { id: "timeline", question: "How long does a typical project take?", answer: ["The timeline depends on the scope and integrations. After an initial discussion, I can outline milestones and share an estimated schedule."] },
   { id: "remote", question: "Do you work with remote clients?", answer: ["Yes, remote collaboration can be arranged. We can agree on a communication schedule and regular progress reviews before starting."] },
   { id: "contact", question: "How can I get started with a project?", answer: ["Use the enquiry form below to share your idea, goals and expected timeline. I can review the details and discuss the next steps with you."] }
+];
+
+// These are the original, clearly labeled sample cards from the GitHub version.
+const HOME_TESTIMONIALS = [
+  { id: "sample-1", name: "Founder name", role: "Founder", company: "Jamia Academy", quote: "The team brought a clear structure to our product and made the development process easy to follow from the first discussion." },
+  { id: "sample-2", name: "Founder name", role: "Founder", company: "Sabr Studio", quote: "The final experience was fast, thoughtful, and easy to maintain. Communication stayed clear throughout the project." },
+  { id: "sample-3", name: "Client name", role: "Project Lead", company: "Unite for Nation", quote: "Our ideas were translated into a polished interface with careful attention to the details that matter to our users." },
+  { id: "sample-4", name: "Client name", role: "Product Lead", company: "Product Team", quote: "The technical guidance helped us make confident decisions and gave our team a solid foundation for the next phase." },
+  { id: "sample-5", name: "Client name", role: "Project Lead", company: "Education Team", quote: "We appreciated the collaborative approach, consistent updates, and the focus on delivering a reliable product." }
 ];
 
 const PROJECTS = [
@@ -1567,6 +1576,8 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <TestimonialCards testimonials={HOME_TESTIMONIALS} />
 
       <FaqAccordion items={HOME_FAQ} />
 

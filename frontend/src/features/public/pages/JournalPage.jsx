@@ -1,17 +1,14 @@
 import React, { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
+import { Pagination } from "../../../design-system/molecules/Pagination.jsx";
+import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
+import { contentApi } from "../../../services/api/content.api.js";
 
-const CATEGORIES = [
-  { label: "All Articles", value: "all" },
-  { label: "Learning Journey", value: "Learning Journey" },
-  { label: "Web Development", value: "Web Development" },
-  { label: "MERN Stack", value: "MERN Stack" },
-  { label: "AI-Assisted Development", value: "AI-Assisted Development" },
-  { label: "Teaching", value: "Teaching" }
-];
+const JOURNAL_PAGE_SIZE = 3;
 
 export function toArticleSlug(value = "") {
   return String(value)
@@ -281,19 +278,226 @@ export function getSampleRelatedArticles(slug, limit = 3) {
     }));
 }
 
+function formatArticleDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function getArticleCategoryName(article) {
+  if (!article) return "";
+  if (article.categoryId && typeof article.categoryId === "object" && article.categoryId.name) {
+    return article.categoryId.name;
+  }
+  return article.category || "";
+}
+
+function getArticleCategorySlug(article) {
+  if (!article) return "";
+  if (article.categoryId && typeof article.categoryId === "object" && article.categoryId.slug) {
+    return article.categoryId.slug;
+  }
+  return toArticleSlug(getArticleCategoryName(article));
+}
+
+export function getFallbackJournalArticles() {
+  return ARTICLES.map((article, index) => ({
+    _id: article.slug,
+    slug: article.slug,
+    title: article.title,
+    excerpt: article.excerpt,
+    content: article.content,
+    publishedAt: article.dateValue,
+    createdAt: article.dateValue,
+    postType: "article",
+    categoryId: {
+      name: article.category,
+      slug: toArticleSlug(article.category)
+    },
+    authorId: { name: "Abu Fazal" },
+    coverImage: {
+      url: article.image,
+      alt: article.imageAlt || article.title
+    },
+    readingTime: Number.parseInt(article.readTime, 10) || 5,
+    likesCount: 0,
+    commentsCount: 0,
+    isFeatured: index === 0,
+    isSample: true
+  }));
+}
+
+function toArticleCard(article) {
+  if (!article) return null;
+  const slug = article.slug || toArticleSlug(article.title);
+  return {
+    ...article,
+    slug,
+    href: `/journal/${slug}`,
+    categoryName: getArticleCategoryName(article) || "Journal",
+    categorySlug: getArticleCategorySlug(article),
+    image: article.coverImage?.url || article.image || "",
+    imageAlt: article.coverImage?.alt || article.imageAlt || article.title,
+    dateLabel: article.date || formatArticleDate(article.publishedAt || article.createdAt),
+    readTimeLabel: article.readTime || `${article.readingTime || 1} min read`
+  };
+}
+
+const FALLBACK_CATEGORIES = Array.from(
+  ARTICLES.reduce((map, article) => {
+    const slug = toArticleSlug(article.category);
+    if (!map.has(slug)) map.set(slug, { name: article.category, slug });
+    return map;
+  }, new Map()).values()
+);
+
 export default function JournalPage() {
+  const [page, setPage] = useState(1);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("latest");
   const [subscribed, setSubscribed] = useState(false);
 
-  const articles = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return ARTICLES
-      .filter((article) => category === "all" || article.category === category)
-      .filter((article) => !normalizedQuery || `${article.title} ${article.excerpt} ${article.category}`.toLowerCase().includes(normalizedQuery))
-      .sort((first, second) => sortOrder === "latest" ? second.dateValue.localeCompare(first.dateValue) : first.dateValue.localeCompare(second.dateValue));
-  }, [category, query, sortOrder]);
+  const activeCategory = category === "all" ? "" : category;
+  const trimmedQuery = query.trim();
+  const hasActiveFilters = Boolean(activeCategory || trimmedQuery);
+
+  const categoriesQuery = useQuery({
+    queryKey: ["journal-categories", "public", "journal"],
+    queryFn: async () => (await contentApi.listCategories()).data.data.items || [],
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const availabilityQuery = useQuery({
+    queryKey: ["journal", "availability"],
+    queryFn: async () => (await contentApi.listJournal({ page: 1, limit: 1 })).data.data,
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const journalQuery = useQuery({
+    queryKey: ["journal", "list", { page, category: activeCategory, q: trimmedQuery }],
+    queryFn: async () =>
+      (
+        await contentApi.listJournal({
+          page,
+          limit: JOURNAL_PAGE_SIZE,
+          category: activeCategory || undefined,
+          q: trimmedQuery || undefined
+        })
+      ).data.data,
+    placeholderData: (previousData) => previousData,
+    retry: false
+  });
+
+  const featuredQuery = useQuery({
+    queryKey: ["journal", "featured"],
+    queryFn: async () => {
+      const items = (await contentApi.listJournal({ page: 1, limit: 1, featured: "true" })).data.data.items || [];
+      return items[0] || null;
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: false
+  });
+
+  const apiCategories = useMemo(
+    () =>
+      (categoriesQuery.data || [])
+        .filter((item) => item?.isActive !== false && item?.scope !== "project")
+        .map((item) => ({
+          name: item.name,
+          slug: item.slug || toArticleSlug(item.name)
+        })),
+    [categoriesQuery.data]
+  );
+  const categories = apiCategories.length > 0 ? apiCategories : FALLBACK_CATEGORIES;
+
+  const useFallback =
+    journalQuery.isError ||
+    (availabilityQuery.isSuccess && (availabilityQuery.data?.meta?.total ?? 0) === 0);
+
+  const fallbackArticles = useMemo(() => {
+    const normalizedQuery = trimmedQuery.toLowerCase();
+    return getFallbackJournalArticles()
+      .filter((article) => !activeCategory || getArticleCategorySlug(article) === activeCategory)
+      .filter(
+        (article) =>
+          !normalizedQuery ||
+          `${article.title} ${article.excerpt} ${getArticleCategoryName(article)}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+      )
+      .sort((first, second) =>
+        sortOrder === "latest"
+          ? String(second.publishedAt).localeCompare(String(first.publishedAt))
+          : String(first.publishedAt).localeCompare(String(second.publishedAt))
+      );
+  }, [activeCategory, trimmedQuery, sortOrder]);
+
+  const fallbackTotalPages = Math.max(1, Math.ceil(fallbackArticles.length / JOURNAL_PAGE_SIZE));
+  const fallbackCurrentPage = Math.min(page, fallbackTotalPages);
+  const fallbackPageItems = fallbackArticles.slice(
+    (fallbackCurrentPage - 1) * JOURNAL_PAGE_SIZE,
+    fallbackCurrentPage * JOURNAL_PAGE_SIZE
+  );
+
+  const apiItems = useMemo(() => {
+    const items = [...(journalQuery.data?.items || [])];
+    if (sortOrder === "oldest") {
+      items.sort(
+        (first, second) =>
+          new Date(first.publishedAt || first.createdAt || 0).getTime() -
+          new Date(second.publishedAt || second.createdAt || 0).getTime()
+      );
+    }
+    return items;
+  }, [journalQuery.data, sortOrder]);
+
+  const displayedItems = (useFallback ? fallbackPageItems : apiItems)
+    .map(toArticleCard)
+    .filter(Boolean);
+
+  const meta = useFallback
+    ? {
+        page: fallbackCurrentPage,
+        totalPages: fallbackTotalPages,
+        total: fallbackArticles.length
+      }
+    : journalQuery.data?.meta || { page, totalPages: 0, total: 0 };
+
+  const featuredArticle = useMemo(() => {
+    if (hasActiveFilters) return null;
+    if (useFallback) return toArticleCard(getFallbackJournalArticles()[0]);
+    if (featuredQuery.data) return toArticleCard(featuredQuery.data);
+    return toArticleCard(journalQuery.data?.items?.[0] || null);
+  }, [featuredQuery.data, hasActiveFilters, journalQuery.data, useFallback]);
+
+  const isLoading = journalQuery.isLoading && !useFallback;
+  const isFiltering = hasActiveFilters || sortOrder !== "latest";
+
+  function updateCategory(nextCategory) {
+    setCategory(nextCategory);
+    setPage(1);
+  }
+
+  function updateQuery(nextQuery) {
+    setQuery(nextQuery);
+    setPage(1);
+  }
+
+  function updateSortOrder(nextSortOrder) {
+    setSortOrder(nextSortOrder);
+    setPage(1);
+  }
+
+  function clearFilters() {
+    setCategory("all");
+    setQuery("");
+    setSortOrder("latest");
+    setPage(1);
+  }
 
   function handleSubscribe(event) {
     event.preventDefault();
@@ -315,24 +519,118 @@ export default function JournalPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="relative px-6 py-2 sm:px-8 md:pb-20 md:pt-2">
+      {featuredArticle ? (
+        <section className="px-6 pb-4 pt-8 sm:px-8 md:pb-8 md:pt-10" aria-labelledby="featured-article-title">
+          <div className="mx-auto max-w-7xl">
+            <article className="group grid overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low md:grid-cols-2">
+              <Link
+                to={featuredArticle.href}
+                className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[320px]"
+              >
+                {featuredArticle.image ? (
+                  <img
+                    src={featuredArticle.image}
+                    alt={featuredArticle.imageAlt}
+                    fetchPriority="high"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                    <Icon name="imageOff" size={32} />
+                  </div>
+                )}
+                <span className="absolute left-4 top-4 bg-primary px-2 py-1 font-code-sm uppercase tracking-wider text-on-primary">
+                  Featured Article
+                </span>
+              </Link>
+              <div className="flex flex-col justify-center gap-3 p-5 md:p-8">
+                <div className="flex flex-wrap items-center gap-2 font-code-sm uppercase tracking-wide text-on-surface-variant">
+                  <span>{featuredArticle.categoryName}</span>
+                  {featuredArticle.dateLabel ? <><span aria-hidden="true">·</span><span>{featuredArticle.dateLabel}</span></> : null}
+                  <span aria-hidden="true">·</span>
+                  <span>{featuredArticle.readTimeLabel}</span>
+                </div>
+                <h2
+                  id="featured-article-title"
+                  className="font-serif text-2xl font-semibold leading-tight text-primary md:text-3xl"
+                >
+                  <Link to={featuredArticle.href} className="hover:underline">
+                    {featuredArticle.title}
+                  </Link>
+                </h2>
+                <p className="font-body-md leading-relaxed text-on-surface-variant">
+                  {featuredArticle.excerpt}
+                </p>
+                <Link
+                  to={featuredArticle.href}
+                  className="inline-flex w-fit items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Read Featured Article <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="relative px-6 py-2 sm:px-8 md:pb-8 md:pt-2">
         <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
-          <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label="Filter journal articles">
-            {CATEGORIES.map((item) => (
-              <button key={item.value} type="button" onClick={() => setCategory(item.value)} aria-pressed={category === item.value} className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${category === item.value ? "bg-primary text-on-primary" : "bg-surface-container text-on-surface hover:bg-surface-variant"}`}>
-                {item.label}
+          <div
+            className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
+            role="group"
+            aria-label="Filter journal articles by category"
+          >
+            <button
+              type="button"
+              onClick={() => updateCategory("all")}
+              aria-pressed={category === "all"}
+              className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
+                category === "all"
+                  ? "bg-primary text-on-primary"
+                  : "bg-surface-container text-on-surface hover:bg-surface-variant"
+              }`}
+            >
+              All Articles
+            </button>
+            {categories.map((item) => (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => updateCategory(item.slug)}
+                aria-pressed={category === item.slug}
+                className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
+                  category === item.slug
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-container text-on-surface hover:bg-surface-variant"
+                }`}
+              >
+                {item.name}
               </button>
             ))}
           </div>
           <div className="flex w-full shrink-0 items-center gap-2 md:w-auto md:gap-4">
             <label className="relative min-w-0 flex-1 md:w-64 md:flex-none">
-              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant"><Icon name="search" size={17} /></span>
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+                <Icon name="search" size={17} />
+              </span>
               <span className="sr-only">Search articles</span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search articles..." type="search" className="h-11 w-full border border-outline-variant bg-surface px-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none" />
+              <input
+                value={query}
+                onChange={(event) => updateQuery(event.target.value)}
+                placeholder="Search articles..."
+                type="search"
+                aria-label="Search articles"
+                className="h-11 w-full border border-outline-variant bg-surface px-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+              />
             </label>
             <label className="shrink-0">
               <span className="sr-only">Sort articles</span>
-              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="h-11 border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none">
+              <select
+                value={sortOrder}
+                onChange={(event) => updateSortOrder(event.target.value)}
+                aria-label="Sort articles"
+                className="h-11 border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+              >
                 <option value="latest">Sort: Latest</option>
                 <option value="oldest">Sort: Oldest</option>
               </select>
@@ -342,35 +640,162 @@ export default function JournalPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="px-6 py-6 sm:px-8 md:py-12">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {articles.map((article) => (
-            <article key={article.slug} className="group flex flex-col overflow-hidden rounded-xl bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded border border-outline-variant md:p-0">
-              <Link to={`/journal/${article.slug}`} className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none">
-                <img src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">{article.category}</span>
-              </Link>
-              <div className="flex flex-1 flex-col gap-2 md:p-4">
-                <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
-                <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">{article.category}</span>
-                  <span className="md:normal-case">{article.date}</span><span aria-hidden="true">·</span><span>{article.readTime}</span>
-                </div>
-                <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">{article.title}</h2>
-                <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">{article.excerpt}</p>
-                <Link to={`/journal/${article.slug}`} className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:underline">
-                  Read Article <Icon name="arrow_forward" size={14} />
+      <section className="px-6 py-6 sm:px-8 md:py-10">
+        {isLoading ? (
+          <div className="mx-auto max-w-7xl">
+            <StateCard state="loading" title="Loading journal" description="Fetching articles from the journal." />
+          </div>
+        ) : displayedItems.length === 0 ? (
+          <div className="mx-auto max-w-7xl">
+            <StateCard
+              state="empty"
+              title={isFiltering ? "No matching articles" : "No articles yet"}
+              description={
+                isFiltering
+                  ? "No articles match your search or category filter. Try a different keyword or clear the filters."
+                  : "Published journal articles will appear here."
+              }
+              actionLabel={isFiltering ? "Clear filters" : undefined}
+              onAction={isFiltering ? clearFilters : undefined}
+            />
+          </div>
+        ) : (
+          <div
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
+            aria-busy={journalQuery.isFetching ? "true" : undefined}
+          >
+            {displayedItems.map((article) => (
+              <article
+                key={article._id || article.slug}
+                className="group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded md:p-0"
+              >
+                <Link
+                  to={article.href}
+                  className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none"
+                >
+                  {article.image ? (
+                    <img
+                      src={article.image}
+                      alt={article.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                      <Icon name="imageOff" size={28} />
+                    </div>
+                  )}
+                  <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">
+                    {article.categoryName}
+                  </span>
                 </Link>
-              </div>
-            </article>
-          ))}
-          {articles.length === 0 ? <p className="col-span-full py-12 text-center font-body-md text-on-surface-variant">No articles match this search.</p> : null}
-        </div>
+                <div className="flex flex-1 flex-col gap-2 md:p-4">
+                  <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
+                    <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">
+                      {article.categoryName}
+                    </span>
+                    {article.dateLabel ? <span className="md:normal-case">{article.dateLabel}</span> : null}
+                    <span aria-hidden="true">·</span>
+                    <span>{article.readTimeLabel}</span>
+                  </div>
+                  <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">
+                    <Link to={article.href}>{article.title}</Link>
+                  </h2>
+                  <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                    {article.excerpt}
+                  </p>
+                  <Link
+                    to={article.href}
+                    className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:underline"
+                  >
+                    Read Article <Icon name="arrow_forward" size={14} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="px-6 pb-4 sm:px-8 md:pb-6">
-        <p className="mx-auto max-w-7xl font-code-sm uppercase tracking-wide text-on-surface-variant">
-          Showing {articles.length} of {ARTICLES.length} articles
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4">
+          <p className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+            Showing {displayedItems.length} of {meta?.total ?? displayedItems.length} articles
+            {useFallback && !isLoading ? " · initial journal collection" : ""}
+          </p>
+          <Pagination
+            page={meta?.page ?? 1}
+            totalPages={meta?.totalPages ?? 1}
+            onPageChange={(nextPage) => setPage(nextPage)}
+          />
+        </div>
+      </section>
+
+      <section className="px-6 py-8 sm:px-8 md:py-12" aria-labelledby="journal-resources-title">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+                Learning Resources
+              </p>
+              <h2
+                id="journal-resources-title"
+                className="font-serif text-2xl font-semibold text-primary md:text-3xl"
+              >
+                Books &amp; Notes
+              </h2>
+            </div>
+            <p className="max-w-xl font-body-md text-on-surface-variant">
+              Read free Books and Hinglish study notes online, or download their PDFs for offline
+              practice.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
+              <div className="flex items-center gap-2 text-primary">
+                <Icon name="bookmark" size={18} />
+                <p className="font-code-sm uppercase tracking-wide">Books</p>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-primary">
+                Programming Books
+              </h3>
+              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                Practical programming guides with free online reading and PDF downloads, plus
+                details and Table of Contents previews for paid titles.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to="/books"
+                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Browse Books <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
+              <div className="flex items-center gap-2 text-primary">
+                <Icon name="fileText" size={18} />
+                <p className="font-code-sm uppercase tracking-wide">Notes</p>
+              </div>
+              <h3 className="font-serif text-xl font-semibold text-primary">
+                Hinglish Study Notes
+              </h3>
+              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                Topic-wise Hinglish notes covering web development fundamentals, React, MongoDB and
+                more, with online reading and downloadable PDFs.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to="/notes"
+                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                >
+                  Browse Notes <Icon name="arrow_forward" size={14} />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section className="px-6 py-8 sm:px-8 md:py-12">
