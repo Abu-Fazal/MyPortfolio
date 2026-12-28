@@ -1424,9 +1424,9 @@ export default function HomePage() {
                     strokeWidth={1.1}
                     align="left"
                     color="currentColor"
-                    accentColor="var(--color-secondary)"
+                    accentColor="currentColor"
                     reveal="letter"
-                    selection={false}
+                    selection
                     labels={false}
                     guides={false}
                     draggable
@@ -1445,9 +1445,9 @@ export default function HomePage() {
                 strokeWidth={1.1}
                 align="left"
                 color="currentColor"
-                accentColor="var(--color-secondary)"
+                accentColor="currentColor"
                 reveal="letter"
-                selection={false}
+                selection
                 labels={false}
                 guides={false}
                 draggable

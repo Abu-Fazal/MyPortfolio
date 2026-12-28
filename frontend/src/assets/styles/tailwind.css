@@ -115,6 +115,45 @@
   background: var(--surface-container-lowest);
   color: var(--on-surface);
 }
+.about-glass-card.about-glass-card {
+  isolation: isolate;
+  border-color: var(--card-glass-border);
+  background: var(--card-glass-bg);
+  box-shadow: var(--card-glass-shadow), inset 0 1px 0 var(--card-glass-highlight);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  backdrop-filter: blur(18px) saturate(1.18);
+  transition: border-color 320ms ease, box-shadow 420ms ease, background-color 320ms ease;
+}
+.about-glass-card.about-glass-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: -45%;
+  content: "";
+  pointer-events: none;
+  opacity: .46;
+  background:
+    radial-gradient(ellipse at 22% 20%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 45%),
+    radial-gradient(ellipse at 82% 76%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 43%);
+  transition: opacity 420ms ease, transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+.about-glass-card.about-glass-card:hover,
+.about-glass-card.about-glass-card:focus-within,
+.fan-deck__item[data-active] .about-glass-card {
+  border-color: color-mix(in srgb, var(--primary) 52%, var(--card-glass-border));
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--primary) 16%, transparent),
+    0 8px 28px color-mix(in srgb, var(--secondary) 10%, transparent),
+    inset 0 1px 0 var(--card-glass-highlight);
+}
+.about-glass-card.about-glass-card:hover::before,
+.about-glass-card.about-glass-card:focus-within::before,
+.fan-deck__item[data-active] .about-glass-card::before {
+  opacity: .82;
+  transform: translate3d(2%, -1%, 0) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-glass-card.about-glass-card,
+  .about-glass-card.about-glass-card::before { transition: none; }
+}
 @media (max-width: 640.98px) {
   .fan-deck[data-stacked] { gap: 10px; }
 }
@@ -142,6 +181,10 @@
   --glass-highlight: rgba(255,255,255,.85);
   --glow-violet: rgba(112,102,217,.13);
   --glow-cyan: rgba(140,206,208,.15);
+  --card-glass-bg: rgba(255,255,255,.68);
+  --card-glass-border: rgba(102,91,203,.20);
+  --card-glass-highlight: rgba(255,255,255,.88);
+  --card-glass-shadow: 0 18px 48px rgba(32,33,39,.10);
 
   --background: var(--color-bg);
   --foreground: var(--color-text);
@@ -376,6 +419,10 @@
   --glass-highlight: rgba(255,255,255,.20);
   --glow-violet: rgba(112,102,217,.24);
   --glow-cyan: rgba(140,206,208,.16);
+  --card-glass-bg: rgba(24,26,32,.72);
+  --card-glass-border: rgba(147,136,240,.28);
+  --card-glass-highlight: rgba(255,255,255,.16);
+  --card-glass-shadow: 0 22px 56px rgba(0,0,0,.30);
 
   --background: var(--color-bg);
   --foreground: var(--color-text);

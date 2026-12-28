@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { Text } from "../../../design-system/atoms/Text.jsx";
@@ -19,16 +19,15 @@ function formatMemberSince(value) {
 
 export default function UserAccountPage() {
   const navigate = useNavigate();
-  const { user, isAuthenticated, role, logout } = useAuthStore(
-    (state) => ({
-      user: state.user,
-      isAuthenticated: state.isAuthenticated,
-      role: state.role,
-      logout: state.logout
-    })
-  );
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const role = useAuthStore((state) => state.role);
+  const logout = useAuthStore((state) => state.logout);
 
   const [deletionPending, setDeletionPending] = useState(false);
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [photoError, setPhotoError] = useState("");
+  const photoInputRef = useRef(null);
   const activityQuery = useQuery({
     queryKey: ["user-account-activity"],
     queryFn: async () => (await authApi.getCurrentUserActivity()).data,
@@ -85,10 +84,61 @@ export default function UserAccountPage() {
     deleteAccountMutation.mutate();
   }
 
+  async function handleProfilePhotoChange(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+    if (!allowedTypes.includes(file.type)) {
+      setPhotoError("Choose a JPG, PNG, WebP, or AVIF image.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError("Profile photos must be 5 MB or smaller.");
+      return;
+    }
+
+    setPhotoError("");
+    setPhotoUploading(true);
+    try {
+      const signature = await authApi.getProfileImageUploadSignature();
+      const form = new FormData();
+      form.append("file", file);
+      form.append("api_key", signature.apiKey);
+      form.append("timestamp", String(signature.timestamp));
+      form.append("folder", signature.folder);
+      form.append("public_id", signature.publicId);
+      form.append("allowed_formats", signature.allowedFormats);
+      form.append("transformation", signature.transformation);
+      form.append("signature", signature.signature);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${signature.cloudName}/image/upload`,
+        { method: "POST", body: form }
+      );
+      const uploadResult = await uploadResponse.json();
+      if (!uploadResponse.ok || !uploadResult.public_id) {
+        throw new Error(uploadResult?.error?.message || "Profile photo upload failed.");
+      }
+
+      const updatedUser = await authApi.updateProfileImage(uploadResult.public_id);
+      useAuthStore.getState().setSession({
+        user: updatedUser,
+        role: "user",
+        accessToken: useAuthStore.getState().accessToken
+      });
+    } catch (uploadError) {
+      setPhotoError(uploadError?.message || "Unable to update your profile photo.");
+    } finally {
+      setPhotoUploading(false);
+    }
+  }
+
   return (
-    <main className="w-full bg-surface px-6 pb-16 pt-20 text-on-surface sm:px-8">
-      <div className="mx-auto max-w-5xl">
-        <header className="mb-10 flex flex-col items-start gap-2">
+    <main className="min-h-screen w-full bg-surface px-4 pb-12 pt-20 text-on-surface sm:px-6 sm:pb-16 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl">
+        <header className="mb-7 flex flex-col items-start gap-2 sm:mb-10">
           <Tag tone="info">ACCOUNT</Tag>
           <Text as="h1" scale={600} weight="semibold" className="text-primary">
             User Account
@@ -99,9 +149,30 @@ export default function UserAccountPage() {
           <Divider variant="border" position="bottom" className="mt-4" />
         </header>
 
-        <section aria-labelledby="account-profile-title" className="border border-outline-variant bg-surface-container-low p-5 sm:p-7">
-          <h2 id="account-profile-title" className="font-serif text-xl font-semibold text-primary">Profile</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <section aria-labelledby="account-profile-title" className="rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:rounded-2xl sm:p-6 lg:p-8">
+          <div className="flex flex-col gap-5 border-b border-outline-variant pb-5 sm:flex-row sm:items-center sm:gap-6 sm:pb-6">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface text-primary sm:h-24 sm:w-24">
+              {user?.profileImage ? (
+                <img src={user.profileImage} alt={`${user.name || user.email || "User"} profile`} className="h-full w-full object-cover" />
+              ) : (
+                <span className="font-headline-lg text-3xl font-semibold">{(user?.name || user?.email || "U").slice(0, 1).toUpperCase()}</span>
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 id="account-profile-title" className="break-words font-headline-md text-primary">{user?.name || "Your profile"}</h2>
+              <p className="mt-1 break-all font-body-md text-on-surface-variant">{user?.email || ""}</p>
+              <p className="mt-2 max-w-xl font-body-sm text-on-surface-variant">Your Google photo appears here until you upload a profile photo of your own.</p>
+            </div>
+            <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+              <Button type="button" variant="outline" size="sm" loading={photoUploading} onClick={() => photoInputRef.current?.click()}>
+                {photoUploading ? "Uploading photo…" : user?.profileImage ? "Change photo" : "Upload photo"}
+              </Button>
+              <span className="font-body-sm text-on-surface-variant">JPG, PNG, WebP, or AVIF · 5 MB max</span>
+            </div>
+            <input ref={photoInputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={handleProfilePhotoChange} />
+          </div>
+          {photoError ? <p role="alert" className="mt-3 font-body-sm text-error">{photoError}</p> : null}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
             {profileSections.map((item) => (
               <div key={item.label} className="flex items-start gap-3 border border-outline-variant bg-surface p-4">
                 <Icon name={item.icon} size={18} />
@@ -114,7 +185,7 @@ export default function UserAccountPage() {
           </div>
         </section>
 
-        <section aria-labelledby="account-activity-title" className="mt-6 border border-outline-variant p-5 sm:p-7">
+        <section aria-labelledby="account-activity-title" className="mt-5 rounded-xl border border-outline-variant p-4 sm:mt-6 sm:rounded-2xl sm:p-6 lg:p-7">
           <h2 id="account-activity-title" className="font-serif text-xl font-semibold text-primary">Journal activity</h2>
           {activityQuery.isLoading ? <p className="mt-3 font-body-md text-on-surface-variant">Loading your activity…</p> : null}
           {activityQuery.isError ? (
@@ -155,7 +226,7 @@ export default function UserAccountPage() {
           ) : null}
         </section>
 
-        <section aria-labelledby="account-delete-title" className="mt-6 border border-outline-variant p-5 sm:p-7">
+        <section aria-labelledby="account-delete-title" className="mt-5 rounded-xl border border-outline-variant p-4 sm:mt-6 sm:rounded-2xl sm:p-6 lg:p-7">
           <h2 id="account-delete-title" className="font-serif text-xl font-semibold text-primary">Account deletion</h2>
           <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Deleting your account disables sign-in and revokes all active sessions. Existing likes and comments remain on their journal posts.</p>
           {deleteAccountMutation.isError ? <p role="alert" className="mt-3 font-body-sm text-on-surface-variant">Unable to delete your account. Please try again.</p> : null}

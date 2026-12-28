@@ -5,7 +5,7 @@ import { noStoreCacheMiddleware } from "../../../app/middleware/security-headers
 import { validate } from "../../../app/middleware/validate.middleware.js";
 import { createUserAuthController } from "../controllers/auth.controller.js";
 import { createVerifyUser } from "../middleware/auth.middleware.js";
-import { googleLoginSchema } from "../validators/auth.validator.js";
+import { googleLoginSchema, profileImageUpdateSchema } from "../validators/auth.validator.js";
 
 /**
  * Creates the regular user authentication router (`/api/auth`).
@@ -29,6 +29,14 @@ export function createAuthRouter(deps = {}) {
       windowMs: 15 * 60 * 1000,
       message: "Too many Google authentication attempts. Try again later."
     });
+  const profileImageRateLimiter =
+    deps.profileImageRateLimiter ||
+    createRateLimiter({
+      prefix: "user-profile-image",
+      limit: 10,
+      windowMs: 15 * 60 * 1000,
+      message: "Too many profile photo upload attempts. Try again later."
+    });
 
   router.use(noStoreCacheMiddleware);
 
@@ -44,6 +52,21 @@ export function createAuthRouter(deps = {}) {
   router.post("/logout", ensureDb, controller.logout);
   router.get("/me", verifyUserMiddleware, ensureDb, controller.me);
   router.get("/me/activity", verifyUserMiddleware, ensureDb, controller.activity);
+  router.post(
+    "/profile-image/signature",
+    profileImageRateLimiter,
+    verifyUserMiddleware,
+    ensureDb,
+    controller.profileImageSignature
+  );
+  router.put(
+    "/me/profile-image",
+    profileImageRateLimiter,
+    verifyUserMiddleware,
+    ensureDb,
+    validate({ body: profileImageUpdateSchema }),
+    controller.updateProfileImage
+  );
   router.delete("/me", verifyUserMiddleware, ensureDb, controller.deleteAccount);
 
   return router;

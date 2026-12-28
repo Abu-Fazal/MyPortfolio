@@ -123,7 +123,7 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
         </div>
-        <FanCardDeck>
+        <FanCardDeck cardClassName="about-glass-card">
           {pillars.map((pillar) => (
             <div key={pillar.number} className="flex h-full flex-col p-6">
               <div className="mb-space-sm font-code-sm text-on-surface-variant">{pillar.number}</div>
@@ -180,7 +180,7 @@ export default function AboutPage() {
         </div>
         <ScrollCardDeck
           items={skillGroups}
-          cardClassName="rounded-xl border border-outline-variant bg-surface-container-lowest"
+          cardClassName="about-glass-card rounded-xl border border-outline-variant"
           renderItem={(group) => (
             <section className="skills-deck-content">
               <div className="relative mb-space-md pb-space-sm">
@@ -228,7 +228,7 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
         </div>
-        <FanCardDeck>
+        <FanCardDeck cardClassName="about-glass-card">
           {growthAreas.map((area) => (
             <div key={area.title} className="flex h-full flex-col p-6">
               <div className="mb-space-sm font-code-sm text-on-surface-variant">{area.label}</div>

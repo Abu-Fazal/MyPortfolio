@@ -70,6 +70,22 @@ export async function verifyAdminPassword(plainPassword, passwordHash) {
   return bcrypt.compare(plainPassword, passwordHash);
 }
 
+function isBcryptHash(value) {
+  return typeof value === "string" && /^\$2[aby]\$\d\d\$/.test(value);
+}
+
+async function getBootstrapPasswordHash(username, password) {
+  const bootstrapUsername = String(config.auth.adminBootstrapUsername || "").trim().toLowerCase();
+  const configuredPassword = config.auth.adminBootstrapPassword;
+  if (!bootstrapUsername || username !== bootstrapUsername || !configuredPassword) return null;
+
+  if (isBcryptHash(configuredPassword)) {
+    return (await verifyAdminPassword(password, configuredPassword)) ? configuredPassword : null;
+  }
+  if (password !== configuredPassword) return null;
+  return bcrypt.hash(password, config.auth.bcryptSaltRounds);
+}
+
 /**
  * Authenticates the sole Administrator via Admin ID/Username and bcrypt password
  * and issues isolated admin JWT tokens and server-side session state.
@@ -85,20 +101,70 @@ export async function loginAdmin(
     throw new AppError("Admin username and password are required.", 400, ERROR_CODES.BAD_REQUEST);
   }
 
-  const admin = await AdminModel.findOne({
-    username: normalizedUsername,
-    isDeleted: false
-  }).select("+passwordHash");
+  const activeAdminFilter = {
+    $or: [
+      { isDeleted: false },
+      // Older admin documents may predate the soft-delete field.
+      { isDeleted: { $exists: false } }
+    ]
+  };
+  const findAdminByLogin = async () => {
+    const byUsername = await AdminModel.findOne({
+      username: normalizedUsername,
+      ...activeAdminFilter
+    }).select("+passwordHash");
+    if (byUsername) return byUsername;
+    // Accept the configured admin email in the login field as well as its username.
+    return AdminModel.findOne({
+      email: normalizedUsername,
+      ...activeAdminFilter
+    }).select("+passwordHash");
+  };
+
+  let admin = await findAdminByLogin();
 
   if (!admin) {
-    // Perform dummy bcrypt work to mitigate username-enumeration timing differences.
-    await verifyAdminPassword(password, DUMMY_BCRYPT_HASH);
-    throw new AppError("Invalid admin credentials.", 401, ERROR_CODES.UNAUTHORIZED);
+    const bootstrapHash = await getBootstrapPasswordHash(normalizedUsername, password);
+    if (!bootstrapHash) {
+      // Perform dummy bcrypt work to mitigate username-enumeration timing differences.
+      await verifyAdminPassword(password, DUMMY_BCRYPT_HASH);
+      throw new AppError("Invalid admin credentials.", 401, ERROR_CODES.UNAUTHORIZED);
+    }
+
+    const bootstrapEmail = normalizedUsername.includes("@")
+      ? normalizedUsername
+      : String(config.auth.adminNotificationEmail || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bootstrapEmail)) {
+      throw new AppError("Admin bootstrap email is not configured.", 503, ERROR_CODES.SERVICE_UNAVAILABLE);
+    }
+
+    try {
+      admin = await AdminModel.create({
+        username: normalizedUsername,
+        email: bootstrapEmail,
+        name: "Abu Fazal",
+        passwordHash: bootstrapHash,
+        status: "active",
+        permissions: ["*"]
+      });
+    } catch (createError) {
+      // Another request may have initialized the same bootstrap account first.
+      if (createError?.code !== 11000) throw createError;
+      admin = await findAdminByLogin();
+      if (!admin) throw createError;
+    }
   }
 
   const isValidPassword = await verifyAdminPassword(password, admin.passwordHash);
   if (!isValidPassword) {
-    throw new AppError("Invalid admin credentials.", 401, ERROR_CODES.UNAUTHORIZED);
+    const bootstrapHash = await getBootstrapPasswordHash(normalizedUsername, password);
+    if (!bootstrapHash) {
+      throw new AppError("Invalid admin credentials.", 401, ERROR_CODES.UNAUTHORIZED);
+    }
+    // Repair a stale or manually replaced database hash only after the configured
+    // bootstrap credential has been verified for this exact admin username.
+    admin.passwordHash = bootstrapHash;
+    await admin.save();
   }
 
   if (admin.status !== "active") {

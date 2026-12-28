@@ -134,6 +134,10 @@ export function Header({
   navItems = DEFAULT_PUBLIC_NAV_ITEMS,
   theme = "light",
   onToggleTheme,
+  isAuthenticated = false,
+  userName = "",
+  userEmail = "",
+  userProfileImage = "",
   isMobileMenuOpen = false,
   onToggleMobileMenu,
   onCloseMobileMenu,
@@ -190,12 +194,18 @@ export function Header({
 
             <NavAnchor
               LinkComponent={LinkComponent}
-              to="/login"
-              aria-label="User profile"
+              to={isAuthenticated ? "/account" : "/login"}
+              aria-label={isAuthenticated ? `Open ${userName || userEmail || "user"} account` : "Sign in to your account"}
               onClick={onCloseMobileMenu}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-primary bg-primary text-on-primary transition-colors hover:bg-surface hover:text-on-surface"
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container text-on-surface transition-colors hover:border-primary"
             >
-              <Icon name="user" size={17} />
+              {isAuthenticated && userProfileImage ? (
+                <img src={userProfileImage} alt="" className="h-full w-full object-cover" />
+              ) : isAuthenticated ? (
+                <span className="font-body-sm font-semibold">{(userName || userEmail || "U").slice(0, 1).toUpperCase()}</span>
+              ) : (
+                <Icon name="user" size={17} />
+              )}
             </NavAnchor>
 
             <button
@@ -239,6 +249,17 @@ export function Header({
         </div>
         <div className="py-6">
           <RubberLinks currentPath={currentPath} navItems={navItems} LinkComponent={LinkComponent} vertical onNavigate={onCloseMobileMenu} />
+          <NavAnchor
+            LinkComponent={LinkComponent}
+            to={isAuthenticated ? "/account" : "/login"}
+            onClick={onCloseMobileMenu}
+            className="mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-outline-variant bg-surface-container-low px-3 py-2 text-sm text-on-surface"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface text-primary">
+              {isAuthenticated && userProfileImage ? <img src={userProfileImage} alt="" className="h-full w-full object-cover" /> : isAuthenticated ? <span className="font-semibold">{(userName || userEmail || "U").slice(0, 1).toUpperCase()}</span> : <Icon name="user" size={16} />}
+            </span>
+            <span className="min-w-0 truncate">{isAuthenticated ? userName || userEmail || "My account" : "Sign in"}</span>
+          </NavAnchor>
         </div>
         <div className="relative mt-auto pt-5">
           <ElasticDivider variant="border" position="top" />

@@ -25,6 +25,12 @@ export const DESIGN_THEME_PALETTE = Object.freeze({
   })
 });
 
+/** Shared translucent card surfaces, tuned for both theme modes. */
+export const DESIGN_GLASS_CARD_TOKENS = Object.freeze({
+  light: Object.freeze({ background: "rgba(255,255,255,.68)", border: "rgba(102,91,203,.20)", highlight: "rgba(255,255,255,.88)", shadow: "0 18px 48px rgba(32,33,39,.10)" }),
+  dark: Object.freeze({ background: "rgba(24,26,32,.72)", border: "rgba(147,136,240,.28)", highlight: "rgba(255,255,255,.16)", shadow: "0 22px 56px rgba(0,0,0,.30)" })
+});
+
 /**
  * Extended palette scales used by shared UI components.
  */
