@@ -7,7 +7,7 @@ import { TiltCard } from "../../../design-system/atoms/TiltCard.jsx";
 import { FanCardDeck } from "../../../design-system/molecules/FanCardDeck.jsx";
 import { Animated3DCard } from "../../../design-system/molecules/Animated3DCard.jsx";
 import { ScrollCardDeck } from "../../../components/ui/card-hover-effect.jsx";
-import ElectricBorder from "../../../components/ui/ElectricBorder.jsx";
+import { ElectricBorder } from "../../../design-system/atoms/ElectricBorder.jsx";
 
 const pillars = [
   {
@@ -159,21 +159,25 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
           <TiltCard>
-            <article className="rounded-lg border border-outline-variant bg-surface-container-low p-space-lg md:col-span-8 md:bg-surface-container-lowest">
-              <div className="mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
-                <div>
-                  <h3 className="font-headline-sm text-primary">Tech Educator / Web Development Instructor</h3>
-                  <div className="font-code-sm text-on-surface-variant">Jamia Academy</div>
-                </div>
-                <div className="rounded bg-surface-variant px-space-sm py-space-xs font-code-sm">DATES: TO CONFIRM</div>
-              </div>
-              <p className="mt-space-md font-body-md text-on-surface-variant">
-                I teach Basic and Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript, and Practical Website Development at Jamia Academy. My focus is on clear explanations and practical website building.
-              </p>
-              <div className="mt-space-lg flex flex-wrap gap-space-sm">
-                {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded border border-outline-variant px-space-sm py-space-xs font-code-sm">{item}</span>)}
-              </div>
-            </article>
+            <div className="h-full md:col-span-8">
+              <ElectricBorder borderRadius={16} className="flex h-full">
+                <article className="h-full w-full rounded-lg border border-outline-variant bg-surface-container-low p-space-lg md:bg-surface-container-lowest">
+                  <div className="mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
+                    <div>
+                      <h3 className="font-headline-sm text-primary">Tech Educator / Web Development Instructor</h3>
+                      <div className="font-code-sm text-on-surface-variant">Jamia Academy</div>
+                    </div>
+                    <div className="rounded bg-surface-variant px-space-sm py-space-xs font-code-sm">DATES: TO CONFIRM</div>
+                  </div>
+                  <p className="mt-space-md font-body-md text-on-surface-variant">
+                    I teach Basic and Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript, and Practical Website Development at Jamia Academy. My focus is on clear explanations and practical website building.
+                  </p>
+                  <div className="mt-space-lg flex flex-wrap gap-space-sm">
+                    {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded border border-outline-variant px-space-sm py-space-xs font-code-sm">{item}</span>)}
+                  </div>
+                </article>
+              </ElectricBorder>
+            </div>
           </TiltCard>
         </div>
         <ElasticDivider variant="border" position="bottom" />
