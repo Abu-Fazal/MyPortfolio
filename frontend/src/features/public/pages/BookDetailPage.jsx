@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "../../../design-system/atoms/Button.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
@@ -10,9 +10,12 @@ import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { findInitialBookBySlug } from "../data/initialResources.js";
 import { PageSEO } from "../../../shared/components/PageSEO.jsx";
+import { ContentsPageTurnReader, PdfPageTurnReader } from "../components/PageTurnReader.jsx";
 
 export default function BookDetailPage() {
   const { slug } = useParams();
+  const location = useLocation();
+  const startAtContents = new URLSearchParams(location.search).get("view") === "contents";
 
   const bookQuery = useQuery({
     queryKey: ["book", slug],
@@ -124,33 +127,14 @@ export default function BookDetailPage() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-toc">
-        <Text as="h2" id="book-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          Table of Contents
-        </Text>
-        {book.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-space-2 pl-space-6 text-mono-coal-500 dark:text-white">
-            {book.tableOfContents.map((item, index) => (
-              <li key={`${book._id}-toc-${index}`}>
-                <Text scale={300}>{item}</Text>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
-            No table of contents is provided for this book.
-          </Text>
-        )}
-      </section>
-
-      {isFree && readUrl ? (
+      {(isFree && readUrl) || (!isFree && book.tableOfContents?.length) ? (
         <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-reader">
           <div className="flex flex-wrap items-center justify-between gap-space-2">
             <Text as="h2" id="book-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
             </Text>
             <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
-              Free public reading
+            {isFree ? "Free public reading" : "Contents preview"}
             </Text>
           </div>
 
@@ -164,13 +148,7 @@ export default function BookDetailPage() {
               actionLabel="Retry"
               onAction={() => readQuery.refetch()}
             />
-          ) : (
-            <iframe
-              src={readUrl}
-              title={`${book.title} PDF`}
-              className="h-[600px] w-full rounded-lg border border-mono-grey-200 dark:border-mono-grey-700"
-            />
-          )}
+          ) : isFree ? <PdfPageTurnReader sourceUrl={readUrl} title={book.title} coverUrl={book.coverImage?.url || ""} tableOfContents={book.tableOfContents || []} startAtContents={startAtContents} /> : <ContentsPageTurnReader title={book.title} coverUrl={book.coverImage?.url || ""} tableOfContents={book.tableOfContents || []} startAtContents={startAtContents} />}
         </section>
       ) : null}
     </div>
