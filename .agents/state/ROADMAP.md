@@ -158,6 +158,8 @@ Phase 6 implementation completed on 2026-12-19. Full monorepo build, Monochrome 
 - [x] Match responsive card surfaces and typography across focus areas, skills, experience, philosophy, and growth sections.
 - [x] Frontend Vite production build passes.
 - [x] Repair the mismatched desktop hero image URL and remove the requested About section labels.
+- [x] Add shared light/dark glass-card tokens and apply responsive violet/teal gradient edges and hover glow to About focus, skills, experience, and growth cards.
+- [x] Restore the Jamia Academy experience card's earlier surface styling and fix admin login lookup for legacy records missing `isDeleted`; align local bootstrap credentials with the owner's requested admin login.
 
 ## Figma Work Page Redesign
 - [x] Rebuild Work page hero, filters, featured project, responsive project cards, and contact sections to match desktop/mobile PNGs.

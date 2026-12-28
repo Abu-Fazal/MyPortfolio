@@ -64,6 +64,8 @@ export function PublicLayout({ children }) {
             isAuthenticated={isAuthenticated}
             role={role}
             userName={user?.name || ""}
+            userEmail={user?.email || ""}
+            userProfileImage={user?.profileImage || ""}
             isMobileMenuOpen={isMobileMenuOpen}
             onToggleMobileMenu={toggleMobileMenu}
             onCloseMobileMenu={closeMobileMenu}

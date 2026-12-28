@@ -30,6 +30,16 @@ export function createAuthApi(client = apiClient) {
       return response.data;
     },
 
+    async getProfileImageUploadSignature() {
+      const response = await client.post("/auth/profile-image/signature");
+      return response.data.data;
+    },
+
+    async updateProfileImage(publicId) {
+      const response = await client.put("/auth/me/profile-image", { publicId });
+      return response.data.data.user;
+    },
+
     async deleteCurrentUser() {
       const response = await client.delete("/auth/me");
       return response.data;

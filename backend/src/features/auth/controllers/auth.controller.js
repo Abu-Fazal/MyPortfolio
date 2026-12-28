@@ -11,7 +11,9 @@ import {
   deleteCurrentUserAccount,
   loginUserWithGoogle,
   logoutUserSession,
-  refreshUserSession
+  refreshUserSession,
+  createUserProfileImageUploadSignature,
+  updateCurrentUserProfileImage
 } from "../services/user-auth.service.js";
 
 function extractUserRefreshCookie(req) {
@@ -96,6 +98,22 @@ export function createUserAuthController(deps = {}) {
       return sendSuccess(res, {
         message: "User journal activity retrieved successfully",
         data: activity
+      });
+    },
+
+    async profileImageSignature(req, res) {
+      const signature = createUserProfileImageUploadSignature(req.user.id, deps);
+      return sendSuccess(res, {
+        message: "Profile photo upload authorized",
+        data: signature
+      });
+    },
+
+    async updateProfileImage(req, res) {
+      const user = await updateCurrentUserProfileImage(req.user.id, req.body.publicId, deps);
+      return sendSuccess(res, {
+        message: "Profile photo updated successfully",
+        data: { user }
       });
     },
 

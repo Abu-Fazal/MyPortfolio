@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "../../../design-system/atoms/Button.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
@@ -8,12 +8,14 @@ import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
-import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
 import { findInitialNoteBySlug } from "../data/initialResources.js";
 import { PageSEO } from "../../../shared/components/PageSEO.jsx";
+import { ContentsPageTurnReader, HtmlPageTurnReader, PdfPageTurnReader } from "../components/PageTurnReader.jsx";
 
 export default function NotesDetailPage() {
   const { slug } = useParams();
+  const location = useLocation();
+  const startAtContents = new URLSearchParams(location.search).get("view") === "contents";
 
   const noteQuery = useQuery({
     queryKey: ["note", slug],
@@ -127,33 +129,14 @@ export default function NotesDetailPage() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-toc">
-        <Text as="h2" id="note-toc" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          Table of Contents
-        </Text>
-        {note.tableOfContents?.length ? (
-          <ol className="flex list-decimal flex-col gap-space-2 pl-space-6 text-mono-coal-500 dark:text-white">
-            {note.tableOfContents.map((item, index) => (
-              <li key={`${note._id}-toc-${index}`}>
-                <Text scale={300}>{item}</Text>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
-            No table of contents is provided for this note.
-          </Text>
-        )}
-      </section>
-
-      {isFree && (readContent || readUrl) ? (
+      {(isFree && (readContent || readUrl)) || (!isFree && note.tableOfContents?.length) ? (
         <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="note-reader">
           <div className="flex flex-wrap items-center justify-between gap-space-2">
             <Text as="h2" id="note-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
               Read online
             </Text>
             <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
-              Free public reading
+            {isFree ? "Free public reading" : "Contents preview"}
             </Text>
           </div>
 
@@ -168,21 +151,13 @@ export default function NotesDetailPage() {
               onAction={() => readQuery.refetch()}
             />
           ) : (
-            <>
-              {readContent ? (
-                <div
-                  className="journal-content max-w-4xl"
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(readContent) }}
-                />
-              ) : null}
+            isFree ? <>
               {readUrl ? (
-                <iframe
-                  src={readUrl}
-                  title={`${note.title} PDF`}
-                  className="h-[600px] w-full rounded-lg border border-mono-grey-200 dark:border-mono-grey-700"
-                />
+                <PdfPageTurnReader sourceUrl={readUrl} title={note.title} coverUrl={note.coverImage?.url || ""} tableOfContents={note.tableOfContents || []} startAtContents={startAtContents} />
+              ) : readContent ? (
+                <HtmlPageTurnReader contentHtml={readContent} coverUrl={note.coverImage?.url || ""} title={note.title} tableOfContents={note.tableOfContents || []} startAtContents={startAtContents} />
               ) : null}
-            </>
+            </> : <ContentsPageTurnReader title={note.title} coverUrl={note.coverImage?.url || ""} tableOfContents={note.tableOfContents || []} startAtContents={startAtContents} />
           )}
         </section>
       ) : null}

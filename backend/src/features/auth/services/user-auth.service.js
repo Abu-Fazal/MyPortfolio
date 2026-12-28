@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import crypto from "node:crypto";
+import { v2 as cloudinary } from "cloudinary";
 import { config } from "../../../app/config/env.js";
 import { AppError } from "../../../app/errors/AppError.js";
 import { ERROR_CODES } from "../../../app/errors/error-codes.js";
@@ -30,6 +32,71 @@ export function formatPublicUser(user) {
     status: user.status,
     lastLoginAt: user.lastLoginAt || null
   };
+}
+
+/** Creates a short-lived signed upload request scoped to the authenticated user. */
+export function createUserProfileImageUploadSignature(userId, deps = {}) {
+  const cloudinaryClient = deps.cloudinaryClient || cloudinary;
+  const cloudinaryConfig = deps.cloudinaryConfig || config.cloudinary;
+  const { cloudName, apiKey, apiSecret } = cloudinaryConfig;
+  if (!cloudName || !apiKey || !apiSecret) {
+    throw new AppError("Profile photo uploads are not configured.", 503, ERROR_CODES.SERVICE_UNAVAILABLE);
+  }
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = `myportfolio/users/${userId}`;
+  const publicId = `profile-${crypto.randomUUID()}`;
+  const allowedFormats = "jpg,jpeg,png,webp,avif";
+  const transformation = "c_fill,w_512,h_512,g_face,q_auto:good,f_auto";
+  const signedParams = { timestamp, folder, public_id: publicId, allowed_formats: allowedFormats, transformation };
+
+  return {
+    cloudName,
+    apiKey,
+    timestamp,
+    folder,
+    publicId,
+    allowedFormats,
+    transformation,
+    signature: cloudinaryClient.utils.api_sign_request(signedParams, apiSecret)
+  };
+}
+
+/** Saves a Cloudinary image only when it belongs to the authenticated user's folder. */
+export async function updateCurrentUserProfileImage(userId, publicId, deps = {}) {
+  const UserModel = deps.UserModel || User;
+  const cloudinaryClient = deps.cloudinaryClient || cloudinary;
+  const cloudinaryConfig = deps.cloudinaryConfig || config.cloudinary;
+  const user = await UserModel.findById(userId);
+  if (!user || user.isDeleted || user.status !== "active") {
+    throw new AppError("User account is inactive or unavailable.", 403, ERROR_CODES.FORBIDDEN);
+  }
+
+  const normalizedPublicId = String(publicId || "").trim();
+  if (!normalizedPublicId || normalizedPublicId.length > 255) {
+    throw new AppError("A valid profile photo is required.", 400, ERROR_CODES.VALIDATION_ERROR);
+  }
+
+  const { cloudName, apiKey, apiSecret } = cloudinaryConfig;
+  if (!cloudName || !apiKey || !apiSecret) {
+    throw new AppError("Profile photo uploads are not configured.", 503, ERROR_CODES.SERVICE_UNAVAILABLE);
+  }
+  cloudinaryClient.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret, secure: true });
+
+  const resource = await cloudinaryClient.api.resource(normalizedPublicId, { resource_type: "image" });
+  const expectedFolder = `myportfolio/users/${userId}`;
+  const resourceFolder = resource.asset_folder || normalizedPublicId.slice(0, normalizedPublicId.lastIndexOf("/"));
+  if (
+    resource.resource_type !== "image" ||
+    resourceFolder !== expectedFolder ||
+    !resource.secure_url
+  ) {
+    throw new AppError("Profile photo must be an image uploaded to your account.", 403, ERROR_CODES.FORBIDDEN);
+  }
+
+  user.profileImage = resource.secure_url;
+  await user.save();
+  return formatPublicUser(user);
 }
 
 function getUserRefreshExpiryDate(authConfigOverride) {

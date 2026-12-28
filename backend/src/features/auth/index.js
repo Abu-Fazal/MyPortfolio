@@ -27,7 +27,9 @@ export {
   deleteCurrentUserAccount,
   loginUserWithGoogle,
   logoutUserSession,
-  refreshUserSession
+  refreshUserSession,
+  createUserProfileImageUploadSignature,
+  updateCurrentUserProfileImage
 } from "./services/user-auth.service.js";
 export {
   TOKEN_ROLES,

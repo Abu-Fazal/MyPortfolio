@@ -45,10 +45,10 @@ export default function AdminLoginPage() {
 
       <FormField
         id="admin-username"
-        label="Admin ID / Username"
+        label="Admin ID / Username / Email"
         required
         autoComplete="username"
-        placeholder="Enter your admin ID or username"
+        placeholder="Enter your admin ID, username, or email"
         inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
         value={username}
         onChange={(event) => setUsername(event.target.value)}
