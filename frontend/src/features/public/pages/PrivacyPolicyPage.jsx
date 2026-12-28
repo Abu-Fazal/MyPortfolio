@@ -2,31 +2,32 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../../../design-system/atoms/Button.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
+import { clearAnalyticsConsent } from "../../../shared/utils/analytics-consent.js";
 
 const sections = [
   {
-    title: "Information I collect",
-    body: "This portfolio collects contact information only when you submit an enquiry through the form. The data includes your name, email address, subject, message, and the page where you submitted the form. Technical logs such as server timestamps and request details may be stored temporarily to operate and secure the site."
+    title: "Information collected",
+    body: "Contact enquiries store your name, email, subject, message, source/page URL, status, and timestamps. Google sign-in stores your Google account ID, name, email, profile image, role/status, and last-login details. Auth sessions store a refresh-token hash, IP address, user-agent, expiry, and revocation details. Journal comments and likes are associated with their authors. Newsletter sign-up stores an email, confirmation time, and a hashed, expiring confirmation token while pending."
   },
   {
-    title: "How I use your information",
-    body: "Enquiry details are used to respond to your message, understand the scope of a project or collaboration, and maintain records of communication. They are not used for marketing unless you separately ask me to contact you about a specific opportunity."
+    title: "Use and service providers",
+    body: "Information is used to answer enquiries, operate sign-in and sessions, moderate comments, send requested newsletter confirmation and moderation email, and keep aggregate site activity reports. Site infrastructure uses Vercel hosting, MongoDB storage, Google sign-in, Cloudinary media storage, and Resend email delivery. These providers process information needed to provide their services under their own terms and privacy policies. Enquiry and account information is not sold."
   },
   {
-    title: "Cookies and local storage",
-    body: "The site may use browser storage to remember your theme preference and basic interface state. No advertising or tracking cookies are intentionally added by this portfolio. Third-party links, such as GitHub, LinkedIn, or messaging services, are governed by their own privacy policies."
+    title: "Cookies, storage, and analytics",
+    body: "The theme preference and analytics choice are stored in browser local storage. Sign-in uses authentication cookies. First-party analytics only starts after you choose Allow; it records event type, page path, optional click/section target, and timestamps, without account IDs, IP addresses, or analytics cookies. Rejecting or withdrawing consent stops future analytics. Analytics records expire after 400 days. No advertising cookies, session recordings, or heatmaps are used. External services you open have their own privacy practices."
   },
   {
-    title: "Data sharing and retention",
-    body: "Enquiry data is not sold or rented. It may be accessed by the site owner for administration and communication, and it may be processed by hosting or email providers needed to run the site. Data is kept only as long as needed for the purpose it was collected for, or as required by law."
+    title: "Retention and account deletion",
+    body: "Analytics events expire after 400 days. Refresh-session records expire at their configured expiry, normally 30 days for user sessions, and are revoked on logout or account deletion. Newsletter confirmation tokens expire after 24 hours; confirmed newsletter addresses do not currently have an automatic expiry. Enquiry records and other account-related records may be retained for administration because a complete retention schedule has not yet been set. Deleting a user account marks it deleted and revokes active sessions; existing comments and likes are not removed by that action. Contact me to request review of newsletter or enquiry data."
   },
   {
-    title: "Security",
-    body: "Reasonable technical and organizational measures are used to protect data, including server-side validation and secure transport where available. No method of transmission or storage is completely secure, so you should avoid sharing sensitive information unless it is necessary for your request."
+    title: "Files and security",
+    body: "Uploaded images are limited to 10 MB and PDFs to 20 MB in the application. Server-side validation, hashed refresh tokens, session revocation, and secure transport where available help protect the service. Avoid sending passwords or sensitive information in enquiry messages. No online service can promise absolute security."
   },
   {
-    title: "Your choices and rights",
-    body: "You can ask what information is held about you, request correction or deletion, or ask for a copy of your enquiry data by contacting me. You can also disable browser storage or leave the site at any time. Requests are handled within a reasonable timeframe."
+    title: "Your choices and privacy requests",
+    body: "You can request access, correction, or deletion review for personal information by contacting me. You may clear local storage or stop using the site. Newsletter subscription currently has no self-service unsubscribe control; email me to request removal. Requests are handled within a reasonable timeframe, subject to applicable legal and operational needs."
   },
   {
     title: "Changes to this policy",
@@ -42,11 +43,10 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </Text>
         <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
-          This policy explains what information is collected when you use this portfolio, how it is
-          used, and the choices available to you.
+          This policy describes the personal information handled by this portfolio and how to make a privacy request.
         </Text>
         <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
-          Last updated: December 2026
+          Last updated: December 27, 2026
         </Text>
       </section>
 
@@ -74,6 +74,9 @@ export default function PrivacyPolicyPage() {
           For questions, corrections, or deletion requests related to your information, email
           abufazal460@gmail.com with the details needed to identify the request.
         </Text>
+        <Button variant="outline" size="sm" onClick={clearAnalyticsConsent}>
+          Change analytics choice
+        </Button>
         <Link to="/contact">
           <Button variant="solid" size="sm">
             Go to contact

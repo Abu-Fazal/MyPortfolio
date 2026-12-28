@@ -1,16 +1,20 @@
 import React, { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { Footer, Header, IssueReportModal } from "../../design-system/organisms/index.js";
+import { AnalyticsConsentBanner, Footer, Header, IssueReportModal } from "../../design-system/organisms/index.js";
 import { PublicPageTemplate } from "../../design-system/templates/index.js";
 import { useAuthStore, useThemeStore, useUiStore } from "../../shared/store/index.js";
 import { contentApi } from "../../services/api/content.api.js";
+import { PageSEO } from "../../shared/components/PageSEO.jsx";
+import { useAnalyticsConsent } from "../../shared/utils/analytics-consent.js";
 
 /**
  * Connected Public Layout binding React Router and Zustand state to templates and organisms.
  */
 export function PublicLayout({ children }) {
   const location = useLocation();
+  const analyticsConsent = useAnalyticsConsent();
   useEffect(() => {
+    if (analyticsConsent !== "accepted") return undefined;
     const path = location.pathname.slice(0, 200);
     contentApi.trackAnalyticsEvent({ type: "page_view", path }).catch(() => {});
     const sections = [...document.querySelectorAll("main section, main article")];
@@ -35,7 +39,7 @@ export function PublicLayout({ children }) {
     };
     document.addEventListener("click", onClick, { passive: true });
     return () => { observer?.disconnect(); document.removeEventListener("click", onClick); };
-  }, [location.pathname]);
+  }, [location.pathname, analyticsConsent]);
   const theme = useThemeStore((state) => state.theme);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
   const user = useAuthStore((state) => state.user);
@@ -50,6 +54,7 @@ export function PublicLayout({ children }) {
 
   return (
     <>
+      <PageSEO />
       <PublicPageTemplate
         header={
           <Header
@@ -71,6 +76,7 @@ export function PublicLayout({ children }) {
         {children || <Outlet />}
       </PublicPageTemplate>
       <IssueReportModal open={isIssueModalOpen} onClose={closeIssueModal} />
+      <AnalyticsConsentBanner />
     </>
   );
 }

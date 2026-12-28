@@ -10,6 +10,7 @@ import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
 import { findInitialNoteBySlug } from "../data/initialResources.js";
+import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 
 export default function NotesDetailPage() {
   const { slug } = useParams();
@@ -72,6 +73,7 @@ export default function NotesDetailPage() {
 
   return (
     <div className="flex flex-col gap-space-6 py-space-6">
+      <PageSEO title={`${note.title} | Abu Fazal`} description={note.description || `Study notes about ${note.title}.`} path={`/notes/${encodeURIComponent(note.slug || slug)}`} image={note.coverImage?.url || undefined} />
       <div>
         <Link to="/notes">
           <Button variant="textOnly" size="sm">

@@ -9,6 +9,7 @@ import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { findInitialBookBySlug } from "../data/initialResources.js";
+import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 
 export default function BookDetailPage() {
   const { slug } = useParams();
@@ -66,6 +67,7 @@ export default function BookDetailPage() {
 
   return (
     <div className="flex flex-col gap-space-6 py-space-6">
+      <PageSEO title={`${book.title} | Abu Fazal`} description={book.description || `Book details for ${book.title}.`} path={`/books/${encodeURIComponent(book.slug || slug)}`} image={book.coverImage?.url || undefined} />
       <div>
         <Link to="/books">
           <Button variant="textOnly" size="sm">

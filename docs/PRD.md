@@ -1622,7 +1622,7 @@ Display Name: abu fazal
 Full Name: Abu Fazal
 Professional Headline: Full Stack Developer | Freelance Builder | Tech Educator
 Location: Delhi, India
-Portfolio: https://abufazal.netlify.app/
+Portfolio: https://abufazal.com/
 GitHub: https://github.com/Abu-Fazal
 LinkedIn: https://www.linkedin.com/in/abu-fazal-1950703a6/
 Instagram: @fazal_shaikh.9
@@ -2485,7 +2485,7 @@ ID  |  Open Question  |  Status
 O18  |  What is the final admin password recovery and account recovery process?  |  Pending
 O19  |  What should happen when a Google-authenticated user is blocked, deactivated or requests account deletion?  |  Pending
 O20  |  What maximum file sizes and file formats will be allowed for uploads and issue report attachments?  |  Pending
-O21  |  Should www.abufazal.com redirect to abufazal.com, or should another canonical URL be selected?  |  Pending
+O21  |  Should www.abufazal.com redirect to abufazal.com, or should another canonical URL be selected?  |  Owner selected https://abufazal.com as canonical; Vercel 308 www-to-apex redirect configured in vercel.json. DNS/domain attachment must be verified in Vercel and Hostinger.
 O22  |  What monitoring, error notifications and incident recovery arrangements are required?  |  Pending
 O23  |  Should journal newsletter subscription and scheduled publishing be included in the current release or a future release?  |  Future scope decision
 1.17.4 Confirmed Project Decisions

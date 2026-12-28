@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://abufazal.com/</loc></url>
+  <url><loc>https://abufazal.com/about</loc></url>
+  <url><loc>https://abufazal.com/work</loc></url>
+  <url><loc>https://abufazal.com/work/sabr-studio</loc><image:image><image:loc>https://abufazal.com/projects/sabr-studio-desktop.png</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/work/jamia-academy</loc><image:image><image:loc>https://abufazal.com/projects/jamia-academy-og.jpg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/work/unite-for-nation</loc><image:image><image:loc>https://abufazal.com/projects/unite-for-nation-og.png</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal</loc></url>
+  <url><loc>https://abufazal.com/journal/my-web-development-journey</loc><image:image><image:loc>https://abufazal.com/journal/my-web-development-journey.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal/html-css-javascript-foundations</loc><image:image><image:loc>https://abufazal.com/journal/html-css-javascript-foundations.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal/mern-stack-overview</loc><image:image><image:loc>https://abufazal.com/journal/mern-stack-overview.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal/prompt-engineering-ai-assisted-coding</loc><image:image><image:loc>https://abufazal.com/journal/prompt-engineering-ai-assisted-coding.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal/teaching-web-development-jamia-academy</loc><image:image><image:loc>https://abufazal.com/journal/teaching-web-development-jamia-academy.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/journal/mongodb-mongoose-basics</loc><image:image><image:loc>https://abufazal.com/journal/mongodb-mongoose-basics.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/books</loc></url>
+  <url><loc>https://abufazal.com/books/web-development-foundations</loc><image:image><image:loc>https://abufazal.com/resources/books/web-development-foundations.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/books/mern-stack-starter-guide</loc><image:image><image:loc>https://abufazal.com/resources/books/mern-stack-starter-guide.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/books/prompt-engineering-for-developers</loc><image:image><image:loc>https://abufazal.com/resources/books/prompt-engineering-for-developers.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/notes</loc></url>
+  <url><loc>https://abufazal.com/notes/javascript-basics-hinglish-notes</loc><image:image><image:loc>https://abufazal.com/resources/notes/javascript-basics-hinglish-notes.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/notes/react-fundamentals-hinglish-notes</loc><image:image><image:loc>https://abufazal.com/resources/notes/react-fundamentals-hinglish-notes.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/notes/mongodb-mongoose-hinglish-notes</loc><image:image><image:loc>https://abufazal.com/resources/notes/mongodb-mongoose-hinglish-notes.svg</image:loc></image:image></url>
+  <url><loc>https://abufazal.com/contact</loc></url>
+  <url><loc>https://abufazal.com/privacy-policy</loc></url>
+</urlset>

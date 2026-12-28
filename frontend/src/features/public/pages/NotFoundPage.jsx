@@ -4,10 +4,12 @@ import { Button } from "../../../design-system/atoms/Button.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
+import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 
 export default function NotFoundPage() {
   return (
     <div className="flex flex-col items-start gap-space-3 py-space-6">
+      <PageSEO title="Page Not Found | Abu Fazal" noindex />
       <Tag tone="exclusive">404</Tag>
       <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
         404 — Page Not Found

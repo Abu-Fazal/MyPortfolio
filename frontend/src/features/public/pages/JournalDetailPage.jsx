@@ -10,6 +10,7 @@ import { CommentSection } from "../../../design-system/organisms/CommentSection.
 import { contentApi } from "../../../services/api/content.api.js";
 import { ApiClientError } from "../../../services/api/client.js";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
+import { PageSEO, SITE_URL } from "../../../shared/components/PageSEO.jsx";
 import { findSampleArticleBySlug, getSampleRelatedArticles } from "./JournalPage.jsx";
 
 function formatDate(value) {
@@ -280,11 +281,26 @@ export default function JournalDetailPage() {
     post.category?.name ||
     "";
   const postDate = formatDate(post.publishedAt || post.createdAt);
+  const articleUrl = `${SITE_URL}/journal/${encodeURIComponent(post.slug || slug)}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt || post.title,
+    url: articleUrl,
+    mainEntityOfPage: articleUrl,
+    author: { "@type": "Person", name: post.authorId?.name || "Abu Fazal", url: SITE_URL },
+    publisher: { "@type": "Person", name: "Abu Fazal", url: SITE_URL },
+    ...(post.publishedAt || post.createdAt ? { datePublished: new Date(post.publishedAt || post.createdAt).toISOString() } : {}),
+    ...(post.updatedAt ? { dateModified: new Date(post.updatedAt).toISOString() } : {}),
+    ...(cover ? { image: new URL(cover, `${SITE_URL}/`).toString() } : {})
+  };
   const apiRelated = (relatedQuery.data || []).filter((item) => item.slug !== post.slug).slice(0, 3);
   const relatedArticles = apiRelated.length > 0 ? apiRelated : getSampleRelatedArticles(post.slug, 3);
 
   return (
     <main className="w-full bg-surface px-6 pb-16 pt-16 text-on-surface sm:px-8">
+      <PageSEO title={`${post.title} | Abu Fazal`} description={post.excerpt || `Read ${post.title} by Abu Fazal.`} path={`/journal/${encodeURIComponent(post.slug || slug)}`} image={cover || undefined} type="article" structuredData={articleSchema} />
       <div
         className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
         role="progressbar"
@@ -358,7 +374,7 @@ export default function JournalDetailPage() {
                 <div><h2 id="author-card-title" className="font-sans text-lg font-semibold text-primary">About the Author</h2><p className="font-body-md text-on-surface-variant">{authorName}</p></div>
               </div>
               <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">Abu Fazal is a Full Stack Developer, Freelance Builder and Tech Educator. He builds web applications, works on freelance projects, explores AI-assisted development, and teaches computer fundamentals and web development at Jamia Academy.</p>
-              <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com/Abu-Fazal" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://abufazal.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
+              <div className="mt-4 flex flex-wrap gap-4 font-code-sm uppercase underline underline-offset-4"><a href="https://github.com/Abu-Fazal" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://abufazal.com/" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
             </section>
 
             <section id="article-share" className="relative mt-8 py-4" aria-labelledby="share-title">

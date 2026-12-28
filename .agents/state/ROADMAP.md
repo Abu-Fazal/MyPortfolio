@@ -217,7 +217,7 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 | **Phase 2: Real Content (`content.md`)** | `content.md` banao (real bio, Jamia Academy details, Sabr Studio/Jamia/Unite real links & screenshots, resume PDF, initial real articles/books/notes) aur placeholders replace karo | 2â€“3 din | âœ… Done |
 | **Phase 3: Remaining Public & Journal Features** | Journal page ko live API se connect karo + Featured Article + Pagination; Journal Detail me Reading Progress & Code Copy button; Work page me Category Filter + Search; Project Detail me TOC; `/account` real page banao | 3â€“5 din | âœ… Done |
 | **Phase 4: Admin Panel Complete** | TipTap rich text editor install & wire karo; Cloudinary direct image/PDF upload lagao; Newsletter double opt-in (Resend) + Scheduled Publishing; real Analytics provider/events connect karo | 4â€“6 din | âœ… Done |
-| **Phase 5: SEO, Privacy & Legal** | `react-helmet-async` har page par add karo; `public/robots.txt` aur `sitemap.xml` banao; Privacy Policy update karo; owner open decisions (retention/backup/consent) finalize karo | 1â€“2 din | â¬œ Pending |
+| **Phase 5: SEO, Privacy & Legal** | Public SEO/AEO/GEO metadata, structured data, crawler rules, page/image sitemaps, llms.txt, consent-gated first-party analytics, and verified privacy policy implemented; owner retention/backup/legal-host decisions remain | 1â€“2 din | Implementation complete, owner decisions open |
 
 ### Phase 1: Critical Bugs & Core Fixes â€” âœ… Done
 - [x] Fix missing `useQuery` import in `frontend/src/features/admin/pages/AdminDashboardPage.jsx`.
@@ -254,9 +254,9 @@ Phase 3 handover review (2026-12-27): Journal list/detail, Work filters, and Pro
 Phase 4 handover (2026-12-27): Admin rich text, signed media uploads, Resend confirmation, scheduled journal publishing, moderation reasons/notices/appeal review, and first-party aggregate analytics are implemented. Hobby deployments publish due articles in the daily UTC cron window. Deployment requires Cloudinary/Resend credentials and `CRON_SECRET`; no analytics cookies, IPs, or user identifiers are stored.
 
 ### Phase 5: SEO, Privacy & Legal
-- [ ] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, and Open Graph tags across all public pages.
-- [ ] Create `frontend/public/robots.txt` and `frontend/public/sitemap.xml`.
-- [ ] Update `PrivacyPolicyPage.jsx` with accurate Google Auth, analytics, data retention, and account deletion details (FR-PRIVACY-01).
-- [ ] Finalize owner open decisions (O1â€“O23): retention periods, backup/recovery plan, analytics provider, cookie consent, upload limits, and `www` vs root canonical redirect.
+- [x] Add `react-helmet-async` unique titles, meta descriptions, canonical URLs, Open Graph/Twitter tags, JSON-LD profile/article data, and noindex rules across public routes.
+- [x] Create `frontend/public/robots.txt`, `sitemap.xml`, and `llms.txt`; allow search/retrieval crawlers while blocking listed model-training crawlers.
+- [x] Update `PrivacyPolicyPage.jsx` with verified Google Auth, first-party analytics, storage, session expiry, upload limits, newsletter, provider, and account deletion details (FR-PRIVACY-01); add opt-in analytics consent with reject/withdraw controls.
+- [ ] Finalize remaining owner decisions: exact data retention for enquiries/accounts/comments, database backup and recovery policy, and consent/legal requirements by jurisdiction. Canonical hostname is `https://abufazal.com`; Vercel is configured to permanently redirect `www.abufazal.com` to the apex host. DNS/domain attachment still needs live verification.
 
 
