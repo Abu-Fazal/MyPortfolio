@@ -1,9 +1,10 @@
-import React, { Children, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
+import { ToolStack } from "../../../design-system/molecules/ToolStack.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { CardHoverEffect, FaqAccordion, ScrollWordText, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
@@ -41,6 +42,16 @@ const HOME_TESTIMONIALS = [
   { id: "sample-3", name: "Client name", role: "Project Lead", company: "Unite for Nation", quote: "Our ideas were translated into a polished interface with careful attention to the details that matter to our users." },
   { id: "sample-4", name: "Client name", role: "Product Lead", company: "Product Team", quote: "The technical guidance helped us make confident decisions and gave our team a solid foundation for the next phase." },
   { id: "sample-5", name: "Client name", role: "Project Lead", company: "Education Team", quote: "We appreciated the collaborative approach, consistent updates, and the focus on delivering a reliable product." }
+];
+
+const TOOL_STACK_ITEMS = [
+  { name: "React", role: "Frontend library", icon: <SiReact />, tone: "react" },
+  { name: "JavaScript", role: "Language", icon: <SiJavascript />, tone: "js" },
+  { name: "Node.js", role: "Runtime", icon: <SiNodedotjs />, tone: "node" },
+  { name: "Express", role: "Backend framework", icon: <SiExpress />, tone: "express" },
+  { name: "Tailwind CSS", role: "Styling", icon: <SiTailwindcss />, tone: "tailwind" },
+  { name: "MongoDB", role: "Database", icon: <SiMongodb />, tone: "mongodb" },
+  { summary: true, value: "20+", name: "Tools in total", role: "Across my stack" }
 ];
 
 const PROJECTS = [
@@ -140,91 +151,6 @@ const JOURNAL_ARTICLES = [
 const PROFILE_IMAGE = "/projects/sabr-studio-projects.png";
 const HERO_GARDEN_IMAGE = "https://assets.aceternity.com/components/garden.webp";
 const HERO_GARDEN_POSTER = "https://assets.aceternity.com/components/garden-still.webp";
-
-function ScrollStack({ children }) {
-  const stackRef = useRef(null);
-  const items = Children.toArray(children);
-  const count = items.length;
-  const itemOrder = items.map((item) => item.key).join("|");
-  const stackDistance = 24;
-
-  useLayoutEffect(() => {
-    const stack = stackRef.current;
-    if (!stack) return undefined;
-    const slots = Array.from(stack.querySelectorAll("[data-stack-slot]"));
-    const cards = slots.map((slot) => slot.firstElementChild);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const reset = () => cards.forEach((card) => {
-      card.style.transform = "";
-      card.style.removeProperty("--scroll-stack-dim");
-    });
-    const update = () => {
-      frame = 0;
-      if (reducedMotion.matches) {
-        reset();
-        return;
-      }
-      const stackTop = window.innerHeight * 0.15;
-      const tops = slots.map((slot) => slot.getBoundingClientRect().top);
-      const heights = slots.map((slot) => slot.offsetHeight);
-      const depths = slots.map(() => 0);
-      let coveredDepth = 0;
-      for (let next = slots.length - 1; next > 0; next -= 1) {
-        const pinnedTop = stackTop + (next - 1) * stackDistance;
-        const start = pinnedTop + heights[next - 1];
-        const span = Math.max(1, heights[next - 1] - stackDistance);
-        const cover = Math.min(1, Math.max(0, (start - tops[next]) / span));
-        coveredDepth += cover;
-        depths[next - 1] = coveredDepth;
-      }
-      cards.forEach((card, index) => {
-        const depth = depths[index];
-        const scale = Math.max(0.8, 1 - depth * 0.05);
-        card.style.transform = depth < 0.0005 ? "" : `perspective(1200px) scale(${scale.toFixed(4)})`;
-        card.style.setProperty("--scroll-stack-dim", (1 - Math.pow(0.8, depth)).toFixed(3));
-      });
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(stack);
-    slots.forEach((slot) => observer.observe(slot));
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    reducedMotion.addEventListener("change", schedule);
-    update();
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      reducedMotion.removeEventListener("change", schedule);
-      reset();
-    };
-  }, [count, itemOrder]);
-
-  return (
-    <div ref={stackRef} className="home-case-stack">
-      {items.map((item, index) => {
-        const gap = 100 - (count - index) * stackDistance;
-        return (
-          <React.Fragment key={item.key ?? index}>
-            {index > 0 && <div aria-hidden="true" className="home-case-stack__gap" style={{ height: Math.max(0, gap), marginTop: Math.min(0, gap) }} />}
-            <div data-stack-slot className="home-case-stack__slot" style={{ "--stack-top": `calc(15vh + ${index * stackDistance}px)`, marginBottom: (count - 1 - index) * stackDistance, zIndex: index + 1 }}>
-              <article className="home-case-stack__card overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
-                {item}
-                <span aria-hidden="true" className="home-case-stack__shade" />
-              </article>
-            </div>
-          </React.Fragment>
-        );
-      })}
-      {count > 1 && <div aria-hidden="true" className="home-case-stack__end" />}
-    </div>
-  );
-}
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -1319,27 +1245,104 @@ const LogoLoop = memo(
 LogoLoop.displayName = 'LogoLoop';
 
 function HomeCaseStudies() {
-  if (!PROJECTS.length) return <p className="font-body-md text-on-surface-variant">No case studies available yet.</p>;
+  const stackRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const stack = stackRef.current;
+    if (!stack) return undefined;
+    const cards = [...stack.querySelectorAll("[data-stack-card]")];
+    if (cards.length < 2) return undefined;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    const resetCard = (card) => {
+      card.style.transform = "";
+      card.style.removeProperty("--scroll-stack-dim");
+    };
+
+    const update = () => {
+      frame = 0;
+      if (reduced.matches) {
+        cards.forEach(resetCard);
+        return;
+      }
+      const viewport = window.innerHeight;
+      cards.forEach((card, index) => {
+        const next = cards[index + 1];
+        if (!next) {
+          resetCard(card);
+          return;
+        }
+        const slot = next.closest(".home-case-stack__slot");
+        const stickyTop = slot ? parseFloat(window.getComputedStyle(slot).top) || 0 : 0;
+        const travel = Math.max(1, viewport - stickyTop);
+        const progress = Math.min(1, Math.max(0, (viewport - next.getBoundingClientRect().top) / travel));
+        card.style.transform = `scale(${(1 - progress * 0.075).toFixed(4)})`;
+        card.style.setProperty("--scroll-stack-dim", (progress * 0.52).toFixed(3));
+      });
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    reduced.addEventListener?.("change", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener?.("change", schedule);
+      cards.forEach(resetCard);
+    };
+  }, []);
+
+  if (!PROJECTS.length) return <p className="home-showcase__empty">No case studies available yet.</p>;
   return (
-    <ScrollStack>
-      {PROJECTS.map((project) => (
-        <div key={project.id} className="grid min-w-0 md:grid-cols-2">
-          <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-12">
-            <span className="font-code-sm uppercase tracking-wider text-on-surface-variant">{project.client} / {project.category}</span>
-            <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-primary md:text-2xl">{project.title}</h3>
-            <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">{project.description}</p>
-            <div className="relative mt-5 flex flex-wrap items-center justify-between gap-4 pt-4">
-              <ElasticDivider variant="border" position="top" />
-              <span className="font-code-sm text-on-surface-variant">{project.technologies}</span>
-              <Link to={`/work/${project.id}`} className="inline-flex items-center gap-1 font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">
-                Explore Case <Icon name="arrow_forward" size={14} />
-              </Link>
+    <div className="home-showcase__content">
+      <div ref={stackRef} className="home-showcase__stack home-case-stack">
+        {PROJECTS.map((project, index) => (
+          <React.Fragment key={project.id}>
+            {index > 0 ? <div className="home-case-stack__gap" aria-hidden="true" /> : null}
+            <div
+              className="home-case-stack__slot"
+              style={{ "--stack-top": `calc(var(--home-stack-top) + ${index * 12}px)`, zIndex: index + 1 }}
+            >
+              <article className="home-showcase__card home-case-stack__card" data-stack-card>
+                <div className="home-showcase__media">
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} project interface`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
+                <div className="home-showcase__body">
+                  <h3 className="home-showcase__title">{project.title}</h3>
+                  <p className="home-showcase__description">{project.description}</p>
+                </div>
+                <span className="home-case-stack__shade" aria-hidden="true" />
+              </article>
             </div>
-          </div>
-          {project.image && <img src={project.image} alt={`${project.client} project interface`} loading="lazy" decoding="async" className="aspect-[16/9] h-full w-full object-cover md:aspect-auto md:min-h-[320px]" />}
-        </div>
-      ))}
-    </ScrollStack>
+          </React.Fragment>
+        ))}
+        <div className="home-case-stack__end" aria-hidden="true" />
+      </div>
+      <div className="home-showcase__actions">
+        <Link to="/work" className="home-showcase__cta">
+          View All Projects
+          <i aria-hidden="true" className="home-showcase__cta-icon">
+            <Icon name="north_east" size={13} />
+          </i>
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -1499,9 +1502,11 @@ export default function HomePage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section id="work" className="px-6 py-14 sm:px-8 md:py-20">
-        <div className="mx-auto w-full max-w-[1600px]">
-          <SectionHeading title="Selected Case Studies" />
+      <section id="work" className="home-showcase" data-no-reveal>
+        <div className="home-showcase__inner">
+          <h2 className="home-showcase__heading">
+            Selected <span className="home-showcase__heading-accent">Case Studies</span>
+          </h2>
           <HomeCaseStudies />
         </div>
       </section>
@@ -1512,7 +1517,12 @@ export default function HomePage() {
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading title="Skills & Technologies" />
-          <ExpandableGallery items={TECH_GALLERY_ITEMS} renderDescription={renderTechnologyDescription} itemLabel="technology" />
+          <div className="home-toolstack" data-no-reveal>
+            <ToolStack items={TOOL_STACK_ITEMS} label="Tech stack" />
+          </div>
+          <div className="mt-8">
+            <ExpandableGallery items={TECH_GALLERY_ITEMS} renderDescription={renderTechnologyDescription} itemLabel="technology" />
+          </div>
           <div className="mt-6 text-on-surface-variant" data-no-reveal>
             <LogoLoop logos={TECH_LOGOS} speed={75} direction="left" logoHeight={30} gap={44} hoverSpeed={0} scaleOnHover labels="inline" ariaLabel="Technology logos" />
           </div>

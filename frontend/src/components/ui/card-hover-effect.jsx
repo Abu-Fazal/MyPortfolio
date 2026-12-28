@@ -454,15 +454,15 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
           return (
             <galleryMotion.article
               key={service.title}
-              className="relative min-w-0 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low text-on-surface lg:flex"
+              className="relative min-w-0 overflow-hidden rounded-xl border border-[#302c2a] bg-[#010101] text-white lg:flex hover:bg-[#1f1a18] hover:shadow-[0_0_30px_5px_rgba(232,96,46,0.25)] transition-colors duration-200"
               style={{ flex: desktop ? 1 : undefined }}
-              animate={desktop ? { flex: hovered === null ? 1 : active ? 2 : 0.5 } : {}}
+              animate={desktop ? { flex: hovered === null ? 1 : active ? 1.4 : 0.5 } : {}}
               transition={transition}
               onMouseEnter={() => { if (desktop) setHovered(index); }}
             >
               <galleryMotion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-primary"
+                className="pointer-events-none absolute inset-0 bg-[#e8602e]"
                 initial={false}
                 animate={{ opacity: active ? 0.05 : 0 }}
                 transition={fade}
@@ -477,11 +477,11 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                   else setExpanded(active ? null : index);
                 }}
               >
-                <span className="font-code-sm text-on-surface-variant">0{index + 1}</span>
-                <span className="font-serif text-lg font-semibold leading-tight text-primary lg:text-xl">{service.title}</span>
+                <span className="font-code-sm text-[#d7d7d7]">0{index + 1}</span>
+                <span className="font-serif text-lg font-semibold leading-tight text-[#e8602e] lg:text-xl">{service.title}</span>
                 {desktop && (
                   <galleryMotion.span
-                    className="block font-body-md leading-relaxed text-on-surface-variant"
+                    className="block font-body-md leading-relaxed text-[#d7d7d7]"
                     initial={false}
                     animate={{ opacity: active ? 1 : 0 }}
                     transition={fade}
@@ -502,8 +502,8 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                       transition={transition}
                     >
                       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                        <p className="font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(service) : service.description}</p>
-                        <button type="button" className="mt-4 text-sm font-semibold text-primary underline underline-offset-4" onClick={(event) => openDetails(index, event)}>View details</button>
+                        <p className="font-body-md leading-relaxed text-[#d7d7d7]">{renderDescription ? renderDescription(service) : service.description}</p>
+                        <button type="button" className="mt-4 text-sm font-semibold text-[#e8602e] underline underline-offset-4" onClick={(event) => openDetails(index, event)}>View details</button>
                       </div>
                     </galleryMotion.div>
                   )}
@@ -531,8 +531,8 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                 <button type="button" className="ml-auto block text-sm text-on-surface-variant" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
                 <AnimatePresence mode="wait">
                   <galleryMotion.div key={selected} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
-                    <h3 id={titleId} className="mt-4 font-serif text-2xl font-semibold text-primary">{items[selected].title}</h3>
-                    <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</p>
+                    <h3 id={titleId} className="mt-4 font-serif text-2xl font-semibold text-[#e8602e]">{items[selected].title}</h3>
+                    <p className="mt-4 font-body-md leading-relaxed text-[#d7d7d7]">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</p>
                   </galleryMotion.div>
                 </AnimatePresence>
                 <div className="relative mt-6 flex justify-between pt-4">
