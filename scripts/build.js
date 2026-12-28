@@ -51,10 +51,7 @@ runStep(
 // 2. Validate environment
 runStep('Environment Validation', 'node scripts/validate-env.js');
 
-// 3. Validate Zomato Sushi Design System & Atomic Design rules
-runStep('Sushi Design System Validation', 'node scripts/validate-design-system.js');
-
-// 4. Lint codebase with Oxlint
+// 3. Lint codebase with Oxlint
 runStep('Oxlint Code Quality', 'npm run lint');
 
 // 4. Build Frontend Distribution

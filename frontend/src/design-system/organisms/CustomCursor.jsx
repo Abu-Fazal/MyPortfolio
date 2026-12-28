@@ -74,10 +74,10 @@ export function CustomCursor() {
       <style>{`
         html.custom-cursor-enabled,html.custom-cursor-enabled *{cursor:none!important}
         .custom-cursor-ring,.custom-cursor-dot{position:fixed;left:0;top:0;z-index:10000;pointer-events:none}
-        .custom-cursor-ring{width:42px;height:42px;border:1px solid var(--color-text);border-radius:9999px;opacity:0;transform:translate3d(-100px,-100px,0);transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1),transform .13s ease-out,opacity .16s ease,background-color .2s ease,border-radius .2s ease;will-change:width,height,transform}
+        .custom-cursor-ring{width:42px;height:42px;border:1px solid var(--color-primary,#665BCB);border-radius:9999px;opacity:0;transform:translate3d(-100px,-100px,0);transition:width .24s cubic-bezier(.2,.8,.2,1),height .24s cubic-bezier(.2,.8,.2,1),transform .13s ease-out,opacity .16s ease,background-color .2s ease,border-radius .2s ease;will-change:width,height,transform}
         .custom-cursor-ring--visible{opacity:1}
-        .custom-cursor-ring--target{border-radius:12px;background:color-mix(in srgb,var(--color-text) 8%,transparent)}
-        .custom-cursor-dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--color-text-secondary);transition:transform .045s linear}
+        .custom-cursor-ring--target{border-radius:12px;background:color-mix(in srgb,var(--color-primary,#665BCB) 8%,transparent)}
+        .custom-cursor-dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--color-secondary,#367F83);transition:transform .045s linear}
         @media (pointer:coarse),(prefers-reduced-motion:reduce){.custom-cursor-ring,.custom-cursor-dot{display:none}html.custom-cursor-enabled,html.custom-cursor-enabled *{cursor:auto!important}}
       `}</style>
       <span className="custom-cursor-ring" ref={ringRef} aria-hidden="true" />
