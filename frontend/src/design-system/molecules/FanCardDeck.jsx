@@ -69,7 +69,7 @@ function getTransform(layout, state) {
  * physics ported 1:1 from the reference card deck.
  * Tablet and mobile render plain, static, responsive cards with no animation.
  */
-export function FanCardDeck({ children, className = "", cardClassName = "" }) {
+export function FanCardDeck({ children, className = "", cardClassName = "", plain = false, tilt = true }) {
   const rootRef = useRef(null);
   const cardRefs = useRef([]);
   const kickRef = useRef(() => {});
@@ -234,19 +234,17 @@ export function FanCardDeck({ children, className = "", cardClassName = "" }) {
       let hit = -1;
       let nearest = Infinity;
       currentLayout.slots.forEach((slot, index) => {
-        const distance = Math.abs(x - slot.x);
-        if (distance < nearest) {
+        const node = cardRefs.current[index];
+        const cardWidth = node?.offsetWidth || CARD_WIDTH;
+        const cardHeight = node?.offsetHeight || CARD_HEIGHT;
+        const dx = Math.abs(x - slot.x);
+        const dy = Math.abs(y - slot.y);
+        if (dx <= cardWidth / 2 + 12 && dy <= cardHeight / 2 + 12 && dx < nearest) {
           hit = index;
-          nearest = distance;
+          nearest = dx;
         }
       });
-      if (
-        hit < 0 ||
-        Math.abs(y - currentLayout.slots[hit].y) > CARD_HEIGHT / 2 + 12 ||
-        nearest > CARD_WIDTH / 2 + 12
-      ) {
-        return -1;
-      }
+      if (hit < 0) return -1;
       const previous = currentLayout.slots[motion.hovered];
       if (previous && motion.hovered !== hit && Math.abs(x - previous.x) - nearest < 6) {
         return motion.hovered;
@@ -312,20 +310,27 @@ export function FanCardDeck({ children, className = "", cardClassName = "" }) {
       data-no-reveal
       className={`fan-deck ${className}`.trim()}
     >
-      {cardItems.map((child, index) => (
-        <div
-          key={child.key ?? index}
-          ref={(node) => { cardRefs.current[index] = node; }}
-          tabIndex={animated ? 0 : undefined}
-          className="fan-deck__item"
-        >
-          <TiltCard>
-            <article className={`fan-deck__surface ${cardClassName}`.trim()}>
-              {child}
-            </article>
-          </TiltCard>
-        </div>
-      ))}
+      {cardItems.map((child, index) => {
+        const surface = plain ? (
+          <div className={`fan-deck__surface fan-deck__surface--plain ${cardClassName}`.trim()}>
+            {child}
+          </div>
+        ) : (
+          <article className={`fan-deck__surface ${cardClassName}`.trim()}>
+            {child}
+          </article>
+        );
+        return (
+          <div
+            key={child.key ?? index}
+            ref={(node) => { cardRefs.current[index] = node; }}
+            tabIndex={animated ? 0 : undefined}
+            className="fan-deck__item"
+          >
+            {tilt ? <TiltCard>{surface}</TiltCard> : surface}
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -5,7 +5,9 @@ import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { FlipTextReveal } from "../../../design-system/atoms/Text.jsx";
 import { TiltCard } from "../../../design-system/atoms/TiltCard.jsx";
 import { FanCardDeck } from "../../../design-system/molecules/FanCardDeck.jsx";
+import { Animated3DCard } from "../../../design-system/molecules/Animated3DCard.jsx";
 import { ScrollCardDeck } from "../../../components/ui/card-hover-effect.jsx";
+import ElectricBorder from "../../../components/ui/ElectricBorder.jsx";
 
 const pillars = [
   {
@@ -32,11 +34,12 @@ const pillars = [
 ];
 
 const skillGroups = [
-  { title: "Core Web", items: ["HTML", "CSS", "JavaScript"] },
-  { title: "Frontend", items: ["React", "Responsive UI Development", "Tailwind CSS", "Framer Motion"] },
-  { title: "Backend & Database", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"] },
+  { title: "Core Web", icon: "code", items: ["HTML", "CSS", "JavaScript"] },
+  { title: "Frontend", icon: "layout", items: ["React", "Responsive UI Development", "Tailwind CSS", "Framer Motion"] },
+  { title: "Backend & Database", icon: "database", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"] },
   {
     title: "Tools, Deployment & AI",
+    icon: "settings",
     items: [
       "Git",
       "GitHub",
@@ -56,20 +59,25 @@ const skillGroups = [
 const growthAreas = [
   {
     label: "CURRENT FOCUS",
+    icon: "target",
     title: "Data Structures & Algorithms",
     description: "Strengthening problem-solving fundamentals with regular DSA practice and clear, step-by-step reasoning."
   },
   {
     label: "EXPLORATION",
+    icon: "layers",
     title: "System Design & Full-Stack",
     description: "Learning how applications, APIs, databases and data flows work together while continuing to build full-stack projects."
   },
   {
     label: "LEARNING",
+    icon: "sparkles",
     title: "Prompt Engineering & Teaching",
     description: "Exploring AI-assisted development and AI tools while improving communication and teaching skills."
   }
 ];
+
+const cardThemes = ["primary", "secondary", "accent"];
 
 const HERO_IMAGES = {
   desktop: ["/projects/sabr-studio-desktop.png", "/projects/jamia-academy-desktop.png"],
@@ -123,17 +131,18 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
         </div>
-        <FanCardDeck cardClassName="about-glass-card">
-          {pillars.map((pillar) => (
-            <div key={pillar.number} className="flex h-full flex-col p-6">
-              <div className="mb-space-sm font-code-sm text-on-surface-variant">{pillar.number}</div>
-              <h3 className="mb-space-sm font-headline-md text-primary">{pillar.title}</h3>
-              <p className="font-body-md text-on-surface-variant">{pillar.description}</p>
-              <div className="mt-auto flex items-center gap-space-xs pt-space-md font-code-sm text-primary">
-                <Icon name={pillar.icon} size={16} />
-                <span>{pillar.outcome}</span>
-              </div>
-            </div>
+        <FanCardDeck plain tilt={false}>
+          {pillars.map((pillar, index) => (
+            <Animated3DCard
+              key={pillar.number}
+              eyebrow={pillar.number}
+              title={pillar.title}
+              description={pillar.description}
+              icon={<Icon name={pillar.icon} size={24} />}
+              footer={pillar.outcome}
+              theme={cardThemes[index % cardThemes.length]}
+              variant="premium"
+            />
           ))}
         </FanCardDeck>
         <ElasticDivider variant="border" position="bottom" />
@@ -180,15 +189,18 @@ export default function AboutPage() {
         </div>
         <ScrollCardDeck
           items={skillGroups}
-          cardClassName="about-glass-card rounded-xl border border-outline-variant"
-          renderItem={(group) => (
-            <section className="skills-deck-content">
-              <div className="relative mb-space-md pb-space-sm">
-                <h3 className="font-headline-sm text-primary">{group.title}</h3>
-                <ElasticDivider variant="border" position="bottom" />
-              </div>
-              <ul className="flex flex-col gap-space-sm font-code-md text-on-surface-variant">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            </section>
+          className="skills-card-deck"
+          bare
+          renderItem={(group, index) => (
+            <Animated3DCard
+              title={group.title}
+              icon={<Icon name={group.icon} size={24} />}
+              items={group.items}
+              footer={`${group.items.length} Skills`}
+              theme={cardThemes[(index + 1) % cardThemes.length]}
+              variant="premium"
+              size="sm"
+            />
           )}
         />
         <ElasticDivider variant="border" position="bottom" />
@@ -208,13 +220,17 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
           <TiltCard>
-            <blockquote className="flex flex-col justify-between rounded-lg bg-primary p-space-xl text-on-primary md:col-span-6">
-              <div className="mb-space-lg font-code-sm tracking-widest">WORKING PHILOSOPHY</div>
-              <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent mb-space-xl font-headline-md">
-                “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
-              </FlipTextReveal>
-              <footer className="font-code-sm">— Abu Fazal</footer>
-            </blockquote>
+            <div className="h-full md:col-span-6">
+              <ElectricBorder borderRadius={16} className="flex h-full">
+                <blockquote className="flex h-full w-full flex-col justify-between rounded-lg bg-primary p-space-xl text-on-primary">
+                  <div className="mb-space-lg font-code-sm tracking-widest">WORKING PHILOSOPHY</div>
+                  <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent mb-space-xl font-headline-md">
+                    “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
+                  </FlipTextReveal>
+                  <footer className="font-code-sm">— Abu Fazal</footer>
+                </blockquote>
+              </ElectricBorder>
+            </div>
           </TiltCard>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -228,13 +244,18 @@ export default function AboutPage() {
             </FlipTextReveal>
           </div>
         </div>
-        <FanCardDeck cardClassName="about-glass-card">
-          {growthAreas.map((area) => (
-            <div key={area.title} className="flex h-full flex-col p-6">
-              <div className="mb-space-sm font-code-sm text-on-surface-variant">{area.label}</div>
-              <h3 className="mb-space-sm font-headline-sm text-primary">{area.title}</h3>
-              <p className="font-body-md text-on-surface-variant">{area.description}</p>
-            </div>
+        <FanCardDeck plain tilt={false}>
+          {growthAreas.map((area, index) => (
+            <Animated3DCard
+              key={area.title}
+              eyebrow={area.label}
+              title={area.title}
+              description={area.description}
+              icon={<Icon name={area.icon} size={24} />}
+              theme={cardThemes[(index + 2) % cardThemes.length]}
+              variant="premium"
+              size="xl"
+            />
           ))}
         </FanCardDeck>
 

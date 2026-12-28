@@ -9,7 +9,7 @@ import { ElasticDivider } from "../../design-system/atoms/Divider.jsx";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
-export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName }) {
+export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName, bare = false }) {
   const rootRef = useRef(null);
   const gridRef = useRef(null);
   const focusedRef = useRef(false);
@@ -118,9 +118,15 @@ export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => it
               onFocusCapture={(event) => {
                 if (event.target.matches(":focus-visible")) activateCard(event.currentTarget);
               }}>
-              <div className={cn("relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest", cardClassName)}>
-                {renderItem(item, index)}
-              </div>
+              {bare ? (
+                <div className={cn("relative z-10 h-full", cardClassName)}>
+                  {renderItem(item, index)}
+                </div>
+              ) : (
+                <div className={cn("relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest", cardClassName)}>
+                  {renderItem(item, index)}
+                </div>
+              )}
             </div>
           ))}
         </div>

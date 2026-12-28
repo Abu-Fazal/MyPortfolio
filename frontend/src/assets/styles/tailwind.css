@@ -42,6 +42,12 @@
 @media (max-width: 479px) {
   .scroll-card-deck__grid { grid-template-columns: minmax(0, 1fr); }
 }
+.skills-card-deck .scroll-card-deck__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 767px) {
+  .skills-card-deck .scroll-card-deck__grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
   .scroll-card-deck { min-height: 0; }
   .scroll-card-deck__stage,
@@ -114,6 +120,13 @@
   border: 1px solid var(--outline-variant);
   background: var(--surface-container-lowest);
   color: var(--on-surface);
+}
+.fan-deck__surface.fan-deck__surface--plain {
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: transparent;
+  color: inherit;
 }
 .about-glass-card.about-glass-card {
   isolation: isolate;
