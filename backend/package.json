@@ -17,7 +17,7 @@
     "dotenv": "^16.4.7",
     "express": "^5.0.1",
     "google-auth-library": "^9.15.1",
-    "isomorphic-dompurify": "^2.21.0",
+    "isomorphic-dompurify": "2.21.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.10.1",
     "resend": "^4.1.2",
