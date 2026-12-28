@@ -2,7 +2,7 @@ import React from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "../utils/helmet.js";
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://abufazal.com").replace(/\/$/, "");
+const SITE_URL = (import.meta.env?.VITE_SITE_URL || "https://abufazal.com").replace(/\/$/, "");
 const PERSON = {
   "@type": "Person",
   name: "Abu Fazal",

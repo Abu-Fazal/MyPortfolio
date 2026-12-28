@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { Button } from "../../../design-system/atoms/Button.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
@@ -27,10 +27,12 @@ export default function UserAccountPage() {
   const [deletionPending, setDeletionPending] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoError, setPhotoError] = useState("");
+  const [signOutPending, setSignOutPending] = useState(false);
   const photoInputRef = useRef(null);
   const activityQuery = useQuery({
     queryKey: ["user-account-activity"],
     queryFn: async () => (await authApi.getCurrentUserActivity()).data,
+    enabled: isAuthenticated,
     retry: false
   });
   const deleteAccountMutation = useMutation({
@@ -44,8 +46,18 @@ export default function UserAccountPage() {
   const memberSince = formatMemberSince(user?.createdAt);
 
   if (!isAuthenticated) {
-    navigate("/login", { replace: true });
-    return null;
+    return <Navigate to="/login" replace />;
+  }
+
+  async function handleSignOut() {
+    setSignOutPending(true);
+    try {
+      await authApi.logoutUser();
+    } catch {
+      // Local session state is cleared even if the server session was already gone.
+    }
+    logout();
+    navigate("/", { replace: true });
   }
 
   const profileSections = [
@@ -228,20 +240,20 @@ export default function UserAccountPage() {
 
         <section aria-labelledby="account-delete-title" className="mt-5 rounded-xl border border-outline-variant p-4 sm:mt-6 sm:rounded-2xl sm:p-6 lg:p-7">
           <h2 id="account-delete-title" className="font-serif text-xl font-semibold text-primary">Account deletion</h2>
-          <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Deleting your account disables sign-in and revokes all active sessions. Existing likes and comments remain on their journal posts.</p>
-          {deleteAccountMutation.isError ? <p role="alert" className="mt-3 font-body-sm text-on-surface-variant">Unable to delete your account. Please try again.</p> : null}
+          <p className="mt-3 font-body-md leading-relaxed text-on-surface-variant">Deleting your account starts immediately and cannot be undone. All active sessions and refresh tokens are revoked, your newsletter subscription is cancelled, and your likes are deleted with affected like counts recalculated. Your comments and replies remain visible with the author shown as Deleted User, and moderation history is preserved.</p>
+          {deleteAccountMutation.isError ? <p role="alert" className="mt-3 font-body-sm text-on-surface-variant">{deleteAccountMutation.error?.message || "Unable to delete your account. Please try again."}</p> : null}
           <Button type="button" variant="outline" className="mt-4" onClick={handleDeleteAccount}>Request account deletion</Button>
         </section>
 
         <div className="mt-6 flex justify-end">
-          <Button type="button" variant="outline" onClick={() => { logout(); navigate("/", { replace: true }); }}>Sign out</Button>
+          <Button type="button" variant="outline" loading={signOutPending} onClick={handleSignOut}>Sign out</Button>
         </div>
 
-        <Modal open={deletionPending} onClose={handleCancelDeletion} title="Request account deletion">
-          <p className="font-body-md leading-relaxed text-on-surface-variant">Your account will be marked deleted and all active sessions will be revoked. Existing likes and comments will remain visible on journal posts.</p>
+        <Modal open={deletionPending} onClose={handleCancelDeletion} title="Confirm account deletion">
+          <p className="font-body-md leading-relaxed text-on-surface-variant">This is your final confirmation. Deleting your account takes effect immediately: all sessions will be revoked, your newsletter subscription will be cancelled, and your likes will be removed with like counts recalculated. Your comments and replies will stay visible as Deleted User, and moderation history will be preserved.</p>
           <div className="mt-5 flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={handleCancelDeletion}>Cancel</Button>
-            <Button type="button" variant="solid" onClick={handleConfirmDeletion} loading={deleteAccountMutation.isPending}>Delete account</Button>
+            <Button type="button" variant="outline" onClick={handleCancelDeletion} disabled={deleteAccountMutation.isPending}>Cancel</Button>
+            <Button type="button" variant="solid" onClick={handleConfirmDeletion} loading={deleteAccountMutation.isPending}>Permanently delete account</Button>
           </div>
         </Modal>
       </div>

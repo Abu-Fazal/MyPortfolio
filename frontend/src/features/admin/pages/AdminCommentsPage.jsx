@@ -137,7 +137,7 @@ export default function AdminCommentsPage() {
                     className="border-b border-mono-grey-100 align-top hover:bg-mono-grey-50 dark:border-mono-grey-800 dark:hover:bg-mono-coal-700"
                   >
                     <td className="px-space-3 py-space-2 text-mono-coal-500 dark:text-white">
-                      {comment.userId?.name || "Unknown user"}
+                      {comment.userId?.name || "Deleted User"}
                       {comment.userId?.email ? (
                         <Text scale={100} className="block text-mono-grey-400 dark:text-mono-grey-300">
                           {comment.userId.email}

@@ -176,6 +176,64 @@ describe("Frontend Axios Client Interceptors & Auth API Tests", () => {
     assert.strictEqual(authStore.getState().accessToken, null);
   });
 
+  test("authApi sends account activity, profile image, and deletion requests", async () => {
+    const calls = [];
+    const client = createApiClient({
+      baseURL: "/api",
+      authStore,
+      adapter: async (reqConfig) => {
+        calls.push({ method: reqConfig.method, url: reqConfig.url, data: reqConfig.data });
+        if (reqConfig.url === "/auth/me/activity") {
+          return buildAxiosResponse(reqConfig, 200, {
+            success: true,
+            data: { likedArticles: [{ slug: "sample-article" }], comments: [] }
+          });
+        }
+        if (reqConfig.url === "/auth/profile-image/signature") {
+          return buildAxiosResponse(reqConfig, 200, {
+            success: true,
+            data: { cloudName: "demo-cloud", signature: "signed-upload" }
+          });
+        }
+        if (reqConfig.url === "/auth/me/profile-image") {
+          return buildAxiosResponse(reqConfig, 200, {
+            success: true,
+            data: { user: { name: "Reader", profileImage: "https://res.cloudinary.com/demo/avatar.jpg" } }
+          });
+        }
+        if (reqConfig.url === "/auth/me") {
+          return buildAxiosResponse(reqConfig, 200, {
+            success: true,
+            data: { deleted: true, deletedAt: "2026-12-28T00:00:00.000Z" }
+          });
+        }
+        return buildAxiosResponse(reqConfig, 200, { success: true, data: {} });
+      }
+    });
+
+    const api = createAuthApi(client);
+    const activity = await api.getCurrentUserActivity();
+    const signature = await api.getProfileImageUploadSignature();
+    const updatedUser = await api.updateProfileImage("myportfolio/users/user-1/profile-1");
+    const deletion = await api.deleteCurrentUser();
+
+    assert.strictEqual(activity.data.likedArticles[0].slug, "sample-article");
+    assert.strictEqual(signature.signature, "signed-upload");
+    assert.strictEqual(updatedUser.profileImage, "https://res.cloudinary.com/demo/avatar.jpg");
+    assert.strictEqual(deletion.data.deleted, true);
+
+    assert.deepStrictEqual(calls, [
+      { method: "get", url: "/auth/me/activity", data: undefined },
+      { method: "post", url: "/auth/profile-image/signature", data: undefined },
+      {
+        method: "put",
+        url: "/auth/me/profile-image",
+        data: JSON.stringify({ publicId: "myportfolio/users/user-1/profile-1" })
+      },
+      { method: "delete", url: "/auth/me", data: undefined }
+    ]);
+  });
+
   test("authApi sends requests to exact Phase 2 user and admin endpoints", async () => {
     const calls = [];
     const client = createApiClient({

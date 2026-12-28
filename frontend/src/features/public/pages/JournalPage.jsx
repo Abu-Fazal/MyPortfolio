@@ -357,7 +357,8 @@ export default function JournalPage() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [sortOrder, setSortOrder] = useState("latest");
-  const [subscribed, setSubscribed] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState("");
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
 
   const activeCategory = category === "all" ? "" : category;
   const trimmedQuery = query.trim();
@@ -499,12 +500,22 @@ export default function JournalPage() {
     setPage(1);
   }
 
-  function handleSubscribe(event) {
+  async function handleSubscribe(event) {
     event.preventDefault();
-    const email = new FormData(event.currentTarget).get("email");
+    const form = event.currentTarget;
+    const email = new FormData(form).get("email");
     if (typeof email !== "string" || !email.trim()) return;
-    setSubscribed(true);
-    window.location.href = `mailto:abufazal460@gmail.com?subject=${encodeURIComponent("Journal newsletter subscription")}&body=${encodeURIComponent(`Please add ${email.trim()} to the journal newsletter.`)}`;
+    setNewsletterSubmitting(true);
+    setNewsletterStatus("");
+    try {
+      await contentApi.subscribeToJournal(email.trim());
+      setNewsletterStatus("Check your inbox for a confirmation link.");
+      form.reset();
+    } catch (error) {
+      setNewsletterStatus(error?.message || "Unable to subscribe right now.");
+    } finally {
+      setNewsletterSubmitting(false);
+    }
   }
 
   return (
@@ -805,11 +816,14 @@ export default function JournalPage() {
             <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get journal updates by email.</h2>
             <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
           </div>
-          <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row md:max-w-xl md:flex-1">
-            <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
-            <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 bg-surface-container px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-            <button type="submit" className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant">{subscribed ? "Email Draft Opened" : "Subscribe"}</button>
-          </form>
+          <div className="w-full md:max-w-xl md:flex-1">
+            <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row">
+              <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
+              <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 bg-surface-container px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
+              <button type="submit" disabled={newsletterSubmitting} className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant disabled:opacity-60">{newsletterSubmitting ? "Sending…" : "Subscribe"}</button>
+            </form>
+            {newsletterStatus ? <p role="status" className="mt-2 font-body-sm text-on-primary">{newsletterStatus}</p> : null}
+          </div>
         </div>
       </section>
     </main>

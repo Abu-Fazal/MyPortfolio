@@ -148,7 +148,7 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
       {isAuthenticated ? (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-2 rounded-md bg-mono-grey-50 p-space-3 dark:bg-mono-coal-700">
           <Text scale={300} weight="semibold" className="text-mono-coal-500 dark:text-white">
-            {replyingTo ? `Reply to ${replyingTo.userId?.name ?? "user"}` : "Add a comment"}
+            {replyingTo ? `Reply to ${replyingTo.userId?.name || "Deleted User"}` : "Add a comment"}
           </Text>
           <FormField
             id="comment-content"
@@ -216,11 +216,11 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
             <div className="flex flex-wrap items-center gap-space-2">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-mono-coal-100 text-mono-coal-700 dark:bg-mono-coal-900/40 dark:text-mono-coal-200">
                 <Text scale={200} weight="semibold">
-                  {getInitials(comment.userId?.name)}
+                  {getInitials(comment.userId?.name || "Deleted User")}
                 </Text>
               </span>
               <Text scale={300} weight="semibold" className="text-mono-coal-500 dark:text-white">
-                {comment.userId?.name || "User"}
+                {comment.userId?.name || "Deleted User"}
               </Text>
               <Text scale={100} className="text-mono-grey-400 dark:text-mono-grey-300">
                 {formatDate(comment.createdAt)}
@@ -240,7 +240,7 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
                 <div key={reply._id} className="flex flex-col gap-space-2 border-l-2 border-mono-grey-200 pl-space-3 dark:border-mono-grey-700">
                   <div className="flex flex-wrap items-center gap-space-2">
                     <Text scale={200} weight="semibold" className="text-mono-coal-500 dark:text-white">
-                      {reply.userId?.name || "User"}
+                      {reply.userId?.name || "Deleted User"}
                     </Text>
                     <Text scale={100} className="text-mono-grey-400 dark:text-mono-grey-300">
                       {formatDate(reply.createdAt)}

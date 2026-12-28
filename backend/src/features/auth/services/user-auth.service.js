@@ -8,6 +8,7 @@ import { User } from "../../users/models/User.model.js";
 import { Comment } from "../../journal/models/Comment.model.js";
 import { JournalPost } from "../../journal/models/JournalPost.model.js";
 import { Like } from "../../journal/models/Like.model.js";
+import { NewsletterSubscription } from "../../journal/models/NewsletterSubscription.model.js";
 import { parseDurationToMs } from "./cookie.service.js";
 import { verifyGoogleIdToken } from "./google-auth.service.js";
 import {
@@ -30,7 +31,8 @@ export function formatPublicUser(user) {
     profileImage: user.profileImage || null,
     role: "user",
     status: user.status,
-    lastLoginAt: user.lastLoginAt || null
+    lastLoginAt: user.lastLoginAt || null,
+    createdAt: user.createdAt || null
   };
 }
 
@@ -297,9 +299,24 @@ export async function getUserJournalActivity(userId, deps = {}) {
   };
 }
 
-/** Soft-deletes a user account and revokes every active user session. */
+/**
+ * Soft-deletes a user account, removes the user's likes, recalculates affected
+ * journal like counts, cancels newsletter subscription, and revokes all sessions.
+ */
 export async function deleteCurrentUserAccount(userId, deps = {}) {
-  const { UserModel = User, sessionDeps = {} } = deps;
+  const {
+    UserModel = User,
+    LikeModel = Like,
+    JournalPostModel = JournalPost,
+    NewsletterSubscriptionModel = NewsletterSubscription,
+    sessionDeps = {}
+  } = deps;
+
+  const user = await UserModel.findById(userId);
+  if (!user || user.isDeleted || user.status !== "active") {
+    throw new AppError("Authenticated user account is unavailable.", 404, ERROR_CODES.NOT_FOUND);
+  }
+
   const deletedAt = new Date();
   const result = await UserModel.updateOne(
     { _id: userId, status: "active", isDeleted: false },
@@ -308,9 +325,37 @@ export async function deleteCurrentUserAccount(userId, deps = {}) {
   if (!result.matchedCount) {
     throw new AppError("Authenticated user account is unavailable.", 404, ERROR_CODES.NOT_FOUND);
   }
-  await revokeAllSubjectSessions(
-    { subjectId: userId, subjectType: "user", reason: "account_deleted" },
-    sessionDeps
-  );
+
+  const userLikes = await LikeModel.find({ userId }).lean();
+  const affectedJournalPostIds = new Map();
+  for (const like of userLikes) {
+    if (like.contentType === "journal" && like.contentId) {
+      const key = String(like.contentId);
+      if (!affectedJournalPostIds.has(key)) {
+        affectedJournalPostIds.set(key, like.contentId);
+      }
+    }
+  }
+
+  await LikeModel.deleteMany({ userId });
+
+  const subscriberEmail = String(user.email || "").trim().toLowerCase();
+  await Promise.all([
+    revokeAllSubjectSessions(
+      { subjectId: userId, subjectType: "user", reason: "account_deleted" },
+      sessionDeps
+    ),
+    subscriberEmail
+      ? NewsletterSubscriptionModel.deleteOne({ email: subscriberEmail })
+      : Promise.resolve(null),
+    ...Array.from(affectedJournalPostIds.values()).map(async (postId) => {
+      const likesCount = await LikeModel.countDocuments({
+        contentId: postId,
+        contentType: "journal"
+      });
+      await JournalPostModel.updateOne({ _id: postId }, { $set: { likesCount } });
+    })
+  ]);
+
   return { deleted: true, deletedAt };
 }
