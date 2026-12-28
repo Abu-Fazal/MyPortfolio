@@ -1,4 +1,5 @@
 import React from "react";
+import { PageSEO, PERSON, SITE_URL } from "../../../shared/components/PageSEO.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { FlipTextReveal } from "../../../design-system/atoms/Text.jsx";
@@ -78,6 +79,7 @@ const HERO_IMAGES = {
 export default function AboutPage() {
   return (
     <div className="w-full bg-surface pt-16 text-on-surface">
+      <PageSEO title="About Abu Fazal | Developer & Tech Educator" path="/about" structuredData={{ "@context": "https://schema.org", "@type": "ProfilePage", name: "About Abu Fazal", url: `${SITE_URL}/about`, mainEntity: PERSON }} />
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl md:min-h-[572px] md:py-12">
         <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-4">
           <div className="flex flex-col items-start md:col-span-5 md:pr-6">

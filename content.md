@@ -14,7 +14,7 @@
 | Professional Headline | Full Stack Developer \| Freelance Builder \| Tech Educator |
 | Location | Delhi, India (PRD fact sheet) — used consistently on Contact (map + directions) and Footer (**exact base city To Confirm**) |
 | Email | abufazal460@gmail.com |
-| Portfolio | https://abufazal.netlify.app/ |
+| Portfolio | https://abufazal.com/ |
 | GitHub | https://github.com/Abu-Fazal |
 | LinkedIn | https://www.linkedin.com/in/abu-fazal-1950703a6/ |
 | Instagram | [@fazal_shaikh.9](https://www.instagram.com/fazal_shaikh.9/) |

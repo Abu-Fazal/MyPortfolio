@@ -1,0 +1,19 @@
+# Abu Fazal
+
+> Portfolio of Abu Fazal, a full stack developer, freelance builder, and tech educator.
+
+## Main pages
+- [Home](https://abufazal.com/): Portfolio overview, selected work, skills, and contact options.
+- [About](https://abufazal.com/about): Background, development skills, and teaching.
+- [Projects](https://abufazal.com/work): Selected projects and case studies.
+- [Journal](https://abufazal.com/journal): Web development articles and learning resources.
+- [Books](https://abufazal.com/books): Programming books and guides.
+- [Study notes](https://abufazal.com/notes): Hinglish web development notes.
+- [Contact](https://abufazal.com/contact): Project, collaboration, and teaching enquiries.
+- [Privacy policy](https://abufazal.com/privacy-policy): Data handling and privacy requests.
+
+## Identity
+- Name: Abu Fazal
+- Roles: Full Stack Developer, Freelance Builder, Tech Educator
+- Email: abufazal460@gmail.com
+- GitHub: https://github.com/Abu-Fazal

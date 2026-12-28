@@ -12,6 +12,14 @@
   "crons": [
     { "path": "/api/cron/publish", "schedule": "0 0 * * *" }
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.abufazal.com" }],
+      "destination": "https://abufazal.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

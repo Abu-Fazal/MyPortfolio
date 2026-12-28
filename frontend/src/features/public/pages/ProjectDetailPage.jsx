@@ -11,6 +11,7 @@ import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { ProjectCard } from "../../../design-system/organisms/ProjectCard.jsx";
 import { contentApi } from "../../../services/api/content.api.js";
 import { ApiClientError } from "../../../services/api/client.js";
+import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 import { findSampleProjectBySlug } from "./WorkPage.jsx";
 
 function ExternalLink({ href, children, className = "" }) {
@@ -178,6 +179,7 @@ export default function ProjectDetailPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
+      <PageSEO title={`${project.title} | Projects by Abu Fazal`} description={project.shortDescription || project.description || `Project case study: ${project.title}, built by Abu Fazal.`} path={`/work/${encodeURIComponent(projectSlug)}`} image={project.coverImage?.url || project.thumbnail?.url || undefined} />
       <div>
         <Link to="/work" className="inline-flex items-center gap-space-1 text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
           <Icon name="arrowLeft" size={14} />

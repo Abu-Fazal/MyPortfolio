@@ -13,3 +13,4 @@ export { BookCard } from "./BookCard.jsx";
 export { NoteCard } from "./NoteCard.jsx";
 export { CommentSection } from "./CommentSection.jsx";
 export { IssueReportModal } from "./IssueReportModal.jsx";
+export { AnalyticsConsentBanner } from "./AnalyticsConsentBanner.jsx";
