@@ -139,7 +139,8 @@ export const HoverEffect = ({
   items,
   className,
   renderItem,
-  highlightClassName = "rounded-xl bg-surface-container-high"
+  highlightClassName = "rounded-xl bg-surface-container-high",
+  bare = false
 }) => {
   const gridRef = useRef(null);
   const activeCard = useRef(null);
@@ -209,7 +210,7 @@ export const HoverEffect = ({
           onFocusCapture={(event) => {
             if (event.target.matches(":focus-visible")) activateCard(event.currentTarget);
           }}>
-          <div className="relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest [&>article]:h-full">
+          <div className={cn("relative z-10 h-full", !bare && "overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest [&>article]:h-full")}>
             {renderItem ? renderItem(item) : (
               <a href={item?.link} className="block h-full w-full p-2">
                 <Card>
