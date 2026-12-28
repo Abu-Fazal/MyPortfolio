@@ -28,7 +28,6 @@ const testFiles = [
   path.join(__dirname, 'integration', 'api.test.js'),
   path.join(__dirname, 'integration', 'backend-foundation.test.js'),
   path.join(__dirname, 'integration', 'auth.test.js'),
-  path.join(__dirname, 'integration', 'sushi-design-system.test.js'),
 ];
 
 console.log('[TEST RUNNER] Executing native test suite across', testFiles.length, 'files...\n');

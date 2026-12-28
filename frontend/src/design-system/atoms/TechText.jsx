@@ -151,7 +151,7 @@ const TechText = ({
     const fontFor = (s, size) => `${s.fontWeight} ${size}px ${family(s)}`;
 
     const palette = s => {
-      const current = getComputedStyle(container).color;
+      const current = getComputedStyle(container).color || '#000000';
       const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
       return { ink: pick(s.color), accent: pick(s.accentColor) };
     };
@@ -186,7 +186,7 @@ const TechText = ({
         c.strokeText(glyph.char, glyph.x, view.baseline);
         c.setLineDash([]);
         c.globalCompositeOperation = 'destination-out';
-        c.fillStyle = ink;
+        c.fillStyle = '#000000';
         c.fillText(glyph.char, glyph.x, view.baseline);
         c.globalCompositeOperation = 'source-over';
       } else {

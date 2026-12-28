@@ -1,7 +1,6 @@
 import React, { Children, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
-import { DESIGN_COLORS } from "../../../design-system/foundations/tokens.js";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
@@ -97,16 +96,16 @@ function renderTechnologyDescription(group) {
 }
 
 const TECH_LOGOS = [
-  { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiExpress />, title: "Express", href: "https://expressjs.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiMongodb />, title: "MongoDB", href: "https://www.mongodb.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiGit />, title: "Git", href: "https://git-scm.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com", hoverColor: DESIGN_COLORS.coal[500] },
-  { node: <SiFigma />, title: "Figma", href: "https://www.figma.com", hoverColor: DESIGN_COLORS.coal[500] }
+  { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: "#61DAFB" },
+  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", hoverColor: "#F7DF1E" },
+  { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org", hoverColor: "#5FA04E" },
+  { node: <SiExpress />, title: "Express", href: "https://expressjs.com", hoverColor: "#000000" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com", hoverColor: "#06B6D4" },
+  { node: <SiMongodb />, title: "MongoDB", href: "https://www.mongodb.com", hoverColor: "#47A248" },
+  { node: <SiGit />, title: "Git", href: "https://git-scm.com", hoverColor: "#F05032" },
+  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: "#181717" },
+  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com", hoverColor: "#000000" },
+  { node: <SiFigma />, title: "Figma", href: "https://www.figma.com", hoverColor: "#F24E1E" }
 ];
 
 const SERVICES = [
@@ -1403,8 +1402,8 @@ export default function HomePage() {
             <Lanyard
               frontImage={lanyardPhoto}
               backImage={lanyardPhoto}
-              cardColor={DESIGN_COLORS.white[500]}
-              strapColor={DESIGN_COLORS.coal[500]}
+              cardColor="#ffffff"
+              strapColor="#242424"
               size={0.65}
               strapLength={0.5}
               anchor="right"
