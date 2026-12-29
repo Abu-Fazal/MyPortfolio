@@ -120,6 +120,9 @@ function SmoothScrollManager() {
     let lenis = null;
     let tickerCallback = null;
 
+    const shouldDisableLenis = () =>
+      motionQuery.matches || coarseQuery.matches || Boolean(ScrollTrigger.isTouch);
+
     const cleanupLenis = () => {
       if (tickerCallback) {
         gsap.ticker.remove(tickerCallback);
@@ -134,14 +137,14 @@ function SmoothScrollManager() {
     };
 
     const initLenis = () => {
-      if (motionQuery.matches || coarseQuery.matches || lenis) return;
+      if (shouldDisableLenis() || lenis) return;
 
+      // Cuberto-grade Lenis configuration: weightless lerp: 0.1 + 1:1 wheel multiplier,
+      // single GSAP ticker RAF loop, native touch/keyboard scroll preserved.
       lenis = new Lenis({
-        duration: 1.35,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.1,
+        wheelMultiplier: 1,
         smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.35,
         autoRaf: false,
         anchors: { offset: -72 },
         stopInertiaOnNavigate: true,
@@ -166,8 +169,37 @@ function SmoothScrollManager() {
 
     initLenis();
 
+    window.__flushLenisScroll = ({ resetTop = false } = {}) => {
+      if (lenis) {
+        lenis.stop();
+        if (resetTop) {
+          lenis.scrollTo(0, { immediate: true, force: true });
+        }
+        const overlayOpen =
+          useUiStore.getState().isMobileMenuOpen || useUiStore.getState().isIssueModalOpen;
+        if (!overlayOpen) {
+          lenis.start();
+        }
+        lenis.resize();
+      } else if (resetTop) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+      window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    window.__scrollLenisToTarget = (target) => {
+      if (!target) return;
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -72, immediate: false });
+      } else {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    };
+
     const handlePreferenceChange = () => {
-      if (motionQuery.matches || coarseQuery.matches) cleanupLenis();
+      if (shouldDisableLenis()) cleanupLenis();
       else initLenis();
     };
 
@@ -175,6 +207,8 @@ function SmoothScrollManager() {
     coarseQuery.addEventListener("change", handlePreferenceChange);
 
     return () => {
+      delete window.__flushLenisScroll;
+      delete window.__scrollLenisToTarget;
       motionQuery.removeEventListener("change", handlePreferenceChange);
       coarseQuery.removeEventListener("change", handlePreferenceChange);
       cleanupLenis();

@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { LoadingSkeleton, getPageSkeletonVariant } from "../../design-system/molecules/index.js";
 import { AdminLayout, AuthLayout, PublicLayout } from "../layouts/index.js";
@@ -81,9 +81,49 @@ export function AppRoutes() {
   );
 }
 
+function RouteScrollManager() {
+  const { pathname, hash } = useLocation();
+  const previousPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    const prevPath = previousPathnameRef.current;
+    previousPathnameRef.current = pathname;
+
+    // Preserve scroll position when toggling tabs inside the unified auth shell.
+    const isAuthShellSwitch =
+      (prevPath === "/login" && pathname === "/admin/login") ||
+      (prevPath === "/admin/login" && pathname === "/login");
+    if (isAuthShellSwitch) return;
+
+    const flush = typeof window !== "undefined" ? window.__flushLenisScroll : null;
+    if (typeof flush === "function") {
+      flush({ resetTop: !hash });
+    } else if (!hash && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    if (hash && typeof document !== "undefined") {
+      const id = decodeURIComponent(hash.slice(1));
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const scrollToTarget = window.__scrollLenisToTarget;
+        if (typeof scrollToTarget === "function") {
+          scrollToTarget(target);
+        } else {
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+      });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export function AppRouter() {
   return (
     <BrowserRouter>
+      <RouteScrollManager />
       <AppRoutes />
     </BrowserRouter>
   );

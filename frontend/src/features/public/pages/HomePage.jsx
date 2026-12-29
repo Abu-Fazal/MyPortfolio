@@ -1,16 +1,19 @@
 import React, { Suspense, lazy, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useThemeStore } from "../../../shared/store/index.js";
 import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { ToolStack } from "../../../design-system/molecules/ToolStack.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { CardHoverEffect, FaqAccordion, ScrollWordText, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
+import { Highlight } from "../../../components/ui/hero-highlight.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
+import TrueFocus from "../../../components/ui/TrueFocus.jsx";
 import lanyardPlaceholder from "../../../assets/lanyard-placeholder.svg";
 
 const Lanyard = lazy(() => import("../../../components/ui/Lanyard.jsx"));
@@ -89,9 +92,10 @@ const PROJECTS = [
 
 const TECHNOLOGY_GROUPS = [
   { title: "01 / FRONTEND", items: ["HTML", "CSS", "JavaScript", "React", "Responsive UI", "Tailwind CSS", "Framer Motion"] },
-  { title: "02 / BACKEND & DATABASE", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose"] },
+  { title: "02 / BACKEND", items: ["Node.js", "Express.js", "REST APIs"] },
+  { title: "03 / DATABASE", items: ["MongoDB", "Mongoose", "Redis", "Prisma", "Elasticsearch"] },
   {
-    title: "03 / TOOLS, DEPLOYMENT & AI",
+    title: "04 / TOOLS, DEPLOYMENT & AI",
     items: ["Git", "GitHub", "VS Code", "Postman", "Figma", "Vercel", "Netlify", "Hostinger", "Prompt Engineering", "AI-Assisted Coding", "Vibe Coding"]
   }
 ];
@@ -1255,13 +1259,20 @@ function HomeCaseStudies() {
     if (!stack) return undefined;
     const cards = [...stack.querySelectorAll("[data-stack-card]")];
     if (cards.length < 2) return undefined;
+    const shades = cards.map((card) => card.querySelector("[data-stack-shade]"));
+    const slots = cards.map((card) => card.closest(".home-case-stack__slot"));
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let stickyTops = slots.map((slot) => (slot ? parseFloat(window.getComputedStyle(slot).top) || 0 : 0));
 
-    const resetCard = (card) => {
+    const resetCard = (card, index) => {
       card.style.transform = "";
-      card.style.filter = "";
+      if (shades[index]) shades[index].style.opacity = "0";
+    };
+
+    const measure = () => {
+      stickyTops = slots.map((slot) => (slot ? parseFloat(window.getComputedStyle(slot).top) || 0 : 0));
     };
 
     const update = () => {
@@ -1271,18 +1282,27 @@ function HomeCaseStudies() {
         return;
       }
       const viewport = window.innerHeight;
+      const stackRect = stack.getBoundingClientRect();
+      if (stackRect.bottom < -120 || stackRect.top > viewport + 120) return;
+
       cards.forEach((card, index) => {
         const next = cards[index + 1];
+        const shade = shades[index];
         if (!next) {
-          resetCard(card);
+          resetCard(card, index);
           return;
         }
-        const slot = next.closest(".home-case-stack__slot");
-        const stickyTop = slot ? parseFloat(window.getComputedStyle(slot).top) || 0 : 0;
+        const stickyTop = stickyTops[index + 1] || 0;
         const travel = Math.max(1, viewport - stickyTop);
         const progress = clamp((viewport - next.getBoundingClientRect().top) / travel, 0, 1);
-        card.style.transform = `scale(${(1 - progress * 0.06).toFixed(4)})`;
-        card.style.filter = `brightness(${(1 - progress * 0.38).toFixed(3)})`;
+        if (progress <= 0.001) {
+          card.style.transform = "";
+          if (shade) shade.style.opacity = "0";
+        } else {
+          const scale = (1 - progress * 0.06).toFixed(4);
+          card.style.transform = `scale3d(${scale}, ${scale}, 1)`;
+          if (shade) shade.style.opacity = (progress * 0.36).toFixed(3);
+        }
       });
     };
 
@@ -1291,14 +1311,19 @@ function HomeCaseStudies() {
       frame = window.requestAnimationFrame(update);
     };
 
+    const handleResize = () => {
+      measure();
+      schedule();
+    };
+
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     reduced.addEventListener?.("change", schedule);
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", handleResize);
       reduced.removeEventListener?.("change", schedule);
       cards.forEach(resetCard);
     };
@@ -1318,6 +1343,7 @@ function HomeCaseStudies() {
               className={`home-showcase__card home-case-stack__card home-case-stack__card--${index % 4}`}
               data-stack-card
             >
+              <div className="home-case-stack__shade" data-stack-shade aria-hidden="true" />
               <div className="home-showcase__body">
                 <div className="home-showcase__meta">
                   <span className="home-showcase__index">{String(index + 1).padStart(2, "0")}</span>
@@ -1380,23 +1406,135 @@ export default function HomePage() {
 
   useLayoutEffect(() => {
     const section = bioRef.current;
-    if (!section || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    section.dataset.bioMotion = "ready";
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      section.dataset.bioMotion = "visible";
-      observer.disconnect();
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    observer.observe(section);
+    if (!section || typeof window === "undefined") return undefined;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const imageWrap = section.querySelector("[data-bio-left]");
+    const imageMove = section.querySelector("[data-bio-move]");
+    const imageEl = section.querySelector("[data-bio-img]");
+    const copyWrap = section.querySelector("[data-bio-right]");
+    const copyItems = Array.from(section.querySelectorAll("[data-bio-copy-item]"));
+    if (!imageWrap || !copyWrap || !copyItems.length) return undefined;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        desktop: "(min-width: 768px)",
+        mobile: "(max-width: 767px)",
+        reduced: "(prefers-reduced-motion: reduce)"
+      },
+      (context) => {
+        const { desktop, reduced } = context.conditions;
+
+        if (reduced) {
+          gsap.set([imageWrap, imageEl, ...copyItems], { clearProps: "all" });
+          return;
+        }
+
+        // Long, viewport-relative travel so every scroll tick produces visible movement.
+        const imageTravel = () => -window.innerWidth * (desktop ? 0.42 : 0.6);
+        const copyTravel = () => window.innerWidth * (desktop ? 0.38 : 0.6);
+        const CLOSED = "inset(0% 100% 0% 0% round 16px)";
+        const OPEN = "inset(0% 0% 0% 0% round 16px)";
+        const isTallSection = () => section.offsetHeight >= window.innerHeight * 0.92;
+
+        // ENTER: section top at viewport bottom -> section center at viewport center.
+        // Progress is spread across the whole range: image wipes + slides from the left,
+        // heading, paragraphs and button slide in from the right one after another.
+        // scrub: 1.2 adds a soft inertial catch-up so motion glides behind the scroll
+        // instead of snapping to it, while still finishing at screen center.
+        const enterTl = gsap.timeline({
+          defaults: { ease: "power2.out", force3D: true },
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "center center",
+            scrub: 1.2,
+            invalidateOnRefresh: true
+          }
+        });
+
+        enterTl.fromTo(
+          imageWrap,
+          { x: imageTravel, opacity: 0.15, clipPath: CLOSED },
+          { x: 0, opacity: 1, clipPath: OPEN, duration: 1 },
+          0
+        );
+
+        if (imageEl) {
+          enterTl.fromTo(imageEl, { scale: 1.3 }, { scale: 1, duration: 1 }, 0);
+        }
+
+        enterTl.fromTo(
+          copyItems,
+          { x: copyTravel, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.7, stagger: 0.1 },
+          0
+        );
+
+        // EXIT: begins as the section starts leaving the top of the screen.
+        // Elements are clearly seen sliding back out while still on screen,
+        // fully gone exactly when the section bottom leaves the viewport.
+        const exitTl = gsap.timeline({
+          defaults: { ease: "power2.in", force3D: true, immediateRender: false },
+          scrollTrigger: {
+            trigger: section,
+            start: () => (isTallSection() ? "center center" : "top top"),
+            end: "bottom top",
+            scrub: 1.2,
+            invalidateOnRefresh: true
+          }
+        });
+
+        exitTl.fromTo(
+          imageWrap,
+          { x: 0, opacity: 1, clipPath: OPEN },
+          { x: imageTravel, opacity: 0.15, clipPath: CLOSED, duration: 1 },
+          0
+        );
+
+        if (imageEl) {
+          exitTl.fromTo(imageEl, { scale: 1 }, { scale: 1.3, duration: 1 }, 0);
+        }
+
+        exitTl.fromTo(
+          copyItems,
+          { x: 0, opacity: 1 },
+          { x: copyTravel, opacity: 0, duration: 0.7, stagger: 0.1 },
+          0
+        );
+
+        if (imageMove) {
+          gsap.fromTo(
+            imageMove,
+            { yPercent: -6 },
+            {
+              yPercent: 6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.2,
+                invalidateOnRefresh: true
+              }
+            }
+          );
+        }
+      },
+      section
+    );
+
     return () => {
-      observer.disconnect();
-      delete section.dataset.bioMotion;
+      mm.revert();
     };
   }, []);
 
   return (
     <div className="w-full bg-background text-on-surface">
-      <section id="hero" className="relative isolate mx-auto w-full max-w-[1600px] overflow-hidden bg-background px-6 pb-8 pt-16 sm:px-8 md:flex md:min-h-[620px] md:flex-col md:justify-center md:pb-8 md:pt-24 lg:min-h-[700px]">
+      <section id="hero" className="relative isolate mx-auto flex min-h-screen min-h-[100svh] w-full max-w-[1600px] flex-col justify-center overflow-hidden bg-background px-6 py-24 sm:px-8 md:min-h-[620px] md:pb-12 md:pt-28 lg:min-h-[700px]">
         <RaindropShader
           src={HERO_GARDEN_IMAGE}
           poster={HERO_GARDEN_POSTER}
@@ -1410,7 +1548,7 @@ export default function HomePage() {
           frostHaze={0.12}
           tintColor={{ r: 0.02, g: 0.03, b: 0.06 }}
           tintAmount={0.28}
-          imageFit="contain"
+          imageFit={showLanyard ? "contain" : "cover"}
           className="pointer-events-none absolute inset-0 z-0 bg-background"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-background/55 via-background/20 to-transparent dark:from-black/40 dark:via-black/15 dark:to-transparent" />
@@ -1431,56 +1569,40 @@ export default function HomePage() {
             </Suspense>
           </div>
         )}
-        <div className="relative z-10 min-w-0 md:w-[56%]">
-          <h1 aria-label="Abu Fazal" className="font-heading text-text">
+        <div className="relative z-10 flex min-w-0 flex-col gap-6 sm:gap-7 md:w-[56%] md:gap-8">
+          <h1 aria-label="Abu Fazal" className="font-heading text-text" data-no-reveal>
             <span className="sr-only">Abu Fazal</span>
-            <span aria-hidden="true" className="flex flex-col md:hidden">
-              {['ABU', 'FAZAL.'].map((word) => (
-                <span key={word} className="block h-[1.15em] w-full">
-                  <TechText
-                    text={word}
-                    fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
-                    fontWeight={700}
-                    fontSize={112}
-                    letterSpacing={-0.02}
-                    strokeWidth={1.1}
-                    align="left"
-                    color="currentColor"
-                    accentColor="currentColor"
-                    reveal="letter"
-                    selection
-                    labels={false}
-                    guides={false}
-                    draggable
-                    clickKick
-                  />
-                </span>
-              ))}
-            </span>
-            <span aria-hidden="true" className="hidden h-[1.15em] w-full md:block">
-              <TechText
-                text="ABU FAZAL."
-                fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
-                fontWeight={700}
-                fontSize={112}
-                letterSpacing={-0.02}
-                strokeWidth={1.1}
-                align="left"
-                color="currentColor"
-                accentColor="currentColor"
-                reveal="letter"
-                selection
-                labels={false}
-                guides={false}
-                draggable
-                clickKick
-              />
-            </span>
+            {showLanyard ? (
+              <span aria-hidden="true" className="block h-[1.15em] w-full">
+                <TechText
+                  text="ABU FAZAL."
+                  fontFamily={'"Helvetica", "Helvetica Neue", sans-serif'}
+                  fontWeight={700}
+                  fontSize={112}
+                  letterSpacing={-0.02}
+                  strokeWidth={1.1}
+                  align="left"
+                  color="currentColor"
+                  accentColor="currentColor"
+                  themeGradient
+                  reveal="letter"
+                  selection
+                  labels={false}
+                  guides={false}
+                  draggable
+                  clickKick
+                />
+              </span>
+            ) : (
+              <span aria-hidden="true" className="hero-mobile-title theme-gradient-text font-bold">
+                ABU FAZAL.
+              </span>
+            )}
           </h1>
-          <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
+          <p className="max-w-[790px] font-serif text-[1.0625rem] font-semibold leading-relaxed text-on-surface-variant sm:text-lg md:text-[clamp(1.5rem,2.35vw,1.875rem)] md:leading-snug">
             Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-16 md:gap-4">
+          <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center md:gap-4 md:pt-6">
             <ThemeCtaButton
               href="#work"
               variant="transparent"
@@ -1508,24 +1630,37 @@ export default function HomePage() {
             Turning ideas into practical digital experiences.
           </h2>
           <div className="md:col-span-8">
-            <p className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              I'm Abu Fazal, a Full Stack Developer, Freelance Builder, and Tech Educator. I build web applications, work on freelance projects, and explore AI-assisted development to turn ideas into practical digital experiences.
+            <p data-no-split className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
+              <Highlight>
+                I'm Abu Fazal, a Full Stack Developer, Freelance Builder, and Tech Educator.
+              </Highlight>{" "}
+              I build web applications, work on freelance projects, and explore AI-assisted development to turn ideas into practical digital experiences.
             </p>
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               I focus on full-stack web development, MERN Stack applications, responsive frontend experiences, backend APIs, database integration, and AI-assisted development. Alongside development, I teach web development and computer concepts at Jamia Academy.
             </p>
-            <div className="relative mt-6 grid grid-cols-1 gap-3 pt-4 sm:grid-cols-3 sm:gap-4 md:mt-6 md:grid-cols-3">
+            <div className="relative mt-6 pt-4" data-no-reveal>
               <ElasticDivider variant="border" position="top" />
-              {[
-                ["Full Stack", "Developer & Builder"],
-                ["Jamia Academy", "Tech Educator"],
-                ["AI-Assisted", "Development Workflow"]
-              ].map(([value, label]) => (
-                <div key={label} className="theme-card rounded-[16px] p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none md:after:hidden">
-                  <div data-home-reveal className="font-serif text-lg font-semibold text-accent">{value}</div>
-                  <div data-home-reveal className="mt-1 font-code-sm uppercase text-text-secondary">{label}</div>
-                </div>
-              ))}
+              <TrueFocus
+                items={[
+                  { title: "Full Stack", subtitle: "Developer & Builder" },
+                  { title: "Jamia Academy", subtitle: "Tech Educator" },
+                  { title: "AI-Assisted", subtitle: "Development Workflow" }
+                ]}
+                focusStyle="brackets"
+                easing="smooth"
+                order="sequential"
+                blurAmount={2.5}
+                focusScale={1.03}
+                unfocusedOpacity={0.62}
+                borderColor="var(--accent)"
+                glowColor="var(--accent-2)"
+                cornerSize={14}
+                borderWidth={2.5}
+                frameGap={7}
+                animationDuration={0.55}
+                pauseBetweenAnimations={1.4}
+              />
             </div>
           </div>
         </div>
@@ -1575,26 +1710,43 @@ export default function HomePage() {
       <section ref={bioRef} id="about" data-no-reveal className="home-bio relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
-          <div className="home-bio__image aspect-[2/1] w-full overflow-hidden border border-outline-variant md:col-span-5 md:aspect-[3/2]">
-            <img src={PROFILE_IMAGE} alt="Sabr Studio project showcase interface" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
+          <div
+            data-bio-left
+            className="home-bio__image relative aspect-[2/1] w-full overflow-hidden rounded-[16px] border border-outline-variant md:col-span-5 md:aspect-[3/2]"
+          >
+            <div data-bio-move className="home-bio__move">
+              <div className="home-bio__zoom">
+                <img
+                  data-bio-img
+                  src={PROFILE_IMAGE}
+                  alt="Sabr Studio project showcase interface"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover grayscale"
+                />
+              </div>
+            </div>
           </div>
-          <div className="home-bio__copy md:col-span-7">
-            <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">Driven by code, grounded in purpose.</h2>
-            <p className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
+          <div data-bio-right className="home-bio__copy md:col-span-7">
+            <h2 data-bio-copy-item className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">
+              Driven by code, grounded in purpose.
+            </h2>
+            <p data-bio-copy-item className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
             </p>
-            <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
+            <p data-bio-copy-item className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
             </p>
-            <ThemeCtaButton
-              as={Link}
-              to="/about"
-              variant="primary"
-              size="md"
-              label="Read Full Bio"
-              className="mt-6 w-fit"
-              data-no-reveal
-            />
+            <div data-bio-copy-item className="mt-6 w-fit">
+              <ThemeCtaButton
+                as={Link}
+                to="/about"
+                variant="primary"
+                size="md"
+                label="Read Full Bio"
+                data-no-reveal
+              />
+            </div>
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />

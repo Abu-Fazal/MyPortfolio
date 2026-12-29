@@ -94,6 +94,14 @@ export function ThemeCtaButton({
 
   const content = (
     <>
+      {shouldPulse && !isDisabled ? (
+        <span aria-hidden="true" className="theme-cta-btn__pulse" />
+      ) : null}
+      {!isDisabled ? (
+        <span aria-hidden="true" className="theme-cta-btn__clip">
+          <span className="theme-cta-btn__sheen" />
+        </span>
+      ) : null}
       <span className="theme-cta-btn__label">
         <span aria-hidden="true" className="theme-cta-btn__spacer">
           {spacerText}

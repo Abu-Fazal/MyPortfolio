@@ -63,7 +63,10 @@ export function Modal({
           </div>
         </div>
 
-        <div className="flex flex-col gap-space-3 overflow-y-auto px-space-6 py-space-6">
+        <div
+          data-lenis-prevent=""
+          className="flex flex-col gap-space-3 overflow-y-auto overscroll-contain px-space-6 py-space-6"
+        >
           {children}
         </div>
       </div>

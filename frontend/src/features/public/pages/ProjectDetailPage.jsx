@@ -13,14 +13,6 @@ import { ApiClientError } from "../../../services/api/client.js";
 import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 import { findSampleProjectBySlug } from "./WorkPage.jsx";
 
-function ExternalLink({ href, children, className = "" }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}
-
 function ProjectTocLinks({ sections }) {
   return (
     <ol className="flex flex-col gap-space-2">

@@ -25,23 +25,21 @@ const WEIGHT_CLASSES = Object.freeze({
 });
 
 /**
- * Global 3D flip-up text reveal powered by GSAP and GSAP SplitText.
+ * Global Cuberto-style 2D masked word/line glide reveal powered by GSAP SplitText.
  */
 export function FlipTextReveal({
   word,
   children,
   as: Component = "span",
-  mode = "chars",
+  mode = "words",
   variant = "inline",
-  duration = 0.98,
-  delay = 0.16,
+  duration = 1.5,
+  delay = 0,
   stagger,
   ease = "expo.out",
-  perspective = 900,
-  fromYPercent = 135,
-  fromRotateX = -72,
+  fromYPercent = 120,
   triggerOnScroll = true,
-  start = "top 86%",
+  start = "top 92%",
   replayable = false,
   replayLabel = "Replay Action",
   className = "",
@@ -76,31 +74,19 @@ export function FlipTextReveal({
       if (revealed || textEl.getClientRects().length === 0) return;
       revealed = true;
 
-      const splitMode = mode === "lines" ? "lines" : mode === "words" ? "words" : "chars";
-      const splitType =
-        splitMode === "chars"
-          ? "words,chars"
-          : splitMode === "lines"
-            ? "lines"
-            : "words";
+      // Always use lightweight 2D words or lines masking (Cuberto architecture).
+      const splitMode = mode === "lines" ? "lines" : "words";
 
       ctx = gsap.context(() => {
         activeSplit = SplitText.create(textEl, {
-          type: splitType,
+          type: splitMode,
           mask: splitMode,
-          smartWrap: splitMode === "chars",
           wordsClass: "next-reveal-word",
-          charsClass: "next-reveal-char",
           linesClass: "next-reveal-line",
           aria: "auto"
         });
 
-        const targets =
-          splitMode === "lines"
-            ? activeSplit.lines
-            : splitMode === "words"
-              ? activeSplit.words
-              : activeSplit.chars;
+        const targets = splitMode === "lines" ? activeSplit.lines : activeSplit.words;
 
         if (!targets.length) {
           activeSplit.revert();
@@ -125,22 +111,24 @@ export function FlipTextReveal({
           });
         }
 
-        const totalBudget = splitMode === "chars" ? 0.52 : splitMode === "words" ? 0.42 : 0.34;
-        const perUnit = stagger !== undefined ? stagger : splitMode === "chars" ? 0.022 : 0.024;
+        const totalBudget = splitMode === "lines" ? 0.36 : 0.48;
+        const perUnit = stagger !== undefined ? stagger : 0.032;
         const amount = Math.min(totalBudget, Math.max(0.14, targets.length * perUnit));
-        const rotateStart = splitMode === "chars" ? fromRotateX : Math.max(-50, fromRotateX * 0.65);
+        const resolvedDuration = Math.max(duration, 1.35);
+        const resolvedDelay = triggerOnScroll ? 0 : Math.min(delay, 0.14);
 
         gsap.set(targets, {
-          opacity: 0,
           yPercent: fromYPercent,
-          rotationX: rotateStart,
-          transformOrigin: "50% 100%",
-          transformPerspective: perspective,
-          willChange: "transform, opacity"
+          willChange: "transform"
         });
 
-        const timeline = gsap.timeline({
-          delay,
+        gsap.to(targets, {
+          yPercent: 0,
+          duration: resolvedDuration,
+          delay: resolvedDelay,
+          ease,
+          stagger: { amount, from: "start" },
+          clearProps: "transform,willChange",
           ...(triggerOnScroll
             ? {
                 scrollTrigger: {
@@ -159,31 +147,6 @@ export function FlipTextReveal({
             }
           }
         });
-
-        timeline.to(
-          targets,
-          {
-            yPercent: 0,
-            rotationX: 0,
-            duration,
-            ease,
-            stagger: { amount, from: "start" },
-            clearProps: "transform,willChange"
-          },
-          0
-        );
-
-        timeline.to(
-          targets,
-          {
-            opacity: 1,
-            duration: 0.1,
-            ease: "power1.out",
-            stagger: { amount, from: "start" },
-            clearProps: "opacity"
-          },
-          0
-        );
       }, containerRef);
     };
 
@@ -207,7 +170,7 @@ export function FlipTextReveal({
       delete container.dataset.gradientSplit;
       ctx?.revert();
     };
-  }, [contentKey, replayKey, mode, duration, delay, stagger, ease, perspective, fromYPercent, fromRotateX, triggerOnScroll, start]);
+  }, [contentKey, replayKey, mode, duration, delay, stagger, ease, fromYPercent, triggerOnScroll, start]);
 
   if (isCard || replayable) {
     return (

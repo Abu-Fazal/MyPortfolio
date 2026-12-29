@@ -20,24 +20,6 @@
   mask-image: radial-gradient(closest-side, #000, transparent);
 }
 
-.tool-stack::after {
-  content: "";
-  position: absolute;
-  right: 1%;
-  bottom: 9%;
-  z-index: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  pointer-events: none;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
-  opacity: 0.55;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  animation: tool-stack-float 5s ease-in-out infinite;
-  animation-delay: -4s;
-}
-
 .tool-stack__deck {
   position: relative;
   z-index: 1;
@@ -82,6 +64,10 @@
     border-color 0.3s ease,
     box-shadow 0.35s ease,
     color 0.3s ease;
+}
+
+.tool-stack__deck:hover .tool-stack__card,
+.tool-stack__deck[aria-expanded="true"] .tool-stack__card {
   will-change: transform;
 }
 
@@ -236,18 +222,6 @@
   font-size: 14px;
   line-height: 1.6;
   text-align: center;
-}
-
-@keyframes tool-stack-float {
-  50% {
-    transform: translateY(-16px);
-  }
-}
-
-@media (hover: none) {
-  .tool-stack__hint {
-    display: none;
-  }
 }
 
 @media (max-width: 700px) {

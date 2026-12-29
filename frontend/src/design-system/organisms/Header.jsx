@@ -173,17 +173,18 @@ export function Header({
 
           <div className="flex shrink-0 items-center gap-2">
             {onOpenIssueReport ? (
-              <ThemeCtaButton
-                type="button"
-                onClick={onOpenIssueReport}
-                variant="transparent"
-                size="sm"
-                pulse={false}
-                showArrow={false}
-                label="Report a Problem"
-                className="hidden lg:inline-flex"
-                data-no-reveal
-              />
+              <div className="hidden lg:inline-flex">
+                <ThemeCtaButton
+                  type="button"
+                  onClick={onOpenIssueReport}
+                  variant="transparent"
+                  size="sm"
+                  pulse={false}
+                  showArrow={false}
+                  label="Report a Problem"
+                  data-no-reveal
+                />
+              </div>
             ) : null}
 
             <button
@@ -239,9 +240,10 @@ export function Header({
         aria-label="Mobile navigation"
         aria-hidden={!isMobileMenuOpen}
         inert={!isMobileMenuOpen}
-        className={`site-navbar fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-border-subtle px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        data-lenis-prevent=""
+        className={`site-navbar fixed inset-y-0 right-0 z-[70] flex w-[min(85vw,320px)] flex-col overflow-y-auto overscroll-contain border-l border-border-subtle px-5 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="relative flex h-11 items-center justify-between pb-4">
+        <div className="relative flex h-12 shrink-0 items-center justify-between pb-4">
           <span className="theme-gradient-text font-body text-base font-semibold">Abu Fazal</span>
           <button
             type="button"
@@ -254,42 +256,78 @@ export function Header({
           </button>
           <ElasticDivider variant="border" position="bottom" />
         </div>
-        <div className="py-6">
+        <div className="flex flex-col gap-4 py-6">
           <RubberLinks currentPath={currentPath} navItems={navItems} LinkComponent={LinkComponent} vertical onNavigate={onCloseMobileMenu} />
-          <NavAnchor
-            LinkComponent={LinkComponent}
-            to={isAuthenticated ? "/account" : "/login"}
-            onClick={onCloseMobileMenu}
-            className="mt-4 flex min-h-11 items-center gap-3 rounded-xl border border-outline-variant bg-surface-container-low px-3 py-2 text-sm text-on-surface"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface text-primary">
-              {isAuthenticated && userProfileImage ? <img src={userProfileImage} alt="" className="h-full w-full object-cover" /> : isAuthenticated ? <span className="font-semibold">{(userName || userEmail || "U").slice(0, 1).toUpperCase()}</span> : <Icon name="user" size={16} />}
-            </span>
-            <span className="min-w-0 truncate">{isAuthenticated ? userName || userEmail || "My account" : "Sign in"}</span>
-          </NavAnchor>
+
+          {isAuthenticated ? (
+            <NavAnchor
+              LinkComponent={LinkComponent}
+              to="/account"
+              onClick={onCloseMobileMenu}
+              className="flex min-h-12 items-center gap-3 rounded-xl border border-border-subtle bg-surface-raised px-3.5 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-surface text-accent">
+                {userProfileImage ? (
+                  <img src={userProfileImage} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="font-semibold">{(userName || userEmail || "U").slice(0, 1).toUpperCase()}</span>
+                )}
+              </span>
+              <span className="min-w-0 truncate">{userName || userEmail || "My Account"}</span>
+            </NavAnchor>
+          ) : LinkComponent === "a" ? (
+            <ThemeCtaButton
+              href="/login"
+              variant="primary"
+              size="md"
+              pulse={false}
+              label="Sign In"
+              onClick={onCloseMobileMenu}
+              className="w-full justify-between"
+              data-no-reveal
+            />
+          ) : (
+            <ThemeCtaButton
+              as={LinkComponent}
+              to="/login"
+              variant="primary"
+              size="md"
+              pulse={false}
+              label="Sign In"
+              onClick={onCloseMobileMenu}
+              className="w-full justify-between"
+              data-no-reveal
+            />
+          )}
         </div>
-        <div className="relative mt-auto pt-5">
+        <div className="relative mt-auto flex flex-col gap-3 pt-5">
           <ElasticDivider variant="border" position="top" />
-          <button
+          <ThemeCtaButton
             type="button"
-            className="relative z-[2] flex w-full items-center justify-between text-sm text-on-surface"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            showArrow={false}
+            label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             onClick={onToggleTheme}
-          >
-            <span>Switch to {theme === "dark" ? "light" : "dark"} theme</span>
-            <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
-          </button>
+            className="relative z-[2] w-full"
+            data-no-reveal
+          />
           {onOpenIssueReport ? (
-            <button
+            <ThemeCtaButton
               type="button"
-              className="relative z-[2] mt-3 flex w-full items-center justify-between text-sm text-on-surface"
+              variant="transparent"
+              size="sm"
+              pulse={false}
+              showArrow={false}
+              label="Report a Problem"
               onClick={() => {
                 onCloseMobileMenu?.();
                 onOpenIssueReport();
               }}
-            >
-              <span>Report a Problem</span>
-              <Icon name="flag" size={17} />
-            </button>
+              className="relative z-[2] w-full"
+              data-no-reveal
+            />
           ) : null}
         </div>
       </nav>

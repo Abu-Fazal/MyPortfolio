@@ -35,6 +35,7 @@ export function ScrollWordText({ text }) {
     let frame = 0;
     let lastTime = 0;
     let visibility = null;
+    let lastRendered = null;
     let width = window.innerWidth;
     let height = window.innerHeight;
     const variations = words.map((_, index) => ({
@@ -54,6 +55,11 @@ export function ScrollWordText({ text }) {
         smoothStep(0, 0.36, progress),
         1 - smoothStep(0.66, 1, progress)
       );
+      // Skip all work immediately when off-screen and already settled.
+      if ((bounds.bottom < -120 || bounds.top > height + 120) && visibility === target) {
+        lastTime = 0;
+        return;
+      }
       const elapsed = lastTime ? Math.min(50, time - lastTime) : 16;
       lastTime = time;
       visibility = visibility === null || motionPreference.matches
@@ -61,13 +67,17 @@ export function ScrollWordText({ text }) {
         : visibility + (target - visibility) * (1 - Math.exp(-elapsed / 85));
       if (Math.abs(target - visibility) < 0.001) visibility = target;
 
-      words.forEach((word, index) => {
-        const variation = variations[index];
-        const visible = clampUnit((visibility - variation.delay) / (1 - variation.delay));
-        const scatter = 1 - visible;
-        word.style.transform = `translate3d(${variation.x * Math.min(width, 1500) * scatter}px, ${variation.y * height * scatter}px, 0) rotateX(${variation.pitch * scatter}deg) rotateZ(${variation.rotation * scatter}deg) scale(${1 + variation.scale * scatter})`;
-        word.style.opacity = String(1 - scatter * 0.94);
-      });
+      if (lastRendered !== visibility) {
+        lastRendered = visibility;
+        const maxW = Math.min(width, 1500);
+        words.forEach((word, index) => {
+          const variation = variations[index];
+          const visible = clampUnit((visibility - variation.delay) / (1 - variation.delay));
+          const scatter = 1 - visible;
+          word.style.transform = `translate3d(${(variation.x * maxW * scatter).toFixed(1)}px, ${(variation.y * height * scatter).toFixed(1)}px, 0) scale(${(1 + variation.scale * 0.5 * scatter).toFixed(3)})`;
+          word.style.opacity = String((1 - scatter * 0.94).toFixed(3));
+        });
+      }
       if (visibility !== target) frame = window.requestAnimationFrame(draw);
       else lastTime = 0;
     };
@@ -166,11 +176,17 @@ export function TestimonialCards({ testimonials }) {
     const wordValues = words.map(() => null);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let cardOffsets = cards.map((card) => card.offsetTop);
+
+    const measureOffsets = () => {
+      cardOffsets = cards.map((card) => card.offsetTop);
+    };
 
     const update = () => {
       frame = 0;
       const height = window.innerHeight;
-      const top = container.getBoundingClientRect().top;
+      const containerRect = container.getBoundingClientRect();
+      const top = containerRect.top;
       const titleTop = title.getBoundingClientRect().top;
       let moving = false;
       words.forEach((word, index) => {
@@ -178,36 +194,44 @@ export function TestimonialCards({ testimonials }) {
         const previous = wordValues[index] ?? target;
         const value = reducedMotion.matches || Math.abs(target - previous) < 0.001
           ? target : previous + (target - previous) * 0.22;
-        wordValues[index] = value;
-        word.style.setProperty("--word-y", `${(1 - value) * 110}%`);
+        if (wordValues[index] !== value) {
+          wordValues[index] = value;
+          word.style.setProperty("--word-y", `${(1 - value) * 110}%`);
+        }
         if (Math.abs(target - value) >= 0.001) moving = true;
       });
       cards.forEach((card, index) => {
-        const cardTop = top + card.offsetTop;
+        const cardTop = top + (cardOffsets[index] || 0);
         const progress = Math.max(0, Math.min(1, (height - cardTop) / (height * 0.68)));
         const target = reducedMotion.matches ? 1 : progress * progress * (3 - 2 * progress);
         const previous = values[index] ?? target;
         const value = reducedMotion.matches || Math.abs(target - previous) < 0.001
           ? target : previous + (target - previous) * 0.22;
-        values[index] = value;
-        const direction = index % 2 === 0 ? -1 : 1;
-        const remaining = 1 - value;
-        card.style.setProperty("--card-y", `${remaining * 90}px`);
-        card.style.setProperty("--card-rotation", `${direction * remaining * 20}deg`);
-        card.style.setProperty("--card-scale", `${1 - remaining * 0.06}`);
+        if (values[index] !== value) {
+          values[index] = value;
+          const direction = index % 2 === 0 ? -1 : 1;
+          const remaining = 1 - value;
+          card.style.setProperty("--card-y", `${remaining * 90}px`);
+          card.style.setProperty("--card-rotation", `${direction * remaining * 20}deg`);
+          card.style.setProperty("--card-scale", `${1 - remaining * 0.06}`);
+        }
         if (Math.abs(target - value) >= 0.001) moving = true;
       });
       if (moving) frame = requestAnimationFrame(update);
     };
 
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const handleResize = () => {
+      measureOffsets();
+      schedule();
+    };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", handleResize, { passive: true });
     reducedMotion.addEventListener("change", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", handleResize);
       reducedMotion.removeEventListener("change", schedule);
       cancelAnimationFrame(frame);
     };

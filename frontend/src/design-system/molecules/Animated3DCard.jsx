@@ -371,7 +371,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
             transition={{ duration: reducedMotion ? 0 : 0.3 }}
             aria-hidden="true"
           >
-            <div className="h-2.5 w-2.5 rounded-full bg-accent/60 backdrop-blur-sm" />
+            <div className="h-2.5 w-2.5 rounded-full bg-accent/60" />
             {!disabled && !reducedMotion ? (
               <motion.div
                 className="absolute inset-0 h-2.5 w-2.5 rounded-full bg-accent"

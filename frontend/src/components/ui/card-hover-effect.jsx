@@ -5,8 +5,13 @@ import { twMerge } from "tailwind-merge";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion as galleryMotion, useReducedMotion as useGalleryReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ThemeCtaButton } from "../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../design-system/atoms/Divider.jsx";
+import { useThemeStore } from "../../shared/store/index.js";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
@@ -299,55 +304,175 @@ function ServiceGraphic({ variant }) {
 }
 
 export function ScrollCardAccordion({ items }) {
+  const mainRef = useRef(null);
   const listRef = useRef(null);
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
-  const hoverRef = useRef(null);
-  const focusRef = useRef(null);
   const titleId = useId();
-  const [active, setActive] = useState(null);
+  const theme = useThemeStore((state) => state.theme);
+  const [mobileOpen, setMobileOpen] = useState(() => new Set([0]));
+  const [isDesktopMode, setIsDesktopMode] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches
+  );
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
-    const list = listRef.current;
-    if (!list) return undefined;
-    const cards = [...list.children];
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let lastScroll = window.scrollY;
-    list.dataset.observe = "true";
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.dataset.visible = "true";
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05 });
-    cards.forEach((card) => observer.observe(card));
+    if (typeof window === "undefined") return undefined;
+    const media = window.matchMedia("(min-width: 768px)");
+    const onChange = () => setIsDesktopMode(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
-    const update = () => {
-      frame = 0;
-      if (hoverRef.current !== null || focusRef.current !== null || reduced.matches) return;
-      const rect = list.getBoundingClientRect();
-      const trigger = window.innerHeight * 0.52 - rect.top;
-      const index = trigger >= 0 && trigger <= rect.height
-        ? Math.min(items.length - 1, Math.floor(trigger / (rect.height / items.length))) : null;
-      setActive(index);
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    const list = listRef.current;
+    if (!main || !list || !items.length) return undefined;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !isDesktopMode) {
+      main.style.minHeight = "";
+      delete list.dataset.scrubbed;
+      return undefined;
+    }
+
+    const cards = Array.from(list.querySelectorAll(".service-accordion__card"));
+    if (!cards.length) return undefined;
+
+    list.dataset.scrubbed = "true";
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const inactiveText = rootStyles.getPropertyValue("--color-text").trim() || "#141418";
+    const activeText = rootStyles.getPropertyValue("--inverse-on-surface").trim() || "#FFFFFF";
+
+    let bounds = [];
+    const timelines = [];
+
+    const measureExpandedBounds = () => {
+      timelines.forEach((tl) => tl.progress(1));
+      cards.forEach((card) => {
+        const body = card.querySelector(".service-accordion__body");
+        if (body) body.style.gridTemplateRows = "1fr";
+      });
+      const listRect = list.getBoundingClientRect();
+      main.style.minHeight = `${Math.ceil(listRect.height)}px`;
+      bounds = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        return {
+          top: rect.top - listRect.top,
+          bottom: rect.bottom - listRect.top
+        };
+      });
+      timelines.forEach((tl) => {
+        if (tl.scrollTrigger) tl.progress(tl.scrollTrigger.progress);
+      });
     };
-    const onScroll = () => {
-      if (lastScroll === window.scrollY) return;
-      lastScroll = window.scrollY;
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const ctx = gsap.context(() => {
+      // Cuberto section fade-in reveal
+      gsap.fromTo(
+        main,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1.6,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: main,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+
+      // Measure expanded geometry once so scrubbed expansion never causes layout shift
+      measureExpandedBounds();
+
+      cards.forEach((card, index) => {
+        const fillEl = card.querySelector(".service-accordion__fill");
+        const graphicEl = card.querySelector(".service-accordion__graphic");
+        const bodyEl = card.querySelector(".service-accordion__body");
+        const contentEl = card.querySelector(".service-accordion__content");
+        const numEl = card.querySelector(".service-accordion__number");
+        const headBtn = card.querySelector(".service-accordion__head");
+        const exploreBtn = card.querySelector(".service-accordion__content .theme-cta-btn");
+
+        // Row 01 stays permanently open (exact Cuberto behavior)
+        if (index === 0) {
+          card.dataset.active = "true";
+          gsap.set(card, { color: activeText });
+          if (fillEl) gsap.set(fillEl, { opacity: 1 });
+          if (graphicEl) gsap.set(graphicEl, { opacity: 1, scale: 1 });
+          if (bodyEl) gsap.set(bodyEl, { gridTemplateRows: "1fr" });
+          if (contentEl) gsap.set(contentEl, { opacity: 1, y: 0 });
+          if (numEl) gsap.set(numEl, { opacity: 0.5 });
+          if (headBtn) headBtn.setAttribute("aria-expanded", "true");
+          if (bodyEl) bodyEl.setAttribute("aria-hidden", "false");
+          if (exploreBtn) exploreBtn.tabIndex = 0;
+          return;
+        }
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: main,
+            start: () => `top+=${bounds[index]?.top ?? 0} center+=20%`,
+            end: () => `top+=${bounds[index]?.bottom ?? 0} center+=30%`,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const isOpen = self.progress > 0.35;
+              card.dataset.active = isOpen ? "true" : "false";
+              if (headBtn) headBtn.setAttribute("aria-expanded", String(isOpen));
+              if (bodyEl) bodyEl.setAttribute("aria-hidden", String(!isOpen));
+              if (exploreBtn) exploreBtn.tabIndex = isOpen ? 0 : -1;
+            }
+          }
+        });
+
+        tl.fromTo(card, { color: inactiveText }, { color: activeText, duration: 1, ease: "power1.out" }, 0);
+        if (fillEl) tl.fromTo(fillEl, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power1.out" }, 0);
+        if (graphicEl) {
+          tl.fromTo(
+            graphicEl,
+            { opacity: 0, scale: 1.06 },
+            { opacity: 1, scale: 1, duration: 1, ease: "none" },
+            0
+          );
+        }
+        if (bodyEl) {
+          tl.fromTo(
+            bodyEl,
+            { gridTemplateRows: "0fr" },
+            { gridTemplateRows: "1fr", duration: 1, ease: "none" },
+            0
+          );
+        }
+        if (numEl) tl.fromTo(numEl, { opacity: 0.2 }, { opacity: 0.5, duration: 1, ease: "power1.out" }, 0);
+        // Staggered inner content reveal: starts at 40% scrub progress (exact Cuberto t=0.4, duration=0.6)
+        if (contentEl) {
+          tl.fromTo(
+            contentEl,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" },
+            0.4
+          );
+        }
+
+        timelines.push(tl);
+      });
+    }, mainRef);
+
+    ScrollTrigger.addEventListener("refreshInit", measureExpandedBounds);
+    ScrollTrigger.refresh();
+
     return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      delete list.dataset.observe;
+      ScrollTrigger.removeEventListener("refreshInit", measureExpandedBounds);
+      ctx.revert();
+      main.style.minHeight = "";
+      delete list.dataset.scrubbed;
     };
-  }, [items.length]);
+  }, [items.length, isDesktopMode, theme]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -356,42 +481,65 @@ export function ScrollCardAccordion({ items }) {
 
   if (!items.length) return null;
 
+  const toggleMobileRow = (index) => {
+    if (isDesktopMode) return;
+    setMobileOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+    window.requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+
   return (
     <>
-      <div ref={listRef} className="service-accordion" onPointerLeave={() => { hoverRef.current = null; }}>
-        {items.map((item, index) => (
-          <article key={item.title} className="service-accordion__card" data-active={active === index}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") { hoverRef.current = index; setActive(index); }
-            }}
-            onPointerLeave={() => { hoverRef.current = null; }}
-            onFocusCapture={(event) => { if (event.target.matches(":focus-visible")) focusRef.current = index; }}
-            onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) focusRef.current = null; }}>
-            <div className="service-accordion__fill" aria-hidden="true" />
-            <ServiceGraphic variant={index} />
-            <button type="button" className="service-accordion__head" aria-expanded={active === index}
-              onClick={(event) => {
-                const toggle = event.detail === 0 || window.matchMedia("(hover: none)").matches;
-                setActive((current) => toggle && current === index ? null : index);
-              }}>
-              <span>{item.title}</span><span className="service-accordion__number">{String(index + 1).padStart(2, "0")}</span>
-            </button>
-            <div className="service-accordion__body" aria-hidden={active !== index}>
-              <div className="service-accordion__clip"><div className="service-accordion__content">
-                <p>{item.description}</p>
-                <ThemeCtaButton
+      <div ref={mainRef} className="service-accordion-wrap">
+        <div ref={listRef} className="service-accordion">
+          {items.map((item, index) => {
+            const isOpen = isDesktopMode ? index === 0 : mobileOpen.has(index);
+            return (
+              <article
+                key={item.title}
+                className="service-accordion__card"
+                data-active={isOpen ? "true" : "false"}
+              >
+                <div className="service-accordion__fill" aria-hidden="true" />
+                <ServiceGraphic variant={index} />
+                <button
                   type="button"
-                  variant="inverse"
-                  size="sm"
-                  label="Explore"
-                  tabIndex={active === index ? 0 : -1}
-                  className="mt-5"
-                  onClick={(event) => { openerRef.current = event.currentTarget; setSelected(index); }}
-                />
-              </div></div>
-            </div>
-          </article>
-        ))}
+                  data-no-cursor-ring=""
+                  className="service-accordion__head"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleMobileRow(index)}
+                >
+                  <span>{item.title}</span>
+                  <span className="service-accordion__number">{String(index + 1).padStart(2, "0")}</span>
+                </button>
+                <div className="service-accordion__body" aria-hidden={!isOpen}>
+                  <div className="service-accordion__clip">
+                    <div className="service-accordion__content">
+                      <p>{item.description}</p>
+                      <ThemeCtaButton
+                        type="button"
+                        variant="inverse"
+                        size="sm"
+                        pulse={false}
+                        label="Explore"
+                        tabIndex={isOpen ? 0 : -1}
+                        className="mt-6"
+                        onClick={(event) => {
+                          openerRef.current = event.currentTarget;
+                          setSelected(index);
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
       <dialog ref={dialogRef} className="service-accordion__dialog" aria-labelledby={titleId}
         onClose={() => { setSelected(null); openerRef.current?.focus(); }}
