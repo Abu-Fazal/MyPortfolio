@@ -10,6 +10,7 @@ import { FanCardDeck } from "../../../design-system/molecules/FanCardDeck.jsx";
 import { Animated3DCard } from "../../../design-system/molecules/Animated3DCard.jsx";
 import { ScrollCardDeck } from "../../../components/ui/card-hover-effect.jsx";
 import { ElectricBorder } from "../../../design-system/atoms/ElectricBorder.jsx";
+import { SplitScrollReveal } from "../../../design-system/atoms/SplitScrollReveal.jsx";
 
 const pillars = [
   {
@@ -161,40 +162,42 @@ export default function AboutPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
+      <SplitScrollReveal className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-12">
-          <div className="md:col-span-4">
-            <FlipTextReveal as="h2" mode="chars" duration={0.95} delay={0.16} ease="expo.out" className="font-headline-lg text-accent">
+          <div data-split-left className="md:col-span-4">
+            <h2 data-split-item className="font-headline-lg text-accent">
               Jamia Academy Experience
-            </FlipTextReveal>
-            <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.28} ease="power4.out" className="mt-space-md font-body-md text-text-secondary">
+            </h2>
+            <p data-split-item className="mt-space-md font-body-md text-text-secondary">
               Teaching computer fundamentals and web development, helping learners understand programming concepts and build practical web projects.
-            </FlipTextReveal>
+            </p>
           </div>
-          <TiltCard>
-            <div className="h-full md:col-span-8">
-              <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
-                <article className="theme-card h-full w-full rounded-[16px] p-space-lg">
-                  <div className="relative z-[2] mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
-                    <div>
-                      <h3 className="theme-gradient-text font-headline-sm">Tech Educator / Web Development Instructor</h3>
-                      <div className="font-code-sm text-text-muted">Jamia Academy</div>
+          <div data-split-right className="h-full md:col-span-8">
+            <TiltCard>
+              <div className="h-full">
+                <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
+                  <article className="theme-card h-full w-full rounded-[16px] p-space-lg">
+                    <div className="relative z-[2] mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
+                      <div>
+                        <h3 className="theme-gradient-text font-headline-sm">Tech Educator / Web Development Instructor</h3>
+                        <div className="font-code-sm text-text-muted">Jamia Academy</div>
+                      </div>
+                      <div className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">DATES: TO CONFIRM</div>
                     </div>
-                    <div className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">DATES: TO CONFIRM</div>
-                  </div>
-                  <p className="relative z-[2] mt-space-md font-body-md text-text-secondary">
-                    I teach Basic and Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript, and Practical Website Development at Jamia Academy. My focus is on clear explanations and practical website building.
-                  </p>
-                  <div className="relative z-[2] mt-space-lg flex flex-wrap gap-space-sm">
-                    {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">{item}</span>)}
-                  </div>
-                </article>
-              </ElectricBorder>
-            </div>
-          </TiltCard>
+                    <p className="relative z-[2] mt-space-md font-body-md text-text-secondary">
+                      I teach Basic and Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript, and Practical Website Development at Jamia Academy. My focus is on clear explanations and practical website building.
+                    </p>
+                    <div className="relative z-[2] mt-space-lg flex flex-wrap gap-space-sm">
+                      {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">{item}</span>)}
+                    </div>
+                  </article>
+                </ElectricBorder>
+              </div>
+            </TiltCard>
+          </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
-      </section>
+      </SplitScrollReveal>
 
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
@@ -223,35 +226,37 @@ export default function AboutPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
+      <SplitScrollReveal className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="grid grid-cols-1 items-center gap-space-lg md:grid-cols-12">
-          <div className="md:col-span-6">
-            <FlipTextReveal as="h2" mode="chars" duration={0.95} delay={0.16} ease="expo.out" className="mb-space-md font-headline-lg text-accent">
+          <div data-split-left className="md:col-span-6">
+            <h2 data-split-item className="mb-space-md font-headline-lg text-accent">
               Development Philosophy
-            </FlipTextReveal>
-            <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.28} ease="power4.out" className="mb-space-md font-body-lg text-text-secondary">
+            </h2>
+            <p data-split-item className="mb-space-md font-body-lg text-text-secondary">
               Great software starts with understanding the problem before writing code. I focus on planning, UI/UX, implementation, testing and deployment so each project stays practical and maintainable.
-            </FlipTextReveal>
-            <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.36} ease="power4.out" className="font-body-md text-text-secondary">
+            </p>
+            <p data-split-item className="font-body-md text-text-secondary">
               I also use AI-assisted development as part of my workflow, while keeping decisions clear and verifying the result.
-            </FlipTextReveal>
+            </p>
           </div>
-          <TiltCard>
-            <div className="h-full md:col-span-6">
-              <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
-                <blockquote className="theme-card flex h-full w-full flex-col justify-between rounded-[16px] p-space-xl">
-                  <div className="relative z-[2] mb-space-lg font-code-sm tracking-widest text-accent">WORKING PHILOSOPHY</div>
-                  <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent relative z-[2] mb-space-xl font-headline-md text-text">
-                    “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
-                  </FlipTextReveal>
-                  <footer className="relative z-[2] font-code-sm text-text-muted">— Abu Fazal</footer>
-                </blockquote>
-              </ElectricBorder>
-            </div>
-          </TiltCard>
+          <div data-split-right className="h-full md:col-span-6">
+            <TiltCard>
+              <div className="h-full">
+                <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
+                  <blockquote className="theme-card flex h-full w-full flex-col justify-between rounded-[16px] p-space-xl">
+                    <div className="relative z-[2] mb-space-lg font-code-sm tracking-widest text-accent">WORKING PHILOSOPHY</div>
+                    <p className="editorial-accent relative z-[2] mb-space-xl font-headline-md text-text">
+                      “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
+                    </p>
+                    <footer className="relative z-[2] font-code-sm text-text-muted">— Abu Fazal</footer>
+                  </blockquote>
+                </ElectricBorder>
+              </div>
+            </TiltCard>
+          </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
-      </section>
+      </SplitScrollReveal>
 
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">

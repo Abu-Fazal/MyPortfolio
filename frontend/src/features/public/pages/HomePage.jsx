@@ -1,11 +1,10 @@
 import React, { Suspense, lazy, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useThemeStore } from "../../../shared/store/index.js";
 import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
+import { SplitScrollReveal } from "../../../design-system/atoms/SplitScrollReveal.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
 import { ToolStack } from "../../../design-system/molecules/ToolStack.jsx";
 import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
@@ -1402,135 +1401,6 @@ function SectionHeading({ eyebrow, title, action }) {
 export default function HomePage() {
   const showLanyard = useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop);
   const theme = useThemeStore((state) => state.theme);
-  const bioRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const section = bioRef.current;
-    if (!section || typeof window === "undefined") return undefined;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const imageWrap = section.querySelector("[data-bio-left]");
-    const imageMove = section.querySelector("[data-bio-move]");
-    const imageEl = section.querySelector("[data-bio-img]");
-    const copyWrap = section.querySelector("[data-bio-right]");
-    const copyItems = Array.from(section.querySelectorAll("[data-bio-copy-item]"));
-    if (!imageWrap || !copyWrap || !copyItems.length) return undefined;
-
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      {
-        desktop: "(min-width: 768px)",
-        mobile: "(max-width: 767px)",
-        reduced: "(prefers-reduced-motion: reduce)"
-      },
-      (context) => {
-        const { desktop, reduced } = context.conditions;
-
-        if (reduced) {
-          gsap.set([imageWrap, imageEl, ...copyItems], { clearProps: "all" });
-          return;
-        }
-
-        // Long, viewport-relative travel so every scroll tick produces visible movement.
-        const imageTravel = () => -window.innerWidth * (desktop ? 0.42 : 0.6);
-        const copyTravel = () => window.innerWidth * (desktop ? 0.38 : 0.6);
-        const CLOSED = "inset(0% 100% 0% 0% round 16px)";
-        const OPEN = "inset(0% 0% 0% 0% round 16px)";
-        const isTallSection = () => section.offsetHeight >= window.innerHeight * 0.92;
-
-        // ENTER: section top at viewport bottom -> section center at viewport center.
-        // Progress is spread across the whole range: image wipes + slides from the left,
-        // heading, paragraphs and button slide in from the right one after another.
-        // scrub: 1.2 adds a soft inertial catch-up so motion glides behind the scroll
-        // instead of snapping to it, while still finishing at screen center.
-        const enterTl = gsap.timeline({
-          defaults: { ease: "power2.out", force3D: true },
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "center center",
-            scrub: 1.2,
-            invalidateOnRefresh: true
-          }
-        });
-
-        enterTl.fromTo(
-          imageWrap,
-          { x: imageTravel, opacity: 0.15, clipPath: CLOSED },
-          { x: 0, opacity: 1, clipPath: OPEN, duration: 1 },
-          0
-        );
-
-        if (imageEl) {
-          enterTl.fromTo(imageEl, { scale: 1.3 }, { scale: 1, duration: 1 }, 0);
-        }
-
-        enterTl.fromTo(
-          copyItems,
-          { x: copyTravel, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.7, stagger: 0.1 },
-          0
-        );
-
-        // EXIT: begins as the section starts leaving the top of the screen.
-        // Elements are clearly seen sliding back out while still on screen,
-        // fully gone exactly when the section bottom leaves the viewport.
-        const exitTl = gsap.timeline({
-          defaults: { ease: "power2.in", force3D: true, immediateRender: false },
-          scrollTrigger: {
-            trigger: section,
-            start: () => (isTallSection() ? "center center" : "top top"),
-            end: "bottom top",
-            scrub: 1.2,
-            invalidateOnRefresh: true
-          }
-        });
-
-        exitTl.fromTo(
-          imageWrap,
-          { x: 0, opacity: 1, clipPath: OPEN },
-          { x: imageTravel, opacity: 0.15, clipPath: CLOSED, duration: 1 },
-          0
-        );
-
-        if (imageEl) {
-          exitTl.fromTo(imageEl, { scale: 1 }, { scale: 1.3, duration: 1 }, 0);
-        }
-
-        exitTl.fromTo(
-          copyItems,
-          { x: 0, opacity: 1 },
-          { x: copyTravel, opacity: 0, duration: 0.7, stagger: 0.1 },
-          0
-        );
-
-        if (imageMove) {
-          gsap.fromTo(
-            imageMove,
-            { yPercent: -6 },
-            {
-              yPercent: 6,
-              ease: "none",
-              scrollTrigger: {
-                trigger: section,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.2,
-                invalidateOnRefresh: true
-              }
-            }
-          );
-        }
-      },
-      section
-    );
-
-    return () => {
-      mm.revert();
-    };
-  }, []);
 
   return (
     <div className="w-full bg-background text-on-surface">
@@ -1707,17 +1577,18 @@ export default function HomePage() {
       </section>
 
 
-      <section ref={bioRef} id="about" data-no-reveal className="home-bio relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
+      <SplitScrollReveal id="about" className="home-bio relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
           <div
-            data-bio-left
+            data-split-left
+            data-split-wipe
             className="home-bio__image relative aspect-[2/1] w-full overflow-hidden rounded-[16px] border border-outline-variant md:col-span-5 md:aspect-[3/2]"
           >
-            <div data-bio-move className="home-bio__move">
+            <div data-split-move className="home-bio__move">
               <div className="home-bio__zoom">
                 <img
-                  data-bio-img
+                  data-split-img
                   src={PROFILE_IMAGE}
                   alt="Sabr Studio project showcase interface"
                   loading="lazy"
@@ -1727,17 +1598,17 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <div data-bio-right className="home-bio__copy md:col-span-7">
-            <h2 data-bio-copy-item className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">
+          <div data-split-right className="home-bio__copy md:col-span-7">
+            <h2 data-split-item className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">
               Driven by code, grounded in purpose.
             </h2>
-            <p data-bio-copy-item className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
+            <p data-split-item className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
             </p>
-            <p data-bio-copy-item className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
+            <p data-split-item className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
             </p>
-            <div data-bio-copy-item className="mt-6 w-fit">
+            <div data-split-item className="mt-6 w-fit">
               <ThemeCtaButton
                 as={Link}
                 to="/about"
@@ -1750,7 +1621,7 @@ export default function HomePage() {
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
-      </section>
+      </SplitScrollReveal>
 
 
       <section id="journal" className="home-journal-section px-6 py-14 sm:px-8 md:py-20">

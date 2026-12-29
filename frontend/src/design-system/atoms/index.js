@@ -17,5 +17,6 @@ export { Toggle } from "./Toggle.jsx";
 export { Spinner } from "./Spinner.jsx";
 export { Divider, ElasticDivider } from "./Divider.jsx";
 export { ScrollTiltCard } from "./ScrollTiltCard.jsx";
+export { SplitScrollReveal, SPLIT_SCROLL_REVEAL_CONFIG } from "./SplitScrollReveal.jsx";
 export { TiltCard } from "./TiltCard.jsx";
 export { ElectricBorder } from "./ElectricBorder.jsx";

@@ -196,6 +196,9 @@
   --warning: #A16207;
   --error: #B91C1C;
   --info: #1D4ED8;
+  /* Real-life high-voltage electric arc palette (Light Mode) */
+  --electric-core: #0088FF;
+  --electric-glow: #3B4BFF;
 
   /* Unified Gaming + Apple + Sheryians Card System */
   --ease-cuberto: cubic-bezier(0.16, 1, 0.3, 1);
@@ -473,6 +476,9 @@
   --warning: #FBBF24;
   --error: #F87171;
   --info: #60A5FA;
+  /* Real-life high-voltage electric arc palette (Dark Mode) */
+  --electric-core: #66DCFF;
+  --electric-glow: #3B5BFF;
 
   /* Unified Gaming + Apple + Sheryians Card System (Dark) */
   --card-bg-theme: linear-gradient(145deg, rgba(255, 154, 69, 0.11) 0%, rgba(232, 100, 168, 0.09) 48%, rgba(174, 123, 255, 0.13) 100%), rgba(16, 15, 22, 0.95);
@@ -684,9 +690,10 @@ h1.font-display-xl { font-size: var(--text-display-1) !important; }
 .home-bio {
   overflow-x: clip;
 }
-.home-bio [data-bio-left],
-.home-bio [data-bio-copy-item],
-.home-bio [data-bio-img] {
+.split-scroll-reveal [data-split-panel],
+.split-scroll-reveal [data-split-item],
+.split-scroll-reveal [data-split-img],
+.split-scroll-reveal [data-split-move] {
   will-change: transform, opacity;
   backface-visibility: hidden;
 }
