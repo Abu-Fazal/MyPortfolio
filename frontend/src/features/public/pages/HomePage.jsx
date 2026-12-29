@@ -1346,12 +1346,15 @@ function HomeCaseStudies() {
         ))}
       </div>
       <div className="home-showcase__actions">
-        <Link to="/work" className="home-showcase__cta">
-          View All Projects
-          <i aria-hidden="true" className="home-showcase__cta-icon">
-            <Icon name="north_east" size={13} />
-          </i>
-        </Link>
+        <ThemeCtaButton
+          as={Link}
+          to="/work"
+          variant="primary"
+          size="lg"
+          label="View All Projects"
+          className="w-full sm:w-auto"
+          data-no-reveal
+        />
       </div>
     </div>
   );
@@ -1579,9 +1582,15 @@ export default function HomePage() {
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
             </p>
-            <Link to="/about" className="home-bio__link mt-6 inline-flex items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:text-on-surface-variant">
-              <span>Read Full Bio</span> <Icon name="arrow_forward" size={15} />
-            </Link>
+            <ThemeCtaButton
+              as={Link}
+              to="/about"
+              variant="primary"
+              size="md"
+              label="Read Full Bio"
+              className="mt-6 w-fit"
+              data-no-reveal
+            />
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -1593,7 +1602,17 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
             title="Thoughts & Writings"
-            action={<Link to="/journal" className="w-fit font-code-sm uppercase text-text underline underline-offset-4 hover:text-accent">View All Articles</Link>}
+            action={
+              <ThemeCtaButton
+                as={Link}
+                to="/journal"
+                variant="transparent"
+                size="sm"
+                label="View All Articles"
+                className="w-fit shrink-0"
+                data-no-reveal
+              />
+            }
           />
           <CardHoverEffect
             items={JOURNAL_ARTICLES}
@@ -1604,7 +1623,15 @@ export default function HomePage() {
                 <p className="relative z-[2] font-code-sm uppercase text-text-muted">{article.date}</p>
                 <h3 className="relative z-[2] mt-3 font-serif text-base font-semibold leading-snug text-text">{article.title}</h3>
                 <p className="relative z-[2] mt-3 flex-1 font-body-md leading-relaxed text-text-secondary">{article.excerpt}</p>
-                <Link to={`/journal/${article.slug}`} className="relative z-[2] mt-5 w-fit font-code-sm font-semibold uppercase text-accent underline underline-offset-4 hover:opacity-80">Read Article →</Link>
+                <ThemeCtaButton
+                  as={Link}
+                  to={`/journal/${article.slug}`}
+                  variant="inverse"
+                  size="sm"
+                  label="Read Article"
+                  className="relative z-[2] mt-5 w-fit"
+                  data-no-reveal
+                />
               </article>
             )}
           />
@@ -1625,13 +1652,25 @@ export default function HomePage() {
           <p className="relative z-[2] mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
             Have a project idea, collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </p>
-          <div className="relative z-[2] mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
-            <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] bg-cta-bg px-5 py-3 font-serif text-sm uppercase text-cta-text transition-opacity hover:opacity-90 md:flex-none">
-              abufazal460@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] border border-border-strong px-5 py-3 font-serif text-sm uppercase text-text transition-colors hover:bg-surface-raised md:flex-none">
-              Connect on LinkedIn
-            </a>
+          <div className="relative z-[2] mt-7 flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
+            <ThemeCtaButton
+              href="mailto:abufazal460@gmail.com"
+              variant="primary"
+              size="lg"
+              label="abufazal460@gmail.com"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
+            <ThemeCtaButton
+              href="https://www.linkedin.com/in/abu-fazal-1950703a6/"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="inverse"
+              size="lg"
+              label="Connect on LinkedIn"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
           </div>
         </div>
       </section>
@@ -1651,6 +1690,8 @@ export default function HomePage() {
             labels={{ name: "Your Name", email: "Email Address", message: "Project Details" }}
             messagePlaceholder="Tell me about your timeline and technical scope..."
             submitLabel="Send Transmission"
+            useThemeCta
+            submitButtonVariant="transparent"
             formClassName="!gap-4 md:!gap-5 [&>div:first-child]:!gap-4 [&_input]:!h-[50px] [&_input]:!rounded-none [&_input]:!border-outline-variant [&_input]:!bg-surface-container-low [&_input]:!px-4 [&_input]:!py-3 md:[&_input]:!h-14 md:[&_input]:!py-4 [&_textarea]:!min-h-[108px] [&_textarea]:!resize-none [&_textarea]:!rounded-none [&_textarea]:!border-outline-variant [&_textarea]:!bg-surface-container-low [&_textarea]:!px-4 [&_textarea]:!py-3 [&_label]:!font-serif [&_label]:!text-[11px] [&_label]:!uppercase [&_label]:!tracking-wide"
             submitButtonClassName="!min-h-[50px] !rounded-none !font-serif !text-sm !font-normal !bg-primary !text-on-primary !border-primary uppercase tracking-wide w-full sm:w-[294px] md:!min-h-[58px]"
           />

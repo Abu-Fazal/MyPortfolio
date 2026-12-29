@@ -3,8 +3,7 @@ import { LeafThrough } from "leafthrough/react";
 import * as pdfjs from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { toBlob } from "html-to-image";
-import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import { sanitizeHtml } from "../../../shared/utils/sanitize-html.js";
@@ -40,18 +39,32 @@ function PageTurnStage({ pages, pageAspect, title, startPage = 0 }) {
           style={{ width: "100%", height: "clamp(27rem, 76vh, 52rem)" }}
         />
       </div>
-      <div className="flex items-center justify-between gap-space-3">
-        <Button variant="outline" size="sm" onClick={() => readerRef.current?.prev()} aria-label="Previous pages">
-          <Icon name="arrowLeft" size={16} />
-          Previous
-        </Button>
-        <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300" aria-live="polite">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ThemeCtaButton
+          type="button"
+          variant="inverse"
+          size="sm"
+          pulse={false}
+          showArrow={false}
+          label="Previous"
+          onClick={() => readerRef.current?.prev()}
+          aria-label="Previous pages"
+          data-no-reveal
+        />
+        <Text scale={200} className="text-text-secondary" aria-live="polite">
           {makePageLabel({ visiblePages, pageCount: pages.length })}
         </Text>
-        <Button variant="outline" size="sm" onClick={() => readerRef.current?.next()} aria-label="Next pages">
-          Next
-          <Icon name="arrowRight" size={16} />
-        </Button>
+        <ThemeCtaButton
+          type="button"
+          variant="primary"
+          size="sm"
+          pulse={false}
+          showArrow={false}
+          label="Next"
+          onClick={() => readerRef.current?.next()}
+          aria-label="Next pages"
+          data-no-reveal
+        />
       </div>
       <Text scale={100} className="text-center text-mono-grey-400 dark:text-mono-grey-300">
         Drag or tap a page, use the buttons, or use the arrow keys while the reader is focused.

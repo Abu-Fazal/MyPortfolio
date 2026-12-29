@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../atoms/Button.jsx";
-import { Icon } from "../atoms/Icon.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Tag } from "../atoms/Tag.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { ImageFrame } from "../molecules/ImageFrame.jsx";
@@ -63,29 +62,41 @@ export function ProjectCard({ project }) {
           {project.shortDescription}
         </Text>
 
-        <div className="mt-auto flex flex-wrap gap-space-2 pt-space-2">
-          <Link to={detailsUrl}>
-            <Button variant="solid" size="sm">
-              Details
-            </Button>
-          </Link>
+        <div className="relative z-[2] mt-auto flex flex-wrap gap-2 pt-space-2">
+          <ThemeCtaButton
+            as={Link}
+            to={detailsUrl}
+            variant="primary"
+            size="sm"
+            pulse={false}
+            label="Details"
+            data-no-reveal
+          />
 
           {project.githubUrl ? (
-            <ExternalLink href={project.githubUrl}>
-              <Button variant="coalOutline" size="sm">
-                <Icon name="github" size={14} />
-                GitHub
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="inverse"
+              size="sm"
+              pulse={false}
+              label="GitHub"
+              data-no-reveal
+            />
           ) : null}
 
           {project.liveUrl ? (
-            <ExternalLink href={project.liveUrl}>
-              <Button variant="outline" size="sm">
-                <Icon name="externalLink" size={14} />
-                Live
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="transparent"
+              size="sm"
+              pulse={false}
+              label="Live"
+              data-no-reveal
+            />
           ) : null}
         </div>
       </div>

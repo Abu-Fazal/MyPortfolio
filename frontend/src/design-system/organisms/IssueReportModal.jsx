@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "../atoms/Button.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Label } from "../atoms/Label.jsx";
 import { Select } from "../atoms/Select.jsx";
@@ -107,9 +107,16 @@ export function IssueReportModal({ open, onClose }) {
           <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             Thank you. I have received your report and will review it as soon as possible.
           </Text>
-          <Button variant="outline" size="sm" onClick={onClose}>
-            Close
-          </Button>
+          <ThemeCtaButton
+            type="button"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            showArrow={false}
+            label="Close"
+            onClick={onClose}
+            data-no-reveal
+          />
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-3">
@@ -185,13 +192,25 @@ export function IssueReportModal({ open, onClose }) {
             </Text>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-end gap-space-2">
-            <Button variant="coalOutline" size="sm" type="button" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button size="sm" type="submit" loading={isSubmitting}>
-              Submit report
-            </Button>
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+            <ThemeCtaButton
+              type="button"
+              variant="inverse"
+              size="sm"
+              pulse={false}
+              showArrow={false}
+              label="Cancel"
+              onClick={onClose}
+              data-no-reveal
+            />
+            <ThemeCtaButton
+              type="submit"
+              variant="primary"
+              size="sm"
+              loading={isSubmitting}
+              label="Submit report"
+              data-no-reveal
+            />
           </div>
         </form>
       )}

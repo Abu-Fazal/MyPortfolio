@@ -4,7 +4,7 @@ import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-q
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "../atoms/Button.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { FormField } from "../molecules/FormField.jsx";
 import { StateCard } from "../molecules/StateCard.jsx";
@@ -137,11 +137,15 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
             Signed in as {userName || "user"}
           </Text>
         ) : (
-          <Link to="/login">
-            <Button variant="outline" size="sm">
-              Sign in with Google
-            </Button>
-          </Link>
+          <ThemeCtaButton
+            as={Link}
+            to="/login"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            label="Sign in with Google"
+            data-no-reveal
+          />
         )}
       </div>
 
@@ -170,9 +174,15 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
               {submitMutation.error?.message || "Unable to post your comment. Please try again."}
             </Text>
           ) : null}
-          <Button type="submit" size="sm" loading={isSubmitting || submitMutation.isPending}>
-            {replyingTo ? "Post reply" : "Post comment"}
-          </Button>
+          <ThemeCtaButton
+            type="submit"
+            variant="primary"
+            size="sm"
+            loading={isSubmitting || submitMutation.isPending}
+            label={replyingTo ? "Post reply" : "Post comment"}
+            className="w-fit"
+            data-no-reveal
+          />
         </form>
       ) : (
         <div className="flex flex-col items-start gap-space-2 rounded-md bg-mono-grey-50 p-space-3 dark:bg-mono-coal-700">
@@ -182,11 +192,15 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
           <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
             Sign in with Google to comment or reply to another reader.
           </Text>
-          <Link to="/login">
-            <Button variant="outline" size="sm">
-              Sign in with Google
-            </Button>
-          </Link>
+          <ThemeCtaButton
+            as={Link}
+            to="/login"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            label="Sign in with Google"
+            data-no-reveal
+          />
         </div>
       )}
 
@@ -232,9 +246,17 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
             </Text>
 
             <div className="flex flex-col gap-space-2">
-              <Button variant="textOnly" size="sm" onClick={() => startReply(comment)}>
-                Reply
-              </Button>
+              <ThemeCtaButton
+                type="button"
+                variant="transparent"
+                size="sm"
+                pulse={false}
+                showArrow={false}
+                label="Reply"
+                onClick={() => startReply(comment)}
+                className="w-fit"
+                data-no-reveal
+              />
 
               {(repliesByParent.get(comment._id) ?? []).map((reply) => (
                 <div key={reply._id} className="flex flex-col gap-space-2 border-l-2 border-mono-grey-200 pl-space-3 dark:border-mono-grey-700">
@@ -258,14 +280,16 @@ export function CommentSection({ postId, commentsCount = 0, onCountChange }) {
 
       {commentsQuery.hasNextPage ? (
         <div className="flex justify-center">
-          <Button
-            variant="outline"
+          <ThemeCtaButton
+            type="button"
+            variant="inverse"
             size="sm"
+            pulse={false}
             loading={commentsQuery.isFetchingNextPage}
+            label="Load more comments"
             onClick={() => commentsQuery.fetchNextPage()}
-          >
-            Load more comments
-          </Button>
+            data-no-reveal
+          />
         </div>
       ) : null}
     </section>

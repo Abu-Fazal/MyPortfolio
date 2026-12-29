@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../atoms/Button.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Tag } from "../atoms/Tag.jsx";
 import { Text } from "../atoms/Text.jsx";
 
@@ -29,10 +29,28 @@ export function BookCard({ book }) {
         {book.description}
       </Text>
 
-      <div className="relative z-[2] mt-auto flex flex-wrap items-center justify-between gap-space-2">
-        <Link to={`/books/${book.slug}`}><Button variant="solid" size="sm">Open book</Button></Link>
-        {hasContents ? <Link to={`/books/${book.slug}?view=contents`}><Button variant="outline" size="sm">Table of Contents</Button></Link> : null}
-        <Text scale={100} className="text-text-muted">
+      <div className="relative z-[2] mt-auto flex flex-wrap items-center gap-2 pt-1">
+        <ThemeCtaButton
+          as={Link}
+          to={`/books/${book.slug}`}
+          variant="primary"
+          size="sm"
+          pulse={false}
+          label="Open book"
+          data-no-reveal
+        />
+        {hasContents ? (
+          <ThemeCtaButton
+            as={Link}
+            to={`/books/${book.slug}?view=contents`}
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            label="Table of Contents"
+            data-no-reveal
+          />
+        ) : null}
+        <Text scale={100} className="w-full text-text-muted">
           {isFree ? "Free read and download" : "Details and Table of Contents only"}
         </Text>
       </div>

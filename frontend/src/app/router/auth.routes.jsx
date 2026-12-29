@@ -39,10 +39,8 @@ export function buildAuthRouteElements() {
     path: route.path,
     guard: route.guard,
     element:
-      route.path === "/login" ? (
+      route.path === "/login" || route.path === "/admin/login" ? (
         <LoginPage />
-      ) : route.path === "/admin/login" ? (
-        <AdminLoginPage />
       ) : (
         <UserAccountPage />
       )

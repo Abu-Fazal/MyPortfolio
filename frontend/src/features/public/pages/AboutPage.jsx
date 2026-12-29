@@ -1,6 +1,7 @@
 import React from "react";
 import { useThemeStore } from "../../../shared/store/index.js";
 import { PageSEO, PERSON, SITE_URL } from "../../../shared/components/PageSEO.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { FlipTextReveal } from "../../../design-system/atoms/Text.jsx";
@@ -103,13 +104,25 @@ export default function AboutPage() {
             <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.36} stagger={0.018} ease="power4.out" triggerOnScroll={false} className="font-body-lg text-text-secondary">
               I'm Abu Fazal. I build web applications, work on freelance projects, and explore AI-assisted development to turn ideas into practical digital experiences. I also teach computer fundamentals and web development offline at Jamia Academy.
             </FlipTextReveal>
-            <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row md:mt-6 md:w-auto">
-              <a href="#contact" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-cta-bg px-6 py-3 font-serif text-base text-cta-text transition-opacity hover:opacity-90 md:w-auto">
-                Get in Touch <Icon name="arrow_forward" size={18} />
-              </a>
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-border-strong px-6 py-3 font-serif text-base text-text transition-colors hover:bg-surface-raised md:w-auto">
-                <Icon name="fileText" size={18} /> View Resume
-              </a>
+            <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-6 md:w-auto md:gap-4">
+              <ThemeCtaButton
+                href="#contact"
+                variant="primary"
+                size="lg"
+                label="Get in Touch"
+                className="w-full sm:w-auto"
+                data-no-reveal
+              />
+              <ThemeCtaButton
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="inverse"
+                size="lg"
+                label="View Resume"
+                className="w-full sm:w-auto"
+                data-no-reveal
+              />
             </div>
           </div>
           <div className="grid grid-cols-1 gap-4 md:col-span-7 md:grid-cols-2">
@@ -276,9 +289,14 @@ export default function AboutPage() {
           <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.28} ease="power4.out" className="relative z-[2] mb-space-xl font-body-lg text-text-secondary">
             Have a web project, freelance collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </FlipTextReveal>
-          <a href="mailto:abufazal460@gmail.com" className="relative z-[2] inline-flex items-center gap-space-sm rounded-[10px] bg-cta-bg px-space-xl py-space-md font-headline-sm text-cta-text transition-opacity hover:opacity-90">
-            abufazal460@gmail.com <Icon name="mail" size={18} />
-          </a>
+          <ThemeCtaButton
+            href="mailto:abufazal460@gmail.com"
+            variant="transparent"
+            size="lg"
+            label="abufazal460@gmail.com"
+            className="relative z-[2] w-full sm:w-auto"
+            data-no-reveal
+          />
         </div>
       </section>
     </div>

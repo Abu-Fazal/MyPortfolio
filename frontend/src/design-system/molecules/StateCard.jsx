@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "../atoms/Button.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Text } from "../atoms/Text.jsx";
 
@@ -507,9 +507,16 @@ export function StateCard({
       ) : null}
 
       {actionLabel && onAction ? (
-        <Button variant={isError ? "solid" : "outline"} size="sm" onClick={onAction}>
-          {actionLabel}
-        </Button>
+        <ThemeCtaButton
+          type="button"
+          variant={isError ? "primary" : "inverse"}
+          size="sm"
+          pulse={false}
+          showArrow={false}
+          label={actionLabel}
+          onClick={onAction}
+          data-no-reveal
+        />
       ) : null}
     </div>
   );

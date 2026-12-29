@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon } from "../atoms/Icon.jsx";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { ThemeToggle } from "../molecules/ThemeToggle.jsx";
 
@@ -28,17 +28,27 @@ export function AuthTemplate({
 }) {
   return (
     <div className="about-page-bg flex min-h-screen flex-col text-text">
-      <header className="flex items-center justify-between px-space-3 py-space-3 md:px-space-6">
-        <AuthBrandLink
-          LinkComponent={LinkComponent}
-          to="/"
-          className="inline-flex items-center gap-space-2 text-text transition-colors hover:text-accent"
-        >
-          <Icon name="arrowLeft" size={16} />
-          <Text scale={200} weight="medium">
-            Back to Home
-          </Text>
-        </AuthBrandLink>
+      <header className="flex flex-wrap items-center justify-between gap-3 px-space-3 py-space-3 md:px-space-6">
+        {LinkComponent === "a" ? (
+          <ThemeCtaButton
+            href="/"
+            variant="transparent"
+            size="sm"
+            pulse={false}
+            label="Back to Home"
+            data-no-reveal
+          />
+        ) : (
+          <ThemeCtaButton
+            as={LinkComponent}
+            to="/"
+            variant="transparent"
+            size="sm"
+            pulse={false}
+            label="Back to Home"
+            data-no-reveal
+          />
+        )}
 
         <ThemeToggle theme={theme} onToggle={onToggleTheme} showLabel />
       </header>

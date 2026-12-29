@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
@@ -137,9 +136,7 @@ export default function ProjectDetailPage() {
           This project may have been removed or the link may be incorrect. Please browse the Work
           page to see available projects.
         </Text>
-        <Link to="/work">
-          <Button variant="solid">Back to work</Button>
-        </Link>
+        <ThemeCtaButton as={Link} to="/work" variant="primary" size="md" label="Back to work" data-no-reveal />
       </div>
     );
   }
@@ -181,10 +178,7 @@ export default function ProjectDetailPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <PageSEO title={`${project.title} | Projects by Abu Fazal`} description={project.shortDescription || project.description || `Project case study: ${project.title}, built by Abu Fazal.`} path={`/work/${encodeURIComponent(projectSlug)}`} image={project.coverImage?.url || project.thumbnail?.url || undefined} />
       <div>
-        <Link to="/work" className="inline-flex items-center gap-space-1 text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
-          <Icon name="arrowLeft" size={14} />
-          Back to work
-        </Link>
+        <ThemeCtaButton as={Link} to="/work" variant="transparent" size="sm" pulse={false} label="Back to work" data-no-reveal />
       </div>
 
       <section className="flex flex-col gap-space-3">
@@ -210,28 +204,38 @@ export default function ProjectDetailPage() {
           {project.shortDescription}
         </Text>
 
-        <div className="flex flex-wrap gap-space-2">
+        <div className="flex flex-wrap gap-3 pt-1">
           {project.githubUrl ? (
-            <ExternalLink href={project.githubUrl}>
-              <Button variant="coalOutline" size="sm">
-                <Icon name="github" size={14} />
-                GitHub
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="inverse"
+              size="sm"
+              pulse={false}
+              label="GitHub"
+              data-no-reveal
+            />
           ) : null}
           {project.liveUrl ? (
-            <ExternalLink href={project.liveUrl}>
-              <Button variant="outline" size="sm">
-                <Icon name="externalLink" size={14} />
-                Live website
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="transparent"
+              size="sm"
+              pulse={false}
+              label="Live website"
+              data-no-reveal
+            />
           ) : null}
-          <a href="#project-enquiry">
-            <Button variant="solid" size="sm">
-              Discuss a similar project
-            </Button>
-          </a>
+          <ThemeCtaButton
+            href="#project-enquiry"
+            variant="primary"
+            size="sm"
+            label="Discuss a similar project"
+            data-no-reveal
+          />
         </div>
       </section>
 
@@ -429,6 +433,7 @@ export default function ProjectDetailPage() {
               showSubject={false}
               messagePlaceholder={`Ask about ${project.title}, share feedback, or discuss a similar project...`}
               submitLabel="Send project enquiry"
+              useThemeCta
             />
           </section>
         </div>

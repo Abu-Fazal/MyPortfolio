@@ -140,3 +140,17 @@ This file tracks all core architectural decisions accepted for the project.
   - Enforce the **Sushi Color System**: 6 core families (`Red #E23744`, `Yellow #F8D149`, `Blue #2781E7`, `Teal #009999`, `Coal #1C1C1C`, `Grey #4F4F4F`) with 9 shades (`100`–`900`) per family, plus Sushi Spacing (`nano 4px`, `Mini 6px`, `Small 8px`, `Base 12px`, `Loose 24px`, `Alone 32px`) and Elevation Shadows (`1`–`4`: `2px`, `4px`, `8px`, `12px`).
   - Enforce **Automated Anti-Bypass Validation**: Unidirectional imports (`foundations` → `atoms` → `molecules` → `organisms` → `templates` → `pages`) and token integrity are verified automatically via `scripts/validate-design-system.js`, `tests/integration/sushi-design-system.test.js`, `scripts/build.js`, and `.agents/hooks/guardrail-validator.py`.
 - **Consequences:** No AI agent can bypass Atomic Design layering or introduce off-system colors/typography; CI and native tests fail automatically upon violation.
+
+---
+
+### ADR-015: Global Theme-Aware Action Button System (Non-CTA)
+- **Status:** Accepted (User-Mandated Permanent Rule)
+- **Context:** Normal action buttons and links across the portfolio must share one consistent interactive button component (`ThemeCtaButton` in `frontend/src/design-system/atoms/Button.jsx`) supporting Light and Dark modes, responsive scaling (`320px` to `4K`), idle outward pulse wave + shimmer, crop/cut text reveal hover, and no `CustomCursor` snap ring border (`data-no-cursor-ring=""`).
+- **Decision:**
+  - Leave dedicated CTA banner buttons and form submit CTAs untouched unless explicitly requested.
+  - Pick the `ThemeCtaButton` variant based on the **surface background** where the button sits:
+    - **`primary`** (`PrimaryActionButton`): Light mode dark pill (`#141418`, white text) | Dark mode white pill (`#FFFFFF`, black text). Use for main non-CTA actions on clean light/dark page canvases.
+    - **`inverse`** (`InverseActionButton`): Light mode white pill (`#FFFFFF`, dark text) | Dark mode dark pill (`#14131B`, light text). Use for paired opposite buttons, tinted cards (`.theme-card`), and inverted surfaces (such as active service accordion cards).
+    - **`transparent`** (`TransparentActionButton`): Liquid Glass translucent pill with backdrop blur, inner bevels, and outward glow pulse. Use over rich, radial-gradient, shader, or photo backgrounds.
+  - Avoid duplicate inline arrow icons inside `ThemeCtaButton` labels because the animated diagonal arrow circle is built in.
+- **Consequences:** Whenever the user names any section or page, agents apply `ThemeCtaButton` using the background-matching variant rule above without modifying dedicated CTA banners or structural toggle controls.

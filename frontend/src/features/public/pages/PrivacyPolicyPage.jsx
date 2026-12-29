@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { clearAnalyticsConsent } from "../../../shared/utils/analytics-consent.js";
 
@@ -74,15 +74,25 @@ export default function PrivacyPolicyPage() {
           For questions, corrections, or deletion requests related to your information, email
           abufazal460@gmail.com with the details needed to identify the request.
         </Text>
-        <div className="relative z-[2] flex flex-wrap gap-space-2">
-          <Button variant="outline" size="sm" onClick={clearAnalyticsConsent}>
-            Change analytics choice
-          </Button>
-          <Link to="/contact">
-            <Button variant="solid" size="sm">
-              Go to contact
-            </Button>
-          </Link>
+        <div className="relative z-[2] flex flex-wrap gap-3 pt-1">
+          <ThemeCtaButton
+            type="button"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            showArrow={false}
+            label="Change analytics choice"
+            onClick={clearAnalyticsConsent}
+            data-no-reveal
+          />
+          <ThemeCtaButton
+            as={Link}
+            to="/contact"
+            variant="primary"
+            size="sm"
+            label="Go to contact"
+            data-no-reveal
+          />
         </div>
       </section>
     </div>

@@ -1,8 +1,7 @@
 import React from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
@@ -72,12 +71,15 @@ export default function BookDetailPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <PageSEO title={`${book.title} | Abu Fazal`} description={book.description || `Book details for ${book.title}.`} path={`/books/${encodeURIComponent(book.slug || slug)}`} image={book.coverImage?.url || undefined} />
       <div>
-        <Link to="/books">
-          <Button variant="textOnly" size="sm">
-            <Icon name="arrowLeft" size={16} />
-            Back to books
-          </Button>
-        </Link>
+        <ThemeCtaButton
+          as={Link}
+          to="/books"
+          variant="transparent"
+          size="sm"
+          pulse={false}
+          label="Back to books"
+          data-no-reveal
+        />
       </div>
 
       <div className="grid gap-space-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -108,15 +110,26 @@ export default function BookDetailPage() {
             {book.description}
           </Text>
 
-          <div className="flex flex-wrap items-center gap-space-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {isFree ? (
               <>
-                <a href={readUrl} target="_blank" rel="noreferrer">
-                  <Button variant="solid">Read online</Button>
-                </a>
-                <a href={readUrl} download>
-                  <Button variant="outline">Download PDF</Button>
-                </a>
+                <ThemeCtaButton
+                  href={readUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="primary"
+                  size="md"
+                  label="Read online"
+                  data-no-reveal
+                />
+                <ThemeCtaButton
+                  href={readUrl}
+                  download
+                  variant="inverse"
+                  size="md"
+                  label="Download PDF"
+                  data-no-reveal
+                />
               </>
             ) : (
               <Text scale={300} weight="medium" className="text-text">

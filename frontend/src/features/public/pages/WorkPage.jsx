@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
@@ -341,11 +342,60 @@ function WorkSplitSlider({ projects }) {
                 <div className="work-split-count" data-split-line>{String(i + 1).padStart(2, "0")} <span /> {String(count).padStart(2, "0")}</div>
                 <h3 className="work-split-title font-serif" data-split-line>{project.title}</h3>
                 <p className="work-split-description" data-split-line>{project.description}</p>
-                <div className="work-split-actions" data-split-line>
-                  {[["GitHub", project.githubUrl], ["Live URL", project.liveUrl]].map(([label, href]) => href ? (
-                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" tabIndex={i === index ? 0 : -1}>{label}</a>
-                  ) : <button key={label} type="button" disabled title="Link not available">{label}</button>)}
-                  <Link to={`/work/${getProjectSlug(project)}`} tabIndex={i === index ? 0 : -1}>View Project <Icon name="arrow_forward" size={14} /></Link>
+                <div className="flex flex-wrap gap-2.5 sm:gap-3" data-split-line>
+                  {project.githubUrl ? (
+                    <ThemeCtaButton
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="inverse"
+                      size="sm"
+                      label="GitHub"
+                      tabIndex={i === index ? 0 : -1}
+                      data-no-reveal
+                    />
+                  ) : (
+                    <ThemeCtaButton
+                      type="button"
+                      variant="inverse"
+                      size="sm"
+                      label="GitHub"
+                      disabled
+                      title="Link not available"
+                      data-no-reveal
+                    />
+                  )}
+                  {project.liveUrl ? (
+                    <ThemeCtaButton
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="transparent"
+                      size="sm"
+                      label="Live URL"
+                      tabIndex={i === index ? 0 : -1}
+                      data-no-reveal
+                    />
+                  ) : (
+                    <ThemeCtaButton
+                      type="button"
+                      variant="transparent"
+                      size="sm"
+                      label="Live URL"
+                      disabled
+                      title="Link not available"
+                      data-no-reveal
+                    />
+                  )}
+                  <ThemeCtaButton
+                    as={Link}
+                    to={`/work/${getProjectSlug(project)}`}
+                    variant="primary"
+                    size="sm"
+                    label="View Project"
+                    tabIndex={i === index ? 0 : -1}
+                    data-no-reveal
+                  />
                 </div>
               </div>
             ))}
@@ -468,17 +518,58 @@ export default function WorkPage() {
             <div className="hidden flex-wrap gap-2 md:flex">
               {["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"].map((tag) => <span key={tag} className="rounded-full border border-border-subtle bg-surface-raised px-3 py-1 font-code-sm text-text">{tag}</span>)}
             </div>
-            <div className="hidden items-center gap-3 pt-2 md:flex">
-              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-5 py-3 font-semibold text-cta-text transition-opacity hover:opacity-90">Explore Case Study <Icon name="arrow_forward" size={16} /></Link>
-              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[10px] border border-border-strong px-5 py-3 font-semibold text-text transition-colors hover:bg-surface-raised">Live Website <Icon name="externalLink" size={16} /></a>
+            <div className="hidden flex-wrap items-center gap-3 pt-2 md:flex">
+              <ThemeCtaButton
+                as={Link}
+                to="/work/sabr-studio"
+                variant="primary"
+                size="md"
+                label="Explore Case Study"
+                data-no-reveal
+              />
+              <ThemeCtaButton
+                href="https://sabrstudio.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="inverse"
+                size="md"
+                label="Live Website"
+                data-no-reveal
+              />
             </div>
             <div className="mt-1 flex items-center justify-between rounded-[10px] border border-border-subtle bg-surface-raised px-3 py-2 font-code-sm uppercase tracking-wide text-text md:hidden">
               <span>Stack</span><span className="font-semibold">React · Node.js · MongoDB</span>
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-1.5 md:hidden">
-              <a href="https://github.com/Abu-Fazal/Sabr-Studio" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] border border-border-subtle bg-surface-raised font-code-sm text-text"><Icon name="code" size={14} /> GitHub</a>
-              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] border border-border-subtle bg-surface-raised font-code-sm text-text"><Icon name="externalLink" size={14} /> Live URL</a>
-              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] bg-cta-bg font-code-sm text-cta-text"><Icon name="arrow_forward" size={14} /> View Project</Link>
+            <div className="mt-2 flex flex-wrap gap-2 md:hidden">
+              <ThemeCtaButton
+                href="https://github.com/Abu-Fazal/Sabr-Studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="inverse"
+                size="sm"
+                label="GitHub"
+                className="flex-1"
+                data-no-reveal
+              />
+              <ThemeCtaButton
+                href="https://sabrstudio.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="transparent"
+                size="sm"
+                label="Live URL"
+                className="flex-1"
+                data-no-reveal
+              />
+              <ThemeCtaButton
+                as={Link}
+                to="/work/sabr-studio"
+                variant="primary"
+                size="sm"
+                label="View Project"
+                className="w-full"
+                data-no-reveal
+              />
             </div>
           </div>
           <Link to="/work/sabr-studio" className="group relative order-1 block aspect-[2/1] overflow-hidden rounded-[24px] border border-border-subtle shadow-[var(--card-shadow-feature)] md:order-2 md:col-span-5 md:aspect-[1.16/1]">
@@ -545,14 +636,17 @@ export default function WorkPage() {
                 ))}
               </select>
             </label>
-            <button
+            <ThemeCtaButton
               type="button"
               onClick={clearFilters}
               disabled={!hasActiveFilters}
-              className="h-11 rounded-[10px] border border-border-strong bg-surface px-4 font-code-sm uppercase tracking-wide text-text transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Clear filters
-            </button>
+              variant="transparent"
+              size="sm"
+              label="Clear filters"
+              showArrow={false}
+              className="h-11 shrink-0"
+              data-no-reveal
+            />
           </div>
 
           {!projectQuery.data?.length && (
@@ -598,9 +692,15 @@ export default function WorkPage() {
                 <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Test, then deploy</dd>
               </div>
             </dl>
-            <Link to="/contact" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90 sm:w-auto lg:self-center">
-              <Icon name="settings" size={17} /> Start a Conversation
-            </Link>
+            <ThemeCtaButton
+              as={Link}
+              to="/contact"
+              variant="primary"
+              size="md"
+              label="Start a Conversation"
+              className="w-full shrink-0 sm:w-auto lg:self-center"
+              data-no-reveal
+            />
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -610,10 +710,17 @@ export default function WorkPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
           <h2 className="theme-gradient-text font-sans text-2xl font-semibold uppercase leading-tight md:max-w-3xl md:text-3xl">Let's build practical web experiences together.</h2>
           <p className="max-w-3xl font-body-md leading-relaxed text-text-secondary">Have a project idea, collaboration, or teaching enquiry? Share your goals and timeline to discuss the next steps.</p>
-          <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
+          <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
             <label htmlFor="work-contact-email" className="sr-only">Your email address</label>
             <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 text-text placeholder:text-text-muted focus:border-accent focus:outline-none" placeholder="Enter your email address" type="email" required />
-            <button type="submit" className="min-h-12 rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90">Send Enquiry</button>
+            <ThemeCtaButton
+              type="submit"
+              variant="primary"
+              size="md"
+              label="Send Enquiry"
+              className="w-full shrink-0 sm:w-auto"
+              data-no-reveal
+            />
           </form>
         </div>
       </section>

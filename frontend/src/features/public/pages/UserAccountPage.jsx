@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Text } from "../../../design-system/atoms/Text.jsx";
-import { Button } from "../../../design-system/atoms/Button.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Divider } from "../../../design-system/atoms/Divider.jsx";
@@ -176,9 +176,17 @@ export default function UserAccountPage() {
               <p className="mt-2 max-w-xl font-body-sm text-text-muted">Your Google photo appears here until you upload a profile photo of your own.</p>
             </div>
             <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
-              <Button type="button" variant="outline" size="sm" loading={photoUploading} onClick={() => photoInputRef.current?.click()}>
-                {photoUploading ? "Uploading photo…" : user?.profileImage ? "Change photo" : "Upload photo"}
-              </Button>
+              <ThemeCtaButton
+                type="button"
+                variant="transparent"
+                size="sm"
+                pulse={false}
+                showArrow={false}
+                loading={photoUploading}
+                label={user?.profileImage ? "Change photo" : "Upload photo"}
+                onClick={() => photoInputRef.current?.click()}
+                data-no-reveal
+              />
               <span className="font-body-sm text-text-muted">JPG, PNG, WebP, or AVIF · 5 MB max</span>
             </div>
             <input ref={photoInputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={handleProfilePhotoChange} />
@@ -203,7 +211,17 @@ export default function UserAccountPage() {
           {activityQuery.isError ? (
             <div className="relative z-[2] mt-3">
               <p role="alert" className="font-body-md text-text-secondary">Unable to load your journal activity.</p>
-              <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => activityQuery.refetch()}>Retry</Button>
+              <ThemeCtaButton
+                type="button"
+                variant="inverse"
+                size="sm"
+                pulse={false}
+                showArrow={false}
+                label="Retry"
+                className="mt-3"
+                onClick={() => activityQuery.refetch()}
+                data-no-reveal
+              />
             </div>
           ) : null}
           {!activityQuery.isLoading && !activityQuery.isError ? (
@@ -242,18 +260,57 @@ export default function UserAccountPage() {
           <h2 id="account-delete-title" className="relative z-[2] font-serif text-xl font-semibold text-text">Account deletion</h2>
           <p className="relative z-[2] mt-3 font-body-md leading-relaxed text-text-secondary">Deleting your account starts immediately and cannot be undone. All active sessions and refresh tokens are revoked, your newsletter subscription is cancelled, and your likes are deleted with affected like counts recalculated. Your comments and replies remain visible with the author shown as Deleted User, and moderation history is preserved.</p>
           {deleteAccountMutation.isError ? <p role="alert" className="relative z-[2] mt-3 font-body-sm text-error">{deleteAccountMutation.error?.message || "Unable to delete your account. Please try again."}</p> : null}
-          <Button type="button" variant="outline" className="relative z-[2] mt-4" onClick={handleDeleteAccount}>Request account deletion</Button>
+          <ThemeCtaButton
+            type="button"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            showArrow={false}
+            label="Request account deletion"
+            className="relative z-[2] mt-4"
+            onClick={handleDeleteAccount}
+            data-no-reveal
+          />
         </section>
 
         <div className="mt-6 flex justify-end">
-          <Button type="button" variant="outline" loading={signOutPending} onClick={handleSignOut}>Sign out</Button>
+          <ThemeCtaButton
+            type="button"
+            variant="transparent"
+            size="md"
+            pulse={false}
+            loading={signOutPending}
+            label="Sign out"
+            onClick={handleSignOut}
+            data-no-reveal
+          />
         </div>
 
         <Modal open={deletionPending} onClose={handleCancelDeletion} title="Confirm account deletion">
           <p className="font-body-md leading-relaxed text-on-surface-variant">This is your final confirmation. Deleting your account takes effect immediately: all sessions will be revoked, your newsletter subscription will be cancelled, and your likes will be removed with like counts recalculated. Your comments and replies will stay visible as Deleted User, and moderation history will be preserved.</p>
-          <div className="mt-5 flex justify-end gap-3">
-            <Button type="button" variant="outline" onClick={handleCancelDeletion} disabled={deleteAccountMutation.isPending}>Cancel</Button>
-            <Button type="button" variant="solid" onClick={handleConfirmDeletion} loading={deleteAccountMutation.isPending}>Permanently delete account</Button>
+          <div className="mt-5 flex flex-wrap justify-end gap-3">
+            <ThemeCtaButton
+              type="button"
+              variant="inverse"
+              size="sm"
+              pulse={false}
+              showArrow={false}
+              label="Cancel"
+              onClick={handleCancelDeletion}
+              disabled={deleteAccountMutation.isPending}
+              data-no-reveal
+            />
+            <ThemeCtaButton
+              type="button"
+              variant="primary"
+              size="sm"
+              pulse={false}
+              showArrow={false}
+              label="Permanently delete account"
+              onClick={handleConfirmDeletion}
+              loading={deleteAccountMutation.isPending}
+              data-no-reveal
+            />
           </div>
         </Modal>
       </div>

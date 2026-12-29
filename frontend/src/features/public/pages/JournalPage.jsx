@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
@@ -475,8 +477,10 @@ export default function JournalPage() {
     return toArticleCard(journalQuery.data?.items?.[0] || null);
   }, [featuredQuery.data, hasActiveFilters, journalQuery.data, useFallback]);
 
+  const reducedMotion = useReducedMotion();
   const isLoading = journalQuery.isLoading && !useFallback;
   const isFiltering = hasActiveFilters || sortOrder !== "latest";
+  const filterKey = `${category}-${sortOrder}-${meta?.page ?? page}-${query.trim().toLowerCase()}`;
 
   function updateCategory(nextCategory) {
     setCategory(nextCategory);
@@ -572,55 +576,62 @@ export default function JournalPage() {
                 <p className="font-body-md leading-relaxed text-text-secondary">
                   {featuredArticle.excerpt}
                 </p>
-                <Link
+                <ThemeCtaButton
+                  as={Link}
                   to={featuredArticle.href}
-                  className="inline-flex w-fit items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
-                >
-                  Read Featured Article <Icon name="arrow_forward" size={14} />
-                </Link>
+                  variant="primary"
+                  size="md"
+                  label="Read Featured Article"
+                  className="mt-1 w-fit"
+                  data-no-reveal
+                />
               </div>
             </article>
           </div>
         </section>
       ) : null}
 
-      <section className="relative px-6 py-2 sm:px-8 md:pb-8 md:pt-2">
-        <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+      <section className="relative px-6 py-4 sm:px-8 md:pb-8 md:pt-4">
+        <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div
-            className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
+            className="flex min-w-0 flex-wrap items-center gap-2"
             role="group"
             aria-label="Filter journal articles by category"
           >
-            <button
-              type="button"
-              onClick={() => updateCategory("all")}
-              aria-pressed={category === "all"}
-              className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
-                category === "all"
-                  ? "bg-cta-bg text-cta-text"
-                  : "border border-border-subtle bg-surface-raised text-text hover:border-accent"
-              }`}
-            >
-              All Articles
-            </button>
-            {categories.map((item) => (
-              <button
-                key={item.slug}
-                type="button"
-                onClick={() => updateCategory(item.slug)}
-                aria-pressed={category === item.slug}
-                className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
-                  category === item.slug
-                    ? "bg-cta-bg text-cta-text"
-                    : "border border-border-subtle bg-surface-raised text-text hover:border-accent"
-                }`}
-              >
-                {item.name}
-              </button>
-            ))}
+            {[{ slug: "all", name: "All Articles" }, ...categories].map((item) => {
+              const isSelected = category === item.slug;
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  data-no-cursor-ring=""
+                  onClick={() => updateCategory(item.slug)}
+                  aria-pressed={isSelected}
+                  className={`relative inline-flex shrink-0 items-center justify-center rounded-full px-3.5 py-2 font-code-sm text-xs uppercase tracking-wider transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm ${
+                    isSelected
+                      ? "font-semibold text-on-accent"
+                      : "border border-border-subtle bg-surface-raised text-text-secondary hover:border-accent/60 hover:text-text"
+                  }`}
+                >
+                  {isSelected ? (
+                    <motion.span
+                      layoutId="journal-category-pill"
+                      aria-hidden="true"
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 360, damping: 32, mass: 0.85 }
+                      }
+                      className="pointer-events-none absolute inset-0 rounded-full border border-accent bg-accent shadow-md ring-2 ring-accent/30"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.name}</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="flex w-full shrink-0 items-center gap-2 md:w-auto md:gap-4">
-            <label className="relative min-w-0 flex-1 md:w-64 md:flex-none">
+          <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 lg:w-auto lg:shrink-0">
+            <label className="relative min-w-0 flex-1 sm:w-64 lg:flex-none">
               <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-text-muted">
                 <Icon name="search" size={17} />
               </span>
@@ -631,20 +642,23 @@ export default function JournalPage() {
                 placeholder="Search articles..."
                 type="search"
                 aria-label="Search articles"
-                className="h-11 w-full rounded-[10px] border border-border-strong bg-surface px-10 pr-3 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+                className="h-11 w-full rounded-[10px] border border-border-strong bg-surface pl-10 pr-3 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
               />
             </label>
-            <label className="shrink-0">
+            <label className="relative block w-full shrink-0 sm:w-44">
               <span className="sr-only">Sort articles</span>
               <select
                 value={sortOrder}
                 onChange={(event) => updateSortOrder(event.target.value)}
                 aria-label="Sort articles"
-                className="h-11 rounded-[10px] border border-border-strong bg-surface px-3 font-code-sm text-text focus:border-accent focus:outline-none"
+                className="h-11 w-full cursor-pointer appearance-none rounded-[10px] border border-border-strong bg-surface pl-3.5 pr-10 font-code-sm text-text focus:border-accent focus:outline-none"
               >
                 <option value="latest">Sort: Latest</option>
                 <option value="oldest">Sort: Oldest</option>
               </select>
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-text-muted">
+                <Icon name="chevronDown" size={17} />
+              </span>
             </label>
           </div>
         </div>
@@ -671,15 +685,32 @@ export default function JournalPage() {
             />
           </div>
         ) : (
-          <div
-            className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
-            aria-busy={journalQuery.isFetching ? "true" : undefined}
-          >
-            {displayedItems.map((article) => (
-              <article
-                key={article._id || article.slug}
-                className="theme-card group flex flex-col rounded-[16px] p-4 md:p-0"
-              >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={filterKey}
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={reducedMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
+              aria-busy={journalQuery.isFetching ? "true" : undefined}
+            >
+              {displayedItems.map((article, index) => (
+                <motion.article
+                  key={article._id || article.slug}
+                  initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.4,
+                          delay: index * 0.065,
+                          ease: [0.22, 1, 0.36, 1]
+                        }
+                  }
+                  className="theme-card group flex flex-col rounded-[16px] p-4 md:p-0"
+                >
                 <Link
                   to={article.href}
                   className="relative z-[2] mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none"
@@ -716,16 +747,20 @@ export default function JournalPage() {
                   <p className="flex-1 font-body-md leading-relaxed text-text-secondary">
                     {article.excerpt}
                   </p>
-                  <Link
+                  <ThemeCtaButton
+                    as={Link}
                     to={article.href}
-                    className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-accent hover:underline"
-                  >
-                    Read Article <Icon name="arrow_forward" size={14} />
-                  </Link>
+                    variant="inverse"
+                    size="sm"
+                    label="Read Article"
+                    className="mt-2 w-fit"
+                    data-no-reveal
+                  />
                 </div>
-              </article>
-            ))}
-          </div>
+              </motion.article>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         )}
       </section>
 
@@ -776,12 +811,14 @@ export default function JournalPage() {
                 details and Table of Contents previews for paid titles.
               </p>
               <div className="relative z-[2] flex flex-wrap gap-2">
-                <Link
+                <ThemeCtaButton
+                  as={Link}
                   to="/books"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
-                >
-                  Browse Books <Icon name="arrow_forward" size={14} />
-                </Link>
+                  variant="primary"
+                  size="md"
+                  label="Browse Books"
+                  data-no-reveal
+                />
               </div>
             </article>
             <article className="theme-card flex flex-col gap-3 rounded-[16px] p-5 md:p-6">
@@ -797,12 +834,14 @@ export default function JournalPage() {
                 more, with online reading and downloadable PDFs.
               </p>
               <div className="relative z-[2] flex flex-wrap gap-2">
-                <Link
+                <ThemeCtaButton
+                  as={Link}
                   to="/notes"
-                  className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
-                >
-                  Browse Notes <Icon name="arrow_forward" size={14} />
-                </Link>
+                  variant="inverse"
+                  size="md"
+                  label="Browse Notes"
+                  data-no-reveal
+                />
               </div>
             </article>
           </div>
@@ -817,10 +856,18 @@ export default function JournalPage() {
             <p className="mt-2 font-body-md leading-relaxed text-text-secondary">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
           </div>
           <div className="relative z-[2] w-full md:max-w-xl md:flex-1">
-            <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row">
+            <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
               <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
               <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none" />
-              <button type="submit" disabled={newsletterSubmitting} className="h-12 rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90 disabled:opacity-60">{newsletterSubmitting ? "Sending…" : "Subscribe"}</button>
+              <ThemeCtaButton
+                type="submit"
+                loading={newsletterSubmitting}
+                variant="primary"
+                size="md"
+                label="Subscribe"
+                className="w-full shrink-0 sm:w-auto"
+                data-no-reveal
+              />
             </form>
             {newsletterStatus ? <p role="status" className="mt-2 font-body-sm text-accent">{newsletterStatus}</p> : null}
           </div>

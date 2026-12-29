@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { ElasticDivider } from "../atoms/Divider.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
@@ -172,14 +173,17 @@ export function Header({
 
           <div className="flex shrink-0 items-center gap-2">
             {onOpenIssueReport ? (
-              <button
+              <ThemeCtaButton
                 type="button"
                 onClick={onOpenIssueReport}
-                className="hidden h-8 items-center gap-1.5 rounded-full border border-outline px-3 text-xs font-medium text-on-surface transition-colors hover:bg-surface-variant lg:inline-flex"
-              >
-                <Icon name="flag" size={14} />
-                <span>Report a Problem</span>
-              </button>
+                variant="transparent"
+                size="sm"
+                pulse={false}
+                showArrow={false}
+                label="Report a Problem"
+                className="hidden lg:inline-flex"
+                data-no-reveal
+              />
             ) : null}
 
             <button
