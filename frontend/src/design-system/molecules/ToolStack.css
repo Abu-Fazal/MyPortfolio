@@ -62,31 +62,64 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
+  overflow: hidden;
   width: var(--ts-cw, 150px);
   height: var(--ts-ch, 196px);
   margin-left: calc(var(--ts-cw, 150px) / -2);
   margin-top: calc(var(--ts-ch, 196px) / -2);
   padding: 12px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--card-border-theme);
   border-radius: 20px;
-  background: var(--surface);
+  background: var(--card-bg-theme);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
   color: var(--text);
   text-align: center;
-  box-shadow: var(--card-shadow-std);
+  box-shadow: var(--card-shadow-feature);
   transition:
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.3s ease,
     border-color 0.3s ease,
+    box-shadow 0.35s ease,
     color 0.3s ease;
   will-change: transform;
 }
 
+.tool-stack__card::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    var(--card-shine-color) 50%,
+    transparent 62%
+  );
+  transform: translateX(-70%);
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+
+.tool-stack__card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.tool-stack__card:hover::after {
+  transform: translateX(70%);
+  opacity: 1;
+}
+
 .dark .tool-stack__card,
 [data-theme="dark"] .tool-stack__card {
-  box-shadow:
-    inset 0 1px 0 var(--card-glass-highlight),
-    0 26px 50px -22px rgba(0, 0, 0, 0.75),
-    0 0 42px -24px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow: var(--card-shadow-feature);
+}
+
+.dark .tool-stack__card:hover,
+[data-theme="dark"] .tool-stack__card:hover {
+  box-shadow: var(--card-shadow-hover);
 }
 
 .tool-stack__card--summary {
@@ -230,7 +263,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tool-stack__deck,
-  .tool-stack__card {
+  .tool-stack__card,
+  .tool-stack__card::after {
     transition: none;
   }
 

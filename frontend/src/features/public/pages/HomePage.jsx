@@ -2,6 +2,7 @@ import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, use
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useThemeStore } from "../../../shared/store/index.js";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
@@ -1345,12 +1346,15 @@ function HomeCaseStudies() {
         ))}
       </div>
       <div className="home-showcase__actions">
-        <Link to="/work" className="home-showcase__cta">
-          View All Projects
-          <i aria-hidden="true" className="home-showcase__cta-icon">
-            <Icon name="north_east" size={13} />
-          </i>
-        </Link>
+        <ThemeCtaButton
+          as={Link}
+          to="/work"
+          variant="primary"
+          size="lg"
+          label="View All Projects"
+          className="w-full sm:w-auto"
+          data-no-reveal
+        />
       </div>
     </div>
   );
@@ -1360,8 +1364,8 @@ function SectionHeading({ eyebrow, title, action }) {
   return (
     <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mb-10">
       <div>
-        {eyebrow ? <p className="mb-2 font-code-sm uppercase tracking-widest text-on-surface-variant">{eyebrow}</p> : null}
-        <h2 className="font-serif text-2xl font-semibold uppercase tracking-tight text-on-surface md:text-3xl">{title}</h2>
+        {eyebrow ? <p className="mb-2 font-code-sm uppercase tracking-widest text-accent">{eyebrow}</p> : null}
+        <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase tracking-tight md:text-3xl">{title}</h2>
       </div>
       {action}
     </div>
@@ -1472,20 +1476,31 @@ export default function HomePage() {
           <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
             Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-16 md:gap-4">
-            <a href="#work" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-cta-bg px-6 py-3 font-serif text-sm uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90 md:min-h-14 md:px-7">
-              View My Work
-            </a>
-            <a href="#enquiry" data-no-reveal className="home-hero-contact inline-flex min-h-12 items-center justify-center rounded-[10px] px-6 py-3 font-serif text-sm uppercase tracking-wide md:min-h-14 md:px-7">
-              Contact Me
-            </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-16 md:gap-4">
+            <ThemeCtaButton
+              href="#work"
+              variant="transparent"
+              size="lg"
+              label="View My Work"
+              className="w-full sm:w-auto"
+              data-no-reveal
+              data-no-cursor-ring
+            />
+            <ThemeCtaButton
+              href="#enquiry"
+              variant="inverse"
+              size="lg"
+              label="Contact Me"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
           </div>
         </div>
       </section>
 
       <section id="intro" className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-          <h2 className="font-serif text-2xl font-semibold leading-tight text-primary md:col-span-4 md:self-center md:text-3xl">
+          <h2 className="theme-gradient-text font-serif text-2xl font-semibold leading-tight md:col-span-4 md:self-center md:text-3xl">
             Turning ideas into practical digital experiences.
           </h2>
           <div className="md:col-span-8">
@@ -1502,9 +1517,9 @@ export default function HomePage() {
                 ["Jamia Academy", "Tech Educator"],
                 ["AI-Assisted", "Development Workflow"]
               ].map(([value, label]) => (
-                <div key={label} className="border border-outline-variant bg-background p-4 md:border-0 md:bg-transparent md:p-0">
-                  <div data-home-reveal className="font-serif text-lg text-primary">{value}</div>
-                  <div data-home-reveal className="mt-1 font-code-sm uppercase text-on-surface-variant">{label}</div>
+                <div key={label} className="theme-card rounded-[16px] p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none md:after:hidden">
+                  <div data-home-reveal className="font-serif text-lg font-semibold text-accent">{value}</div>
+                  <div data-home-reveal className="mt-1 font-code-sm uppercase text-text-secondary">{label}</div>
                 </div>
               ))}
             </div>
@@ -1560,41 +1575,68 @@ export default function HomePage() {
             <img src={PROFILE_IMAGE} alt="Sabr Studio project showcase interface" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
           </div>
           <div className="home-bio__copy md:col-span-7">
-            <h2 className="font-serif text-2xl font-semibold uppercase leading-tight text-primary md:text-3xl">Driven by code, grounded in purpose.</h2>
+            <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">Driven by code, grounded in purpose.</h2>
             <p className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
             </p>
             <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
             </p>
-            <Link to="/about" className="home-bio__link mt-6 inline-flex items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:text-on-surface-variant">
-              <span>Read Full Bio</span> <Icon name="arrow_forward" size={15} />
-            </Link>
+            <ThemeCtaButton
+              as={Link}
+              to="/about"
+              variant="primary"
+              size="md"
+              label="Read Full Bio"
+              className="mt-6 w-fit"
+              data-no-reveal
+            />
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
-      <section id="journal" className="px-6 py-14 sm:px-8 md:py-20">
+      <section id="journal" className="home-journal-section px-6 py-14 sm:px-8 md:py-20">
+        <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
             title="Thoughts & Writings"
-            action={<Link to="/journal" className="w-fit font-code-sm uppercase text-on-surface underline underline-offset-4 hover:text-on-surface-variant">View All Articles</Link>}
+            action={
+              <ThemeCtaButton
+                as={Link}
+                to="/journal"
+                variant="transparent"
+                size="sm"
+                label="View All Articles"
+                className="w-fit shrink-0"
+                data-no-reveal
+              />
+            }
           />
           <CardHoverEffect
             items={JOURNAL_ARTICLES}
+            bare
             className="-mx-2 grid-cols-1 gap-1 py-0 md:grid-cols-1 lg:grid-cols-3 lg:gap-2"
             renderItem={(article) => (
-              <article className="flex flex-col p-5 sm:p-6">
-                <p className="font-code-sm uppercase text-on-surface-variant">{article.date}</p>
-                <h3 className="mt-3 font-serif text-base leading-snug text-primary">{article.title}</h3>
-                <p className="mt-3 flex-1 font-body-md leading-relaxed text-on-surface-variant">{article.excerpt}</p>
-                <Link to={`/journal/${article.slug}`} className="mt-5 w-fit font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">Read Article →</Link>
+              <article className="theme-card flex h-full flex-col rounded-[16px] p-5 sm:p-6">
+                <p className="relative z-[2] font-code-sm uppercase text-text-muted">{article.date}</p>
+                <h3 className="relative z-[2] mt-3 font-serif text-base font-semibold leading-snug text-text">{article.title}</h3>
+                <p className="relative z-[2] mt-3 flex-1 font-body-md leading-relaxed text-text-secondary">{article.excerpt}</p>
+                <ThemeCtaButton
+                  as={Link}
+                  to={`/journal/${article.slug}`}
+                  variant="inverse"
+                  size="sm"
+                  label="Read Article"
+                  className="relative z-[2] mt-5 w-fit"
+                  data-no-reveal
+                />
               </article>
             )}
           />
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
@@ -1602,30 +1644,42 @@ export default function HomePage() {
 
       <FaqAccordion items={HOME_FAQ} />
 
-      <section className="px-6 py-12 sm:px-8 md:py-20">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center rounded-[24px] border border-border-subtle bg-surface px-6 py-14 text-center text-text shadow-[var(--card-shadow-feature)] md:px-10 md:py-20">
-          <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-text md:text-5xl">
+      <section className="home-band-bg px-6 py-12 sm:px-8 md:py-20">
+        <div className="theme-card theme-card--feature mx-auto flex w-full max-w-[1600px] flex-col items-center px-6 py-14 text-center md:px-10 md:py-20">
+          <h2 className="theme-gradient-text relative z-[2] max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight md:text-5xl">
             Let's build something exceptional together.
           </h2>
-          <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
+          <p className="relative z-[2] mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
             Have a project idea, collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </p>
-          <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
-            <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] bg-cta-bg px-5 py-3 font-serif text-sm uppercase text-cta-text transition-opacity hover:opacity-90 md:flex-none">
-              abufazal460@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] border border-border-strong px-5 py-3 font-serif text-sm uppercase text-text transition-colors hover:bg-surface-raised md:flex-none">
-              Connect on LinkedIn
-            </a>
+          <div className="relative z-[2] mt-7 flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
+            <ThemeCtaButton
+              href="mailto:abufazal460@gmail.com"
+              variant="primary"
+              size="lg"
+              label="abufazal460@gmail.com"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
+            <ThemeCtaButton
+              href="https://www.linkedin.com/in/abu-fazal-1950703a6/"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="inverse"
+              size="lg"
+              label="Connect on LinkedIn"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
           </div>
         </div>
       </section>
 
 
-      <section id="enquiry" className="px-6 py-8 sm:px-8 md:py-16">
+      <section id="enquiry" className="home-band-bg px-6 py-8 sm:px-8 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
           <div className="relative mb-5 pb-4 md:mb-8 md:pb-5">
-            <h2 className="font-serif text-sm font-semibold uppercase tracking-wide text-primary md:text-3xl md:tracking-normal">Project Transmission</h2>
+            <h2 className="theme-gradient-text font-serif text-sm font-semibold uppercase tracking-wide md:text-3xl md:tracking-normal">Project Transmission</h2>
             <ElasticDivider variant="border" position="bottom" />
           </div>
           <EnquiryForm
@@ -1636,6 +1690,8 @@ export default function HomePage() {
             labels={{ name: "Your Name", email: "Email Address", message: "Project Details" }}
             messagePlaceholder="Tell me about your timeline and technical scope..."
             submitLabel="Send Transmission"
+            useThemeCta
+            submitButtonVariant="transparent"
             formClassName="!gap-4 md:!gap-5 [&>div:first-child]:!gap-4 [&_input]:!h-[50px] [&_input]:!rounded-none [&_input]:!border-outline-variant [&_input]:!bg-surface-container-low [&_input]:!px-4 [&_input]:!py-3 md:[&_input]:!h-14 md:[&_input]:!py-4 [&_textarea]:!min-h-[108px] [&_textarea]:!resize-none [&_textarea]:!rounded-none [&_textarea]:!border-outline-variant [&_textarea]:!bg-surface-container-low [&_textarea]:!px-4 [&_textarea]:!py-3 [&_label]:!font-serif [&_label]:!text-[11px] [&_label]:!uppercase [&_label]:!tracking-wide"
             submitButtonClassName="!min-h-[50px] !rounded-none !font-serif !text-sm !font-normal !bg-primary !text-on-primary !border-primary uppercase tracking-wide w-full sm:w-[294px] md:!min-h-[58px]"
           />

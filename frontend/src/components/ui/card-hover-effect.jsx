@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion as galleryMotion, useReducedMotion as useGalleryReducedMotion } from "framer-motion";
+import { ThemeCtaButton } from "../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../design-system/atoms/Divider.jsx";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
@@ -378,10 +379,15 @@ export function ScrollCardAccordion({ items }) {
             <div className="service-accordion__body" aria-hidden={active !== index}>
               <div className="service-accordion__clip"><div className="service-accordion__content">
                 <p>{item.description}</p>
-                <button type="button" className="service-accordion__explore" tabIndex={active === index ? 0 : -1}
-                  onClick={(event) => { openerRef.current = event.currentTarget; setSelected(index); }}>
-                  Explore <span aria-hidden="true">↗</span>
-                </button>
+                <ThemeCtaButton
+                  type="button"
+                  variant="inverse"
+                  size="sm"
+                  label="Explore"
+                  tabIndex={active === index ? 0 : -1}
+                  className="mt-5"
+                  onClick={(event) => { openerRef.current = event.currentTarget; setSelected(index); }}
+                />
               </div></div>
             </div>
           </article>

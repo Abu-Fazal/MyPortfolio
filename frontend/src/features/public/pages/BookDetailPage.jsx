@@ -1,8 +1,7 @@
 import React from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
@@ -69,15 +68,18 @@ export default function BookDetailPage() {
   }
 
   return (
-    <div className="flex flex-col gap-space-6 py-space-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <PageSEO title={`${book.title} | Abu Fazal`} description={book.description || `Book details for ${book.title}.`} path={`/books/${encodeURIComponent(book.slug || slug)}`} image={book.coverImage?.url || undefined} />
       <div>
-        <Link to="/books">
-          <Button variant="textOnly" size="sm">
-            <Icon name="arrowLeft" size={16} />
-            Back to books
-          </Button>
-        </Link>
+        <ThemeCtaButton
+          as={Link}
+          to="/books"
+          variant="transparent"
+          size="sm"
+          pulse={false}
+          label="Back to books"
+          data-no-reveal
+        />
       </div>
 
       <div className="grid gap-space-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -96,30 +98,41 @@ export default function BookDetailPage() {
             <Tag tone="info">PDF</Tag>
           </div>
 
-          <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
+          <Text as="h1" scale={800} weight="semibold" className="theme-gradient-text w-fit">
             {book.title}
           </Text>
 
-          <Text scale={400} weight="medium" className="text-mono-grey-500 dark:text-mono-grey-300">
+          <Text scale={400} weight="medium" className="text-text-secondary">
             By {book.author}
           </Text>
 
-          <Text scale={300} className="text-mono-coal-500 dark:text-white">
+          <Text scale={300} className="text-text-secondary">
             {book.description}
           </Text>
 
-          <div className="flex flex-wrap items-center gap-space-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {isFree ? (
               <>
-                <a href={readUrl} target="_blank" rel="noreferrer">
-                  <Button variant="solid">Read online</Button>
-                </a>
-                <a href={readUrl} download>
-                  <Button variant="outline">Download PDF</Button>
-                </a>
+                <ThemeCtaButton
+                  href={readUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="primary"
+                  size="md"
+                  label="Read online"
+                  data-no-reveal
+                />
+                <ThemeCtaButton
+                  href={readUrl}
+                  download
+                  variant="inverse"
+                  size="md"
+                  label="Download PDF"
+                  data-no-reveal
+                />
               </>
             ) : (
-              <Text scale={300} weight="medium" className="text-mono-coal-500 dark:text-white">
+              <Text scale={300} weight="medium" className="text-text">
                 Paid resource: details and Table of Contents only. Reading and downloading are disabled.
               </Text>
             )}
@@ -128,12 +141,12 @@ export default function BookDetailPage() {
       </div>
 
       {(isFree && readUrl) || (!isFree && book.tableOfContents?.length) ? (
-        <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600" aria-labelledby="book-reader">
-          <div className="flex flex-wrap items-center justify-between gap-space-2">
-            <Text as="h2" id="book-reader" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <section className="theme-card flex flex-col gap-space-3 rounded-[16px] p-space-6" aria-labelledby="book-reader">
+          <div className="relative z-[2] flex flex-wrap items-center justify-between gap-space-2">
+            <Text as="h2" id="book-reader" scale={600} weight="semibold" className="text-text">
               Read online
             </Text>
-            <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
+            <Text scale={200} className="text-text-muted">
             {isFree ? "Free public reading" : "Contents preview"}
             </Text>
           </div>

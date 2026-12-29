@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
@@ -58,13 +58,21 @@ function NewsletterForm({ compact = false }) {
   }
 
   return (
-    <section className={`rounded-[16px] border border-border-subtle bg-surface text-text shadow-[var(--card-shadow-std)] ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
-      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold text-text">Journal Updates</h2>
-      <p className="mt-3 font-body-md leading-relaxed text-text-secondary">Get occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
-      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
+    <section className={`theme-card rounded-[16px] ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
+      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="theme-gradient-text relative z-[2] font-sans text-lg font-semibold">Journal Updates</h2>
+      <p className="relative z-[2] mt-3 font-body-md leading-relaxed text-text-secondary">Get occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
+      <form onSubmit={onSubmit} className="relative z-[2] mt-4 flex flex-col gap-3">
         <label htmlFor={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} className="sr-only">Your email</label>
         <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full rounded-[10px] border border-border-strong bg-surface-raised px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none" />
-        <button type="submit" disabled={submitting} className="h-11 w-full rounded-[10px] bg-cta-bg font-code-sm font-semibold uppercase text-cta-text transition-opacity hover:opacity-90 disabled:opacity-60">{submitting ? "Sending…" : "Subscribe"}</button>
+        <ThemeCtaButton
+          type="submit"
+          variant="primary"
+          size="md"
+          loading={submitting}
+          label="Subscribe"
+          className="w-full"
+          data-no-reveal
+        />
       </form>
       {status ? <p role="status" className="mt-3 font-body-sm text-accent">{status}</p> : null}
     </section>
@@ -109,12 +117,37 @@ function ShareActions({ title, compact = false }) {
   }
 
   return (
-    <div className={`flex ${compact ? "flex-col md:flex-row" : "flex-wrap"} gap-2`}>
-      <Button type="button" variant="outline" size="sm" onClick={copyLink} className="!min-h-10 !rounded-none !font-code-sm !uppercase !tracking-wide">
-        <Icon name="copy" size={14} />{copied ? "Copied" : "Copy link"}
-      </Button>
-      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 border border-outline px-3 font-code-sm uppercase tracking-wide text-on-surface hover:bg-surface-variant"><Icon name="linkedin" size={14} />LinkedIn</a>
-      <a href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 border border-outline px-3 font-code-sm uppercase tracking-wide text-on-surface hover:bg-surface-variant"><Icon name="message" size={14} />WhatsApp</a>
+    <div className={`flex ${compact ? "flex-col md:flex-row" : "flex-wrap"} gap-2.5`}>
+      <ThemeCtaButton
+        type="button"
+        variant="inverse"
+        size="sm"
+        pulse={false}
+        showArrow={false}
+        label={copied ? "Copied" : "Copy link"}
+        onClick={copyLink}
+        data-no-reveal
+      />
+      <ThemeCtaButton
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="transparent"
+        size="sm"
+        pulse={false}
+        label="LinkedIn"
+        data-no-reveal
+      />
+      <ThemeCtaButton
+        href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="primary"
+        size="sm"
+        pulse={false}
+        label="WhatsApp"
+        data-no-reveal
+      />
     </div>
   );
 }
@@ -265,7 +298,7 @@ export default function JournalDetailPage() {
   }, [post, preparedContent.html, slug]);
 
   if (postQuery.isLoading) {
-    return <main className="w-full bg-surface px-6 pb-16 pt-24 text-on-surface sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
+    return <main className="w-full px-6 pb-16 pt-24 text-text sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
   }
   if (!post) {
     if (postQuery.isError && !(postQuery.error instanceof ApiClientError && postQuery.error.statusCode === 404)) {
@@ -299,7 +332,7 @@ export default function JournalDetailPage() {
   const relatedArticles = apiRelated.length > 0 ? apiRelated : getSampleRelatedArticles(post.slug, 3);
 
   return (
-    <main className="w-full bg-surface px-6 pb-16 pt-16 text-on-surface sm:px-8">
+    <main className="w-full px-6 pb-16 pt-16 text-text sm:px-8">
       <PageSEO title={`${post.title} | Abu Fazal`} description={post.excerpt || `Read ${post.title} by Abu Fazal.`} path={`/journal/${encodeURIComponent(post.slug || slug)}`} image={cover || undefined} type="article" structuredData={articleSchema} />
       <div
         className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
@@ -317,7 +350,7 @@ export default function JournalDetailPage() {
       <article className="mx-auto max-w-7xl">
         <header className="relative pb-6 pt-10 md:pb-4 md:pt-10">
           <div className="mx-auto max-w-4xl text-center md:text-left">
-            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:text-5xl">{post.title}</h1>
+            <h1 className="theme-gradient-text font-serif text-4xl font-bold leading-tight tracking-tight md:text-5xl">{post.title}</h1>
             {post.excerpt ? <p className="mt-4 font-body-lg leading-relaxed text-on-surface-variant">{post.excerpt}</p> : null}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 font-code-sm uppercase tracking-wide text-on-surface-variant md:justify-start">
               {postCategory ? <span className="bg-surface-container px-2 py-1 text-primary">{postCategory}</span> : null}
@@ -340,9 +373,16 @@ export default function JournalDetailPage() {
               </div>
             </div>
             <div className="relative z-[2] flex w-full items-center gap-2 md:w-auto">
-              <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById("article-share")?.scrollIntoView({ behavior: "smooth", block: "center" })} className="!min-h-10 !flex-1 !rounded-none !font-code-sm !uppercase md:!flex-none">
-                <Icon name="share2" size={14} /> Share
-              </Button>
+              <ThemeCtaButton
+                type="button"
+                variant="transparent"
+                size="sm"
+                pulse={false}
+                label="Share"
+                onClick={() => document.getElementById("article-share")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                className="flex-1 md:flex-none"
+                data-no-reveal
+              />
               {!isSamplePost ? (
                 <div className="flex min-h-10 flex-1 items-center justify-center border border-outline bg-surface-container-low px-3 md:flex-none">
                   <LikeButton postId={post._id} initialLikesCount={post.likesCount ?? 0} />
@@ -368,7 +408,7 @@ export default function JournalDetailPage() {
               dangerouslySetInnerHTML={{ __html: preparedContent.html }}
             />
 
-            <section className="mt-10 border border-outline-variant bg-surface-container-low p-5 md:mt-12 md:p-6" aria-labelledby="author-card-title">
+            <section className="theme-card mt-10 rounded-[16px] p-5 md:mt-12 md:p-6" aria-labelledby="author-card-title">
               <div className="flex items-center gap-4">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary font-serif text-lg text-on-primary">AF</span>
                 <div><h2 id="author-card-title" className="font-sans text-lg font-semibold text-primary">About the Author</h2><p className="font-body-md text-on-surface-variant">{authorName}</p></div>
@@ -409,7 +449,7 @@ export default function JournalDetailPage() {
             <ElasticDivider variant="border" position="top" />
             <div className="mb-6 flex items-end justify-between"><div><p className="font-code-sm uppercase tracking-wide text-on-surface-variant">Further reading</p><h2 id="related-title" className="font-sans text-2xl font-semibold text-primary">Related Articles</h2></div><Link to="/journal" className="font-code-sm uppercase text-primary underline underline-offset-4">View all</Link></div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {relatedArticles.map((item) => <article key={item._id} className="border border-outline-variant p-5"><p className="font-code-sm text-on-surface-variant">{typeof item.categoryId === "string" ? "Journal" : item.categoryId?.name || "Journal"} / {formatDate(item.publishedAt)}</p><h3 className="mt-3 font-sans text-lg font-semibold text-primary"><Link to={`/journal/${item.slug}`} className="hover:underline">{item.title}</Link></h3><p className="mt-3 line-clamp-3 font-body-md text-on-surface-variant">{item.excerpt}</p><Link to={`/journal/${item.slug}`} className="mt-4 inline-flex items-center gap-2 font-code-sm font-semibold uppercase text-primary underline underline-offset-4">Read Article <Icon name="arrow_forward" size={14} /></Link></article>)}
+              {relatedArticles.map((item) => <article key={item._id} className="theme-card flex flex-col rounded-[16px] p-5"><p className="relative z-[2] font-code-sm text-text-muted">{typeof item.categoryId === "string" ? "Journal" : item.categoryId?.name || "Journal"} / {formatDate(item.publishedAt)}</p><h3 className="relative z-[2] mt-3 font-sans text-lg font-semibold text-text"><Link to={`/journal/${item.slug}`} className="hover:underline">{item.title}</Link></h3><p className="relative z-[2] mt-3 flex-1 line-clamp-3 font-body-md text-text-secondary">{item.excerpt}</p><ThemeCtaButton as={Link} to={`/journal/${item.slug}`} variant="inverse" size="sm" pulse={false} label="Read Article" className="relative z-[2] mt-4 w-fit" data-no-reveal /></article>)}
             </div>
           </section>
         ) : null}

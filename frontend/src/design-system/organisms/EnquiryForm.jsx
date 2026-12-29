@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "../atoms/Button.jsx";
+import { Button, ThemeCtaButton } from "../atoms/Button.jsx";
 import { Icon } from "../atoms/Icon.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { FormField } from "../molecules/FormField.jsx";
@@ -48,7 +48,9 @@ export function EnquiryForm({
   formClassName = "",
   submitButtonClassName = "",
   includeProjectDetails = false,
-  privacyNotice = ""
+  privacyNotice = "",
+  useThemeCta = false,
+  submitButtonVariant = "primary"
 }) {
   const resolvedDefaultSubject = (
     subjectDefaultValue || (projectName ? `Project enquiry: ${projectName}` : "")
@@ -110,9 +112,15 @@ export function EnquiryForm({
           Thank you. Your enquiry has been submitted successfully. I will get back to you at the email
           address you provided.
         </Text>
-        <Button variant="coalOutline" size="sm" onClick={() => setSubmitted(false)}>
-          Send another message
-        </Button>
+        <ThemeCtaButton
+          type="button"
+          variant="inverse"
+          size="sm"
+          pulse={false}
+          label="Send another message"
+          onClick={() => setSubmitted(false)}
+          data-no-reveal
+        />
       </div>
     );
   }
@@ -199,13 +207,37 @@ export function EnquiryForm({
       {privacyNotice ? (
         <div className="flex flex-col items-start gap-space-3 pt-space-2 md:flex-row md:items-center md:justify-between">
           <p className="flex-1 font-body-sm text-on-surface-variant">{privacyNotice}</p>
-          <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>{submitLabel}</Button>
+          {useThemeCta ? (
+            <ThemeCtaButton
+              type="submit"
+              variant={submitButtonVariant}
+              size="lg"
+              loading={isSubmitting}
+              label={submitLabel}
+              className="w-full shrink-0 md:w-auto"
+              data-no-reveal
+            />
+          ) : (
+            <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>{submitLabel}</Button>
+          )}
         </div>
       ) : (
       <div>
+        {useThemeCta ? (
+          <ThemeCtaButton
+            type="submit"
+            variant={submitButtonVariant}
+            size="lg"
+            loading={isSubmitting}
+            label={submitLabel}
+            className="w-full sm:w-auto"
+            data-no-reveal
+          />
+        ) : (
           <Button type="submit" size="lg" loading={isSubmitting} className={submitButtonClassName}>
-          {submitLabel}
-        </Button>
+            {submitLabel}
+          </Button>
+        )}
       </div>
       )}
     </form>

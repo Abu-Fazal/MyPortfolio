@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { clearAnalyticsConsent } from "../../../shared/utils/analytics-consent.js";
 
@@ -37,15 +37,15 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="flex flex-col gap-space-6 py-space-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <section className="flex flex-col gap-space-3">
-        <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h1" scale={900} weight="semibold" className="theme-gradient-text w-fit">
           Privacy Policy
         </Text>
-        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="p" scale={500} className="max-w-3xl text-text-secondary">
           This policy describes the personal information handled by this portfolio and how to make a privacy request.
         </Text>
-        <Text scale={200} className="text-mono-grey-400 dark:text-mono-grey-300">
+        <Text scale={200} className="text-text-muted">
           Last updated: December 27, 2026
         </Text>
       </section>
@@ -54,34 +54,46 @@ export default function PrivacyPolicyPage() {
         {sections.map((section) => (
           <article
             key={section.title}
-            className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-white p-space-6 shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+            className="theme-card flex flex-col gap-space-3 rounded-[16px] p-space-6"
           >
-            <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
+            <Text as="h2" scale={600} weight="semibold" className="relative z-[2] text-text">
               {section.title}
             </Text>
-            <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
+            <Text scale={300} className="relative z-[2] text-text-secondary">
               {section.body}
             </Text>
           </article>
         ))}
       </section>
 
-      <section className="flex flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600">
-        <Text as="h2" scale={600} weight="semibold" className="text-mono-coal-500 dark:text-white">
+      <section className="theme-card theme-card--feature flex flex-col items-start gap-space-3 p-space-6">
+        <Text as="h2" scale={600} weight="semibold" className="theme-gradient-text relative z-[2]">
           Contact about privacy
         </Text>
-        <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
+        <Text scale={300} className="relative z-[2] text-text-secondary">
           For questions, corrections, or deletion requests related to your information, email
           abufazal460@gmail.com with the details needed to identify the request.
         </Text>
-        <Button variant="outline" size="sm" onClick={clearAnalyticsConsent}>
-          Change analytics choice
-        </Button>
-        <Link to="/contact">
-          <Button variant="solid" size="sm">
-            Go to contact
-          </Button>
-        </Link>
+        <div className="relative z-[2] flex flex-wrap gap-3 pt-1">
+          <ThemeCtaButton
+            type="button"
+            variant="inverse"
+            size="sm"
+            pulse={false}
+            showArrow={false}
+            label="Change analytics choice"
+            onClick={clearAnalyticsConsent}
+            data-no-reveal
+          />
+          <ThemeCtaButton
+            as={Link}
+            to="/contact"
+            variant="primary"
+            size="sm"
+            label="Go to contact"
+            data-no-reveal
+          />
+        </div>
       </section>
     </div>
   );

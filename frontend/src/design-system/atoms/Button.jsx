@@ -52,3 +52,138 @@ export function Button({
     </button>
   );
 }
+
+/**
+ * Global shared animated button system with 3 theme-aware variants:
+ * - "primary": solid high-contrast pill + gradient arrow circle (Sheryians style)
+ * - "transparent": glass/outline opposite button for paired actions
+ * - "inverse": opposite solid contrast button for alternate/dark surfaces
+ * Supports `<button>`, `<a href>`, and React Router links (`as={Link} to="..."`).
+ * Responsive from 320px to 4K with Light & Dark mode support.
+ */
+export function ThemeCtaButton({
+  label,
+  hoverLabel,
+  variant = "primary",
+  size = "md",
+  pulse,
+  href,
+  to,
+  as: Component,
+  disabled = false,
+  loading = false,
+  type = "button",
+  className = "",
+  showArrow = true,
+  children,
+  ...props
+}) {
+  const resolvedVariant =
+    variant === "transparent" || variant === "inverse" ? variant : "primary";
+  const resolvedSize = size === "sm" || size === "lg" ? size : "md";
+  const shouldPulse = pulse ?? true;
+  const isDisabled = disabled || loading;
+  const primaryText = loading ? "Loading…" : (label ?? children);
+  const secondaryText = loading ? "Loading…" : (hoverLabel ?? primaryText);
+  const spacerText =
+    typeof primaryText === "string" &&
+    typeof secondaryText === "string" &&
+    secondaryText.length > primaryText.length
+      ? secondaryText
+      : primaryText;
+
+  const content = (
+    <>
+      <span className="theme-cta-btn__label">
+        <span aria-hidden="true" className="theme-cta-btn__spacer">
+          {spacerText}
+        </span>
+        <span className="theme-cta-btn__text theme-cta-btn__text--one">
+          {primaryText}
+        </span>
+        <span aria-hidden="true" className="theme-cta-btn__text theme-cta-btn__text--two">
+          {secondaryText}
+        </span>
+      </span>
+      {showArrow && !loading ? (
+        <span aria-hidden="true" className="theme-cta-btn__icon">
+          <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2 10L10 2M4 2h6v6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      ) : null}
+    </>
+  );
+
+  const classes = [
+    "theme-cta-btn",
+    `theme-cta-btn--${resolvedVariant}`,
+    `theme-cta-btn--${resolvedSize}`,
+    shouldPulse ? "theme-cta-btn--pulse" : "",
+    !showArrow || loading ? "theme-cta-btn--no-arrow" : "",
+    className
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  if (Component && to) {
+    return (
+      <Component
+        to={to}
+        data-no-cursor-ring=""
+        aria-disabled={isDisabled || undefined}
+        aria-busy={loading || undefined}
+        className={classes}
+        {...props}
+      >
+        {content}
+      </Component>
+    );
+  }
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        data-no-cursor-ring=""
+        aria-disabled={isDisabled || undefined}
+        aria-busy={loading || undefined}
+        className={classes}
+        {...props}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      data-no-cursor-ring=""
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
+      className={classes}
+      {...props}
+    >
+      {content}
+    </button>
+  );
+}
+
+export function PrimaryActionButton(props) {
+  return <ThemeCtaButton {...props} variant="primary" />;
+}
+
+export function TransparentActionButton(props) {
+  return <ThemeCtaButton {...props} variant="transparent" />;
+}
+
+export function InverseActionButton(props) {
+  return <ThemeCtaButton {...props} variant="inverse" />;
+}

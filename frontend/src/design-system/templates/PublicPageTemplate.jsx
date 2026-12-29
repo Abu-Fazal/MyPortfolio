@@ -62,6 +62,24 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
         return false;
       }
 
+      const isGradientText = target.classList.contains("theme-gradient-text");
+      if (isGradientText) {
+        target.dataset.gradientSplit = isChars ? "chars" : "words";
+        const targetRect = target.getBoundingClientRect();
+        const width = Math.max(1, targetRect.width);
+        const height = Math.max(1, targetRect.height);
+        units.forEach((unit) => {
+          const rect = unit.getBoundingClientRect();
+          unit.style.backgroundImage = "var(--accent-grad)";
+          unit.style.backgroundSize = `${width}px ${height}px`;
+          unit.style.backgroundPosition = `${-(rect.left - targetRect.left)}px ${-(rect.top - targetRect.top)}px`;
+          unit.style.backgroundRepeat = "no-repeat";
+          unit.style.webkitBackgroundClip = "text";
+          unit.style.backgroundClip = "text";
+          unit.style.webkitTextFillColor = "transparent";
+        });
+      }
+
       const maxBudget = isChars ? 0.52 : 0.42;
       const minBudget = isChars ? 0.14 : 0.12;
       const perUnit = isChars ? 0.022 : 0.018;
@@ -86,6 +104,9 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
           if (split.isSplit && !target.hasAttribute("data-keep-split")) {
             split.revert();
             splits.delete(split);
+            if (isGradientText) {
+              delete target.dataset.gradientSplit;
+            }
           }
         }
       });
@@ -208,6 +229,11 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
         if (split.isSplit) split.revert();
       });
       splits.clear();
+      roots.forEach((root) => {
+        root.querySelectorAll("[data-gradient-split]").forEach((el) => {
+          delete el.dataset.gradientSplit;
+        });
+      });
       context.revert();
     };
   }, [contentRef, footerRef, routeKey]);
@@ -226,7 +252,7 @@ export function PublicPageTemplate({ header, footer, children, mainClassName = "
   useAnimatedContent(contentRef, footerRef, location.pathname);
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface text-on-surface">
+    <div className="about-page-bg flex min-h-screen flex-col text-text">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xs focus:bg-primary focus:px-space-3 focus:py-space-2 focus:text-on-primary focus:shadow-mono-2"

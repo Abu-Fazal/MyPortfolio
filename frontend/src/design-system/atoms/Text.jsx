@@ -107,6 +107,24 @@ export function FlipTextReveal({
           return;
         }
 
+        const isGradientText = container.classList.contains("theme-gradient-text");
+        if (isGradientText) {
+          container.dataset.gradientSplit = splitMode;
+          const containerRect = container.getBoundingClientRect();
+          const width = Math.max(1, containerRect.width);
+          const height = Math.max(1, containerRect.height);
+          targets.forEach((unit) => {
+            const rect = unit.getBoundingClientRect();
+            unit.style.backgroundImage = "var(--accent-grad)";
+            unit.style.backgroundSize = `${width}px ${height}px`;
+            unit.style.backgroundPosition = `${-(rect.left - containerRect.left)}px ${-(rect.top - containerRect.top)}px`;
+            unit.style.backgroundRepeat = "no-repeat";
+            unit.style.webkitBackgroundClip = "text";
+            unit.style.backgroundClip = "text";
+            unit.style.webkitTextFillColor = "transparent";
+          });
+        }
+
         const totalBudget = splitMode === "chars" ? 0.52 : splitMode === "words" ? 0.42 : 0.34;
         const perUnit = stagger !== undefined ? stagger : splitMode === "chars" ? 0.022 : 0.024;
         const amount = Math.min(totalBudget, Math.max(0.14, targets.length * perUnit));
@@ -135,6 +153,9 @@ export function FlipTextReveal({
           onComplete: () => {
             if (activeSplit?.isSplit) {
               activeSplit.revert();
+            }
+            if (isGradientText) {
+              delete container.dataset.gradientSplit;
             }
           }
         });
@@ -183,6 +204,7 @@ export function FlipTextReveal({
       if (activeSplit?.isSplit) {
         activeSplit.revert();
       }
+      delete container.dataset.gradientSplit;
       ctx?.revert();
     };
   }, [contentKey, replayKey, mode, duration, delay, stagger, ease, perspective, fromYPercent, fromRotateX, triggerOnScroll, start]);

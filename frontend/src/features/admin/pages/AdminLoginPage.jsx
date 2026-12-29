@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
+import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { FormField } from "../../../design-system/molecules/FormField.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { authApi } from "../../../services/api/auth.api.js";
 import { useAuthStore } from "../../../shared/store/auth.store.js";
 
-export default function AdminLoginPage() {
+export default function AdminLoginPage({ embedded = false }) {
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -35,48 +36,83 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <form className="admin-login-form flex flex-col gap-space-3" onSubmit={handleSubmit} noValidate>
-      <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
-        Administrator sign in
-      </Text>
-      <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
-        Use the Admin ID/username and password issued for this portfolio.
-      </Text>
-
-      <FormField
-        id="admin-username"
-        label="Admin ID / Username / Email"
-        required
-        autoComplete="username"
-        placeholder="Enter your admin ID, username, or email"
-        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
-
-      <FormField
-        id="admin-password"
-        label="Password"
-        required
-        type="password"
-        autoComplete="current-password"
-        placeholder="Enter your password"
-        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
-
-      {error ? (
-        <Text role="alert" scale={200} weight="medium" className="text-mono-coal-500">
-          {error}
-        </Text>
+    <div className="flex flex-col gap-space-4">
+      {!embedded ? (
+        <nav
+          aria-label="Choose login type"
+          className="grid grid-cols-2 gap-1 rounded-[12px] border border-border-subtle bg-surface-raised p-1"
+        >
+          <Link
+            to="/login"
+            data-no-cursor-ring=""
+            className="flex min-h-10 items-center justify-center gap-2 rounded-[10px] px-3 text-text-secondary transition-colors hover:text-text"
+          >
+            <Icon name="user" size={15} />
+            <span className="font-headline-sm text-[13px]">User Login</span>
+          </Link>
+          <span
+            aria-current="page"
+            className="flex min-h-10 items-center justify-center gap-2 rounded-[10px] border border-accent bg-accent px-3 text-on-accent shadow-md ring-2 ring-accent/30"
+          >
+            <Icon name="lock" size={15} />
+            <span className="font-headline-sm text-[13px]">Admin Login</span>
+          </span>
+        </nav>
       ) : null}
 
-      <div className="pt-space-2">
-        <Button type="submit" size="lg" loading={isSubmitting} className="w-full rounded-lg py-3 shadow-mono-1">
-          Sign in to admin panel
-        </Button>
-      </div>
-    </form>
+      <form className="admin-login-form flex flex-col gap-3" onSubmit={handleSubmit} noValidate>
+        {!embedded ? (
+          <>
+            <Text scale={400} weight="semibold" className="text-text">
+              Administrator sign in
+            </Text>
+            <Text scale={300} className="text-text-secondary">
+              Use the Admin ID/username and password issued for this portfolio.
+            </Text>
+          </>
+        ) : null}
+
+        <FormField
+          id="admin-username"
+          label="Admin ID / Username"
+          required
+          autoComplete="username"
+          placeholder="Admin ID, username, or email"
+          inputProps={{ className: "h-11 rounded-[10px] border-border-strong bg-surface px-3.5 text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/30" }}
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+        />
+
+        <FormField
+          id="admin-password"
+          label="Password"
+          required
+          type="password"
+          autoComplete="current-password"
+          placeholder="Enter password"
+          inputProps={{ className: "h-11 rounded-[10px] border-border-strong bg-surface px-3.5 text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/30" }}
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+
+        {error ? (
+          <Text role="alert" scale={200} weight="medium" className="text-error">
+            {error}
+          </Text>
+        ) : null}
+
+        <div className="pt-1">
+          <ThemeCtaButton
+            type="submit"
+            variant="primary"
+            size="md"
+            loading={isSubmitting}
+            label="Sign In"
+            className="w-full"
+            data-no-reveal
+          />
+        </div>
+      </form>
+    </div>
   );
 }

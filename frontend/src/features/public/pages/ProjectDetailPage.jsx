@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { Button } from "../../../design-system/atoms/Button.jsx";
-import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { Tag } from "../../../design-system/atoms/Tag.jsx";
 import { Text } from "../../../design-system/atoms/Text.jsx";
 import { ImageFrame } from "../../../design-system/molecules/ImageFrame.jsx";
@@ -45,23 +44,23 @@ function ProjectTocLinks({ sections }) {
 function ProjectTableOfContents({ sections }) {
   return (
     <>
-      <details className="rounded-lg border border-mono-grey-200 bg-white p-space-4 dark:border-mono-grey-700 dark:bg-mono-coal-600 lg:hidden">
-        <summary className="cursor-pointer font-code-sm font-semibold uppercase tracking-wide text-mono-coal-500 dark:text-white">
+      <details className="theme-card rounded-[16px] p-space-4 lg:hidden">
+        <summary className="relative z-[2] cursor-pointer font-code-sm font-semibold uppercase tracking-wide text-text">
           Table of contents
         </summary>
-        <div className="mt-space-3">
+        <div className="relative z-[2] mt-space-3">
           <ProjectTocLinks sections={sections} />
         </div>
       </details>
 
       <nav
         aria-label="Project table of contents"
-        className="hidden rounded-lg border border-mono-grey-200 bg-white p-space-5 dark:border-mono-grey-700 dark:bg-mono-coal-600 lg:sticky lg:top-24 lg:block"
+        className="theme-card hidden rounded-[16px] p-space-5 lg:sticky lg:top-24 lg:block"
       >
-        <Text as="h2" scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h2" scale={400} weight="semibold" className="relative z-[2] text-text">
           Table of contents
         </Text>
-        <div className="mt-space-3">
+        <div className="relative z-[2] mt-space-3">
           <ProjectTocLinks sections={sections} />
         </div>
       </nav>
@@ -76,7 +75,7 @@ function SectionHeading({ id, children }) {
       id={id}
       scale={700}
       weight="semibold"
-      className="text-mono-coal-500 dark:text-white"
+      className="relative z-[2] text-text"
     >
       {children}
     </Text>
@@ -137,9 +136,7 @@ export default function ProjectDetailPage() {
           This project may have been removed or the link may be incorrect. Please browse the Work
           page to see available projects.
         </Text>
-        <Link to="/work">
-          <Button variant="solid">Back to work</Button>
-        </Link>
+        <ThemeCtaButton as={Link} to="/work" variant="primary" size="md" label="Back to work" data-no-reveal />
       </div>
     );
   }
@@ -175,16 +172,13 @@ export default function ProjectDetailPage() {
   ];
 
   const cardClass =
-    "flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700";
+    "theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6";
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <PageSEO title={`${project.title} | Projects by Abu Fazal`} description={project.shortDescription || project.description || `Project case study: ${project.title}, built by Abu Fazal.`} path={`/work/${encodeURIComponent(projectSlug)}`} image={project.coverImage?.url || project.thumbnail?.url || undefined} />
       <div>
-        <Link to="/work" className="inline-flex items-center gap-space-1 text-mono-grey-500 transition-colors hover:text-mono-coal-500 dark:text-mono-grey-300">
-          <Icon name="arrowLeft" size={14} />
-          Back to work
-        </Link>
+        <ThemeCtaButton as={Link} to="/work" variant="transparent" size="sm" pulse={false} label="Back to work" data-no-reveal />
       </div>
 
       <section className="flex flex-col gap-space-3">
@@ -202,36 +196,46 @@ export default function ProjectDetailPage() {
           {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
 
-        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h1" scale={800} weight="semibold" className="theme-gradient-text w-fit">
           {project.title}
         </Text>
 
-        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="p" scale={500} className="max-w-3xl text-text-secondary">
           {project.shortDescription}
         </Text>
 
-        <div className="flex flex-wrap gap-space-2">
+        <div className="flex flex-wrap gap-3 pt-1">
           {project.githubUrl ? (
-            <ExternalLink href={project.githubUrl}>
-              <Button variant="coalOutline" size="sm">
-                <Icon name="github" size={14} />
-                GitHub
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="inverse"
+              size="sm"
+              pulse={false}
+              label="GitHub"
+              data-no-reveal
+            />
           ) : null}
           {project.liveUrl ? (
-            <ExternalLink href={project.liveUrl}>
-              <Button variant="outline" size="sm">
-                <Icon name="externalLink" size={14} />
-                Live website
-              </Button>
-            </ExternalLink>
+            <ThemeCtaButton
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="transparent"
+              size="sm"
+              pulse={false}
+              label="Live website"
+              data-no-reveal
+            />
           ) : null}
-          <a href="#project-enquiry">
-            <Button variant="solid" size="sm">
-              Discuss a similar project
-            </Button>
-          </a>
+          <ThemeCtaButton
+            href="#project-enquiry"
+            variant="primary"
+            size="sm"
+            label="Discuss a similar project"
+            data-no-reveal
+          />
         </div>
       </section>
 
@@ -384,7 +388,7 @@ export default function ProjectDetailPage() {
           <section
             id="project-outcome"
             aria-labelledby="project-outcome-title"
-            className="flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+            className="theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6"
           >
             <SectionHeading id="project-outcome-title">Outcome &amp; Learnings</SectionHeading>
             <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
@@ -410,7 +414,7 @@ export default function ProjectDetailPage() {
           <section
             id="project-enquiry"
             aria-labelledby="project-enquiry-title"
-            className="flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700"
+            className="theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6"
           >
             <SectionHeading id="project-enquiry-title">
               Have a similar project?
@@ -429,6 +433,7 @@ export default function ProjectDetailPage() {
               showSubject={false}
               messagePlaceholder={`Ask about ${project.title}, share feedback, or discuss a similar project...`}
               submitLabel="Send project enquiry"
+              useThemeCta
             />
           </section>
         </div>
