@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import React, { Suspense, lazy, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useThemeStore } from "../../../shared/store/index.js";
@@ -11,8 +11,9 @@ import { EnquiryForm } from "../../../design-system/organisms/EnquiryForm.jsx";
 import { CardHoverEffect, FaqAccordion, ScrollWordText, TestimonialCards } from "../../../design-system/organisms/ContactCardHoverEffect.jsx";
 import { ExpandableGallery, ScrollCardAccordion } from "../../../components/ui/card-hover-effect.jsx";
 import { RaindropShader } from "../../../components/ui/raindrop-shader.jsx";
-import Lanyard from "../../../components/ui/Lanyard.jsx";
 import lanyardPlaceholder from "../../../assets/lanyard-placeholder.svg";
+
+const Lanyard = lazy(() => import("../../../components/ui/Lanyard.jsx"));
 
 const lanyardPhotos = import.meta.glob("../../../assets/lanyard-front.{png,jpg,jpeg,webp,avif}", {
   eager: true,
@@ -1416,20 +1417,23 @@ export default function HomePage() {
         </RaindropShader>
 
         {showLanyard && (
-          <div className="absolute inset-0 z-[1]" aria-label="Interactive Abu Fazal lanyard badge">
-            <Lanyard
-              frontImage={lanyardPhoto}
-              backImage={lanyardPhoto}
-              cardColor={theme === "dark" ? "#16161B" : "#FFFFFF"}
-              strapColor={theme === "dark" ? "#26262F" : "#1D1D1F"}
-              size={0.65}
-              strapLength={0.5}
-              anchor="right"
-            />
+          <div className="absolute inset-0 z-[1]" aria-hidden="true">
+            <Suspense fallback={null}>
+              <Lanyard
+                frontImage={lanyardPhoto}
+                backImage={lanyardPhoto}
+                cardColor={theme === "dark" ? "#16161B" : "#FFFFFF"}
+                strapColor={theme === "dark" ? "#26262F" : "#1D1D1F"}
+                size={0.65}
+                strapLength={0.5}
+                anchor="right"
+              />
+            </Suspense>
           </div>
         )}
         <div className="relative z-10 min-w-0 md:w-[56%]">
           <h1 aria-label="Abu Fazal" className="font-heading text-text">
+            <span className="sr-only">Abu Fazal</span>
             <span aria-hidden="true" className="flex flex-col md:hidden">
               {['ABU', 'FAZAL.'].map((word) => (
                 <span key={word} className="block h-[1.15em] w-full">

@@ -148,7 +148,7 @@ export default function UserAccountPage() {
   }
 
   return (
-    <main className="min-h-screen w-full px-4 pb-12 pt-20 text-text sm:px-6 sm:pb-16 lg:px-8">
+    <div className="min-h-screen w-full px-4 pb-12 pt-20 text-text sm:px-6 sm:pb-16 lg:px-8">
       <div className="mx-auto w-full max-w-5xl">
         <header className="mb-7 flex flex-col items-start gap-2 sm:mb-10">
           <Tag tone="info">ACCOUNT</Tag>
@@ -314,6 +314,6 @@ export default function UserAccountPage() {
           </div>
         </Modal>
       </div>
-    </main>
+    </div>
   );
 }

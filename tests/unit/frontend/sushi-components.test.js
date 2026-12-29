@@ -1,33 +1,46 @@
 import { test, describe, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import { registerHooks } from "node:module";
-import { fileURLToPath } from "node:url";
-import esbuild from "esbuild";
+import { register } from "node:module";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HelmetProvider } from "../../../frontend/src/shared/utils/helmet.js";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-// Register lightweight synchronous JSX/CSS loader for Node native test runner
-registerHooks({
-  load(url, context, nextLoad) {
-    if (url.endsWith(".jsx")) {
-      const source = fs.readFileSync(fileURLToPath(url), "utf8");
-      const { code } = esbuild.transformSync(source, {
-        loader: "jsx",
-        format: "esm",
-        jsx: "automatic",
-        sourcefile: url
-      });
-      return { format: "module", shortCircuit: true, source: code };
-    }
-    if (url.endsWith(".css")) {
-      return { format: "module", shortCircuit: true, source: "" };
-    }
-    return nextLoad(url, context);
+// Register Node 20+ compatible JSX/CSS loader for Node native test runner
+const esbuildUrl = import.meta.resolve("esbuild");
+const jsxCssLoaderSource = `
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+let esbuild;
+
+export async function initialize(data) {
+  const mod = await import(data.esbuildUrl);
+  esbuild = mod.default || mod;
+}
+
+export async function load(url, context, nextLoad) {
+  if (url.endsWith(".jsx")) {
+    const source = fs.readFileSync(fileURLToPath(url), "utf8");
+    const { code } = esbuild.transformSync(source, {
+      loader: "jsx",
+      format: "esm",
+      jsx: "automatic",
+      sourcefile: url
+    });
+    return { format: "module", shortCircuit: true, source: code };
   }
+  if (url.endsWith(".css")) {
+    return { format: "module", shortCircuit: true, source: "" };
+  }
+  return nextLoad(url, context);
+}
+`;
+
+register(`data:text/javascript,${encodeURIComponent(jsxCssLoaderSource)}`, {
+  parentURL: import.meta.url,
+  data: { esbuildUrl }
 });
 
 const {

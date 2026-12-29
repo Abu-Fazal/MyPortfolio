@@ -95,10 +95,7 @@ export default function AboutPage() {
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl md:min-h-[572px] md:py-12">
         <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-4">
           <div className="flex flex-col items-start md:col-span-5 md:pr-6">
-            <FlipTextReveal as="h1" mode="chars" duration={0.95} delay={0.18} stagger={0.022} ease="expo.out" triggerOnScroll={false} className="mb-10 font-headline-lg text-accent md:hidden">
-              Full Stack Developer, Freelance Builder, and Tech Educator.
-            </FlipTextReveal>
-            <FlipTextReveal as="h2" mode="chars" duration={0.98} delay={0.18} stagger={0.022} ease="expo.out" triggerOnScroll={false} className="mb-5 hidden font-serif text-base leading-relaxed text-accent md:block">
+            <FlipTextReveal as="h1" mode="chars" duration={0.95} delay={0.18} stagger={0.022} ease="expo.out" triggerOnScroll={false} className="mb-8 font-headline-lg text-accent md:mb-5 md:font-serif md:text-base md:leading-relaxed">
               Full Stack Developer, Freelance Builder, and Tech Educator.
             </FlipTextReveal>
             <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.36} stagger={0.018} ease="power4.out" triggerOnScroll={false} className="font-body-lg text-text-secondary">

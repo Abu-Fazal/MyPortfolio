@@ -1,19 +1,32 @@
 # Abu Fazal
 
-> Portfolio of Abu Fazal, a full stack developer, freelance builder, and tech educator.
+> Portfolio of Abu Fazal, a Full Stack Developer, Freelance Builder, and Tech Educator based in Delhi, India. Builds MERN stack web applications, responsive interfaces, REST APIs, and explores AI-assisted development while teaching web development at Jamia Academy.
 
-## Main pages
-- [Home](https://abufazal.com/): Portfolio overview, selected work, skills, and contact options.
-- [About](https://abufazal.com/about): Background, development skills, and teaching.
-- [Projects](https://abufazal.com/work): Selected projects and case studies.
-- [Journal](https://abufazal.com/journal): Web development articles and learning resources.
-- [Books](https://abufazal.com/books): Programming books and guides.
-- [Study notes](https://abufazal.com/notes): Hinglish web development notes.
-- [Contact](https://abufazal.com/contact): Project, collaboration, and teaching enquiries.
-- [Privacy policy](https://abufazal.com/privacy-policy): Data handling and privacy requests.
+## Main Pages
+- [Home](https://abufazal.com/): Portfolio overview, selected case studies, skills, services, journal highlights, testimonials, FAQ, and project enquiry form.
+- [About](https://abufazal.com/about): Background, focus areas, Jamia Academy teaching experience, technical skills, development philosophy, and learning roadmap.
+- [Work & Projects](https://abufazal.com/work): Searchable and filterable portfolio projects with live links, GitHub repositories, screenshots, and case studies.
+- [Journal](https://abufazal.com/journal): Technical articles and learning notes on HTML/CSS/JavaScript, the MERN stack, AI-assisted coding, and teaching.
+- [Books](https://abufazal.com/books): Programming books with free online reading/PDF download or paid Table of Contents previews.
+- [Study Notes](https://abufazal.com/notes): Topic-wise Hinglish web development and computer science study notes.
+- [Contact](https://abufazal.com/contact): Direct channels (email, WhatsApp, LinkedIn, GitHub, Instagram, Fiverr), location, and project enquiry form.
+- [Privacy Policy](https://abufazal.com/privacy-policy): Data collection, cookies, analytics consent, retention, and privacy request instructions.
 
-## Identity
+## Selected Case Studies
+- [Sabr Studio](https://abufazal.com/work/sabr-studio): Interior design, architecture, and retail e-commerce platform (React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Cloudinary, Razorpay). Live: https://sabrstudio.in/
+- [Jamia Academy](https://abufazal.com/work/jamia-academy): Computer and skills training institute website with course catalogue, gallery, WhatsApp enquiry, and SEO foundations. Live: https://www.jamiaacademy.in/
+- [Unite for Nation](https://abufazal.com/work/unite-for-nation): Human rights organization web presence with fieldwork gallery, contact options, and donation functionality. Live: https://unitefornation.com/
+
+## Core Skills
+- Frontend: HTML, CSS, JavaScript, React, Tailwind CSS, Responsive UI, Framer Motion, GSAP
+- Backend & Database: Node.js, Express.js, REST APIs, MongoDB, Mongoose
+- Tools & AI: Git, GitHub, VS Code, Postman, Figma, Vercel, Netlify, Prompt Engineering, AI-Assisted Development
+
+## Identity & Contact
 - Name: Abu Fazal
 - Roles: Full Stack Developer, Freelance Builder, Tech Educator
+- Location: Delhi, India (IST, UTC+5:30)
 - Email: abufazal460@gmail.com
 - GitHub: https://github.com/Abu-Fazal
+- LinkedIn: https://www.linkedin.com/in/abu-fazal-1950703a6/
+- Sitemap: https://abufazal.com/sitemap.xml

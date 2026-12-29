@@ -188,12 +188,13 @@ export function Header({
 
             <button
               type="button"
+              data-no-cursor-ring=""
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               aria-pressed={theme === "dark"}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-outline text-on-surface transition-colors hover:bg-surface-variant"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-outline text-on-surface transition-colors hover:bg-surface-variant"
               onClick={onToggleTheme}
             >
-              <Icon name={theme === "dark" ? "sun" : "moon"} size={15} />
+              <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
             </button>
 
             <NavAnchor
@@ -201,7 +202,7 @@ export function Header({
               to={isAuthenticated ? "/account" : "/login"}
               aria-label={isAuthenticated ? `Open ${userName || userEmail || "user"} account` : "Sign in to your account"}
               onClick={onCloseMobileMenu}
-              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container text-on-surface transition-colors hover:border-primary"
+              className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-outline-variant bg-surface-container text-on-surface transition-colors hover:border-primary"
             >
               {isAuthenticated && userProfileImage ? (
                 <img src={userProfileImage} alt="" className="h-full w-full object-cover" />
@@ -214,13 +215,14 @@ export function Header({
 
             <button
               type="button"
+              data-no-cursor-ring=""
               aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu-drawer"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-outline text-on-surface transition-colors hover:bg-surface-variant md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-outline text-on-surface transition-colors hover:bg-surface-variant md:hidden"
               onClick={onToggleMobileMenu}
             >
-              <Icon name={isMobileMenuOpen ? "close" : "menu"} size={17} />
+              <Icon name={isMobileMenuOpen ? "close" : "menu"} size={18} />
             </button>
           </div>
         </div>
@@ -243,11 +245,12 @@ export function Header({
           <span className="theme-gradient-text font-body text-base font-semibold">Abu Fazal</span>
           <button
             type="button"
+            data-no-cursor-ring=""
             aria-label="Close navigation menu"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-outline text-on-surface hover:bg-surface-variant"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-outline text-on-surface hover:bg-surface-variant"
             onClick={onCloseMobileMenu}
           >
-            <Icon name="close" size={17} />
+            <Icon name="close" size={18} />
           </button>
           <ElasticDivider variant="border" position="bottom" />
         </div>

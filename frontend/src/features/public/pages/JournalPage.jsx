@@ -523,7 +523,7 @@ export default function JournalPage() {
   }
 
   return (
-    <main className="about-page-bg w-full pt-16 text-text">
+    <div className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
@@ -873,6 +873,6 @@ export default function JournalPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

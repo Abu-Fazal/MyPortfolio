@@ -213,10 +213,12 @@ export default function LoginPage() {
                 return (
                   <button
                     key={tab.key}
+                    id={`auth-tab-${tab.key}`}
                     type="button"
                     role="tab"
                     data-no-cursor-ring=""
                     aria-selected={active}
+                    aria-controls={`auth-panel-${tab.key}`}
                     onClick={() => switchMode(tab.key)}
                     className={`relative flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-3 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       active ? "text-on-accent" : "text-text-secondary hover:text-text"
@@ -248,7 +250,9 @@ export default function LoginPage() {
                 {mode === "user" ? (
                   <motion.div
                     key="user-panel"
+                    id="auth-panel-user"
                     role="tabpanel"
+                    aria-labelledby="auth-tab-user"
                     initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
@@ -282,7 +286,9 @@ export default function LoginPage() {
                 ) : (
                   <motion.div
                     key="admin-panel"
+                    id="auth-panel-admin"
                     role="tabpanel"
+                    aria-labelledby="auth-tab-admin"
                     initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}

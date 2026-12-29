@@ -143,8 +143,20 @@ const TechText = ({
     };
 
     const fontsLoaded = () => {
+      if (!alive) return;
       fontsReady = true;
       invalidateLayout();
+    };
+
+    const disposeGlyphSprites = list => {
+      list.forEach(item => {
+        [item?.fill?.image, item?.dashes?.image].forEach(img => {
+          if (!img) return;
+          img.removeEventListener('contextrestored', invalidateLayout);
+          img.width = 0;
+          img.height = 0;
+        });
+      });
     };
 
     const family = s => s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
@@ -306,6 +318,7 @@ const TechText = ({
       });
       if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
       if (frame.index >= 0 && glyphs[frame.index]?.char !== previous[frame.index]?.char) frame.index = -1;
+      disposeGlyphSprites(previous);
       return next;
     };
 
@@ -977,6 +990,12 @@ const TechText = ({
       alive = false;
       cancelAnimationFrame(raf);
       wakeRef.current = () => {};
+      disposeGlyphSprites(glyphs);
+      glyphs = [];
+      scratch.width = 0;
+      scratch.height = 0;
+      canvas.width = 0;
+      canvas.height = 0;
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       intersectionObserver.disconnect();
@@ -1108,6 +1127,8 @@ export function ParticleHeading({ children, as: Tag = "h1", className = "relativ
       const baseline = padding + (lineHeight - ascent - descent) / 2 + ascent;
       lines.forEach((item, index) => ink.fillText(item, padding, baseline + index * lineHeight));
       const pixels = ink.getImageData(0, 0, width, height).data;
+      mask.width = 0;
+      mask.height = 0;
       particles = [];
       const step = Math.max(2, Math.ceil(Math.sqrt(rect.width * rect.height / 12000)));
       for (let y = 0; y < height; y += step) {

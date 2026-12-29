@@ -298,13 +298,13 @@ export default function JournalDetailPage() {
   }, [post, preparedContent.html, slug]);
 
   if (postQuery.isLoading) {
-    return <main className="w-full px-6 pb-16 pt-24 text-text sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></main>;
+    return <div className="w-full px-6 pb-16 pt-24 text-text sm:px-8"><StateCard state="loading" title="Loading article" description="Fetching journal content." /></div>;
   }
   if (!post) {
     if (postQuery.isError && !(postQuery.error instanceof ApiClientError && postQuery.error.statusCode === 404)) {
-      return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="error" title="Unable to load article" description="Please check your connection and try again." actionLabel="Retry" onAction={() => postQuery.refetch()} /></main>;
+      return <div className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="error" title="Unable to load article" description="Please check your connection and try again." actionLabel="Retry" onAction={() => postQuery.refetch()} /></div>;
     }
-    return <main className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="empty" title="Article not found" description="The requested article does not exist." actionLabel="Back to journal" onAction={() => navigate("/journal")} /></main>;
+    return <div className="min-h-screen px-6 pb-16 pt-28 sm:px-8"><StateCard state="empty" title="Article not found" description="The requested article does not exist." actionLabel="Back to journal" onAction={() => navigate("/journal")} /></div>;
   }
 
   const cover = post.coverImage?.url || "";
@@ -332,7 +332,7 @@ export default function JournalDetailPage() {
   const relatedArticles = apiRelated.length > 0 ? apiRelated : getSampleRelatedArticles(post.slug, 3);
 
   return (
-    <main className="w-full px-6 pb-16 pt-16 text-text sm:px-8">
+    <div className="w-full px-6 pb-16 pt-16 text-text sm:px-8">
       <PageSEO title={`${post.title} | Abu Fazal`} description={post.excerpt || `Read ${post.title} by Abu Fazal.`} path={`/journal/${encodeURIComponent(post.slug || slug)}`} image={cover || undefined} type="article" structuredData={articleSchema} />
       <div
         className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
@@ -454,6 +454,6 @@ export default function JournalDetailPage() {
           </section>
         ) : null}
       </article>
-    </main>
+    </div>
   );
 }

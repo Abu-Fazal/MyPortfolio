@@ -56,6 +56,7 @@ export function PageSEO({ title, description, path, image, noindex = false, type
       <meta name="description" content={pageDescription} />
       <meta name="robots" content={noindex || !isPublicPath ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
       <link rel="canonical" href={canonical} />
+      <link rel="alternate" type="text/markdown" href={absoluteUrl("/llms.txt")} title="LLM-friendly site summary" />
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="Abu Fazal" />
       <meta property="og:title" content={pageTitle} />
