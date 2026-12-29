@@ -1556,9 +1556,28 @@ img[data-loading-image] {
 
 /* Global gradient heading & unified theme card helpers */
 .theme-gradient-text {
-  display: inline;
+  display: inline-block;
+  max-width: 100%;
   color: var(--accent);
   background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-gradient-text[data-gradient-split] {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+.theme-gradient-text[data-gradient-split="chars"] .next-reveal-char,
+.theme-gradient-text[data-gradient-split="words"] .next-reveal-word,
+.theme-gradient-text[data-gradient-split="lines"] .next-reveal-line {
+  color: var(--accent);
+  background-image: var(--accent-grad);
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
