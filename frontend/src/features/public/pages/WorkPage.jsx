@@ -581,18 +581,26 @@ export default function WorkPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section data-no-reveal className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-          <div className="flex flex-col gap-2 md:max-w-2xl">
-            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:text-base md:font-normal md:normal-case">From Idea to Live Website</h2>
-            <p className="font-body-md leading-relaxed text-on-surface-variant">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
+      <section data-no-reveal className="relative bg-bg-subtle px-6 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 lg:max-w-2xl">
+            <h2 className="font-heading text-2xl font-semibold tracking-tight text-text md:text-3xl">From Idea to Live Website</h2>
+            <p className="font-body-md leading-relaxed text-text-secondary">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:flex md:items-center">
-            <div className="flex flex-col gap-2 bg-surface-container-lowest p-3 font-code-sm text-on-surface md:min-w-64">
-              <div className="flex justify-between gap-3"><span>Approach</span><span className="font-semibold">Understand &amp; plan first</span></div>
-              <div className="flex justify-between gap-3"><span>Delivery</span><span className="font-semibold">Test, then deploy</span></div>
-            </div>
-            <Link to="/contact" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:whitespace-nowrap"><Icon name="settings" size={17} /> Start a Conversation</Link>
+          <div className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:shrink-0 lg:flex-row lg:items-center">
+            <dl className="grid w-full min-w-0 gap-3 rounded-[16px] border border-border-subtle bg-surface p-4 shadow-[var(--card-shadow-std)] lg:w-auto lg:min-w-[300px]">
+              <div className="flex flex-col gap-0.5 border-b border-border-subtle pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt className="shrink-0 font-code-sm uppercase tracking-wide text-text-muted">Approach</dt>
+                <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Understand &amp; plan first</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <dt className="shrink-0 font-code-sm uppercase tracking-wide text-text-muted">Delivery</dt>
+                <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Test, then deploy</dd>
+              </div>
+            </dl>
+            <Link to="/contact" className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90 sm:w-auto lg:self-center">
+              <Icon name="settings" size={17} /> Start a Conversation
+            </Link>
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />

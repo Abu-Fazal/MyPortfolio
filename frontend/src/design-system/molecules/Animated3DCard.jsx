@@ -5,27 +5,27 @@ import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
-// Monochrome-only themes adapted from the 21st.dev Animated 3D Card.
+// Unified light/dark theme surface mappings for Animated 3D Card.
 const THEMES = {
-  primary: "from-mono-coal-600 via-mono-coal-700 to-mono-coal-900",
-  secondary: "from-mono-grey-600 via-mono-grey-700 to-mono-coal-800",
-  accent: "from-mono-coal-500 via-mono-coal-700 to-mono-coal-900",
-  success: "from-mono-grey-500 via-mono-grey-700 to-mono-coal-900",
-  warning: "from-mono-coal-500 via-mono-grey-600 to-mono-coal-900",
-  danger: "from-mono-grey-600 via-mono-coal-700 to-mono-coal-900",
-  info: "from-mono-coal-500 via-mono-coal-700 to-mono-coal-800",
-  neutral: "from-mono-grey-500 via-mono-grey-700 to-mono-coal-900"
+  primary: "bg-surface",
+  secondary: "bg-surface",
+  accent: "bg-surface",
+  success: "bg-surface",
+  warning: "bg-surface",
+  danger: "bg-surface",
+  info: "bg-surface",
+  neutral: "bg-surface"
 };
 
 const THEME_GLOWS = {
-  primary: "rgba(255, 255, 255, 0.45)",
-  secondary: "rgba(255, 255, 255, 0.28)",
-  accent: "rgba(255, 255, 255, 0.36)",
-  success: "rgba(255, 255, 255, 0.28)",
-  warning: "rgba(255, 255, 255, 0.32)",
-  danger: "rgba(255, 255, 255, 0.30)",
-  info: "rgba(255, 255, 255, 0.34)",
-  neutral: "rgba(255, 255, 255, 0.25)"
+  primary: "color-mix(in srgb, var(--accent) 22%, transparent)",
+  secondary: "color-mix(in srgb, var(--accent-2) 22%, transparent)",
+  accent: "color-mix(in srgb, var(--accent-3) 22%, transparent)",
+  success: "color-mix(in srgb, var(--success) 22%, transparent)",
+  warning: "color-mix(in srgb, var(--warning) 22%, transparent)",
+  danger: "color-mix(in srgb, var(--error) 22%, transparent)",
+  info: "color-mix(in srgb, var(--info) 22%, transparent)",
+  neutral: "color-mix(in srgb, var(--accent) 16%, transparent)"
 };
 
 const SIZES = {
@@ -36,9 +36,9 @@ const SIZES = {
 };
 
 const VARIANTS = {
-  default: "shadow-mono-2 hover:shadow-mono-4",
-  minimal: "border border-mono-grey-200/70 shadow-mono-1 hover:shadow-mono-2 dark:border-mono-grey-700",
-  premium: "shadow-mono-3 hover:shadow-mono-4 ring-1 ring-white/20"
+  default: "border-border-subtle shadow-sm dark:shadow-none",
+  minimal: "border-border-subtle",
+  premium: "border-border-subtle shadow-[var(--card-shadow-feature)]"
 };
 
 const GRIDS = {
@@ -176,11 +176,11 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     <motion.div
       ref={ref}
       className={cn(
-        "group relative isolate flex h-full w-full transform-gpu overflow-hidden rounded-2xl border border-white/10 text-white transition-shadow duration-500 ease-out",
+        "group relative isolate flex h-full w-full transform-gpu overflow-hidden rounded-[24px] border border-border-subtle bg-surface text-text transition-shadow duration-500 ease-out",
         SIZES[size] || SIZES.md,
         VARIANTS[variant] || VARIANTS.default,
         interactive &&
-          "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         disabled && "cursor-not-allowed opacity-50",
         loading && "pointer-events-none",
         className
@@ -234,10 +234,10 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl opacity-20"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] opacity-25"
       >
         <svg
-          className="absolute -right-4 -top-4 h-32 w-32 text-white/30"
+          className="absolute -right-4 -top-4 h-32 w-32 text-text-muted/40"
           viewBox="0 0 100 100"
         >
           <defs>
@@ -249,18 +249,18 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
               height="20"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="10" cy="10" r="1" fill="currentColor" opacity="0.3" />
+              <circle cx="10" cy="10" r="1" fill="currentColor" opacity="0.4" />
             </pattern>
           </defs>
           <rect width="100" height="100" fill={`url(#${patternId})`} />
         </svg>
 
         <motion.div
-          className="absolute -bottom-4 -left-4 h-24 w-24 opacity-30"
+          className="absolute -bottom-4 -left-4 h-24 w-24 opacity-35"
           animate={{ rotate: tiltActive ? 180 : 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.8 }}
         >
-          <svg viewBox="0 0 100 100" className="h-full w-full text-white/40">
+          <svg viewBox="0 0 100 100" className="h-full w-full text-text-muted/50">
             <rect
               x="20"
               y="20"
@@ -287,19 +287,19 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl"
+        className="pointer-events-none absolute inset-0 rounded-[24px]"
         style={{
           background:
-            "linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%)",
+            "radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%)",
           transform: "translateZ(5px)"
         }}
-        animate={{ opacity: hovered ? 0.5 : 0.7 }}
+        animate={{ opacity: hovered ? 1 : 0.7 }}
         transition={{ duration: reducedMotion ? 0 : 0.3 }}
       />
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px]"
         style={{ transform: "translateZ(15px)" }}
       >
         <motion.div
@@ -307,7 +307,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
           animate={{
             background:
               hovered && !reducedMotion
-                ? `linear-gradient(${mousePos.x + 135}deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%)`
+                ? `linear-gradient(${mousePos.x + 135}deg, transparent 40%, color-mix(in srgb, var(--accent) 12%, transparent) 50%, transparent 60%)`
                 : "transparent"
           }}
           transition={{ duration: reducedMotion ? 0 : 0.3 }}
@@ -316,43 +316,43 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl"
+        className="pointer-events-none absolute inset-0 rounded-[24px]"
         style={{
           background:
-            "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.1) 100%)",
+            "linear-gradient(135deg, color-mix(in srgb, var(--text) 4%, transparent) 0%, transparent 40%)",
           transform: "translateZ(25px)"
         }}
-        animate={{ opacity: hovered ? 1 : 0.7 }}
+        animate={{ opacity: hovered ? 1 : 0.5 }}
         transition={{ duration: reducedMotion ? 0 : 0.3 }}
       />
 
       {!disabled ? (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-0.5 z-0 rounded-2xl blur-[15px]"
+          className="pointer-events-none absolute -inset-0.5 z-0 rounded-[24px] blur-[15px]"
           style={{
             background: `linear-gradient(135deg, ${glowColor}, transparent)`,
             transform: "translateZ(-5px)"
           }}
-          animate={{ opacity: tiltActive ? 0.2 : 0 }}
+          animate={{ opacity: tiltActive ? 0.18 : 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.4 }}
         />
       ) : null}
 
       <motion.div
-        className="relative z-20 flex h-full w-full flex-col justify-between gap-space-4 p-space-6 text-white"
+        className="relative z-20 flex h-full w-full flex-col justify-between gap-space-4 p-space-6 text-text"
         style={{ transform: "translateZ(20px)" }}
       >
         <div className="flex items-start justify-between gap-space-4">
           <div className="flex flex-col items-start gap-space-3">
             {eyebrow ? (
-              <span className="font-code-sm uppercase tracking-wider text-white/65">
+              <span className="font-code-sm uppercase tracking-wider text-accent">
                 {eyebrow}
               </span>
             ) : null}
             {icon ? (
               <motion.div
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface-raised text-accent"
                 animate={{
                   rotateZ: tiltActive ? 5 : 0,
                   y: tiltActive ? -2 : 0
@@ -371,11 +371,11 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
             transition={{ duration: reducedMotion ? 0 : 0.3 }}
             aria-hidden="true"
           >
-            <div className="h-2.5 w-2.5 rounded-full bg-white/40 backdrop-blur-sm" />
+            <div className="h-2.5 w-2.5 rounded-full bg-accent/60 backdrop-blur-sm" />
             {!disabled && !reducedMotion ? (
               <motion.div
-                className="absolute inset-0 h-2.5 w-2.5 rounded-full bg-white/70"
-                animate={{ scale: [1, 1.4, 1], opacity: [0.7, 0.3, 0.7] }}
+                className="absolute inset-0 h-2.5 w-2.5 rounded-full bg-accent"
+                animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0.2, 0.6] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
               />
             ) : null}
@@ -387,12 +387,12 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
           animate={{ y: tiltActive ? -3 : 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.3 }}
         >
-          <h3 className="font-headline-sm font-semibold tracking-tight text-white">
+          <h3 className="font-headline-sm font-semibold tracking-tight text-text">
             {title}
           </h3>
 
           {description ? (
-            <p className="font-body-sm leading-relaxed text-mono-grey-200">
+            <p className="font-body-sm leading-relaxed text-text-secondary">
               {description}
             </p>
           ) : null}
@@ -402,7 +402,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
               {items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-white/15 bg-white/10 px-space-2 py-space-1 font-code-sm text-mono-grey-100"
+                  className="rounded-full border border-border-subtle bg-surface-raised px-space-2 py-space-1 font-code-sm text-text"
                 >
                   {item}
                 </li>
@@ -411,7 +411,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
           ) : null}
 
           {footer ? (
-            <div className="pt-space-1 font-code-sm uppercase tracking-wider text-white/80">
+            <div className="pt-space-1 font-code-sm uppercase tracking-wider text-text-muted">
               {footer}
             </div>
           ) : null}
@@ -425,8 +425,8 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
               }}
               transition={{ duration: reducedMotion ? 0 : 0.3, delay: reducedMotion ? 0 : 0.1 }}
             >
-              <div className="h-0.5 w-4 rounded-full bg-white/70" />
-              <div className="font-code-sm font-medium text-white/90">
+              <div className="h-0.5 w-4 rounded-full bg-accent" />
+              <div className="font-code-sm font-medium text-text">
                 {loading ? "Loading..." : "Explore"}
               </div>
             </motion.div>

@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
+import { useThemeStore } from "../../../shared/store/index.js";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
@@ -107,15 +108,15 @@ function renderTechnologyDescription(group) {
 }
 
 const TECH_LOGOS = [
-  { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: "#61DAFB" },
-  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", hoverColor: "#F7DF1E" },
+  { node: <SiReact />, title: "React", href: "https://react.dev", hoverColor: "#0e9cb8" },
+  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", hoverColor: "#d4a600" },
   { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org", hoverColor: "#5FA04E" },
-  { node: <SiExpress />, title: "Express", href: "https://expressjs.com", hoverColor: "#000000" },
+  { node: <SiExpress />, title: "Express", href: "https://expressjs.com", hoverColor: "currentColor" },
   { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com", hoverColor: "#06B6D4" },
   { node: <SiMongodb />, title: "MongoDB", href: "https://www.mongodb.com", hoverColor: "#47A248" },
   { node: <SiGit />, title: "Git", href: "https://git-scm.com", hoverColor: "#F05032" },
-  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: "#181717" },
-  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com", hoverColor: "#000000" },
+  { node: <SiGithub />, title: "GitHub", href: "https://github.com", hoverColor: "currentColor" },
+  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com", hoverColor: "currentColor" },
   { node: <SiFigma />, title: "Figma", href: "https://www.figma.com", hoverColor: "#F24E1E" }
 ];
 
@@ -1369,6 +1370,7 @@ function SectionHeading({ eyebrow, title, action }) {
 
 export default function HomePage() {
   const showLanyard = useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop);
+  const theme = useThemeStore((state) => state.theme);
   const bioRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -1414,8 +1416,8 @@ export default function HomePage() {
             <Lanyard
               frontImage={lanyardPhoto}
               backImage={lanyardPhoto}
-              cardColor="#ffffff"
-              strapColor="#242424"
+              cardColor={theme === "dark" ? "#16161B" : "#FFFFFF"}
+              strapColor={theme === "dark" ? "#26262F" : "#1D1D1F"}
               size={0.65}
               strapLength={0.5}
               anchor="right"
@@ -1423,7 +1425,7 @@ export default function HomePage() {
           </div>
         )}
         <div className="relative z-10 min-w-0 md:w-[56%]">
-          <h1 aria-label="Abu Fazal" className="font-heading text-primary">
+          <h1 aria-label="Abu Fazal" className="font-heading text-text">
             <span aria-hidden="true" className="flex flex-col md:hidden">
               {['ABU', 'FAZAL.'].map((word) => (
                 <span key={word} className="block h-[1.15em] w-full">
@@ -1471,10 +1473,10 @@ export default function HomePage() {
             Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-16 md:gap-4">
-            <a href="#work" className="inline-flex min-h-12 items-center justify-center bg-primary px-6 py-3 font-serif text-sm uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface md:min-h-14 md:px-7">
+            <a href="#work" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-cta-bg px-6 py-3 font-serif text-sm uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90 md:min-h-14 md:px-7">
               View My Work
             </a>
-            <a href="#enquiry" data-no-reveal className="home-hero-contact inline-flex min-h-12 items-center justify-center px-6 py-3 font-serif text-sm uppercase tracking-wide md:min-h-14 md:px-7">
+            <a href="#enquiry" data-no-reveal className="home-hero-contact inline-flex min-h-12 items-center justify-center rounded-[10px] px-6 py-3 font-serif text-sm uppercase tracking-wide md:min-h-14 md:px-7">
               Contact Me
             </a>
           </div>
@@ -1600,19 +1602,19 @@ export default function HomePage() {
 
       <FaqAccordion items={HOME_FAQ} />
 
-      <section className="bg-primary px-6 py-12 text-on-primary md:px-8 md:py-20">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center text-center">
-          <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-on-primary md:text-5xl">
+      <section className="px-6 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center rounded-[24px] border border-border-subtle bg-surface px-6 py-14 text-center text-text shadow-[var(--card-shadow-feature)] md:px-10 md:py-20">
+          <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-text md:text-5xl">
             Let's build something exceptional together.
           </h2>
-          <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-on-primary/70 md:text-base">
+          <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
             Have a project idea, collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </p>
           <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
-            <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center bg-background px-5 py-3 font-serif text-sm uppercase text-primary transition-colors hover:bg-surface-variant md:flex-none">
+            <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] bg-cta-bg px-5 py-3 font-serif text-sm uppercase text-cta-text transition-opacity hover:opacity-90 md:flex-none">
               abufazal460@gmail.com
             </a>
-            <a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center border border-on-primary px-5 py-3 font-serif text-sm uppercase text-on-primary transition-colors hover:bg-background hover:text-primary md:flex-none">
+            <a href="https://www.linkedin.com/in/abu-fazal-1950703a6/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] border border-border-strong px-5 py-3 font-serif text-sm uppercase text-text transition-colors hover:bg-surface-raised md:flex-none">
               Connect on LinkedIn
             </a>
           </div>

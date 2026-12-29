@@ -387,15 +387,15 @@ const nearestOn = (path, x, y) => {
 
 const ElectricBorder = ({
   children,
-  color = 'rgb(158, 216, 255)',
-  glowColor = 'rgb(70, 130, 255)',
+  color = 'var(--accent)',
+  glowColor = 'var(--accent-2)',
   speed = 1,
   chaos = 0.5,
   spread = 0.6,
   thickness = 1.5,
   strands = 3,
-  glow = 0.6,
-  intensity = 0.8,
+  glow = 0.45,
+  intensity = 0.7,
   arcs = 1,
   flicker = 0.5,
   borderRadius = 24,
@@ -404,7 +404,7 @@ const ElectricBorder = ({
   intro = true,
   interactive = true,
   cursorRadius = 90,
-  theme = 'dark',
+  theme = 'light',
   className = '',
   style
 }) => {
@@ -413,10 +413,20 @@ const ElectricBorder = ({
   const wakeRef = useRef(null);
   const [generation, setGeneration] = useState(0);
 
-  const base = parseColor(color);
+  const resolveTokenColor = (value) => {
+    const str = String(value || '').trim();
+    if (typeof window !== 'undefined' && str.startsWith('var(')) {
+      const varName = str.slice(4, -1).split(',')[0].trim();
+      const computed = window.getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (computed) return computed;
+    }
+    return str;
+  };
+
+  const base = parseColor(resolveTokenColor(color));
   const settings = {
     core: base.map(channel => channel + (1 - channel) * 0.55),
-    glowColor: glowColor ? parseColor(glowColor) : base,
+    glowColor: glowColor ? parseColor(resolveTokenColor(glowColor)) : base,
     speed: Math.max(0, speed),
     chaos: clamp(chaos, 0, 2),
     spread: clamp(spread, 0, 2),

@@ -1,4 +1,5 @@
 import React from "react";
+import { useThemeStore } from "../../../shared/store/index.js";
 import { PageSEO, PERSON, SITE_URL } from "../../../shared/components/PageSEO.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
@@ -85,6 +86,8 @@ const HERO_IMAGES = {
 };
 
 export default function AboutPage() {
+  const theme = useThemeStore((state) => state.theme);
+  const borderTheme = theme === "dark" ? "dark" : "light";
   return (
     <div className="w-full bg-surface pt-16 text-on-surface">
       <PageSEO title="About Abu Fazal | Developer & Tech Educator" path="/about" structuredData={{ "@context": "https://schema.org", "@type": "ProfilePage", name: "About Abu Fazal", url: `${SITE_URL}/about`, mainEntity: PERSON }} />
@@ -160,7 +163,7 @@ export default function AboutPage() {
           </div>
           <TiltCard>
             <div className="h-full md:col-span-8">
-              <ElectricBorder borderRadius={16} className="flex h-full">
+              <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
                 <article className="h-full w-full rounded-lg border border-outline-variant bg-surface-container-low p-space-lg md:bg-surface-container-lowest">
                   <div className="mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
                     <div>
@@ -225,13 +228,13 @@ export default function AboutPage() {
           </div>
           <TiltCard>
             <div className="h-full md:col-span-6">
-              <ElectricBorder borderRadius={16} className="flex h-full">
-                <blockquote className="flex h-full w-full flex-col justify-between rounded-lg bg-primary p-space-xl text-on-primary">
-                  <div className="mb-space-lg font-code-sm tracking-widest">WORKING PHILOSOPHY</div>
-                  <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent mb-space-xl font-headline-md">
+              <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
+                <blockquote className="flex h-full w-full flex-col justify-between rounded-[16px] border border-border-subtle bg-surface p-space-xl text-text shadow-[var(--card-shadow-feature)]">
+                  <div className="mb-space-lg font-code-sm tracking-widest text-accent">WORKING PHILOSOPHY</div>
+                  <FlipTextReveal as="p" mode="words" duration={0.94} delay={0.26} stagger={0.022} ease="expo.out" className="editorial-accent mb-space-xl font-headline-md text-text">
                     “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
                   </FlipTextReveal>
-                  <footer className="font-code-sm">— Abu Fazal</footer>
+                  <footer className="font-code-sm text-text-muted">— Abu Fazal</footer>
                 </blockquote>
               </ElectricBorder>
             </div>

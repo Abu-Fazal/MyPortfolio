@@ -80,7 +80,7 @@ export const FormField = React.forwardRef(function FormField(
           scale={100}
           weight="medium"
           role="alert"
-          className="text-mono-coal-500"
+          className="text-error"
         >
           {error}
         </Text>

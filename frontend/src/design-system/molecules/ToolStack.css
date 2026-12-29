@@ -30,7 +30,7 @@
   height: 48px;
   border-radius: 999px;
   pointer-events: none;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent-gold));
+  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
   opacity: 0.55;
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
@@ -67,14 +67,12 @@
   margin-left: calc(var(--ts-cw, 150px) / -2);
   margin-top: calc(var(--ts-ch, 196px) / -2);
   padding: 12px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border-subtle);
   border-radius: 20px;
-  background: linear-gradient(165deg, var(--color-surface-elevated), var(--color-surface));
-  color: var(--color-text);
+  background: var(--surface);
+  color: var(--text);
   text-align: center;
-  box-shadow:
-    inset 0 1px 0 var(--card-glass-highlight),
-    var(--card-glass-shadow);
+  box-shadow: var(--card-shadow-std);
   transition:
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.3s ease,
@@ -93,8 +91,13 @@
 
 .tool-stack__card--summary {
   border-color: transparent;
-  background: linear-gradient(145deg, var(--color-primary), var(--color-secondary));
-  color: var(--on-primary);
+  background: var(--accent-grad);
+  color: #FFFFFF;
+}
+
+.dark .tool-stack__card--summary,
+[data-theme="dark"] .tool-stack__card--summary {
+  color: var(--on-accent);
 }
 
 .tool-stack__icon {
@@ -177,7 +180,12 @@
 
 .tool-stack__card--summary .tool-stack__role {
   font-weight: 600;
-  color: color-mix(in srgb, var(--on-primary) 82%, transparent);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.dark .tool-stack__card--summary .tool-stack__role,
+[data-theme="dark"] .tool-stack__card--summary .tool-stack__role {
+  color: rgba(9, 9, 11, 0.82);
 }
 
 .tool-stack__count {

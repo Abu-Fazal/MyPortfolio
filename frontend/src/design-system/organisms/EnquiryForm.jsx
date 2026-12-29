@@ -190,7 +190,7 @@ export function EnquiryForm({
           scale={200}
           weight="medium"
           role="alert"
-          className="text-mono-coal-500"
+          className="text-error"
         >
           {formError}
         </Text>

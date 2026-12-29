@@ -2,15 +2,17 @@ import React from "react";
 
 const VARIANT_CLASSES = Object.freeze({
   solid:
-    "bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80",
+    "bg-cta-bg text-cta-text border border-cta-bg hover:opacity-90 active:opacity-80",
   outline:
-    "bg-transparent text-primary border border-primary hover:bg-primary hover:text-on-primary",
+    "bg-transparent text-text border border-border-strong hover:bg-surface-raised",
   textOnly:
-    "bg-transparent text-primary border border-transparent hover:opacity-75",
+    "bg-transparent text-accent border border-transparent hover:opacity-75",
   coal:
-    "bg-primary text-on-primary border border-primary hover:opacity-90",
+    "bg-cta-bg text-cta-text border border-cta-bg hover:opacity-90",
   coalOutline:
-    "bg-transparent text-primary border border-outline-variant hover:border-primary hover:bg-surface-container-low"
+    "bg-transparent text-text border border-border-strong hover:border-accent hover:bg-surface-raised",
+  accent:
+    "bg-accent text-on-accent border border-accent hover:opacity-90 active:opacity-80"
 });
 
 const SIZE_CLASSES = Object.freeze({
@@ -38,7 +40,7 @@ export function Button({
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      className={`inline-flex items-center justify-center gap-space-2 rounded-sm font-primary font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed ${sizeClass} ${variantClass} ${className}`.trim()}
+      className={`inline-flex items-center justify-center gap-space-2 rounded-[10px] font-primary font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed ${sizeClass} ${variantClass} ${className}`.trim()}
       {...props}
     >
       {loading ? (

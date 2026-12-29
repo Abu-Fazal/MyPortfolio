@@ -36,7 +36,7 @@ export function ProjectCard({ project }) {
   const detailsUrl = `/work/${slug}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-md border border-mono-grey-200 bg-white shadow-mono-1 dark:border-mono-grey-700 dark:bg-mono-coal-600">
+    <article className="flex flex-col overflow-hidden rounded-[16px] border border-border-subtle bg-surface shadow-[var(--card-shadow-std)]">
       <Link to={detailsUrl} className="block" aria-label={`View ${project.title}`}>
         <ImageFrame
           src={cover}
@@ -53,13 +53,13 @@ export function ProjectCard({ project }) {
           {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
 
-        <Text as="h3" scale={500} weight="semibold" className="text-mono-coal-500 dark:text-white">
-          <Link to={detailsUrl} className="transition-all duration-200 hover:text-mono-coal-500">
+        <Text as="h3" scale={500} weight="semibold" className="text-text">
+          <Link to={detailsUrl} className="transition-colors duration-200 hover:text-accent">
             {project.title}
           </Link>
         </Text>
 
-        <Text as="p" scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="p" scale={200} className="text-text-secondary">
           {project.shortDescription}
         </Text>
 
