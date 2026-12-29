@@ -8,13 +8,13 @@ import { PageSEO } from "../../../shared/components/PageSEO.jsx";
 
 export default function NotFoundPage() {
   return (
-    <div className="flex flex-col items-start gap-space-3 py-space-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-space-3 px-6 pb-16 pt-28 sm:px-8">
       <PageSEO title="Page Not Found | Abu Fazal" noindex />
       <Tag tone="exclusive">404</Tag>
-      <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
+      <Text as="h1" scale={900} weight="semibold" className="theme-gradient-text">
         404 — Page Not Found
       </Text>
-      <Text scale={500} className="max-w-2xl text-mono-grey-500 dark:text-mono-grey-300">
+      <Text scale={500} className="max-w-2xl text-text-secondary">
         The page you are looking for does not exist, was moved, or the link is incorrect. Use one of
         the links below to continue exploring the portfolio.
       </Text>

@@ -36,8 +36,8 @@ export function ProjectCard({ project }) {
   const detailsUrl = `/work/${slug}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-[16px] border border-border-subtle bg-surface shadow-[var(--card-shadow-std)]">
-      <Link to={detailsUrl} className="block" aria-label={`View ${project.title}`}>
+    <article className="theme-card flex flex-col rounded-[16px]">
+      <Link to={detailsUrl} className="relative z-[2] block" aria-label={`View ${project.title}`}>
         <ImageFrame
           src={cover}
           alt={coverAlt}

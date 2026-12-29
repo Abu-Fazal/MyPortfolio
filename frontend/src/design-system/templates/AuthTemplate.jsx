@@ -27,12 +27,12 @@ export function AuthTemplate({
   children
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-mono-grey-100 text-mono-coal-500 dark:bg-mono-coal-500 dark:text-white">
+    <div className="about-page-bg flex min-h-screen flex-col text-text">
       <header className="flex items-center justify-between px-space-3 py-space-3 md:px-space-6">
         <AuthBrandLink
           LinkComponent={LinkComponent}
           to="/"
-          className="inline-flex items-center gap-space-2 text-mono-coal-500 hover:text-mono-coal-500 dark:text-white"
+          className="inline-flex items-center gap-space-2 text-text transition-colors hover:text-accent"
         >
           <Icon name="arrowLeft" size={16} />
           <Text scale={200} weight="medium">
@@ -44,23 +44,23 @@ export function AuthTemplate({
       </header>
 
       <main className="flex flex-1 items-center justify-center px-space-3 py-space-8">
-        <section className="w-full max-w-md rounded-md border border-mono-grey-200 bg-white p-space-8 shadow-mono-2 dark:border-mono-grey-800 dark:bg-mono-coal-600">
-          <div className="mb-space-6 flex flex-col gap-space-1 text-center">
-            <Text scale={600} weight="semibold" as="h1">
+        <section className="theme-card theme-card--feature w-full max-w-md p-space-8">
+          <div className="relative z-[2] mb-space-6 flex flex-col gap-space-1 text-center">
+            <Text scale={600} weight="semibold" as="h1" className="theme-gradient-text">
               {title}
             </Text>
             {subtitle ? (
               <Text
                 scale={200}
                 as="p"
-                className="text-mono-grey-400 dark:text-mono-grey-300"
+                className="text-text-secondary"
               >
                 {subtitle}
               </Text>
             ) : null}
           </div>
 
-          {children}
+          <div className="relative z-[2]">{children}</div>
         </section>
       </main>
     </div>

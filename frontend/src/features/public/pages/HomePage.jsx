@@ -1360,8 +1360,8 @@ function SectionHeading({ eyebrow, title, action }) {
   return (
     <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mb-10">
       <div>
-        {eyebrow ? <p className="mb-2 font-code-sm uppercase tracking-widest text-on-surface-variant">{eyebrow}</p> : null}
-        <h2 className="font-serif text-2xl font-semibold uppercase tracking-tight text-on-surface md:text-3xl">{title}</h2>
+        {eyebrow ? <p className="mb-2 font-code-sm uppercase tracking-widest text-accent">{eyebrow}</p> : null}
+        <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase tracking-tight md:text-3xl">{title}</h2>
       </div>
       {action}
     </div>
@@ -1485,7 +1485,7 @@ export default function HomePage() {
 
       <section id="intro" className="relative bg-surface-container-low px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
-          <h2 className="font-serif text-2xl font-semibold leading-tight text-primary md:col-span-4 md:self-center md:text-3xl">
+          <h2 className="theme-gradient-text font-serif text-2xl font-semibold leading-tight md:col-span-4 md:self-center md:text-3xl">
             Turning ideas into practical digital experiences.
           </h2>
           <div className="md:col-span-8">
@@ -1502,9 +1502,9 @@ export default function HomePage() {
                 ["Jamia Academy", "Tech Educator"],
                 ["AI-Assisted", "Development Workflow"]
               ].map(([value, label]) => (
-                <div key={label} className="border border-outline-variant bg-background p-4 md:border-0 md:bg-transparent md:p-0">
-                  <div data-home-reveal className="font-serif text-lg text-primary">{value}</div>
-                  <div data-home-reveal className="mt-1 font-code-sm uppercase text-on-surface-variant">{label}</div>
+                <div key={label} className="theme-card rounded-[16px] p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none md:after:hidden">
+                  <div data-home-reveal className="font-serif text-lg font-semibold text-accent">{value}</div>
+                  <div data-home-reveal className="mt-1 font-code-sm uppercase text-text-secondary">{label}</div>
                 </div>
               ))}
             </div>
@@ -1560,7 +1560,7 @@ export default function HomePage() {
             <img src={PROFILE_IMAGE} alt="Sabr Studio project showcase interface" loading="lazy" decoding="async" className="h-full w-full object-cover grayscale" />
           </div>
           <div className="home-bio__copy md:col-span-7">
-            <h2 className="font-serif text-2xl font-semibold uppercase leading-tight text-primary md:text-3xl">Driven by code, grounded in purpose.</h2>
+            <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">Driven by code, grounded in purpose.</h2>
             <p className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
               My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
             </p>
@@ -1576,25 +1576,28 @@ export default function HomePage() {
       </section>
 
 
-      <section id="journal" className="px-6 py-14 sm:px-8 md:py-20">
+      <section id="journal" className="home-journal-section px-6 py-14 sm:px-8 md:py-20">
+        <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
             title="Thoughts & Writings"
-            action={<Link to="/journal" className="w-fit font-code-sm uppercase text-on-surface underline underline-offset-4 hover:text-on-surface-variant">View All Articles</Link>}
+            action={<Link to="/journal" className="w-fit font-code-sm uppercase text-text underline underline-offset-4 hover:text-accent">View All Articles</Link>}
           />
           <CardHoverEffect
             items={JOURNAL_ARTICLES}
+            bare
             className="-mx-2 grid-cols-1 gap-1 py-0 md:grid-cols-1 lg:grid-cols-3 lg:gap-2"
             renderItem={(article) => (
-              <article className="flex flex-col p-5 sm:p-6">
-                <p className="font-code-sm uppercase text-on-surface-variant">{article.date}</p>
-                <h3 className="mt-3 font-serif text-base leading-snug text-primary">{article.title}</h3>
-                <p className="mt-3 flex-1 font-body-md leading-relaxed text-on-surface-variant">{article.excerpt}</p>
-                <Link to={`/journal/${article.slug}`} className="mt-5 w-fit font-code-sm font-semibold uppercase text-primary underline underline-offset-4 hover:text-on-surface-variant">Read Article →</Link>
+              <article className="theme-card flex h-full flex-col rounded-[16px] p-5 sm:p-6">
+                <p className="relative z-[2] font-code-sm uppercase text-text-muted">{article.date}</p>
+                <h3 className="relative z-[2] mt-3 font-serif text-base font-semibold leading-snug text-text">{article.title}</h3>
+                <p className="relative z-[2] mt-3 flex-1 font-body-md leading-relaxed text-text-secondary">{article.excerpt}</p>
+                <Link to={`/journal/${article.slug}`} className="relative z-[2] mt-5 w-fit font-code-sm font-semibold uppercase text-accent underline underline-offset-4 hover:opacity-80">Read Article →</Link>
               </article>
             )}
           />
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
 
@@ -1602,15 +1605,15 @@ export default function HomePage() {
 
       <FaqAccordion items={HOME_FAQ} />
 
-      <section className="px-6 py-12 sm:px-8 md:py-20">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center rounded-[24px] border border-border-subtle bg-surface px-6 py-14 text-center text-text shadow-[var(--card-shadow-feature)] md:px-10 md:py-20">
-          <h2 className="max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight text-text md:text-5xl">
+      <section className="home-band-bg px-6 py-12 sm:px-8 md:py-20">
+        <div className="theme-card theme-card--feature mx-auto flex w-full max-w-[1600px] flex-col items-center px-6 py-14 text-center md:px-10 md:py-20">
+          <h2 className="theme-gradient-text relative z-[2] max-w-4xl font-serif text-2xl font-semibold uppercase leading-tight md:text-5xl">
             Let's build something exceptional together.
           </h2>
-          <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
+          <p className="relative z-[2] mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">
             Have a project idea, collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </p>
-          <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="relative z-[2] mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
             <a href="mailto:abufazal460@gmail.com" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[10px] bg-cta-bg px-5 py-3 font-serif text-sm uppercase text-cta-text transition-opacity hover:opacity-90 md:flex-none">
               abufazal460@gmail.com
             </a>
@@ -1622,10 +1625,10 @@ export default function HomePage() {
       </section>
 
 
-      <section id="enquiry" className="px-6 py-8 sm:px-8 md:py-16">
+      <section id="enquiry" className="home-band-bg px-6 py-8 sm:px-8 md:py-16">
         <div className="mx-auto w-full max-w-4xl">
           <div className="relative mb-5 pb-4 md:mb-8 md:pb-5">
-            <h2 className="font-serif text-sm font-semibold uppercase tracking-wide text-primary md:text-3xl md:tracking-normal">Project Transmission</h2>
+            <h2 className="theme-gradient-text font-serif text-sm font-semibold uppercase tracking-wide md:text-3xl md:tracking-normal">Project Transmission</h2>
             <ElasticDivider variant="border" position="bottom" />
           </div>
           <EnquiryForm

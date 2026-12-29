@@ -226,7 +226,7 @@ export function PublicPageTemplate({ header, footer, children, mainClassName = "
   useAnimatedContent(contentRef, footerRef, location.pathname);
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface text-on-surface">
+    <div className="about-page-bg flex min-h-screen flex-col text-text">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xs focus:bg-primary focus:px-space-3 focus:py-space-2 focus:text-on-primary focus:shadow-mono-2"

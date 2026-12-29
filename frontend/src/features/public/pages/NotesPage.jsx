@@ -47,12 +47,12 @@ export default function NotesPage() {
   };
 
   return (
-    <div className="flex flex-col gap-space-6 py-space-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
       <section className="flex flex-col gap-space-3">
-        <Text as="h1" scale={900} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h1" scale={900} weight="semibold" className="theme-gradient-text w-fit">
           Study Notes
         </Text>
-        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="p" scale={500} className="max-w-3xl text-text-secondary">
           Topic-wise study notes. Free notes are available for reading and download; paid notes
           show details and table of contents only.
         </Text>
@@ -121,7 +121,7 @@ export default function NotesPage() {
         />
       ) : (
         <>
-          <Text scale={200} className="text-mono-grey-500 dark:text-mono-grey-300">
+          <Text scale={200} className="text-text-muted">
             {items.length} {items.length === 1 ? "note" : "notes"}
             {usingInitialNotes ? " · initial collection" : ""}
           </Text>

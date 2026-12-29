@@ -10,22 +10,22 @@ export const DESIGN_ATOMIC_LAYERS = Object.freeze([
 
 export const DESIGN_THEME_PALETTE = Object.freeze({
   light: Object.freeze({
-    bg: "#FFFFFF", bgSecondary: "#F5F5F7", surface: "#FFFFFF", surfaceElevated: "#EFEFF2",
-    text: "#1D1D1F", textSecondary: "#52525B", textMuted: "#6E6E73", primary: "#C2410C",
-    secondary: "#BE185D", accentGold: "#7E22CE", border: "#E5E5EA", borderStrong: "#8E8E93",
-    ctaBg: "#1D1D1F", ctaText: "#FFFFFF", onAccent: "#FFFFFF",
+    bg: "#FFFFFF", bgSecondary: "#F4F3F8", surface: "#FFFFFF", surfaceElevated: "#EFEFF4",
+    text: "#141418", textSecondary: "#43434E", textMuted: "#5F5F6B", primary: "#C2410C",
+    secondary: "#BE185D", accentGold: "#6D28D9", border: "#D9D4E8", borderStrong: "#6F6E7A",
+    ctaBg: "#141418", ctaText: "#FFFFFF", onAccent: "#FFFFFF",
     success: "#15803D", warning: "#A16207", error: "#B91C1C", info: "#1D4ED8",
-    glassBg: "rgba(255,255,255,.72)", glassBorder: "rgba(29,29,31,.08)", glassHighlight: "rgba(255,255,255,.90)",
-    glowViolet: "rgba(190,24,93,.08)", glowCyan: "rgba(194,65,12,.08)"
+    glassBg: "rgba(255,255,255,.86)", glassBorder: "rgba(124,58,237,.22)", glassHighlight: "rgba(255,255,255,.94)",
+    glowViolet: "rgba(190,24,93,.14)", glowCyan: "rgba(194,65,12,.14)"
   }),
   dark: Object.freeze({
-    bg: "#09090B", bgSecondary: "#111115", surface: "#16161B", surfaceElevated: "#1F1F26",
-    text: "#F5F5F7", textSecondary: "#B4B4BE", textMuted: "#8E8E9A", primary: "#FF9A45",
-    secondary: "#E864A8", accentGold: "#B86BE6", border: "#26262F", borderStrong: "#52525E",
-    ctaBg: "#F5F5F7", ctaText: "#09090B", onAccent: "#09090B",
+    bg: "#07070A", bgSecondary: "#0D0D13", surface: "#14131B", surfaceElevated: "#1D1B28",
+    text: "#F8F8FA", textSecondary: "#C9C8D3", textMuted: "#9E9DAE", primary: "#FFB057",
+    secondary: "#F462A8", accentGold: "#AE7BFF", border: "#2F2640", borderStrong: "#6E6C7E",
+    ctaBg: "#F8F8FA", ctaText: "#07070A", onAccent: "#07070A",
     success: "#4ADE80", warning: "#FBBF24", error: "#F87171", info: "#60A5FA",
-    glassBg: "rgba(22,22,27,.72)", glassBorder: "rgba(245,245,247,.10)", glassHighlight: "rgba(245,245,247,.12)",
-    glowViolet: "rgba(232,100,168,.14)", glowCyan: "rgba(255,154,69,.12)"
+    glassBg: "rgba(16,15,22,.86)", glassBorder: "rgba(184,107,230,.28)", glassHighlight: "rgba(255,255,255,.14)",
+    glowViolet: "rgba(244,98,168,.26)", glowCyan: "rgba(255,176,87,.24)"
   })
 });
 

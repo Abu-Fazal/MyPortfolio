@@ -519,11 +519,11 @@ export default function JournalPage() {
   }
 
   return (
-    <main className="w-full bg-surface pt-16 text-on-surface">
+    <main className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
-          <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-on-surface-variant md:mt-5">
+          <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-text-secondary md:mt-5">
             Notes from my learning journey, web development fundamentals, the MERN stack, AI-assisted development and teaching web development at Jamia Academy.
           </p>
         </div>
@@ -533,10 +533,10 @@ export default function JournalPage() {
       {featuredArticle ? (
         <section className="px-6 pb-4 pt-8 sm:px-8 md:pb-8 md:pt-10" aria-labelledby="featured-article-title">
           <div className="mx-auto max-w-7xl">
-            <article className="group grid overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low md:grid-cols-2">
+            <article className="theme-card theme-card--feature group grid md:grid-cols-2">
               <Link
                 to={featuredArticle.href}
-                className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[320px]"
+                className="relative z-[2] block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[320px]"
               >
                 {featuredArticle.image ? (
                   <img
@@ -546,16 +546,16 @@ export default function JournalPage() {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                  <div className="flex h-full w-full items-center justify-center bg-surface-raised">
                     <Icon name="imageOff" size={32} />
                   </div>
                 )}
-                <span className="absolute left-4 top-4 bg-primary px-2 py-1 font-code-sm uppercase tracking-wider text-on-primary">
+                <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 font-code-sm uppercase tracking-wider text-on-accent">
                   Featured Article
                 </span>
               </Link>
-              <div className="flex flex-col justify-center gap-3 p-5 md:p-8">
-                <div className="flex flex-wrap items-center gap-2 font-code-sm uppercase tracking-wide text-on-surface-variant">
+              <div className="relative z-[2] flex flex-col justify-center gap-3 p-5 md:p-8">
+                <div className="flex flex-wrap items-center gap-2 font-code-sm uppercase tracking-wide text-text-muted">
                   <span>{featuredArticle.categoryName}</span>
                   {featuredArticle.dateLabel ? <><span aria-hidden="true">·</span><span>{featuredArticle.dateLabel}</span></> : null}
                   <span aria-hidden="true">·</span>
@@ -563,18 +563,18 @@ export default function JournalPage() {
                 </div>
                 <h2
                   id="featured-article-title"
-                  className="font-serif text-2xl font-semibold leading-tight text-primary md:text-3xl"
+                  className="theme-gradient-text font-serif text-2xl font-semibold leading-tight md:text-3xl"
                 >
                   <Link to={featuredArticle.href} className="hover:underline">
                     {featuredArticle.title}
                   </Link>
                 </h2>
-                <p className="font-body-md leading-relaxed text-on-surface-variant">
+                <p className="font-body-md leading-relaxed text-text-secondary">
                   {featuredArticle.excerpt}
                 </p>
                 <Link
                   to={featuredArticle.href}
-                  className="inline-flex w-fit items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                  className="inline-flex w-fit items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
                 >
                   Read Featured Article <Icon name="arrow_forward" size={14} />
                 </Link>
@@ -597,8 +597,8 @@ export default function JournalPage() {
               aria-pressed={category === "all"}
               className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
                 category === "all"
-                  ? "bg-primary text-on-primary"
-                  : "bg-surface-container text-on-surface hover:bg-surface-variant"
+                  ? "bg-cta-bg text-cta-text"
+                  : "border border-border-subtle bg-surface-raised text-text hover:border-accent"
               }`}
             >
               All Articles
@@ -611,8 +611,8 @@ export default function JournalPage() {
                 aria-pressed={category === item.slug}
                 className={`shrink-0 rounded-full px-3 py-2 font-code-sm uppercase tracking-wider transition-colors md:px-4 md:text-sm ${
                   category === item.slug
-                    ? "bg-primary text-on-primary"
-                    : "bg-surface-container text-on-surface hover:bg-surface-variant"
+                    ? "bg-cta-bg text-cta-text"
+                    : "border border-border-subtle bg-surface-raised text-text hover:border-accent"
                 }`}
               >
                 {item.name}
@@ -621,7 +621,7 @@ export default function JournalPage() {
           </div>
           <div className="flex w-full shrink-0 items-center gap-2 md:w-auto md:gap-4">
             <label className="relative min-w-0 flex-1 md:w-64 md:flex-none">
-              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-text-muted">
                 <Icon name="search" size={17} />
               </span>
               <span className="sr-only">Search articles</span>
@@ -631,7 +631,7 @@ export default function JournalPage() {
                 placeholder="Search articles..."
                 type="search"
                 aria-label="Search articles"
-                className="h-11 w-full border border-outline-variant bg-surface px-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                className="h-11 w-full rounded-[10px] border border-border-strong bg-surface px-10 pr-3 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
               />
             </label>
             <label className="shrink-0">
@@ -640,7 +640,7 @@ export default function JournalPage() {
                 value={sortOrder}
                 onChange={(event) => updateSortOrder(event.target.value)}
                 aria-label="Sort articles"
-                className="h-11 border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+                className="h-11 rounded-[10px] border border-border-strong bg-surface px-3 font-code-sm text-text focus:border-accent focus:outline-none"
               >
                 <option value="latest">Sort: Latest</option>
                 <option value="oldest">Sort: Oldest</option>
@@ -678,11 +678,11 @@ export default function JournalPage() {
             {displayedItems.map((article) => (
               <article
                 key={article._id || article.slug}
-                className="group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low p-4 transition-colors hover:ring-1 hover:ring-outline-variant md:rounded md:p-0"
+                className="theme-card group flex flex-col rounded-[16px] p-4 md:p-0"
               >
                 <Link
                   to={article.href}
-                  className="relative mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none"
+                  className="relative z-[2] mb-3 block aspect-[3/2] overflow-hidden rounded-lg md:mb-0 md:aspect-[2/1] md:rounded-none"
                 >
                   {article.image ? (
                     <img
@@ -693,32 +693,32 @@ export default function JournalPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-surface-container-high">
+                    <div className="flex h-full w-full items-center justify-center bg-surface-raised">
                       <Icon name="imageOff" size={28} />
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 hidden bg-surface px-2 py-1 font-code-sm uppercase tracking-wider text-primary md:inline-flex">
+                  <span className="absolute left-3 top-3 hidden rounded-full border border-border-subtle bg-surface/90 px-2.5 py-1 font-code-sm uppercase tracking-wider text-accent md:inline-flex">
                     {article.categoryName}
                   </span>
                 </Link>
-                <div className="flex flex-1 flex-col gap-2 md:p-4">
-                  <div className="flex flex-wrap items-center gap-2 font-code-sm text-on-surface-variant">
-                    <span className="bg-surface-container px-2 py-1 font-body text-sm text-on-surface md:hidden">
+                <div className="relative z-[2] flex flex-1 flex-col gap-2 md:p-4">
+                  <div className="flex flex-wrap items-center gap-2 font-code-sm text-text-muted">
+                    <span className="rounded-full bg-surface-raised px-2 py-1 font-body text-sm text-text md:hidden">
                       {article.categoryName}
                     </span>
                     {article.dateLabel ? <span className="md:normal-case">{article.dateLabel}</span> : null}
                     <span aria-hidden="true">·</span>
                     <span>{article.readTimeLabel}</span>
                   </div>
-                  <h2 className="font-serif text-base font-semibold leading-snug text-primary group-hover:underline">
+                  <h2 className="font-serif text-base font-semibold leading-snug text-text group-hover:underline">
                     <Link to={article.href}>{article.title}</Link>
                   </h2>
-                  <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+                  <p className="flex-1 font-body-md leading-relaxed text-text-secondary">
                     {article.excerpt}
                   </p>
                   <Link
                     to={article.href}
-                    className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-primary hover:underline"
+                    className="mt-1 inline-flex w-fit items-center gap-2 font-serif text-sm font-semibold uppercase text-accent hover:underline"
                   >
                     Read Article <Icon name="arrow_forward" size={14} />
                   </Link>
@@ -747,59 +747,59 @@ export default function JournalPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+              <p className="font-code-sm uppercase tracking-wide text-text-muted">
                 Learning Resources
               </p>
               <h2
                 id="journal-resources-title"
-                className="font-serif text-2xl font-semibold text-primary md:text-3xl"
+                className="theme-gradient-text font-serif text-2xl font-semibold md:text-3xl"
               >
                 Books &amp; Notes
               </h2>
             </div>
-            <p className="max-w-xl font-body-md text-on-surface-variant">
+            <p className="max-w-xl font-body-md text-text-secondary">
               Read free Books and Hinglish study notes online, or download their PDFs for offline
               practice.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
-              <div className="flex items-center gap-2 text-primary">
+            <article className="theme-card flex flex-col gap-3 rounded-[16px] p-5 md:p-6">
+              <div className="relative z-[2] flex items-center gap-2 text-accent">
                 <Icon name="bookmark" size={18} />
                 <p className="font-code-sm uppercase tracking-wide">Books</p>
               </div>
-              <h3 className="font-serif text-xl font-semibold text-primary">
+              <h3 className="relative z-[2] font-serif text-xl font-semibold text-text">
                 Programming Books
               </h3>
-              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+              <p className="relative z-[2] flex-1 font-body-md leading-relaxed text-text-secondary">
                 Practical programming guides with free online reading and PDF downloads, plus
                 details and Table of Contents previews for paid titles.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="relative z-[2] flex flex-wrap gap-2">
                 <Link
                   to="/books"
-                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
                 >
                   Browse Books <Icon name="arrow_forward" size={14} />
                 </Link>
               </div>
             </article>
-            <article className="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:p-6">
-              <div className="flex items-center gap-2 text-primary">
+            <article className="theme-card flex flex-col gap-3 rounded-[16px] p-5 md:p-6">
+              <div className="relative z-[2] flex items-center gap-2 text-accent">
                 <Icon name="fileText" size={18} />
                 <p className="font-code-sm uppercase tracking-wide">Notes</p>
               </div>
-              <h3 className="font-serif text-xl font-semibold text-primary">
+              <h3 className="relative z-[2] font-serif text-xl font-semibold text-text">
                 Hinglish Study Notes
               </h3>
-              <p className="flex-1 font-body-md leading-relaxed text-on-surface-variant">
+              <p className="relative z-[2] flex-1 font-body-md leading-relaxed text-text-secondary">
                 Topic-wise Hinglish notes covering web development fundamentals, React, MongoDB and
                 more, with online reading and downloadable PDFs.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="relative z-[2] flex flex-wrap gap-2">
                 <Link
                   to="/notes"
-                  className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-on-primary transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-4 py-2.5 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90"
                 >
                   Browse Notes <Icon name="arrow_forward" size={14} />
                 </Link>
@@ -810,19 +810,19 @@ export default function JournalPage() {
       </section>
 
       <section className="px-6 py-8 sm:px-8 md:py-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-xl bg-primary p-6 text-on-primary md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
-          <div className="max-w-xl">
-            <p className="mb-2 font-code-sm uppercase tracking-wider text-on-primary/70">Journal Updates</p>
-            <h2 className="font-serif text-lg font-semibold text-on-primary md:text-2xl">Get journal updates by email.</h2>
-            <p className="mt-2 font-body-md leading-relaxed text-on-primary/70">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
+        <div className="theme-card theme-card--feature mx-auto flex max-w-7xl flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
+          <div className="relative z-[2] max-w-xl">
+            <p className="mb-2 font-code-sm uppercase tracking-wider text-accent">Journal Updates</p>
+            <h2 className="theme-gradient-text font-serif text-lg font-semibold md:text-2xl">Get journal updates by email.</h2>
+            <p className="mt-2 font-body-md leading-relaxed text-text-secondary">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
           </div>
-          <div className="w-full md:max-w-xl md:flex-1">
+          <div className="relative z-[2] w-full md:max-w-xl md:flex-1">
             <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-2 sm:flex-row">
               <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
-              <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 bg-surface-container px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-              <button type="submit" disabled={newsletterSubmitting} className="h-12 bg-surface px-6 font-code-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-surface-variant disabled:opacity-60">{newsletterSubmitting ? "Sending…" : "Subscribe"}</button>
+              <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none" />
+              <button type="submit" disabled={newsletterSubmitting} className="h-12 rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90 disabled:opacity-60">{newsletterSubmitting ? "Sending…" : "Subscribe"}</button>
             </form>
-            {newsletterStatus ? <p role="status" className="mt-2 font-body-sm text-on-primary">{newsletterStatus}</p> : null}
+            {newsletterStatus ? <p role="status" className="mt-2 font-body-sm text-accent">{newsletterStatus}</p> : null}
           </div>
         </div>
       </section>

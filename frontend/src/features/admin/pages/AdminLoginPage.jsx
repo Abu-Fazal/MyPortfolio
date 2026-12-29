@@ -36,10 +36,10 @@ export default function AdminLoginPage() {
 
   return (
     <form className="admin-login-form flex flex-col gap-space-3" onSubmit={handleSubmit} noValidate>
-      <Text scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
+      <Text scale={400} weight="semibold" className="text-text">
         Administrator sign in
       </Text>
-      <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
+      <Text scale={300} className="text-text-secondary">
         Use the Admin ID/username and password issued for this portfolio.
       </Text>
 
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
         required
         autoComplete="username"
         placeholder="Enter your admin ID, username, or email"
-        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
+        inputProps={{ className: "min-h-12 rounded-[10px] border-border-strong bg-surface px-4 text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/30" }}
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
@@ -61,19 +61,19 @@ export default function AdminLoginPage() {
         type="password"
         autoComplete="current-password"
         placeholder="Enter your password"
-        inputProps={{ className: "min-h-12 rounded-lg border-mono-grey-200 !bg-white px-4 !text-mono-coal-500 placeholder:!text-mono-grey-300 focus:border-mono-coal-500 focus:ring-2 focus:ring-mono-grey-200" }}
+        inputProps={{ className: "min-h-12 rounded-[10px] border-border-strong bg-surface px-4 text-text placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/30" }}
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
 
       {error ? (
-        <Text role="alert" scale={200} weight="medium" className="text-mono-coal-500">
+        <Text role="alert" scale={200} weight="medium" className="text-error">
           {error}
         </Text>
       ) : null}
 
       <div className="pt-space-2">
-        <Button type="submit" size="lg" loading={isSubmitting} className="w-full rounded-lg py-3 shadow-mono-1">
+        <Button type="submit" size="lg" loading={isSubmitting} className="w-full py-3">
           Sign in to admin panel
         </Button>
       </div>

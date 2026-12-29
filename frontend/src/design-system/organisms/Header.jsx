@@ -155,13 +155,13 @@ export function Header({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 bg-background">
+      <header className="site-navbar fixed inset-x-0 top-0 z-50">
         <div className="relative z-[2] flex h-nav-height-mobile w-full items-center justify-between px-margin md:h-nav-height-tablet lg:h-nav-height-desktop xxl:h-nav-height-large">
           <NavAnchor
             LinkComponent={LinkComponent}
             to="/"
             onClick={onCloseMobileMenu}
-            className="shrink-0 font-serif text-base font-semibold tracking-tight text-on-surface"
+            className="theme-gradient-text shrink-0 font-serif text-base font-semibold tracking-tight"
           >
             Abu Fazal
           </NavAnchor>
@@ -233,10 +233,10 @@ export function Header({
         aria-label="Mobile navigation"
         aria-hidden={!isMobileMenuOpen}
         inert={!isMobileMenuOpen}
-        className={`fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-outline-variant bg-background px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`site-navbar fixed inset-y-0 right-0 z-[70] flex w-[min(82vw,320px)] flex-col border-l border-border-subtle px-6 pb-8 pt-5 transition-transform duration-300 ease-out md:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="relative flex h-11 items-center justify-between pb-4">
-          <span className="font-body text-base font-semibold text-on-surface">Abu Fazal</span>
+          <span className="theme-gradient-text font-body text-base font-semibold">Abu Fazal</span>
           <button
             type="button"
             aria-label="Close navigation menu"

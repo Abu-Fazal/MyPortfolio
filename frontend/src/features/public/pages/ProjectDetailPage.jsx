@@ -45,23 +45,23 @@ function ProjectTocLinks({ sections }) {
 function ProjectTableOfContents({ sections }) {
   return (
     <>
-      <details className="rounded-lg border border-mono-grey-200 bg-white p-space-4 dark:border-mono-grey-700 dark:bg-mono-coal-600 lg:hidden">
-        <summary className="cursor-pointer font-code-sm font-semibold uppercase tracking-wide text-mono-coal-500 dark:text-white">
+      <details className="theme-card rounded-[16px] p-space-4 lg:hidden">
+        <summary className="relative z-[2] cursor-pointer font-code-sm font-semibold uppercase tracking-wide text-text">
           Table of contents
         </summary>
-        <div className="mt-space-3">
+        <div className="relative z-[2] mt-space-3">
           <ProjectTocLinks sections={sections} />
         </div>
       </details>
 
       <nav
         aria-label="Project table of contents"
-        className="hidden rounded-lg border border-mono-grey-200 bg-white p-space-5 dark:border-mono-grey-700 dark:bg-mono-coal-600 lg:sticky lg:top-24 lg:block"
+        className="theme-card hidden rounded-[16px] p-space-5 lg:sticky lg:top-24 lg:block"
       >
-        <Text as="h2" scale={400} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h2" scale={400} weight="semibold" className="relative z-[2] text-text">
           Table of contents
         </Text>
-        <div className="mt-space-3">
+        <div className="relative z-[2] mt-space-3">
           <ProjectTocLinks sections={sections} />
         </div>
       </nav>
@@ -76,7 +76,7 @@ function SectionHeading({ id, children }) {
       id={id}
       scale={700}
       weight="semibold"
-      className="text-mono-coal-500 dark:text-white"
+      className="relative z-[2] text-text"
     >
       {children}
     </Text>
@@ -175,7 +175,7 @@ export default function ProjectDetailPage() {
   ];
 
   const cardClass =
-    "flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700";
+    "theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6";
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-space-6 px-6 pb-16 pt-24 sm:px-8">
@@ -202,11 +202,11 @@ export default function ProjectDetailPage() {
           {project.isFeatured ? <Tag tone="exclusive">Featured</Tag> : null}
         </div>
 
-        <Text as="h1" scale={800} weight="semibold" className="text-mono-coal-500 dark:text-white">
+        <Text as="h1" scale={800} weight="semibold" className="theme-gradient-text w-fit">
           {project.title}
         </Text>
 
-        <Text as="p" scale={500} className="max-w-3xl text-mono-grey-500 dark:text-mono-grey-300">
+        <Text as="p" scale={500} className="max-w-3xl text-text-secondary">
           {project.shortDescription}
         </Text>
 
@@ -384,7 +384,7 @@ export default function ProjectDetailPage() {
           <section
             id="project-outcome"
             aria-labelledby="project-outcome-title"
-            className="flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 bg-mono-grey-50 p-space-6 dark:border-mono-grey-700 dark:bg-mono-coal-600"
+            className="theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6"
           >
             <SectionHeading id="project-outcome-title">Outcome &amp; Learnings</SectionHeading>
             <Text scale={300} className="text-mono-grey-500 dark:text-mono-grey-300">
@@ -410,7 +410,7 @@ export default function ProjectDetailPage() {
           <section
             id="project-enquiry"
             aria-labelledby="project-enquiry-title"
-            className="flex scroll-mt-24 flex-col gap-space-3 rounded-lg border border-mono-grey-200 p-space-6 dark:border-mono-grey-700"
+            className="theme-card flex scroll-mt-24 flex-col gap-space-3 rounded-[16px] p-space-6"
           >
             <SectionHeading id="project-enquiry-title">
               Have a similar project?

@@ -5,16 +5,16 @@ import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
-// Unified light/dark theme surface mappings for Animated 3D Card.
+// Unified Gaming + Apple + Sheryians theme card surface with persistent gradient & hover shine.
 const THEMES = {
-  primary: "bg-surface",
-  secondary: "bg-surface",
-  accent: "bg-surface",
-  success: "bg-surface",
-  warning: "bg-surface",
-  danger: "bg-surface",
-  info: "bg-surface",
-  neutral: "bg-surface"
+  primary: "bg-transparent",
+  secondary: "bg-transparent",
+  accent: "bg-transparent",
+  success: "bg-transparent",
+  warning: "bg-transparent",
+  danger: "bg-transparent",
+  info: "bg-transparent",
+  neutral: "bg-transparent"
 };
 
 const THEME_GLOWS = {
@@ -36,9 +36,9 @@ const SIZES = {
 };
 
 const VARIANTS = {
-  default: "border-border-subtle shadow-sm dark:shadow-none",
-  minimal: "border-border-subtle",
-  premium: "border-border-subtle shadow-[var(--card-shadow-feature)]"
+  default: "theme-card",
+  minimal: "theme-card",
+  premium: "theme-card theme-card--feature"
 };
 
 const GRIDS = {
@@ -176,7 +176,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     <motion.div
       ref={ref}
       className={cn(
-        "group relative isolate flex h-full w-full transform-gpu overflow-hidden rounded-[24px] border border-border-subtle bg-surface text-text transition-shadow duration-500 ease-out",
+        "group relative isolate flex h-full w-full transform-gpu overflow-hidden rounded-[24px] text-text transition-shadow duration-500 ease-out",
         SIZES[size] || SIZES.md,
         VARIANTS[variant] || VARIANTS.default,
         interactive &&

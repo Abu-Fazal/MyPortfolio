@@ -83,59 +83,59 @@ export default function LoginPage() {
   }, [clientId]);
 
   return (
-    <main className="login-screen min-h-screen bg-surface px-4 text-on-surface sm:px-6">
+    <main className="about-page-bg login-screen min-h-screen px-4 text-text sm:px-6">
       <div className="login-frame mx-auto flex min-h-screen w-full max-w-[520px] flex-col justify-center sm:translate-y-4">
-        <Link to="/" className="login-return mb-6 inline-flex items-center gap-1.5 self-start font-code-sm text-code-sm uppercase tracking-wide text-on-surface-variant transition-colors hover:text-on-surface">
+        <Link to="/" className="login-return mb-6 inline-flex items-center gap-1.5 self-start font-code-sm text-code-sm uppercase tracking-wide text-text-secondary transition-colors hover:text-accent">
           <Icon name="arrow_back" size={14} />
           <span>Return to Portfolio</span>
         </Link>
 
         <header className="login-heading mb-6 sm:hidden">
-          <h1 className="font-headline-lg text-headline-lg font-semibold tracking-tight">Welcome Back</h1>
-          <p className="mt-1 font-body-md text-body-md text-on-surface-variant">Choose how you want to sign in.</p>
+          <h1 className="theme-gradient-text font-headline-lg text-headline-lg font-semibold tracking-tight">Welcome Back</h1>
+          <p className="mt-1 font-body-md text-body-md text-text-secondary">Choose how you want to sign in.</p>
         </header>
 
-        <nav aria-label="Choose login type" className="login-tabs mb-6 grid grid-cols-2 gap-1 rounded-lg bg-surface-container p-1 sm:hidden">
-          <span aria-current="page" className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-3 text-white shadow-sm sm:bg-surface-container-lowest sm:text-on-surface">
+        <nav aria-label="Choose login type" className="login-tabs mb-6 grid grid-cols-2 gap-1 rounded-[12px] border border-border-subtle bg-surface-raised p-1 sm:hidden">
+          <span aria-current="page" className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-cta-bg px-3 text-cta-text shadow-sm">
             <Icon name="person" size={16} />
             <span className="font-headline-sm text-[13px]">User Login</span>
           </span>
-          <Link to="/admin/login" className="flex min-h-12 items-center justify-center gap-2 rounded-md px-3 text-on-surface-variant transition-colors hover:text-on-surface">
+          <Link to="/admin/login" className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-3 text-text-secondary transition-colors hover:text-text">
             <Icon name="lock" size={16} />
             <span className="font-headline-sm text-[13px]">Admin Login</span>
           </Link>
         </nav>
 
-        <section className="login-card min-h-[535px] rounded-xl bg-surface-container-lowest px-6 py-10 sm:px-12 sm:pb-12 sm:pt-[52px]">
-          <div className="login-desktop-heading hidden sm:block">
-            <h1 className="font-headline-lg text-headline-lg font-semibold tracking-tight">Welcome Back</h1>
-            <p className="mt-1 font-body-md text-body-md text-on-surface-variant">Choose how you want to sign in.</p>
-            <nav aria-label="Choose login type" className="mt-6 grid grid-cols-2 gap-1 rounded-md bg-surface-container p-1">
-              <span aria-current="page" className="flex min-h-9 items-center justify-center gap-2 rounded-sm bg-surface-container-lowest px-3 text-on-surface shadow-sm">
+        <section className="theme-card theme-card--feature login-card min-h-[535px] px-6 py-10 sm:px-12 sm:pb-12 sm:pt-[52px]">
+          <div className="login-desktop-heading relative z-[2] hidden sm:block">
+            <h1 className="theme-gradient-text font-headline-lg text-headline-lg font-semibold tracking-tight">Welcome Back</h1>
+            <p className="mt-1 font-body-md text-body-md text-text-secondary">Choose how you want to sign in.</p>
+            <nav aria-label="Choose login type" className="mt-6 grid grid-cols-2 gap-1 rounded-[12px] border border-border-subtle bg-surface-raised p-1">
+              <span aria-current="page" className="flex min-h-9 items-center justify-center gap-2 rounded-[10px] bg-cta-bg px-3 text-cta-text shadow-sm">
                 <Icon name="person" size={15} /><span className="font-headline-sm text-[13px]">User Login</span>
               </span>
-              <Link to="/admin/login" className="flex min-h-9 items-center justify-center gap-2 rounded-sm px-3 text-on-surface-variant transition-colors hover:text-on-surface">
+              <Link to="/admin/login" className="flex min-h-9 items-center justify-center gap-2 rounded-[10px] px-3 text-text-secondary transition-colors hover:text-text">
                 <Icon name="lock" size={15} /><span className="font-headline-sm text-[13px]">Admin Login</span>
               </Link>
             </nav>
           </div>
-          <div className="login-card-copy">
-            <h2 className="hidden font-headline-sm text-headline-sm font-medium sm:hidden">Client &amp; Reviewer Portal</h2>
-            <p className="mt-1 font-body-md text-body-md leading-relaxed text-on-surface-variant sm:hidden">
+          <div className="login-card-copy relative z-[2]">
+            <h2 className="hidden font-headline-sm text-headline-sm font-medium text-text sm:hidden">Client &amp; Reviewer Portal</h2>
+            <p className="mt-1 font-body-md text-body-md leading-relaxed text-text-secondary sm:hidden">
               Sign in securely using your Google account to access private case studies, design drafts, and project deliverables.
             </p>
-            <p className="mt-1 hidden font-body-md text-body-md leading-relaxed text-on-surface-variant sm:block">
+            <p className="mt-1 hidden font-body-md text-body-md leading-relaxed text-text-secondary sm:block">
               Sign in securely using your Google account to access private project previews, collaborate on client scopes, or bookmark articles.
             </p>
           </div>
 
-          <div className="login-google mt-6">
-            {error ? <p role="alert" className="mb-3 rounded-md bg-error-container px-3 py-2 font-body-sm text-body-sm text-on-error-container">{error}</p> : null}
-            <div className="google-button-shell relative flex min-h-12 items-center justify-center rounded-md border border-outline-variant bg-white px-4">
+          <div className="login-google relative z-[2] mt-6">
+            {error ? <p role="alert" className="mb-3 rounded-[10px] border border-error/40 bg-error/10 px-3 py-2 font-body-sm text-body-sm text-error">{error}</p> : null}
+            <div className="google-button-shell relative flex min-h-12 items-center justify-center rounded-[10px] border border-border-strong bg-white px-4">
               {clientId && clientId !== "your_google_client_id.apps.googleusercontent.com" ? (
                 <div ref={buttonRef} aria-label="Continue with Google" className="google-provider-button flex w-full items-center justify-center" />
               ) : (
-                <button type="button" className="flex min-h-12 w-full items-center justify-center font-headline-sm text-[14px] font-medium text-on-surface" onClick={() => setError("Google sign-in is not configured yet. Please try again later.")} aria-label="Continue with Google">
+                <button type="button" className="flex min-h-12 w-full items-center justify-center font-headline-sm text-[14px] font-medium text-black" onClick={() => setError("Google sign-in is not configured yet. Please try again later.")} aria-label="Continue with Google">
                   {status === "loading" ? "Signing in…" : "Continue with Google"}
                 </button>
               )}

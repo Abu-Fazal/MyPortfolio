@@ -443,11 +443,11 @@ export default function WorkPage() {
   }
 
   return (
-    <main className="w-full bg-surface pt-16 text-on-surface">
+    <main className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Selected Works &amp; Case Studies</ParticleHeading>
-          <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-on-surface-variant md:mt-6 md:text-base">
+          <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-text-secondary md:mt-6 md:text-base">
             Freelance projects and web applications I have built, with live websites, source repositories, real screenshots, features and technology stacks.
           </p>
         </div>
@@ -456,38 +456,38 @@ export default function WorkPage() {
 
 
       {!hasActiveFilters ? (
-      <section className="relative bg-surface-container-lowest px-6 py-8 sm:px-8 md:py-24">
+      <section className="relative px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
           <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
-            <h2 className="font-sans text-2xl font-semibold leading-tight text-primary md:font-serif md:text-4xl md:font-normal">
+            <h2 className="theme-gradient-text font-sans text-2xl font-semibold leading-tight md:font-serif md:text-4xl md:font-normal">
               Sabr Studio — Interior Design / Architecture / Retail Platform
             </h2>
-            <p className="font-body-md leading-relaxed text-on-surface-variant md:text-base">
+            <p className="font-body-md leading-relaxed text-text-secondary md:text-base">
               A freelance project for an interior design and architecture platform featuring project showcases, retail products and categories, cart and checkout, customer accounts, enquiry management and an admin dashboard.
             </p>
             <div className="hidden flex-wrap gap-2 md:flex">
-              {["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"].map((tag) => <span key={tag} className="border border-outline-variant px-2 py-1 font-code-sm text-on-surface-variant">{tag}</span>)}
+              {["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"].map((tag) => <span key={tag} className="rounded-full border border-border-subtle bg-surface-raised px-3 py-1 font-code-sm text-text">{tag}</span>)}
             </div>
             <div className="hidden items-center gap-3 pt-2 md:flex">
-              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 bg-primary px-5 py-3 font-semibold text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Explore Case Study <Icon name="arrow_forward" size={16} /></Link>
-              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-outline px-5 py-3 font-semibold text-on-surface transition-colors hover:bg-surface-variant">Live Website <Icon name="externalLink" size={16} /></a>
+              <Link to="/work/sabr-studio" className="inline-flex items-center gap-2 rounded-[10px] bg-cta-bg px-5 py-3 font-semibold text-cta-text transition-opacity hover:opacity-90">Explore Case Study <Icon name="arrow_forward" size={16} /></Link>
+              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[10px] border border-border-strong px-5 py-3 font-semibold text-text transition-colors hover:bg-surface-raised">Live Website <Icon name="externalLink" size={16} /></a>
             </div>
-            <div className="mt-1 flex items-center justify-between bg-surface-container-low px-3 py-2 font-code-sm uppercase tracking-wide text-on-surface md:hidden">
+            <div className="mt-1 flex items-center justify-between rounded-[10px] border border-border-subtle bg-surface-raised px-3 py-2 font-code-sm uppercase tracking-wide text-text md:hidden">
               <span>Stack</span><span className="font-semibold">React · Node.js · MongoDB</span>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-1.5 md:hidden">
-              <a href="https://github.com/Abu-Fazal/Sabr-Studio" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="code" size={14} /> GitHub</a>
-              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 bg-surface-container-low font-code-sm text-on-surface"><Icon name="externalLink" size={14} /> Live URL</a>
-              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 bg-primary font-code-sm text-on-primary"><Icon name="arrow_forward" size={14} /> View Project</Link>
+              <a href="https://github.com/Abu-Fazal/Sabr-Studio" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] border border-border-subtle bg-surface-raised font-code-sm text-text"><Icon name="code" size={14} /> GitHub</a>
+              <a href="https://sabrstudio.in/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] border border-border-subtle bg-surface-raised font-code-sm text-text"><Icon name="externalLink" size={14} /> Live URL</a>
+              <Link to="/work/sabr-studio" className="flex min-h-11 items-center justify-center gap-1 rounded-[10px] bg-cta-bg font-code-sm text-cta-text"><Icon name="arrow_forward" size={14} /> View Project</Link>
             </div>
           </div>
-          <Link to="/work/sabr-studio" className="group relative order-1 block aspect-[2/1] overflow-hidden rounded-xl border border-outline-variant md:order-2 md:col-span-5 md:aspect-[1.16/1]">
+          <Link to="/work/sabr-studio" className="group relative order-1 block aspect-[2/1] overflow-hidden rounded-[24px] border border-border-subtle shadow-[var(--card-shadow-feature)] md:order-2 md:col-span-5 md:aspect-[1.16/1]">
             <picture className="block h-full w-full">
               <source media="(max-width: 767px)" srcSet={FEATURE_IMAGE_MOBILE} />
               <img src={FEATURE_IMAGE_DESKTOP} alt="Sabr Studio interior design and architecture platform homepage" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" fetchPriority="high" />
             </picture>
-            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between bg-primary/85 px-2 py-1.5 font-code-sm uppercase tracking-widest text-on-primary md:hidden"><span>Featured Project</span><span>sabrstudio.in</span></div>
-            <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between border border-outline-variant bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-on-surface">Live at sabrstudio.in</span><span className="font-code-sm text-on-surface-variant">React · Node.js · MongoDB</span></div>
+            <div className="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-[10px] bg-accent/90 px-2 py-1.5 font-code-sm uppercase tracking-widest text-on-accent md:hidden"><span>Featured Project</span><span>sabrstudio.in</span></div>
+            <div className="absolute inset-x-4 bottom-4 hidden items-center justify-between rounded-[12px] border border-border-subtle bg-surface/90 p-3 backdrop-blur md:flex"><span className="font-code-sm text-text">Live at sabrstudio.in</span><span className="font-code-sm text-text-secondary">React · Node.js · MongoDB</span></div>
           </Link>
         </div>
         <ElasticDivider variant="border" position="bottom" />
@@ -497,8 +497,8 @@ export default function WorkPage() {
       <section className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-sans text-base font-semibold uppercase text-primary md:font-serif md:font-normal md:normal-case">All Projects</h2>
-            <span className="font-code-sm text-on-surface-variant" role="status" aria-live="polite">
+            <h2 className="theme-gradient-text font-sans text-base font-semibold uppercase md:font-serif md:font-normal md:normal-case">All Projects</h2>
+            <span className="font-code-sm text-text-muted" role="status" aria-live="polite">
               Showing {filteredProjects.length}
               {hasActiveFilters ? ` of ${projects.length}` : ""} {projects.length === 1 ? "project" : "projects"}
             </span>
@@ -510,11 +510,11 @@ export default function WorkPage() {
             className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] md:items-end"
           >
             <label className="flex min-w-0 flex-col gap-1">
-              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+              <span className="font-code-sm uppercase tracking-wide text-text-muted">
                 Search by project name
               </span>
               <span className="relative block">
-                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-text-muted">
                   <Icon name="search" size={17} />
                 </span>
                 <input
@@ -523,19 +523,19 @@ export default function WorkPage() {
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Type a project name..."
                   aria-label="Search by project name"
-                  className="h-11 w-full border border-outline-variant bg-surface pl-10 pr-3 font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                  className="h-11 w-full rounded-[10px] border border-border-strong bg-surface pl-10 pr-3 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
                 />
               </span>
             </label>
             <label className="flex min-w-0 flex-col gap-1">
-              <span className="font-code-sm uppercase tracking-wide text-on-surface-variant">
+              <span className="font-code-sm uppercase tracking-wide text-text-muted">
                 Project category
               </span>
               <select
                 value={categoryFilter}
                 onChange={(event) => setCategoryFilter(event.target.value)}
                 aria-label="Filter by project category"
-                className="h-11 w-full border border-outline-variant bg-surface px-3 font-code-sm text-on-surface focus:border-primary focus:outline-none"
+                className="h-11 w-full rounded-[10px] border border-border-strong bg-surface px-3 font-code-sm text-text focus:border-accent focus:outline-none"
               >
                 <option value="all">All categories</option>
                 {categories.map((category) => (
@@ -549,7 +549,7 @@ export default function WorkPage() {
               type="button"
               onClick={clearFilters}
               disabled={!hasActiveFilters}
-              className="h-11 border border-outline-variant bg-surface px-4 font-code-sm uppercase tracking-wide text-primary transition-colors hover:bg-surface-variant disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-11 rounded-[10px] border border-border-strong bg-surface px-4 font-code-sm uppercase tracking-wide text-text transition-colors hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-50"
             >
               Clear filters
             </button>
@@ -581,19 +581,19 @@ export default function WorkPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section data-no-reveal className="relative bg-bg-subtle px-6 py-12 sm:px-8 md:py-20">
+      <section data-no-reveal className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="flex min-w-0 flex-1 flex-col gap-2 lg:max-w-2xl">
-            <h2 className="font-heading text-2xl font-semibold tracking-tight text-text md:text-3xl">From Idea to Live Website</h2>
+            <h2 className="theme-gradient-text font-heading text-2xl font-semibold tracking-tight md:text-3xl">From Idea to Live Website</h2>
             <p className="font-body-md leading-relaxed text-text-secondary">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
           </div>
           <div className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:shrink-0 lg:flex-row lg:items-center">
-            <dl className="grid w-full min-w-0 gap-3 rounded-[16px] border border-border-subtle bg-surface p-4 shadow-[var(--card-shadow-std)] lg:w-auto lg:min-w-[300px]">
-              <div className="flex flex-col gap-0.5 border-b border-border-subtle pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <dl className="theme-card grid w-full min-w-0 gap-3 rounded-[16px] p-4 lg:w-auto lg:min-w-[300px]">
+              <div className="relative z-[2] flex flex-col gap-0.5 border-b border-border-subtle pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <dt className="shrink-0 font-code-sm uppercase tracking-wide text-text-muted">Approach</dt>
                 <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Understand &amp; plan first</dd>
               </div>
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <div className="relative z-[2] flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <dt className="shrink-0 font-code-sm uppercase tracking-wide text-text-muted">Delivery</dt>
                 <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Test, then deploy</dd>
               </div>
@@ -608,12 +608,12 @@ export default function WorkPage() {
 
       <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
-          <h2 className="font-sans text-2xl font-semibold uppercase leading-tight text-primary md:max-w-3xl md:text-3xl">Let's build practical web experiences together.</h2>
-          <p className="max-w-3xl font-body-md leading-relaxed text-on-surface-variant">Have a project idea, collaboration, or teaching enquiry? Share your goals and timeline to discuss the next steps.</p>
+          <h2 className="theme-gradient-text font-sans text-2xl font-semibold uppercase leading-tight md:max-w-3xl md:text-3xl">Let's build practical web experiences together.</h2>
+          <p className="max-w-3xl font-body-md leading-relaxed text-text-secondary">Have a project idea, collaboration, or teaching enquiry? Share your goals and timeline to discuss the next steps.</p>
           <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
             <label htmlFor="work-contact-email" className="sr-only">Your email address</label>
-            <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 border border-outline bg-surface-container-lowest px-4 text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none" placeholder="Enter your email address" type="email" required />
-            <button type="submit" className="min-h-12 bg-primary px-6 font-code-sm font-semibold uppercase tracking-wide text-on-primary transition-colors hover:bg-surface-variant hover:text-on-surface">Send Enquiry</button>
+            <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 text-text placeholder:text-text-muted focus:border-accent focus:outline-none" placeholder="Enter your email address" type="email" required />
+            <button type="submit" className="min-h-12 rounded-[10px] bg-cta-bg px-6 font-code-sm font-semibold uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90">Send Enquiry</button>
           </form>
         </div>
       </section>
