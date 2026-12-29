@@ -1,6 +1,5 @@
 import React from "react";
 
-const AdminLoginPage = React.lazy(() => import("../../features/admin/pages/AdminLoginPage.jsx"));
 const LoginPage = React.lazy(() => import("../../features/public/pages/LoginPage.jsx"));
 const UserAccountPage = React.lazy(() => import("../../features/public/pages/UserAccountPage.jsx"));
 

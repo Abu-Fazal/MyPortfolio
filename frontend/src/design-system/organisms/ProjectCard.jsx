@@ -5,20 +5,6 @@ import { Tag } from "../atoms/Tag.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { ImageFrame } from "../molecules/ImageFrame.jsx";
 
-function ExternalLink({ href, children, className = "" }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      {children}
-    </a>
-  );
-}
-
-
 export function ProjectCard({ project }) {
   if (!project) return null;
 

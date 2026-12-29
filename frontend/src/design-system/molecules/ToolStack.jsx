@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "./ToolStack.css";
 
@@ -9,8 +9,15 @@ const CARD_PADDING_Y = 70;
 
 const seeded = (index) => ((Math.sin((index + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
 
-export function ToolStack({ items, label = "Core tools", hint = "Hover to deal them out", className = "" }) {
+export function ToolStack({
+  items,
+  label = "Core tools",
+  hint = "Hover to deal them out",
+  touchHint = "Tap to stack or deal them out",
+  className = ""
+}) {
   const stackRef = useRef(null);
+  const [isTouch, setIsTouch] = useState(false);
   const count = items.length;
 
   useEffect(() => {
@@ -21,11 +28,14 @@ export function ToolStack({ items, label = "Core tools", hint = "Hover to deal t
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const noHover = window.matchMedia("(hover: none)").matches;
-    let expanded = noHover;
+    setIsTouch(noHover);
+
+    let expanded = reduced;
+    let userToggled = false;
     let rotations = cards.map((_, index) => (seeded(index) * 2 - 1) * MAX_ROTATION);
 
     const metrics = () => {
-      const usable = stack.clientWidth - 24;
+      const usable = Math.max(240, stack.clientWidth - 24);
       let cols = cards.length;
       let width = Math.min(MAX_CARD_WIDTH, (usable - CARD_GAP * (cards.length - 1)) / cards.length);
       if (width < 128) {
@@ -58,10 +68,10 @@ export function ToolStack({ items, label = "Core tools", hint = "Hover to deal t
         const rowCount = Math.min(grid.cols, cards.length - row * grid.cols);
         const x = (col - (rowCount - 1) / 2) * (grid.width + grid.gap);
         const y = (row - (grid.rows - 1) / 2) * (grid.height + grid.gap);
-        card.style.transitionDelay = reduced ? "0s" : `${expanded ? (index / (cards.length - 1)) * 0.1 : 0}s`;
+        card.style.transitionDelay = reduced ? "0s" : `${expanded ? (index / Math.max(1, cards.length - 1)) * 0.14 : 0}s`;
         card.style.zIndex = String(100 - index);
         card.style.transform = expanded
-          ? `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+          ? `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
           : `rotate(${rotations[index].toFixed(2)}deg)`;
       });
     };
@@ -79,10 +89,16 @@ export function ToolStack({ items, label = "Core tools", hint = "Hover to deal t
       layout();
     };
 
-    const toggle = () => (expanded ? collapse() : expand());
+    const toggle = () => {
+      userToggled = true;
+      if (expanded) collapse();
+      else expand();
+    };
+
     const onPointerDown = (event) => {
       if (event.pointerType !== "mouse") toggle();
     };
+
     const onKeyDown = (event) => {
       if (event.key === "Escape") collapse();
       else if (event.key === "Enter" || event.key === " ") {
@@ -91,22 +107,46 @@ export function ToolStack({ items, label = "Core tools", hint = "Hover to deal t
       }
     };
 
-    window.addEventListener("resize", layout);
-    if (noHover) {
-      stack.setAttribute("aria-expanded", "true");
-      layout();
-      return () => window.removeEventListener("resize", layout);
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(layout);
+    resizeObserver?.observe(stack);
+    window.addEventListener("resize", layout, { passive: true });
+
+    // On mobile/touch devices, deal the stacked cards out smoothly when scrolled into view
+    let revealTimer = 0;
+    let intersectionObserver = null;
+    if (noHover && !reduced && typeof IntersectionObserver !== "undefined") {
+      intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (userToggled) return;
+          if (entry.isIntersecting) {
+            window.clearTimeout(revealTimer);
+            revealTimer = window.setTimeout(expand, 180);
+          } else {
+            window.clearTimeout(revealTimer);
+            collapse();
+          }
+        },
+        { threshold: 0.28 }
+      );
+      intersectionObserver.observe(stack);
     }
 
-    stack.addEventListener("mouseenter", expand);
-    stack.addEventListener("mouseleave", collapse);
-    stack.addEventListener("focus", expand);
-    stack.addEventListener("blur", collapse);
+    if (!noHover) {
+      stack.addEventListener("mouseenter", expand);
+      stack.addEventListener("mouseleave", collapse);
+      stack.addEventListener("focus", expand);
+      stack.addEventListener("blur", collapse);
+    }
     stack.addEventListener("pointerdown", onPointerDown);
     stack.addEventListener("keydown", onKeyDown);
+
+    stack.setAttribute("aria-expanded", expanded ? "true" : "false");
     layout();
 
     return () => {
+      window.clearTimeout(revealTimer);
+      intersectionObserver?.disconnect();
+      resizeObserver?.disconnect();
       stack.removeEventListener("mouseenter", expand);
       stack.removeEventListener("mouseleave", collapse);
       stack.removeEventListener("focus", expand);
@@ -150,7 +190,7 @@ export function ToolStack({ items, label = "Core tools", hint = "Hover to deal t
           </div>
         ))}
       </div>
-      <p className="tool-stack__hint">{hint}</p>
+      <p className="tool-stack__hint">{isTouch ? touchHint : hint}</p>
     </div>
   );
 }

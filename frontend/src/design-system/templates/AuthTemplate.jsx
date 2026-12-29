@@ -3,21 +3,6 @@ import { ThemeCtaButton } from "../atoms/Button.jsx";
 import { Text } from "../atoms/Text.jsx";
 import { ThemeToggle } from "../molecules/ThemeToggle.jsx";
 
-function AuthBrandLink({ LinkComponent = "a", to, className = "", children }) {
-  if (LinkComponent === "a") {
-    return (
-      <a href={to} className={className}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <LinkComponent to={to} className={className}>
-      {children}
-    </LinkComponent>
-  );
-}
-
 export function AuthTemplate({
   title = "Sign In",
   subtitle = "",

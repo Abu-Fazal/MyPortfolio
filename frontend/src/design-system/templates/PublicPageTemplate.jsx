@@ -25,15 +25,38 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
     const splits = new Set();
     const context = gsap.context(() => {});
     let disposed = false;
-    let refreshFrame = 0;
+    let refreshTimer = 0;
+    let lastDocHeight = document.documentElement.scrollHeight;
 
-    const scheduleRefresh = () => {
-      if (refreshFrame || disposed) return;
-      refreshFrame = window.requestAnimationFrame(() => {
-        refreshFrame = 0;
-        if (!disposed) ScrollTrigger.refresh();
-      });
+    // Debounced height-guarded ScrollTrigger refresh prevents mid-scroll layout-thrash spikes.
+    const scheduleRefresh = (force = false) => {
+      if (disposed) return;
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        if (disposed) return;
+        const nextHeight = document.documentElement.scrollHeight;
+        if (!force && Math.abs(nextHeight - lastDocHeight) < 16) return;
+        lastDocHeight = nextHeight;
+        ScrollTrigger.refresh();
+      }, 240);
     };
+
+    // Silky Cuberto-style route entrance glide.
+    if (contentRef.current) {
+      context.add(() => {
+        gsap.fromTo(
+          contentRef.current,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.72,
+            ease: "expo.out",
+            clearProps: "transform,opacity"
+          }
+        );
+      });
+    }
 
     function canSplitTarget(target, minLength, maxLength) {
       if (target.hasAttribute("data-no-split")) return false;
@@ -43,19 +66,17 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
       return textLength >= minLength && textLength <= maxLength;
     }
 
-    function animateSplit(target, mode) {
-      const isChars = mode === "chars";
+    // Cuberto-exact 2D masked word-glide (zero 3D char rotationX / perspective overhead).
+    function animateSplit(target, isHeading) {
       const split = SplitText.create(target, {
-        type: isChars ? "words,chars" : "words",
-        mask: isChars ? "chars" : "words",
-        smartWrap: isChars,
+        type: "words",
+        mask: "words",
         wordsClass: "next-reveal-word",
-        charsClass: "next-reveal-char",
         aria: "auto"
       });
       splits.add(split);
 
-      const units = isChars ? split.chars : split.words;
+      const units = split.words;
       if (!units.length) {
         if (split.isSplit) split.revert();
         splits.delete(split);
@@ -64,7 +85,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
 
       const isGradientText = target.classList.contains("theme-gradient-text");
       if (isGradientText) {
-        target.dataset.gradientSplit = isChars ? "chars" : "words";
+        target.dataset.gradientSplit = "words";
         const targetRect = target.getBoundingClientRect();
         const width = Math.max(1, targetRect.width);
         const height = Math.max(1, targetRect.height);
@@ -80,27 +101,23 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
         });
       }
 
-      const maxBudget = isChars ? 0.52 : 0.42;
-      const minBudget = isChars ? 0.14 : 0.12;
-      const perUnit = isChars ? 0.022 : 0.018;
-      const amount = Math.min(maxBudget, Math.max(minBudget, units.length * perUnit));
-      const duration = isChars ? 0.98 : 0.9;
+      const maxBudget = isHeading ? 0.52 : 0.42;
+      const amount = Math.min(maxBudget, Math.max(0.14, units.length * 0.032));
+      const duration = isHeading ? 1.55 : 1.35;
 
-      gsap.set(target, { perspective: 900 });
       gsap.set(units, {
-        opacity: 0,
-        yPercent: 135,
-        rotationX: isChars ? -72 : -46,
-        transformOrigin: "50% 100%",
-        transformPerspective: 900,
-        willChange: "transform, opacity"
+        yPercent: 120,
+        willChange: "transform"
       });
 
-      const timeline = gsap.timeline({
-        delay: isChars ? 0.16 : 0.28,
-        scrollTrigger: { trigger: target, start: "top 86%", once: true },
+      gsap.to(units, {
+        yPercent: 0,
+        duration,
+        ease: "expo.out",
+        stagger: { amount, from: "start" },
+        clearProps: "transform,willChange",
+        scrollTrigger: { trigger: target, start: "top 92%", once: true },
         onComplete: () => {
-          gsap.set(target, { clearProps: "perspective" });
           if (split.isSplit && !target.hasAttribute("data-keep-split")) {
             split.revert();
             splits.delete(split);
@@ -110,31 +127,6 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
           }
         }
       });
-
-      timeline.to(
-        units,
-        {
-          yPercent: 0,
-          rotationX: 0,
-          duration,
-          ease: isChars ? "expo.out" : "power4.out",
-          stagger: { amount, from: "start" },
-          clearProps: "transform,willChange"
-        },
-        0
-      );
-
-      timeline.to(
-        units,
-        {
-          opacity: 1,
-          duration: 0.1,
-          ease: "power1.out",
-          stagger: { amount, from: "start" },
-          clearProps: "opacity"
-        },
-        0
-      );
 
       return true;
     }
@@ -161,7 +153,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
           const isParagraph = target.tagName === "P" || explicitMode === "words";
 
           if (isHeading && canSplitTarget(target, 1, 180)) {
-            animateSplit(target, "chars");
+            animateSplit(target, true);
             return;
           }
 
@@ -170,7 +162,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
             !target.closest("a, button, label") &&
             canSplitTarget(target, explicitMode ? 1 : 24, 460)
           ) {
-            animateSplit(target, "words");
+            animateSplit(target, false);
           }
         });
       });
@@ -197,18 +189,21 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
             }
           });
         });
-        if (hasNewNodes) scheduleRefresh();
+        if (hasNewNodes) scheduleRefresh(false);
       });
       observer.observe(root, { childList: true, subtree: true });
       return observer;
     });
 
-    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleRefresh);
+    const resize =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(() => scheduleRefresh(false));
     roots.forEach((root) => resize?.observe(root));
     document.fonts?.ready.then(() => {
-      if (!disposed) scheduleRefresh();
+      if (!disposed) scheduleRefresh(true);
     });
-    scheduleRefresh();
+    scheduleRefresh(true);
 
     function showFocused(event) {
       let target = event.target;
@@ -221,7 +216,7 @@ export function useAnimatedContent(contentRef, footerRef, routeKey) {
     roots.forEach((root) => root.addEventListener("focusin", showFocused));
     return () => {
       disposed = true;
-      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      window.clearTimeout(refreshTimer);
       resize?.disconnect();
       observers.forEach((observer) => observer.disconnect());
       roots.forEach((root) => root.removeEventListener("focusin", showFocused));

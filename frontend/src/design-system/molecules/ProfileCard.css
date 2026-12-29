@@ -29,9 +29,11 @@
   border-radius: calc(var(--pc-radius) + 10px);
   background: var(--pc-frame);
   box-shadow: var(--pc-frame-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
   transform: rotateX(var(--pc-rotate-x)) rotateY(var(--pc-rotate-y));
+}
+
+.profile-card:hover .profile-card__body,
+.profile-card:focus-within .profile-card__body {
   will-change: transform;
 }
 

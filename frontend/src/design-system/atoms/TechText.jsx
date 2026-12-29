@@ -58,6 +58,7 @@ const TechText = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  themeGradient = false,
   className = '',
   style
 }) => {
@@ -93,7 +94,8 @@ const TechText = ({
       clickKick,
       intro,
       introDuration,
-      guides
+      guides,
+      themeGradient
     };
     wakeRef.current();
   });
@@ -163,9 +165,16 @@ const TechText = ({
     const fontFor = (s, size) => `${s.fontWeight} ${size}px ${family(s)}`;
 
     const palette = s => {
-      const current = getComputedStyle(container).color || '#000000';
+      const styles = getComputedStyle(container);
+      const current = styles.color || '#000000';
       const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
-      return { ink: pick(s.color), accent: pick(s.accentColor) };
+      if (s.themeGradient) {
+        const a1 = styles.getPropertyValue('--accent').trim() || current;
+        const a2 = styles.getPropertyValue('--accent-2').trim() || a1;
+        const a3 = styles.getPropertyValue('--accent-3').trim() || a2;
+        return { ink: a1, accent: a2, gradientStops: [a1, a2, a3] };
+      }
+      return { ink: pick(s.color), accent: pick(s.accentColor), gradientStops: null };
     };
 
     const setFont = (target, s, size) => {
@@ -175,7 +184,7 @@ const TechText = ({
       target.textBaseline = 'alphabetic';
     };
 
-    const sprite = (s, view, glyph, stroke, ink) => {
+    const sprite = (s, view, glyph, stroke, ink, gradientStops) => {
       const pad = Math.ceil(s.strokeWidth * 2 + 4);
       const left = glyph.box.x1 - pad;
       const top = glyph.box.y1 - pad;
@@ -189,11 +198,19 @@ const TechText = ({
       if (!c) return { image, left, top };
       c.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr);
       setFont(c, s, view.size);
+      let paint = ink;
+      if (gradientStops && view.right > view.left) {
+        const grad = c.createLinearGradient(view.left, view.top, view.right, view.bottom);
+        grad.addColorStop(0, gradientStops[0]);
+        grad.addColorStop(0.5, gradientStops[1]);
+        grad.addColorStop(1, gradientStops[2]);
+        paint = grad;
+      }
       if (stroke) {
         c.lineJoin = 'round';
         c.lineWidth = s.strokeWidth * 2;
         c.lineCap = 'butt';
-        c.strokeStyle = ink;
+        c.strokeStyle = paint;
         if (s.lineStyle !== 'solid') c.setLineDash([Math.max(1, s.dashLength), Math.max(1, s.dashGap)]);
         c.strokeText(glyph.char, glyph.x, view.baseline);
         c.setLineDash([]);
@@ -202,13 +219,13 @@ const TechText = ({
         c.fillText(glyph.char, glyph.x, view.baseline);
         c.globalCompositeOperation = 'source-over';
       } else {
-        c.fillStyle = ink;
+        c.fillStyle = paint;
         c.fillText(glyph.char, glyph.x, view.baseline);
       }
       return { image, left, top };
     };
 
-    const ensureLayout = (s, ink) => {
+    const ensureLayout = (s, ink, gradientStops) => {
       const key = [
         s.text,
         family(s),
@@ -217,6 +234,7 @@ const TechText = ({
         s.letterSpacing,
         s.align,
         ink,
+        gradientStops ? gradientStops.join(',') : '',
         s.dashLength,
         s.dashGap,
         s.strokeWidth,
@@ -312,8 +330,8 @@ const TechText = ({
           cells: null,
           assembled: 0,
           index: i,
-          fill: sprite(s, next, base, false, ink),
-          dashes: sprite(s, next, base, true, ink)
+          fill: sprite(s, next, base, false, ink, gradientStops),
+          dashes: sprite(s, next, base, true, ink, gradientStops)
         });
       });
       if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
@@ -708,8 +726,8 @@ const TechText = ({
       }
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      const { ink, accent } = palette(s);
-      const view = ensureLayout(s, ink);
+      const { ink, accent, gradientStops } = palette(s);
+      const view = ensureLayout(s, ink, gradientStops);
       const damping = 2 * Math.sqrt(SPRING) * (1 - clamp01(s.bounce) * 0.96);
 
       if (s.intro !== introKind) {

@@ -110,7 +110,7 @@ export const RaindropShader = ({
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         if (disposed || !w || !h) return;
-        const scale = Math.min(devicePixelRatio, 2, 2048 / Math.max(w, h));
+        const scale = Math.min(devicePixelRatio, 1.5, 1600 / Math.max(w, h));
         const width = Math.round(w * scale);
         const height = Math.round(h * scale);
         if (input && canvas.width === width && canvas.height === height) return;
