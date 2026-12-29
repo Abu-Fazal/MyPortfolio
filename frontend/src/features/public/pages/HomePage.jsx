@@ -100,8 +100,8 @@ const TECH_GALLERY_ITEMS = TECHNOLOGY_GROUPS.map((group) => ({
 
 function renderTechnologyDescription(group) {
   return (
-    <span className="flex flex-wrap gap-2">
-      {group.items.map((item) => <span key={item} className="border border-outline-variant px-2 py-1 font-body-sm text-on-surface-variant">{item}</span>)}
+    <span className="expand-gallery__pills">
+      {group.items.map((item) => <span key={item} className="expand-gallery__pill">{item}</span>)}
     </span>
   );
 }
@@ -1258,7 +1258,7 @@ function HomeCaseStudies() {
 
     const resetCard = (card) => {
       card.style.transform = "";
-      card.style.removeProperty("--scroll-stack-dim");
+      card.style.filter = "";
     };
 
     const update = () => {
@@ -1277,9 +1277,9 @@ function HomeCaseStudies() {
         const slot = next.closest(".home-case-stack__slot");
         const stickyTop = slot ? parseFloat(window.getComputedStyle(slot).top) || 0 : 0;
         const travel = Math.max(1, viewport - stickyTop);
-        const progress = Math.min(1, Math.max(0, (viewport - next.getBoundingClientRect().top) / travel));
-        card.style.transform = `scale(${(1 - progress * 0.075).toFixed(4)})`;
-        card.style.setProperty("--scroll-stack-dim", (progress * 0.52).toFixed(3));
+        const progress = clamp((viewport - next.getBoundingClientRect().top) / travel, 0, 1);
+        card.style.transform = `scale(${(1 - progress * 0.06).toFixed(4)})`;
+        card.style.filter = `brightness(${(1 - progress * 0.38).toFixed(3)})`;
       });
     };
 
@@ -1306,33 +1306,42 @@ function HomeCaseStudies() {
     <div className="home-showcase__content">
       <div ref={stackRef} className="home-showcase__stack home-case-stack">
         {PROJECTS.map((project, index) => (
-          <React.Fragment key={project.id}>
-            {index > 0 ? <div className="home-case-stack__gap" aria-hidden="true" /> : null}
-            <div
-              className="home-case-stack__slot"
-              style={{ "--stack-top": `calc(var(--home-stack-top) + ${index * 12}px)`, zIndex: index + 1 }}
+          <div
+            key={project.id}
+            className="home-case-stack__slot"
+            style={{ "--stack-index": index, zIndex: index + 1 }}
+          >
+            <article
+              className={`home-showcase__card home-case-stack__card home-case-stack__card--${index % 4}`}
+              data-stack-card
             >
-              <article className="home-showcase__card home-case-stack__card" data-stack-card>
-                <div className="home-showcase__media">
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={`${project.title} project interface`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
+              <div className="home-showcase__body">
+                <div className="home-showcase__meta">
+                  <span className="home-showcase__index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="home-showcase__eyebrow">{project.client}</span>
                 </div>
-                <div className="home-showcase__body">
-                  <h3 className="home-showcase__title">{project.title}</h3>
-                  <p className="home-showcase__description">{project.description}</p>
+                <h3 className="home-showcase__title">{project.title}</h3>
+                <p className="home-showcase__description">{project.description}</p>
+                <div className="home-showcase__pill">
+                  <span className="home-showcase__pill-arrow" aria-hidden="true">→</span>
+                  <span>{project.technologies}</span>
                 </div>
-                <span className="home-case-stack__shade" aria-hidden="true" />
-              </article>
-            </div>
-          </React.Fragment>
+              </div>
+              <div className="home-showcase__media">
+                {project.image && (
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project interface`}
+                    width="1080"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+            </article>
+          </div>
         ))}
-        <div className="home-case-stack__end" aria-hidden="true" />
       </div>
       <div className="home-showcase__actions">
         <Link to="/work" className="home-showcase__cta">
