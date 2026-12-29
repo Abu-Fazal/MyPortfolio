@@ -2,6 +2,7 @@ import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, use
 import { SiReact, SiNodedotjs, SiTailwindcss, SiMongodb, SiGithub, SiJavascript, SiExpress, SiGit, SiVercel, SiFigma } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { useThemeStore } from "../../../shared/store/index.js";
+import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import TechText from "../../../design-system/atoms/TechText.jsx";
@@ -1472,13 +1473,24 @@ export default function HomePage() {
           <p className="mt-5 max-w-[790px] font-serif text-base font-semibold leading-snug text-on-surface-variant md:mt-5 md:text-[clamp(1.5rem,2.35vw,1.875rem)]">
             Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-16 md:gap-4">
-            <a href="#work" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-cta-bg px-6 py-3 font-serif text-sm uppercase tracking-wide text-cta-text transition-opacity hover:opacity-90 md:min-h-14 md:px-7">
-              View My Work
-            </a>
-            <a href="#enquiry" data-no-reveal className="home-hero-contact inline-flex min-h-12 items-center justify-center rounded-[10px] px-6 py-3 font-serif text-sm uppercase tracking-wide md:min-h-14 md:px-7">
-              Contact Me
-            </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-16 md:gap-4">
+            <ThemeCtaButton
+              href="#work"
+              variant="transparent"
+              size="lg"
+              label="View My Work"
+              className="w-full sm:w-auto"
+              data-no-reveal
+              data-no-cursor-ring
+            />
+            <ThemeCtaButton
+              href="#enquiry"
+              variant="inverse"
+              size="lg"
+              label="Contact Me"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
           </div>
         </div>
       </section>

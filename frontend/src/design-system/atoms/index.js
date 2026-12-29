@@ -1,6 +1,12 @@
 export { FlipTextReveal, Text } from "./Text.jsx";
 export { default as TechText } from "./TechText.jsx";
-export { Button } from "./Button.jsx";
+export {
+  Button,
+  ThemeCtaButton,
+  PrimaryActionButton,
+  TransparentActionButton,
+  InverseActionButton
+} from "./Button.jsx";
 export { Icon } from "./Icon.jsx";
 export { Label } from "./Label.jsx";
 export { Input } from "./Input.jsx";
