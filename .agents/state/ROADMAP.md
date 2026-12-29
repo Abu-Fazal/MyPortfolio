@@ -244,7 +244,7 @@ Status Legend: `[x]` = Done (`âœ… Done`) | `[ ]` = Pending (`â¬œ Pending`
 - [x] Add Table of Contents, Role/Development Process sections, and project attribution in enquiry form on `ProjectDetailPage.jsx`.
 - [x] Replace `/account` `ShellPage` placeholder with real User Account page (profile, liked articles, comments, account deletion flow).
 
-Phase 3 handover review (2026-12-27): Journal list/detail, Work filters, and Project Detail requirements were already implemented. `/account` now provides profile data, authenticated liked-article/comment lists, and a confirmed server-side soft-delete that revokes active sessions. Existing likes and comments remain on journal posts after account deletion.
+Phase 3 handover review (2026-12-28): Journal list/detail, Work filters, and Project Detail requirements were already implemented. `/account` now provides profile data, authenticated liked-article/comment lists, and a confirmed server-side deletion flow that starts immediately, revokes all sessions/refresh tokens, cancels the newsletter subscription, deletes the user's likes and recalculates affected journal like counts, and preserves comments/replies and moderation history with deleted authors displayed as `Deleted User`.
 
 ### Phase 4: Admin Panel Complete
 - [x] Install and wire TipTap rich text editor in `AdminJournalPage.jsx` (with DOMPurify sanitization on edit and save).

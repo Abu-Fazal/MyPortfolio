@@ -58,15 +58,15 @@ function NewsletterForm({ compact = false }) {
   }
 
   return (
-    <section className={`bg-primary text-on-primary ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
-      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold">Journal Updates</h2>
-      <p className="mt-3 font-body-md leading-relaxed text-on-primary/75">Get occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
+    <section className={`rounded-[16px] border border-border-subtle bg-surface text-text shadow-[var(--card-shadow-std)] ${compact ? "p-5" : "p-6 md:p-5"}`} aria-labelledby={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"}>
+      <h2 id={compact ? "dispatch-title-mobile" : "dispatch-title-sidebar"} className="font-sans text-lg font-semibold text-text">Journal Updates</h2>
+      <p className="mt-3 font-body-md leading-relaxed text-text-secondary">Get occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
       <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
         <label htmlFor={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} className="sr-only">Your email</label>
-        <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full bg-surface px-4 font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
-        <button type="submit" disabled={submitting} className="h-11 w-full bg-surface font-code-sm font-semibold uppercase text-primary transition-colors hover:bg-surface-variant disabled:opacity-60">{submitting ? "Sending…" : "Subscribe"}</button>
+        <input id={compact ? "dispatch-email-mobile" : "dispatch-email-sidebar"} name="email" type="email" required placeholder="Enter your email" className="h-12 w-full rounded-[10px] border border-border-strong bg-surface-raised px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none" />
+        <button type="submit" disabled={submitting} className="h-11 w-full rounded-[10px] bg-cta-bg font-code-sm font-semibold uppercase text-cta-text transition-opacity hover:opacity-90 disabled:opacity-60">{submitting ? "Sending…" : "Subscribe"}</button>
       </form>
-      {status ? <p role="status" className="mt-3 font-body-sm text-on-primary">{status}</p> : null}
+      {status ? <p role="status" className="mt-3 font-body-sm text-accent">{status}</p> : null}
     </section>
   );
 }

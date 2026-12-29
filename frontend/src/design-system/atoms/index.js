@@ -12,3 +12,4 @@ export { Spinner } from "./Spinner.jsx";
 export { Divider, ElasticDivider } from "./Divider.jsx";
 export { ScrollTiltCard } from "./ScrollTiltCard.jsx";
 export { TiltCard } from "./TiltCard.jsx";
+export { ElectricBorder } from "./ElectricBorder.jsx";

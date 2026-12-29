@@ -96,21 +96,21 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-surface-container-lowest px-6 py-10 sm:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl bg-primary p-6 text-on-primary sm:p-8 md:p-16">
+        <div className="mx-auto max-w-7xl rounded-[24px] border border-border-subtle bg-surface p-6 text-text shadow-[var(--card-shadow-feature)] sm:p-8 md:p-16">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-10">
             <div className="md:col-span-8">
-              <h2 className="font-serif text-5xl font-semibold leading-none md:font-sans md:text-6xl md:font-semibold md:uppercase">Have Something in Mind?</h2>
-              <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-on-primary/75 md:text-base">Let's discuss your ideas and turn them into something meaningful.</p>
-              <p className="mt-4 font-code-sm uppercase tracking-wide text-on-primary/70">● Share your idea, goals and timeline to start the conversation</p>
+              <h2 className="font-serif text-5xl font-semibold leading-none text-text md:font-sans md:text-6xl md:font-semibold md:uppercase">Have Something in Mind?</h2>
+              <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">Let's discuss your ideas and turn them into something meaningful.</p>
+              <p className="mt-4 font-code-sm uppercase tracking-wide text-text-muted"><span className="text-accent">●</span> Share your idea, goals and timeline to start the conversation</p>
             </div>
             <div className="flex flex-col gap-3 md:col-span-4">
-              <a href="#contact-form" className="inline-flex min-h-12 items-center justify-center gap-2 bg-surface px-5 font-code-sm uppercase tracking-wider text-primary hover:bg-surface-variant">Send an Enquiry <Icon name="arrow_forward" size={16} /></a>
-              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-12 items-center justify-center gap-2 border border-on-primary/30 px-5 font-code-sm uppercase tracking-wider text-on-primary hover:bg-on-primary/10">Contact Me <Icon name="mail" size={16} /></a>
+              <a href="#contact-form" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-cta-bg px-5 font-code-sm uppercase tracking-wider text-cta-text transition-opacity hover:opacity-90">Send an Enquiry <Icon name="arrow_forward" size={16} /></a>
+              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border-strong px-5 font-code-sm uppercase tracking-wider text-text transition-colors hover:bg-surface-raised">Contact Me <Icon name="mail" size={16} /></a>
             </div>
           </div>
           <div className="relative mt-10 pt-4 md:hidden">
-            <ElasticDivider color="var(--on-primary)" opacity={0.2} position="top" />
-            <p className="text-center font-code-sm uppercase tracking-wide text-on-primary/70">Abu Fazal · Full Stack Developer &amp; Tech Educator</p>
+            <ElasticDivider color="var(--border-subtle)" opacity={1} position="top" />
+            <p className="text-center font-code-sm uppercase tracking-wide text-text-muted">Abu Fazal · Full Stack Developer &amp; Tech Educator</p>
           </div>
         </div>
       </section>

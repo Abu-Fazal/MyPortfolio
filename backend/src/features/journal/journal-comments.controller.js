@@ -10,6 +10,35 @@ async function getPublishedPost(postId) {
     .lean();
 }
 
+/**
+ * Presents deleted or missing comment authors as Deleted User without exposing
+ * the original identity, while keeping the comment and moderation records intact.
+ */
+export function formatPublicComment(comment) {
+  if (!comment) {
+    return comment;
+  }
+
+  const author = comment.userId;
+  const isDeletedAuthor =
+    !author || author.isDeleted || author.status === "deleted" || !author.name;
+
+  return {
+    ...comment,
+    userId: isDeletedAuthor
+      ? {
+          _id: author?._id ?? null,
+          name: "Deleted User",
+          profileImage: null
+        }
+      : {
+          _id: author._id ?? null,
+          name: author.name,
+          profileImage: author.profileImage || null
+        }
+  };
+}
+
 async function incrementCommentCount(postId) {
   const result = await JournalPost.updateOne(
     { _id: postId, status: "published", isDeleted: false },
@@ -37,7 +66,7 @@ export function createCommentController() {
 
     const [items, total] = await Promise.all([
       Comment.find(filter)
-        .populate("userId", "name profileImage")
+        .populate("userId", "name profileImage status isDeleted")
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
@@ -49,7 +78,7 @@ export function createCommentController() {
 
     return sendSuccess(res, {
       data: {
-        items,
+        items: items.map(formatPublicComment),
         meta: { page, limit, total, totalPages, hasMore: page < totalPages }
       }
     });

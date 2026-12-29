@@ -9,3 +9,6 @@ export { Pagination } from "./Pagination.jsx";
 export { Modal } from "./Modal.jsx";
 export { LikeButton } from "./LikeButton.jsx";
 export { FanCardDeck } from "./FanCardDeck.jsx";
+export { Animated3DCard, Animated3DCardGrid } from "./Animated3DCard.jsx";
+export { default as ProfileCard } from "./ProfileCard.jsx";
+export { ToolStack } from "./ToolStack.jsx";

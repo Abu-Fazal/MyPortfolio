@@ -7,6 +7,7 @@ import { errorHandler } from "../../backend/src/app/errors/error-handler.js";
 import { createVerifyTurnstile } from "../../backend/src/app/middleware/turnstile.middleware.js";
 import { hashAdminPassword } from "../../backend/src/features/auth/services/admin-auth.service.js";
 import { AUTH_COOKIE_NAMES } from "../../backend/src/features/auth/services/cookie.service.js";
+import { formatPublicComment } from "../../backend/src/features/journal/journal-comments.controller.js";
 import { withTestServer } from "../helpers/http-test-client.js";
 
 const TEST_AUTH_CONFIG = {
@@ -41,6 +42,10 @@ async function createMockAuthContext() {
     }
   ];
   const sessions = new Map();
+  const journalPosts = [];
+  const likes = [];
+  const comments = [];
+  const newsletters = [];
 
   const UserModel = {
     async findOne({ $or }) {
@@ -57,6 +62,7 @@ async function createMockAuthContext() {
       const created = {
         _id: new mongoose.Types.ObjectId(),
         isDeleted: false,
+        createdAt: new Date(),
         ...doc,
         async save() {
           return this;
@@ -64,14 +70,41 @@ async function createMockAuthContext() {
       };
       users.push(created);
       return created;
+    },
+    async updateOne(filter, update) {
+      const user = users.find(
+        (u) =>
+          String(u._id) === String(filter._id) &&
+          (filter.status === undefined || u.status === filter.status) &&
+          (filter.isDeleted === undefined || u.isDeleted === filter.isDeleted)
+      );
+      if (!user) {
+        return { matchedCount: 0, modifiedCount: 0 };
+      }
+      Object.assign(user, update.$set || {});
+      return { matchedCount: 1, modifiedCount: 1 };
     }
   };
 
   const AdminModel = {
-    findOne({ username, isDeleted }) {
+    findOne(filter) {
       return {
         async select() {
-          return admins.find((a) => a.username === username && a.isDeleted === isDeleted) || null;
+          return (
+            admins.find((admin) => {
+              if (filter.username !== undefined && admin.username !== filter.username) return false;
+              if (filter.email !== undefined && admin.email !== filter.email) return false;
+              if (filter.isDeleted !== undefined && admin.isDeleted !== filter.isDeleted) return false;
+              if (Array.isArray(filter.$or)) {
+                return filter.$or.some((condition) => {
+                  if (condition.isDeleted === false) return admin.isDeleted === false;
+                  if (condition.isDeleted?.$exists === false) return admin.isDeleted === undefined;
+                  return false;
+                });
+              }
+              return true;
+            }) || null
+          );
         }
       };
     },
@@ -118,14 +151,154 @@ async function createMockAuthContext() {
       const updated = { ...found, ...update.$set };
       sessions.set(String(filter._id), updated);
       return updated;
+    },
+    async updateMany(filter, update) {
+      let modifiedCount = 0;
+      for (const [id, session] of sessions.entries()) {
+        if (
+          String(session.subjectId) === String(filter.subjectId) &&
+          session.subjectType === filter.subjectType &&
+          session.isRevoked === filter.isRevoked
+        ) {
+          sessions.set(id, { ...session, ...update.$set });
+          modifiedCount += 1;
+        }
+      }
+      return { matchedCount: modifiedCount, modifiedCount };
+    }
+  };
+
+  function listQuery(initialItems, onPopulate) {
+    let items = initialItems.slice();
+    const query = {
+      sort(spec) {
+        if (spec?.createdAt) {
+          items.sort((first, second) => {
+            const firstTime = new Date(first.createdAt || 0).getTime();
+            const secondTime = new Date(second.createdAt || 0).getTime();
+            return spec.createdAt < 0 ? secondTime - firstTime : firstTime - secondTime;
+          });
+        }
+        return query;
+      },
+      populate(spec) {
+        if (onPopulate) {
+          items = onPopulate(items, spec);
+        }
+        return query;
+      },
+      lean() {
+        return Promise.resolve(items);
+      }
+    };
+    return query;
+  }
+
+  const LikeModel = {
+    find(filter = {}) {
+      const matches = likes.filter((like) => {
+        if (filter.userId !== undefined && String(like.userId) !== String(filter.userId)) return false;
+        if (filter.contentType !== undefined && like.contentType !== filter.contentType) return false;
+        return true;
+      });
+      return listQuery(matches, (items, spec) => {
+        if (spec?.path !== "contentId") return items;
+        return items
+          .map((like) => {
+            const post = journalPosts.find((item) => String(item._id) === String(like.contentId));
+            if (!post || post.status !== "published" || post.isDeleted) return null;
+            return {
+              ...like,
+              contentId: {
+                _id: post._id,
+                title: post.title,
+                slug: post.slug,
+                excerpt: post.excerpt,
+                coverImage: post.coverImage,
+                publishedAt: post.publishedAt
+              }
+            };
+          })
+          .filter(Boolean);
+      });
+    },
+    async deleteMany(filter) {
+      let deletedCount = 0;
+      for (let index = likes.length - 1; index >= 0; index -= 1) {
+        if (String(likes[index].userId) === String(filter.userId)) {
+          likes.splice(index, 1);
+          deletedCount += 1;
+        }
+      }
+      return { deletedCount };
+    },
+    async countDocuments(filter = {}) {
+      return likes.filter((like) => {
+        if (filter.contentId !== undefined && String(like.contentId) !== String(filter.contentId)) return false;
+        if (filter.contentType !== undefined && like.contentType !== filter.contentType) return false;
+        return true;
+      }).length;
+    }
+  };
+
+  const CommentModel = {
+    find(filter = {}) {
+      const matches = comments.filter((comment) => {
+        if (filter.userId !== undefined && String(comment.userId) !== String(filter.userId)) return false;
+        if (filter.status !== undefined && comment.status !== filter.status) return false;
+        if (filter.isDeleted !== undefined && comment.isDeleted !== filter.isDeleted) return false;
+        return true;
+      });
+      return listQuery(matches, (items, spec) => {
+        if (spec?.path !== "postId") return items;
+        return items
+          .map((comment) => {
+            const post = journalPosts.find((item) => String(item._id) === String(comment.postId));
+            if (!post || post.status !== "published" || post.isDeleted) return null;
+            return { ...comment, postId: { _id: post._id, title: post.title, slug: post.slug } };
+          })
+          .filter(Boolean);
+      });
+    }
+  };
+
+  const JournalPostModel = {
+    async updateOne(filter, update) {
+      const post = journalPosts.find((item) => String(item._id) === String(filter._id));
+      if (!post) {
+        return { matchedCount: 0, modifiedCount: 0 };
+      }
+      Object.assign(post, update.$set || {});
+      return { matchedCount: 1, modifiedCount: 1 };
+    }
+  };
+
+  const NewsletterSubscriptionModel = {
+    async deleteOne(filter) {
+      const index = newsletters.findIndex((item) => item.email === filter.email);
+      if (index === -1) {
+        return { deletedCount: 0 };
+      }
+      newsletters.splice(index, 1);
+      return { deletedCount: 1 };
     }
   };
 
   return {
+    users,
+    sessions,
+    journalPosts,
+    likes,
+    comments,
+    newsletters,
     authDeps: {
       authConfig: TEST_AUTH_CONFIG,
       UserModel,
       AdminModel,
+      LikeModel,
+      CommentModel,
+      JournalPostModel,
+      NewsletterSubscriptionModel,
       findUserById: UserModel.findById,
       findAdminById: AdminModel.findById,
       sessionDeps: { AuthSessionModel },
@@ -337,6 +510,208 @@ describe("Phase 2 Authentication & Security HTTP Integration Tests", () => {
       assert.strictEqual(sixthBody.code, "RATE_LIMIT_EXCEEDED");
       assert.ok(sixthRes.headers.get("retry-after"));
     });
+  });
+
+  test("User account activity and PRD account deletion side effects", async () => {
+    const {
+      authDeps,
+      users,
+      sessions,
+      journalPosts,
+      likes,
+      comments,
+      newsletters
+    } = await createMockAuthContext();
+    const app = createApp({ authDeps });
+
+    await withTestServer(app, async (baseUrl) => {
+      const loginRes = await fetch(`${baseUrl}/api/auth/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idToken: "valid-google-oauth-token" })
+      });
+      assert.strictEqual(loginRes.status, 200);
+      const userJar = extractCookiesFromHeaders(loginRes.headers);
+      assert.ok(userJar[AUTH_COOKIE_NAMES.USER_ACCESS]);
+      const user = users[0];
+      assert.ok(user.createdAt instanceof Date);
+
+      const publishedAt = new Date("2026-12-20T10:00:00.000Z");
+      const postA = {
+        _id: new mongoose.Types.ObjectId(),
+        title: "First Journal Post",
+        slug: "first-journal-post",
+        excerpt: "Excerpt A",
+        coverImage: { url: "/journal/a.jpg" },
+        publishedAt,
+        status: "published",
+        isDeleted: false,
+        likesCount: 2
+      };
+      const postB = {
+        _id: new mongoose.Types.ObjectId(),
+        title: "Second Journal Post",
+        slug: "second-journal-post",
+        excerpt: "Excerpt B",
+        coverImage: { url: "/journal/b.jpg" },
+        publishedAt,
+        status: "published",
+        isDeleted: false,
+        likesCount: 1
+      };
+      journalPosts.push(postA, postB);
+
+      const otherUserId = new mongoose.Types.ObjectId();
+      likes.push(
+        {
+          _id: new mongoose.Types.ObjectId(),
+          userId: user._id,
+          contentId: postA._id,
+          contentType: "journal",
+          createdAt: new Date("2026-12-21T10:00:00.000Z")
+        },
+        {
+          _id: new mongoose.Types.ObjectId(),
+          userId: user._id,
+          contentId: postB._id,
+          contentType: "journal",
+          createdAt: new Date("2026-12-22T10:00:00.000Z")
+        },
+        {
+          _id: new mongoose.Types.ObjectId(),
+          userId: otherUserId,
+          contentId: postA._id,
+          contentType: "journal",
+          createdAt: new Date("2026-12-23T10:00:00.000Z")
+        }
+      );
+      comments.push({
+        _id: new mongoose.Types.ObjectId(),
+        userId: user._id,
+        postId: postA._id,
+        content: "Helpful article",
+        status: "visible",
+        isDeleted: false,
+        createdAt: new Date("2026-12-24T10:00:00.000Z")
+      });
+      newsletters.push({
+        _id: new mongoose.Types.ObjectId(),
+        email: user.email,
+        confirmedAt: new Date()
+      });
+
+      const secondSessionId = new mongoose.Types.ObjectId();
+      sessions.set(String(secondSessionId), {
+        _id: secondSessionId,
+        subjectId: user._id,
+        subjectType: "user",
+        isRevoked: false,
+        revokedAt: null,
+        revokedReason: null
+      });
+
+      // Authenticated activity returns liked articles and visible comments.
+      const activityRes = await fetch(`${baseUrl}/api/auth/me/activity`, {
+        headers: { Cookie: toCookieHeader(userJar) }
+      });
+      const activityBody = await activityRes.json();
+      assert.strictEqual(activityRes.status, 200);
+      assert.strictEqual(activityBody.data.likedArticles.length, 2);
+      assert.strictEqual(activityBody.data.likedArticles[0].slug, "second-journal-post");
+      assert.strictEqual(activityBody.data.comments.length, 1);
+      assert.strictEqual(activityBody.data.comments[0].content, "Helpful article");
+      assert.strictEqual(activityBody.data.comments[0].post.slug, "first-journal-post");
+
+      // Account deletion starts immediately and clears all cookies.
+      const deleteRes = await fetch(`${baseUrl}/api/auth/me`, {
+        method: "DELETE",
+        headers: { Cookie: toCookieHeader(userJar) }
+      });
+      const deleteBody = await deleteRes.json();
+      assert.strictEqual(deleteRes.status, 200);
+      assert.strictEqual(deleteBody.success, true);
+      assert.strictEqual(deleteBody.data.deleted, true);
+      assert.ok(deleteBody.data.deletedAt);
+      const clearedCookies = extractCookiesFromHeaders(deleteRes.headers);
+      assert.strictEqual(clearedCookies[AUTH_COOKIE_NAMES.USER_ACCESS], "");
+      assert.strictEqual(clearedCookies[AUTH_COOKIE_NAMES.USER_REFRESH], "");
+
+      // User is soft-deleted, likes removed, and like counts recalculated.
+      assert.strictEqual(user.status, "deleted");
+      assert.strictEqual(user.isDeleted, true);
+      assert.ok(user.deletedAt instanceof Date);
+      assert.strictEqual(likes.some((like) => String(like.userId) === String(user._id)), false);
+      assert.strictEqual(likes.length, 1);
+      assert.strictEqual(postA.likesCount, 1);
+      assert.strictEqual(postB.likesCount, 0);
+
+      // Newsletter subscription is cancelled.
+      assert.strictEqual(newsletters.some((item) => item.email === user.email), false);
+
+      // Every active session for the user is revoked.
+      const userSessions = [...sessions.values()].filter(
+        (session) => String(session.subjectId) === String(user._id) && session.subjectType === "user"
+      );
+      assert.ok(userSessions.length >= 2);
+      for (const session of userSessions) {
+        assert.strictEqual(session.isRevoked, true);
+        assert.strictEqual(session.revokedReason, "account_deleted");
+      }
+
+      // Deleted user can no longer access /me or refresh sessions.
+      const meAfterDelete = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: { Cookie: toCookieHeader(userJar) }
+      });
+      assert.strictEqual(meAfterDelete.status, 403);
+
+      const refreshAfterDelete = await fetch(`${baseUrl}/api/auth/refresh`, {
+        method: "POST",
+        headers: {
+          Cookie: `${AUTH_COOKIE_NAMES.USER_REFRESH}=${userJar[AUTH_COOKIE_NAMES.USER_REFRESH]}`
+        }
+      });
+      assert.strictEqual(refreshAfterDelete.status, 403);
+    });
+
+    // Public comment serialization retains content but anonymizes deleted authors.
+    const deletedComment = formatPublicComment({
+      _id: "comment-1",
+      content: "Still visible",
+      status: "visible",
+      moderation: { reason: "spam", explanation: "reviewed" },
+      userId: {
+        _id: "deleted-user-id",
+        name: "Student Reader",
+        profileImage: "https://example.com/pic.png",
+        status: "deleted",
+        isDeleted: true
+      }
+    });
+    assert.strictEqual(deletedComment.content, "Still visible");
+    assert.strictEqual(deletedComment.moderation.reason, "spam");
+    assert.strictEqual(deletedComment.userId.name, "Deleted User");
+    assert.strictEqual(deletedComment.userId.profileImage, null);
+
+    const activeComment = formatPublicComment({
+      _id: "comment-2",
+      content: "Active author",
+      userId: {
+        _id: "active-user-id",
+        name: "Active Reader",
+        profileImage: "https://example.com/active.png",
+        status: "active",
+        isDeleted: false
+      }
+    });
+    assert.strictEqual(activeComment.userId.name, "Active Reader");
+    assert.strictEqual(activeComment.userId.profileImage, "https://example.com/active.png");
+
+    const missingAuthorComment = formatPublicComment({
+      _id: "comment-3",
+      content: "Missing author",
+      userId: null
+    });
+    assert.strictEqual(missingAuthorComment.userId.name, "Deleted User");
   });
 
   test("Turnstile middleware protects HTTP endpoints cleanly", async () => {

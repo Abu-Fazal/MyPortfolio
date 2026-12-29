@@ -9,7 +9,7 @@ import { ElasticDivider } from "../../design-system/atoms/Divider.jsx";
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
-export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName }) {
+export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName, bare = false }) {
   const rootRef = useRef(null);
   const gridRef = useRef(null);
   const focusedRef = useRef(false);
@@ -118,9 +118,15 @@ export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => it
               onFocusCapture={(event) => {
                 if (event.target.matches(":focus-visible")) activateCard(event.currentTarget);
               }}>
-              <div className={cn("relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest", cardClassName)}>
-                {renderItem(item, index)}
-              </div>
+              {bare ? (
+                <div className={cn("relative z-10 h-full", cardClassName)}>
+                  {renderItem(item, index)}
+                </div>
+              ) : (
+                <div className={cn("relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest", cardClassName)}>
+                  {renderItem(item, index)}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -133,7 +139,8 @@ export const HoverEffect = ({
   items,
   className,
   renderItem,
-  highlightClassName = "rounded-xl bg-surface-container-high"
+  highlightClassName = "rounded-xl bg-surface-container-high",
+  bare = false
 }) => {
   const gridRef = useRef(null);
   const activeCard = useRef(null);
@@ -203,7 +210,7 @@ export const HoverEffect = ({
           onFocusCapture={(event) => {
             if (event.target.matches(":focus-visible")) activateCard(event.currentTarget);
           }}>
-          <div className="relative z-10 h-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest [&>article]:h-full">
+          <div className={cn("relative z-10 h-full", !bare && "overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors duration-200 group-hover:bg-surface-container-high group-focus-within:bg-surface-container-high md:bg-surface-container-lowest [&>article]:h-full")}>
             {renderItem ? renderItem(item) : (
               <a href={item?.link} className="block h-full w-full p-2">
                 <Card>
@@ -439,70 +446,84 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
     setSelected(index);
   }
 
+  function handlePointerMove(event) {
+    if (!desktop || event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  }
+
   return (
     <>
-      <div className="flex w-full flex-col gap-3 lg:h-[clamp(300px,25vw,420px)] lg:flex-row lg:gap-2" onMouseLeave={() => setHovered(null)}>
+      <div
+        className="expand-gallery"
+        onMouseLeave={() => setHovered(null)}
+      >
         {items.map((service, index) => {
           const active = desktop ? hovered === index : expanded === index;
+          const cardStyle = desktop
+            ? { flex: hovered === null ? 1 : active ? 1.35 : 0.825 }
+            : undefined;
           return (
-            <galleryMotion.article
+            <article
               key={service.title}
-              className="relative min-w-0 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low text-on-surface lg:flex"
-              style={{ flex: desktop ? 1 : undefined }}
-              animate={desktop ? { flex: hovered === null ? 1 : active ? 2 : 0.5 } : {}}
-              transition={transition}
+              data-accent={index % 4}
+              data-expanded={active ? "true" : "false"}
+              data-has-hover={desktop && hovered !== null ? "true" : "false"}
+              data-reduced={reduced ? "true" : "false"}
+              className="expand-gallery__card"
+              style={cardStyle}
               onMouseEnter={() => { if (desktop) setHovered(index); }}
+              onPointerMove={handlePointerMove}
             >
-              <galleryMotion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-primary"
-                initial={false}
-                animate={{ opacity: active ? 0.05 : 0 }}
-                transition={fade}
-              />
               <button
                 type="button"
-                className="relative flex w-full min-w-0 flex-col items-start gap-3 p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:p-6 lg:justify-between"
-                aria-expanded={desktop ? undefined : active}
+                className="expand-gallery__trigger focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-expanded={active}
                 onFocus={() => { if (desktop) setHovered(index); }}
                 onClick={(event) => {
                   if (desktop) openDetails(index, event);
                   else setExpanded(active ? null : index);
                 }}
               >
-                <span className="font-code-sm text-on-surface-variant">0{index + 1}</span>
-                <span className="font-serif text-lg font-semibold leading-tight text-primary lg:text-xl">{service.title}</span>
+                <span className="expand-gallery__index">0{index + 1}</span>
+                <span className="expand-gallery__title">{service.title}</span>
                 {desktop && (
-                  <galleryMotion.span
-                    className="block font-body-md leading-relaxed text-on-surface-variant"
-                    initial={false}
-                    animate={{ opacity: active ? 1 : 0 }}
-                    transition={fade}
-                    aria-hidden={!active}
+                  <span
+                    className="expand-gallery__desc"
+                    aria-hidden={hovered !== null && !active}
                   >
                     {renderDescription ? renderDescription(service) : service.description}
-                  </galleryMotion.span>
+                  </span>
                 )}
               </button>
               {!desktop && (
                 <AnimatePresence initial={false}>
                   {active && (
                     <galleryMotion.div
-                      className="relative overflow-hidden"
+                      className="relative z-[2] overflow-hidden"
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={transition}
                     >
                       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-                        <p className="font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(service) : service.description}</p>
-                        <button type="button" className="mt-4 text-sm font-semibold text-primary underline underline-offset-4" onClick={(event) => openDetails(index, event)}>View details</button>
+                        <div className="expand-gallery__desc expand-gallery__desc--mobile">
+                          {renderDescription ? renderDescription(service) : service.description}
+                        </div>
+                        <button
+                          type="button"
+                          className="expand-gallery__more mt-4 text-sm font-semibold underline underline-offset-4"
+                          onClick={(event) => openDetails(index, event)}
+                        >
+                          View details
+                        </button>
                       </div>
                     </galleryMotion.div>
                   )}
                 </AnimatePresence>
               )}
-            </galleryMotion.article>
+            </article>
           );
         })}
       </div>
@@ -510,25 +531,26 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
         <AnimatePresence>
           {open && (
             <galleryMotion.div
-              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/70 p-4"
+              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/75 p-4"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}
               onClick={() => setSelected(null)}
             >
               <galleryMotion.div
                 ref={dialogRef}
                 role="dialog" aria-modal="true" aria-labelledby={titleId}
-                className="w-full max-w-xl rounded-xl border border-outline-variant bg-background p-6 text-on-surface sm:p-8"
-                initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={fade}
+                data-accent={selected % 4}
+                className="expand-gallery__dialog w-full max-w-xl p-6 sm:p-8"
+                initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.92, opacity: 0 }} transition={fade}
                 onClick={(event) => event.stopPropagation()}
               >
-                <button type="button" className="ml-auto block text-sm text-on-surface-variant" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
+                <button type="button" className="expand-gallery__dialog-close ml-auto block text-sm" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
                 <AnimatePresence mode="wait">
                   <galleryMotion.div key={selected} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
-                    <h3 id={titleId} className="mt-4 font-serif text-2xl font-semibold text-primary">{items[selected].title}</h3>
-                    <p className="mt-4 font-body-md leading-relaxed text-on-surface-variant">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</p>
+                    <h3 id={titleId} className="expand-gallery__title mt-4 text-2xl">{items[selected].title}</h3>
+                    <div className="expand-gallery__dialog-body mt-4">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</div>
                   </galleryMotion.div>
                 </AnimatePresence>
-                <div className="relative mt-6 flex justify-between pt-4">
+                <div className="expand-gallery__dialog-nav relative mt-6 flex justify-between pt-4">
                   <ElasticDivider variant="border" position="top" />
                   <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
                   <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>

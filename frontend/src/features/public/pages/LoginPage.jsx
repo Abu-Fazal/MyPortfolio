@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
 import { authApi } from "../../../services/api/auth.api.js";
 import { useAuthStore } from "../../../shared/store/auth.store.js";
@@ -8,10 +8,18 @@ const GOOGLE_SCRIPT_URL = "https://accounts.google.com/gsi/client";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const buttonRef = useRef(null);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const clientId = import.meta.env?.VITE_GOOGLE_CLIENT_ID;
+  const requestedPath = location.state?.from;
+  const redirectTarget =
+    typeof requestedPath === "string" &&
+    requestedPath.startsWith("/") &&
+    !requestedPath.startsWith("//")
+      ? requestedPath
+      : "/account";
 
   const handleCredential = async (response) => {
     setStatus("loading");
@@ -24,7 +32,7 @@ export default function LoginPage() {
         role: data.user.role || "user",
         accessToken: data.accessToken
       });
-      navigate("/account", { replace: true });
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
       setStatus("idle");
       setError(err?.message || "Google sign-in failed. Please try again.");

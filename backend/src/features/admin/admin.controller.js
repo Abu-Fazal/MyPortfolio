@@ -58,6 +58,34 @@ async function paginate(model, filter, { page, limit, sort, order, populate = []
   };
 }
 
+function formatAdminComment(comment) {
+  if (!comment) {
+    return comment;
+  }
+
+  const author = comment.userId;
+  const isDeletedAuthor =
+    !author || author.isDeleted || author.status === "deleted" || !author.name;
+
+  return {
+    ...comment,
+    userId: isDeletedAuthor
+      ? {
+          _id: author?._id ?? null,
+          name: "Deleted User",
+          email: "",
+          profileImage: null,
+          isDeleted: true
+        }
+      : {
+          _id: author._id ?? null,
+          name: author.name,
+          email: author.email || "",
+          profileImage: author.profileImage || null
+        }
+  };
+}
+
 function searchFilter(fields, search) {
   if (!search) {
     return {};
@@ -812,15 +840,19 @@ export function createAdminController() {
         limit,
         sort,
         order,
-        populate: [{ path: "userId", select: "name email" }, { path: "postId", select: "title slug" }]
+        populate: [
+          { path: "userId", select: "name email profileImage status isDeleted" },
+          { path: "postId", select: "title slug" }
+        ]
       });
 
+      result.items = result.items.map(formatAdminComment);
       return sendSuccess(res, { data: result });
     },
 
     async getComment(req, res) {
       const comment = await Comment.findOne({ _id: req.params.id, isDeleted: false })
-        .populate("userId", "name email")
+        .populate("userId", "name email profileImage status isDeleted")
         .populate("postId", "title slug")
         .lean();
 
@@ -828,7 +860,7 @@ export function createAdminController() {
         notFound("Comment not found");
       }
 
-      return sendSuccess(res, { data: comment });
+      return sendSuccess(res, { data: formatAdminComment(comment) });
     },
 
     async moderateComment(req, res) {
@@ -851,8 +883,8 @@ export function createAdminController() {
 
       await comment.save();
       if (req.body.status === "hidden" && config.email.resendApiKey && config.email.from) {
-        const user = await User.findById(comment.userId).select("email name").lean();
-        if (user?.email) {
+        const user = await User.findById(comment.userId).select("email name isDeleted status").lean();
+        if (user?.email && !user.isDeleted && user.status === "active") {
           try {
             await new Resend(config.email.resendApiKey).emails.send({
               from: config.email.from,
@@ -887,8 +919,8 @@ export function createAdminController() {
 
       await comment.save();
       if (["accepted", "rejected"].includes(req.body.appeal?.status) && config.email.resendApiKey && config.email.from) {
-        const user = await User.findById(comment.userId).select("email").lean();
-        if (user?.email) {
+        const user = await User.findById(comment.userId).select("email isDeleted status").lean();
+        if (user?.email && !user.isDeleted && user.status === "active") {
           try {
             await new Resend(config.email.resendApiKey).emails.send({ from: config.email.from, to: user.email, subject: "Your comment appeal was reviewed", text: `Your appeal was ${req.body.appeal.status}.${req.body.appeal.adminExplanation ? ` ${req.body.appeal.adminExplanation}` : ""}` });
           } catch (error) { console.error("Appeal notice email failed", error); }

@@ -30,6 +30,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        bg: "var(--bg)",
+        "bg-subtle": "var(--bg-subtle)",
+        "surface-raised": "var(--surface-raised)",
+        "border-subtle": "var(--border-subtle)",
+        "border-strong": "var(--border-strong)",
+        text: "var(--text)",
+        "text-secondary": "var(--text-secondary)",
+        "text-muted": "var(--text-muted)",
+        "cta-bg": "var(--cta-bg)",
+        "cta-text": "var(--cta-text)",
+        accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
+        "accent-2": "var(--accent-2)",
+        success: "var(--success)",
+        warning: "var(--warning)",
+        info: "var(--info)",
         "color-bg": "var(--color-bg)",
         "color-bg-secondary": "var(--color-bg-secondary)",
         "color-surface": "var(--color-surface)",

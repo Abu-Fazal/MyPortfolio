@@ -8,6 +8,8 @@ import { Text } from "../atoms/Text.jsx";
 import { FormField } from "../molecules/FormField.jsx";
 import { contentApi } from "../../services/api/content.api.js";
 
+const ENQUIRY_MESSAGE_MAX_LENGTH = 5000;
+
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name (minimum 2 characters)").max(100),
   email: z.string().trim().email("Please enter a valid email address").max(254),
@@ -18,9 +20,26 @@ const enquirySchema = z.object({
   budget: z.string().optional()
 });
 
+function appendMessageContext(message, contextLines) {
+  const lines = (contextLines || [])
+    .map((line) => String(line || "").trim().slice(0, 300))
+    .filter(Boolean);
+
+  if (lines.length === 0) {
+    return message.slice(0, ENQUIRY_MESSAGE_MAX_LENGTH);
+  }
+
+  const suffix = `\n\n${lines.join("\n")}`;
+  const availableLength = Math.max(0, ENQUIRY_MESSAGE_MAX_LENGTH - suffix.length);
+  const baseMessage = message.slice(0, availableLength).trimEnd();
+  return `${baseMessage}${suffix}`.slice(0, ENQUIRY_MESSAGE_MAX_LENGTH);
+}
+
 export function EnquiryForm({
   source = "contact",
   pageUrl = "",
+  projectName = "",
+  sourceRoute = "",
   showSubject = true,
   subjectDefaultValue = "",
   labels = {},
@@ -31,6 +50,9 @@ export function EnquiryForm({
   includeProjectDetails = false,
   privacyNotice = ""
 }) {
+  const resolvedDefaultSubject = (
+    subjectDefaultValue || (projectName ? `Project enquiry: ${projectName}` : "")
+  ).trim().slice(0, 150);
   const {
     register,
     handleSubmit,
@@ -38,7 +60,7 @@ export function EnquiryForm({
     formState: { errors, isSubmitting }
   } = useForm({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { name: "", email: "", subject: subjectDefaultValue, message: "", phone: "", inquiryType: "Freelance Project", budget: "under5k" }
+    defaultValues: { name: "", email: "", subject: resolvedDefaultSubject, message: "", phone: "", inquiryType: "Freelance Project", budget: "under5k" }
   });
 
   const [submitted, setSubmitted] = React.useState(false);
@@ -47,16 +69,24 @@ export function EnquiryForm({
   const onSubmit = async (values) => {
     setFormError("");
     try {
-      const additionalDetails = includeProjectDetails
-        ? [`Phone number: ${values.phone || "Not provided"}`, `Inquiry type: ${values.inquiryType || "Not selected"}`, `Project budget: ${values.budget || "Not selected"}`].join("\n")
-        : "";
+      const contextLines = [];
+      if (includeProjectDetails) {
+        contextLines.push(
+          `Phone number: ${values.phone || "Not provided"}`,
+          `Inquiry type: ${values.inquiryType || "Not selected"}`,
+          `Project budget: ${values.budget || "Not selected"}`
+        );
+      }
+      if (projectName) contextLines.push(`Project: ${projectName}`);
+      if (sourceRoute) contextLines.push(`Source route: ${sourceRoute}`);
+
       await contentApi.createEnquiry({
         name: values.name,
         email: values.email,
-        subject: values.subject,
-        message: additionalDetails ? `${values.message}\n\n${additionalDetails}` : values.message,
+        subject: (values.subject || resolvedDefaultSubject).trim().slice(0, 150),
+        message: appendMessageContext(values.message.trim(), contextLines),
         source,
-        pageUrl
+        pageUrl: String(pageUrl || "").trim().slice(0, 300)
       });
       reset();
       setSubmitted(true);
@@ -160,7 +190,7 @@ export function EnquiryForm({
           scale={200}
           weight="medium"
           role="alert"
-          className="text-mono-coal-500"
+          className="text-error"
         >
           {formError}
         </Text>
