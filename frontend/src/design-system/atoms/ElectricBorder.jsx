@@ -228,7 +228,7 @@ void main() {
       float weight = max(vis, heat * 0.6) * spark * fade * present * (0.7 + 0.6 * swell);
       vec2 g = glowShape(across, spread, w) * weight;
       g.y *= inward;
-      float haze = uGlow * (1.0 + heat * 0.5) * (1.0 - uInk * 0.7);
+      float haze = uGlow * (1.0 + heat * 0.5) * (1.0 - uInk * 0.52);
       light += uCore * g.x + uGlowColor * g.y * haze;
       energy += g.x + g.y * haze;
       hot += exp(-across * across / (w * w * 0.16)) * lead * weight;
@@ -247,7 +247,7 @@ void main() {
   hot *= frameFade;
   float alpha = 1.0 - exp(-energy * gain);
   vec3 color = mix(1.0 - exp(-light * gain), alpha * light / max(energy, 1e-4), uInk);
-  color = mix(color, vec3(alpha), clamp(hot, 0.0, 1.0) * uInk * 0.85);
+  color = mix(color, vec3(alpha), clamp(hot, 0.0, 1.0) * uInk * 0.55);
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   alpha = clamp(alpha + grain, 0.0, 1.0);
   fragColor = vec4(clamp(color + grain, 0.0, alpha), alpha);
@@ -273,7 +273,7 @@ const parseColor = value => {
       if (normal !== 'rgb(1, 2, 3)' || /^(#0{3}|#0{6}|black)$/i.test(text)) return parseColor(normal);
     }
   }
-  return [158 / 255, 216 / 255, 1];
+  return [102 / 255, 220 / 255, 1];
 };
 
 const compile = (gl, type, source) => {
@@ -387,17 +387,17 @@ const nearestOn = (path, x, y) => {
 
 const ElectricBorder = ({
   children,
-  color = 'var(--accent)',
-  glowColor = 'var(--accent-2)',
-  speed = 1,
-  chaos = 0.5,
-  spread = 0.6,
-  thickness = 1.5,
+  color = 'var(--electric-core)',
+  glowColor = 'var(--electric-glow)',
+  speed = 1.25,
+  chaos = 0.72,
+  spread = 0.68,
+  thickness = 1.35,
   strands = 3,
-  glow = 0.45,
-  intensity = 0.7,
-  arcs = 1,
-  flicker = 0.5,
+  glow = 0.78,
+  intensity = 0.98,
+  arcs = 2,
+  flicker = 0.68,
   borderRadius = 24,
   offset = 0,
   active = true,
@@ -423,9 +423,11 @@ const ElectricBorder = ({
     return str;
   };
 
+  const isLight = theme === 'light';
   const base = parseColor(resolveTokenColor(color));
+  const coreMix = isLight ? 0.22 : 0.62;
   const settings = {
-    core: base.map(channel => channel + (1 - channel) * 0.55),
+    core: base.map(channel => channel + (1 - channel) * coreMix),
     glowColor: glowColor ? parseColor(resolveTokenColor(glowColor)) : base,
     speed: Math.max(0, speed),
     chaos: clamp(chaos, 0, 2),
@@ -442,7 +444,7 @@ const ElectricBorder = ({
     intro,
     interactive,
     cursorRadius: Math.max(1, cursorRadius),
-    light: theme === 'light'
+    light: isLight
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;

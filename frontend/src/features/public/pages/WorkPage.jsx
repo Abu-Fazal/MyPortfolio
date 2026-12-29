@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ThemeCtaButton } from "../../../design-system/atoms/Button.jsx";
 import { ElasticDivider } from "../../../design-system/atoms/Divider.jsx";
 import { Icon } from "../../../design-system/atoms/Icon.jsx";
+import { SplitScrollReveal } from "../../../design-system/atoms/SplitScrollReveal.jsx";
 import { ParticleHeading } from "../../../design-system/atoms/TechText.jsx";
 import { StateCard } from "../../../design-system/molecules/StateCard.jsx";
 import gsap from "gsap";
@@ -675,14 +676,14 @@ export default function WorkPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
 
-      <section data-no-reveal className="relative px-6 py-12 sm:px-8 md:py-20">
+      <SplitScrollReveal className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <div className="flex min-w-0 flex-1 flex-col gap-2 lg:max-w-2xl">
-            <h2 className="theme-gradient-text font-heading text-2xl font-semibold tracking-tight md:text-3xl">From Idea to Live Website</h2>
-            <p className="font-body-md leading-relaxed text-text-secondary">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
+          <div data-split-left className="flex min-w-0 flex-1 flex-col gap-2 lg:max-w-2xl">
+            <h2 data-split-item className="theme-gradient-text font-heading text-2xl font-semibold tracking-tight md:text-3xl">From Idea to Live Website</h2>
+            <p data-split-item className="font-body-md leading-relaxed text-text-secondary">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
           </div>
-          <div className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:shrink-0 lg:flex-row lg:items-center">
-            <dl className="theme-card grid w-full min-w-0 gap-3 rounded-[16px] p-4 lg:w-auto lg:min-w-[300px]">
+          <div data-split-right className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:shrink-0 lg:flex-row lg:items-center">
+            <dl data-split-item className="theme-card grid w-full min-w-0 gap-3 rounded-[16px] p-4 lg:w-auto lg:min-w-[300px]">
               <div className="relative z-[2] flex flex-col gap-0.5 border-b border-border-subtle pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <dt className="shrink-0 font-code-sm uppercase tracking-wide text-text-muted">Approach</dt>
                 <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Understand &amp; plan first</dd>
@@ -692,19 +693,21 @@ export default function WorkPage() {
                 <dd className="min-w-0 font-body-sm font-semibold text-text sm:text-right">Test, then deploy</dd>
               </div>
             </dl>
-            <ThemeCtaButton
-              as={Link}
-              to="/contact"
-              variant="primary"
-              size="md"
-              label="Start a Conversation"
-              className="w-full shrink-0 sm:w-auto lg:self-center"
-              data-no-reveal
-            />
+            <div data-split-item className="w-full shrink-0 sm:w-auto lg:self-center">
+              <ThemeCtaButton
+                as={Link}
+                to="/contact"
+                variant="primary"
+                size="md"
+                label="Start a Conversation"
+                className="w-full sm:w-auto"
+                data-no-reveal
+              />
+            </div>
           </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
-      </section>
+      </SplitScrollReveal>
 
       <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
