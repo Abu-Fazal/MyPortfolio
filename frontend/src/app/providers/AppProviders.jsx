@@ -116,6 +116,7 @@ function SmoothScrollManager() {
     gsap.registerPlugin(ScrollTrigger);
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
     let lenis = null;
     let tickerCallback = null;
 
@@ -133,7 +134,7 @@ function SmoothScrollManager() {
     };
 
     const initLenis = () => {
-      if (motionQuery.matches || lenis) return;
+      if (motionQuery.matches || coarseQuery.matches || lenis) return;
 
       lenis = new Lenis({
         duration: 1.35,
@@ -165,15 +166,17 @@ function SmoothScrollManager() {
 
     initLenis();
 
-    const handleMotionChange = () => {
-      if (motionQuery.matches) cleanupLenis();
+    const handlePreferenceChange = () => {
+      if (motionQuery.matches || coarseQuery.matches) cleanupLenis();
       else initLenis();
     };
 
-    motionQuery.addEventListener("change", handleMotionChange);
+    motionQuery.addEventListener("change", handlePreferenceChange);
+    coarseQuery.addEventListener("change", handlePreferenceChange);
 
     return () => {
-      motionQuery.removeEventListener("change", handleMotionChange);
+      motionQuery.removeEventListener("change", handlePreferenceChange);
+      coarseQuery.removeEventListener("change", handlePreferenceChange);
       cleanupLenis();
     };
   }, []);

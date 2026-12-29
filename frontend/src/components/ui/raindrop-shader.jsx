@@ -49,17 +49,19 @@ export const RaindropShader = ({
   });
 
   useAnimationFrame((_, delta) => {
-    if (visible && !paused && !reduced) draw.current?.(Math.min(delta, 50));
+    if (gpuReady && visible && !paused && !reduced) draw.current?.(Math.min(delta, 50));
   });
 
   useEffect(() => {
     const target = canvas.current;
-    if (!target || !visible || !("gpu" in navigator)) return;
+    if (!target || !visible || reduced || !("gpu" in navigator)) return;
+    if (window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return;
 
     let disposed = false;
     let release;
     const image = new Image();
     image.crossOrigin = "anonymous";
+    image.decoding = "async";
     image.src = src;
 
     async function start(canvas) {
@@ -74,9 +76,22 @@ export const RaindropShader = ({
       const context = canvas.getContext("webgpu");
       if (!context) return device.destroy();
       const observer = new ResizeObserver(resize);
+      let input;
+      const state = {};
       release = () => {
         observer.disconnect();
         draw.current = null;
+        if (input) {
+          input.destroy();
+          input = null;
+        }
+        Object.values(state).forEach((resource) => {
+          if (resource && typeof resource.destroy === "function") {
+            resource.destroy();
+          }
+        });
+        canvas.width = 0;
+        canvas.height = 0;
         canvas.style.visibility = "hidden";
         if (!disposed) setGpuReady(false);
         context?.unconfigure();
@@ -87,10 +102,8 @@ export const RaindropShader = ({
       });
       device.onuncapturederror = () => release?.();
       context.configure({ device, format: gpu.getPreferredCanvasFormat() });
-      const state = {};
       setup(device, { state });
       let time = 0;
-      let input;
 
       // Upload the fitted image only when the surface size changes.
       function resize() {
@@ -126,6 +139,8 @@ export const RaindropShader = ({
             usage.TEXTURE_BINDING | usage.COPY_DST | usage.RENDER_ATTACHMENT,
         });
         device.queue.copyExternalImageToTexture({ source: surface }, { texture: input }, [width, height]);
+        surface.width = 0;
+        surface.height = 0;
         draw.current = (delta) => {
           time += delta;
           render(device, {
@@ -139,7 +154,7 @@ export const RaindropShader = ({
         };
         draw.current(0);
         canvas.style.visibility = "visible";
-        setGpuReady(true);
+        if (!disposed) setGpuReady(true);
       }
       resize();
       observer.observe(canvas);
@@ -148,9 +163,10 @@ export const RaindropShader = ({
     start(target).catch(() => release?.());
     return () => {
       disposed = true;
+      image.src = "";
       release?.();
     };
-  }, [src, visible, backdropBlur, imageFit]);
+  }, [src, visible, reduced, backdropBlur, imageFit]);
 
   return (
     <div
@@ -159,6 +175,8 @@ export const RaindropShader = ({
         <img
           alt=""
           src={poster ?? src}
+          fetchPriority="high"
+          decoding="async"
           onError={() => setPosterFailed(true)}
           className={twMerge("pointer-events-none absolute inset-0 -z-20 size-full", imageFit === "contain" ? "object-contain" : "object-cover")} />
       )}

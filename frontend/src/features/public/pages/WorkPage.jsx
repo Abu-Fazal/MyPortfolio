@@ -493,7 +493,7 @@ export default function WorkPage() {
   }
 
   return (
-    <main className="about-page-bg w-full pt-16 text-text">
+    <div className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
           <ParticleHeading>Selected Works &amp; Case Studies</ParticleHeading>
@@ -724,6 +724,6 @@ export default function WorkPage() {
           </form>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

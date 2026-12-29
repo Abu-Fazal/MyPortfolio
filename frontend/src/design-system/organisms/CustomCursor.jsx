@@ -8,7 +8,8 @@ export function CustomCursor() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)");
-    if (!finePointer.matches) return undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!finePointer.matches || reducedMotion.matches) return undefined;
 
     const ring = ringRef.current;
     const dot = dotRef.current;
@@ -51,6 +52,10 @@ export function CustomCursor() {
     };
 
     const hideCursor = () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
       ring.classList.remove("custom-cursor-ring--visible");
       ring.classList.remove("custom-cursor-ring--target");
       activeTarget = null;

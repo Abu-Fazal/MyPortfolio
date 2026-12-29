@@ -137,6 +137,7 @@ export function ThemeCtaButton({
       <Component
         to={to}
         data-no-cursor-ring=""
+        tabIndex={isDisabled ? -1 : props.tabIndex}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
         className={classes}
@@ -152,6 +153,7 @@ export function ThemeCtaButton({
       <a
         href={href}
         data-no-cursor-ring=""
+        tabIndex={isDisabled ? -1 : props.tabIndex}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
         className={classes}
