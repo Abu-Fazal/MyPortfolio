@@ -6,8 +6,11 @@ import { selectionAttributes } from "../../shared/store/ui.store.js";
 
 export { TiltCard };
 
-export function CardHoverEffect(props) {
-  return <HoverEffect highlightClassName="contact-card-highlight rounded-2xl shadow-lg" {...props} />;
+export function CardHoverEffect({
+  highlightClassName = "contact-card-highlight rounded-[24px] shadow-lg",
+  ...props
+}) {
+  return <HoverEffect highlightClassName={highlightClassName} {...props} />;
 }
 
 export { CardHoverEffect as ContactCardHoverEffect };

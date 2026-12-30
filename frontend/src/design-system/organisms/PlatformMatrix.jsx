@@ -48,6 +48,7 @@ export function PlatformMatrix({ email }) {
     <CardHoverEffect
       bare
       items={items}
+      highlightClassName="contact-card-highlight rounded-[28px] shadow-lg"
       className="-mx-1 grid grid-cols-1 gap-2 py-0 sm:-mx-2 sm:grid-cols-2 sm:gap-2.5 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 xl:gap-3"
       renderItem={(channel) => {
         if (channel.kind === "archive") {

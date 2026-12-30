@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const cn = (...inputs) => twMerge(clsx(...inputs));
 
-export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName, bare = false }) {
+export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => item?.title ?? index, className, cardClassName, bare = false, highlightClassName = "contact-card-highlight rounded-[32px] shadow-lg" }) {
   const rootRef = useRef(null);
   const gridRef = useRef(null);
   const focusedRef = useRef(false);
@@ -106,7 +106,7 @@ export function ScrollCardDeck({ items, renderItem, getKey = (item, index) => it
             if (!event.currentTarget.contains(event.relatedTarget)) setHighlightVisible(false);
           }}>
           {highlight && (
-            <motion.span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 contact-card-highlight rounded-2xl shadow-lg"
+            <motion.span aria-hidden="true" className={cn("pointer-events-none absolute left-0 top-0", highlightClassName)}
               initial={{ ...highlight, opacity: 0 }} animate={{ ...highlight, opacity: open && highlightVisible ? 1 : 0 }}
               transition={reducedMotion ? { duration: 0 } : {
                 type: "spring", stiffness: 300, damping: 30, opacity: { duration: 0.15 }
@@ -145,7 +145,7 @@ export const HoverEffect = ({
   items,
   className,
   renderItem,
-  highlightClassName = "rounded-xl bg-surface-container-high",
+  highlightClassName = "rounded-[32px] bg-surface-container-high",
   bare = false
 }) => {
   const gridRef = useRef(null);
