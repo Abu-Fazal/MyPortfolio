@@ -1469,7 +1469,7 @@ export default function HomePage() {
               </span>
             )}
           </h1>
-          <p className="max-w-[790px] font-serif text-[1.0625rem] font-semibold leading-relaxed text-on-surface-variant sm:text-lg md:text-[clamp(1.5rem,2.35vw,1.875rem)] md:leading-snug">
+          <p className="max-w-[790px] font-serif text-[1.0625rem] font-semibold leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-lg md:text-[clamp(1.5rem,2.35vw,1.875rem)] md:leading-snug">
             Full Stack Developer | Freelance Builder | Tech Educator — building web applications and exploring AI-assisted development.
           </p>
           <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center md:gap-4 md:pt-6">

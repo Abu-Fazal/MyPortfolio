@@ -101,6 +101,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     variant = "default",
     disabled = false,
     loading = false,
+    showStatusDot = true,
     ...props
   },
   ref
@@ -365,21 +366,23 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
             ) : null}
           </div>
 
-          <motion.div
-            className="relative mt-1 shrink-0"
-            animate={{ scale: tiltActive ? 1.2 : 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.3 }}
-            aria-hidden="true"
-          >
-            <div className="h-2.5 w-2.5 rounded-full bg-accent/60" />
-            {!disabled && !reducedMotion ? (
-              <motion.div
-                className="absolute inset-0 h-2.5 w-2.5 rounded-full bg-accent"
-                animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0.2, 0.6] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              />
-            ) : null}
-          </motion.div>
+          {showStatusDot ? (
+            <motion.div
+              className="relative mt-1 shrink-0"
+              animate={{ scale: tiltActive ? 1.2 : 1 }}
+              transition={{ duration: reducedMotion ? 0 : 0.3 }}
+              aria-hidden="true"
+            >
+              <div className="h-2.5 w-2.5 rounded-full bg-accent/60" />
+              {!disabled && !reducedMotion ? (
+                <motion.div
+                  className="absolute inset-0 h-2.5 w-2.5 rounded-full bg-accent"
+                  animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0.2, 0.6] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                />
+              ) : null}
+            </motion.div>
+          ) : null}
         </div>
 
         <motion.div
@@ -519,6 +522,7 @@ export function Animated3DCardGrid({
             variant={card.variant ?? variant}
             disabled={card.disabled}
             loading={card.loading}
+            showStatusDot={card.showStatusDot}
           />
         </motion.div>
       )),
