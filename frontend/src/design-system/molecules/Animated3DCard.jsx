@@ -89,6 +89,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     title,
     description = "",
     image,
+    imageTone = "dark",
     icon,
     eyebrow,
     footer,
@@ -102,6 +103,7 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     disabled = false,
     loading = false,
     showStatusDot = true,
+    showCornerBox = true,
     ...props
   },
   ref
@@ -116,6 +118,8 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
   );
   const glowColor = THEME_GLOWS[theme] || THEME_GLOWS.primary;
   const interactive = Boolean(onClick) && !disabled && !loading;
+  const hasImage = Boolean(image);
+  const isLightImageTop = hasImage && imageTone === "light";
 
   const handleMove = useCallback(
     (event) => {
@@ -173,6 +177,115 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
     ? { duration: 0 }
     : { type: "spring", stiffness: 400, damping: 35, mass: 0.8 };
 
+  if (hasImage) {
+    return (
+      <motion.div
+        ref={ref}
+        className={cn(
+          "group relative isolate flex h-full min-h-[470px] w-full flex-col overflow-hidden rounded-[24px] border border-white/15 bg-neutral-950 text-white shadow-[var(--card-shadow-feature)] transition-shadow duration-500 ease-out hover:border-white/30 hover:shadow-[var(--card-shadow-hover)] md:min-h-[480px]",
+          interactive &&
+            "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+          disabled && "cursor-not-allowed opacity-50",
+          loading && "pointer-events-none",
+          className
+        )}
+        onPointerMove={handleMove}
+        onPointerEnter={handleEnter}
+        onPointerLeave={handleLeave}
+        onPointerCancel={handleLeave}
+        onFocus={handleFocus}
+        onBlur={handleLeave}
+        animate={{
+          rotateX: tiltActive ? mousePos.y * 0.35 : 0,
+          rotateY: tiltActive ? mousePos.x * 0.35 : 0
+        }}
+        transition={transition}
+        onClick={handleClick}
+        onKeyDown={interactive ? handleKeyDown : undefined}
+        style={{ transformPerspective: 1100 }}
+        role={interactive ? "button" : "article"}
+        tabIndex={interactive ? 0 : undefined}
+        aria-disabled={disabled || undefined}
+        aria-busy={loading || undefined}
+        {...props}
+      >
+        {/* Top Artwork Showcase Window — completely unobscured */}
+        <div className="relative h-[255px] w-full shrink-0 overflow-hidden sm:h-[265px]">
+          <img
+            src={image}
+            alt=""
+            className="block h-full w-full object-cover object-[50%_46%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            loading="lazy"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-neutral-950 via-neutral-950/65 to-transparent"
+          />
+
+          {(icon || eyebrow) ? (
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-space-3 p-4">
+              {icon ? (
+                <div
+                  className={cn(
+                    "inline-flex h-10 w-10 items-center justify-center rounded-xl border shadow-sm backdrop-blur-md",
+                    isLightImageTop
+                      ? "border-black/15 bg-white/90 text-black"
+                      : "border-white/25 bg-black/35 text-white"
+                  )}
+                  aria-hidden="true"
+                >
+                  {icon}
+                </div>
+              ) : (
+                <span />
+              )}
+              {eyebrow ? (
+                <span
+                  className={cn(
+                    "rounded-full border px-2.5 py-1 font-code-sm text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md",
+                    isLightImageTop
+                      ? "border-black/15 bg-white/85 text-black/85"
+                      : "border-white/20 bg-black/35 text-white"
+                  )}
+                >
+                  {eyebrow}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Dedicated High-Contrast Dark Content Panel */}
+        <div className="relative z-10 flex flex-1 flex-col justify-between gap-4 bg-neutral-950 px-5 pb-5 pt-2 text-white">
+          <div className="space-y-2">
+            <h3 className="!font-heading !text-[21px] !font-bold !leading-[1.18] !tracking-[-0.02em] text-white">
+              {title}
+            </h3>
+            {description ? (
+              <p className="font-body text-[13.5px] font-normal leading-[1.55] text-white/85">
+                {description}
+              </p>
+            ) : null}
+          </div>
+
+          {footer ? (
+            <div className="pt-1">
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 font-code-sm text-[11px] font-semibold uppercase tracking-wider text-white/90">
+                {footer}
+              </span>
+            </div>
+          ) : null}
+        </div>
+
+        {loading ? (
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+          </div>
+        ) : null}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       ref={ref}
@@ -215,76 +328,89 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
       <motion.div
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 rounded-2xl",
-          !image && "bg-gradient-to-br",
-          !image && finalGradient
+          "absolute inset-0 overflow-hidden rounded-[24px]",
+          !hasImage && "bg-gradient-to-br",
+          !hasImage && finalGradient
         )}
-        animate={{ scale: tiltActive ? 1.02 : 1 }}
+        animate={{ scale: tiltActive ? (hasImage ? 1.06 : 1.02) : hasImage ? 1.02 : 1 }}
         transition={{ duration: reducedMotion ? 0 : 0.4 }}
         style={{ transform: "translateZ(-10px)" }}
       >
         {image ? (
-          <img
-            src={image}
-            alt=""
-            className="h-full w-full object-cover transition-transform duration-500"
-            loading="lazy"
-          />
+          <>
+            <img
+              src={image}
+              alt=""
+              className="h-full w-full object-cover object-center transition-transform duration-500"
+              loading="lazy"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(7,7,10,0.96) 0%, rgba(7,7,10,0.82) 24%, rgba(7,7,10,0.32) 42%, rgba(7,7,10,0) 58%)"
+              }}
+            />
+          </>
         ) : null}
       </motion.div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] opacity-25"
-      >
-        <svg
-          className="absolute -right-4 -top-4 h-32 w-32 text-text-muted/40"
-          viewBox="0 0 100 100"
+      {!hasImage ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] opacity-25"
         >
-          <defs>
-            <pattern
-              id={patternId}
-              x="0"
-              y="0"
-              width="20"
-              height="20"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="10" cy="10" r="1" fill="currentColor" opacity="0.4" />
-            </pattern>
-          </defs>
-          <rect width="100" height="100" fill={`url(#${patternId})`} />
-        </svg>
-
-        <motion.div
-          className="absolute -bottom-4 -left-4 h-24 w-24 opacity-35"
-          animate={{ rotate: tiltActive ? 180 : 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.8 }}
-        >
-          <svg viewBox="0 0 100 100" className="h-full w-full text-text-muted/50">
-            <rect
-              x="20"
-              y="20"
-              width="60"
-              height="60"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              rx="8"
-            />
-            <rect
-              x="35"
-              y="35"
-              width="30"
-              height="30"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.5"
-              rx="4"
-            />
+          <svg
+            className="absolute -right-4 -top-4 h-32 w-32 text-text-muted/40"
+            viewBox="0 0 100 100"
+          >
+            <defs>
+              <pattern
+                id={patternId}
+                x="0"
+                y="0"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="10" cy="10" r="1" fill="currentColor" opacity="0.4" />
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill={`url(#${patternId})`} />
           </svg>
-        </motion.div>
-      </div>
+
+          {showCornerBox ? (
+            <motion.div
+              className="absolute -bottom-4 -left-4 h-24 w-24 opacity-35"
+              animate={{ rotate: tiltActive ? 180 : 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.8 }}
+            >
+              <svg viewBox="0 0 100 100" className="h-full w-full text-text-muted/50">
+                <rect
+                  x="20"
+                  y="20"
+                  width="60"
+                  height="60"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  rx="8"
+                />
+                <rect
+                  x="35"
+                  y="35"
+                  width="30"
+                  height="30"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="0.5"
+                  rx="4"
+                />
+              </svg>
+            </motion.div>
+          ) : null}
+        </div>
+      ) : null}
 
       <motion.div
         aria-hidden="true"
@@ -341,19 +467,50 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
       ) : null}
 
       <motion.div
-        className="relative z-20 flex h-full w-full flex-col justify-between gap-space-4 p-space-6 text-text"
+        className={cn(
+          "relative z-20 flex h-full w-full flex-col justify-between gap-space-4 p-space-6",
+          hasImage ? "text-white" : "text-text"
+        )}
         style={{ transform: "translateZ(20px)" }}
       >
-        <div className="flex items-start justify-between gap-space-4">
-          <div className="flex flex-col items-start gap-space-3">
+        <div
+          className={cn(
+            "flex w-full gap-space-4",
+            hasImage ? "items-center justify-between" : "items-start justify-between"
+          )}
+        >
+          <div
+            className={cn(
+              "flex gap-space-3",
+              hasImage
+                ? "w-full flex-row-reverse items-center justify-between"
+                : "flex-col items-start"
+            )}
+          >
             {eyebrow ? (
-              <span className="font-code-sm uppercase tracking-wider text-accent">
+              <span
+                className={cn(
+                  "font-code-sm uppercase tracking-wider",
+                  hasImage
+                    ? isLightImageTop
+                      ? "font-semibold text-black/75"
+                      : "font-semibold text-white/90"
+                    : "text-accent"
+                )}
+              >
                 {eyebrow}
               </span>
             ) : null}
             {icon ? (
               <motion.div
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface-raised text-accent"
+                className={cn(
+                  "inline-flex h-11 w-11 items-center justify-center border",
+                  hasImage
+                    ? isLightImageTop
+                      ? "rounded-xl border-black/10 bg-white/85 text-black shadow-sm backdrop-blur-md"
+                      : "rounded-xl border-white/25 bg-black/25 text-white shadow-sm backdrop-blur-md"
+                    : "rounded-full border-border-subtle bg-surface-raised text-accent"
+                )}
                 animate={{
                   rotateZ: tiltActive ? 5 : 0,
                   y: tiltActive ? -2 : 0
@@ -386,16 +543,26 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
         </div>
 
         <motion.div
-          className="space-y-space-3"
+          className={cn(hasImage ? "space-y-space-2" : "space-y-space-3")}
           animate={{ y: tiltActive ? -3 : 0 }}
           transition={{ duration: reducedMotion ? 0 : 0.3 }}
         >
-          <h3 className="font-headline-sm font-semibold tracking-tight text-text">
+          <h3
+            className={cn(
+              "font-headline-sm font-semibold tracking-tight",
+              hasImage ? "text-white" : "text-text"
+            )}
+          >
             {title}
           </h3>
 
           {description ? (
-            <p className="font-body-sm leading-relaxed text-text-secondary">
+            <p
+              className={cn(
+                "font-body-sm leading-relaxed",
+                hasImage ? "text-white/85" : "text-text-secondary"
+              )}
+            >
               {description}
             </p>
           ) : null}
@@ -414,7 +581,12 @@ export const Animated3DCard = React.forwardRef(function Animated3DCard(
           ) : null}
 
           {footer ? (
-            <div className="pt-space-1 font-code-sm uppercase tracking-wider text-text-muted">
+            <div
+              className={cn(
+                "pt-space-1 font-code-sm uppercase tracking-wider",
+                hasImage ? "text-white/65" : "text-text-muted"
+              )}
+            >
               {footer}
             </div>
           ) : null}
@@ -510,6 +682,7 @@ export function Animated3DCardGrid({
             title={card.title}
             description={card.description}
             image={card.image}
+            imageTone={card.imageTone}
             icon={card.icon}
             eyebrow={card.eyebrow}
             footer={card.footer}
@@ -523,6 +696,7 @@ export function Animated3DCardGrid({
             disabled={card.disabled}
             loading={card.loading}
             showStatusDot={card.showStatusDot}
+            showCornerBox={card.showCornerBox}
           />
         </motion.div>
       )),

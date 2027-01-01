@@ -279,9 +279,16 @@ const subscribeGalleryDesktop = (notify) => {
 };
 const isGalleryDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-function ServiceGraphic({ variant }) {
+function ServiceGraphic({ variant, image }) {
   const gradientId = `service-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const shapes = Array.from({ length: 8 }, (_, index) => index);
+  if (image) {
+    return (
+      <div className="service-accordion__graphic service-accordion__graphic--image" aria-hidden="true">
+        <img src={image} alt="" loading="lazy" decoding="async" />
+      </div>
+    );
+  }
   return (
     <svg className="service-accordion__graphic" viewBox="0 0 600 374" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -505,7 +512,7 @@ export function ScrollCardAccordion({ items }) {
                 data-active={isOpen ? "true" : "false"}
               >
                 <div className="service-accordion__fill" aria-hidden="true" />
-                <ServiceGraphic variant={index} />
+                <ServiceGraphic variant={index} image={item.image} />
                 <button
                   type="button"
                   data-no-cursor-ring=""
@@ -615,8 +622,10 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
       >
         {items.map((service, index) => {
           const active = desktop ? hovered === index : expanded === index;
+          const itemCount = Array.isArray(service.items) ? service.items.length : 0;
+          const hasExtra = Boolean(service.summary || (Array.isArray(service.highlights) && service.highlights.length > 0));
           const cardStyle = desktop
-            ? { flex: hovered === null ? 1 : active ? 1.35 : 0.825 }
+            ? { flex: hovered === null ? 1 : active ? 2.95 : 0.78 }
             : undefined;
           return (
             <article
@@ -630,6 +639,9 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
               onMouseEnter={() => { if (desktop) setHovered(index); }}
               onPointerMove={handlePointerMove}
             >
+              <span className="expand-gallery__topline" aria-hidden="true" />
+              <span className="expand-gallery__grid" aria-hidden="true" />
+              <span className="expand-gallery__spot" aria-hidden="true" />
               <button
                 type="button"
                 className="expand-gallery__trigger focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
@@ -640,14 +652,74 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                   else setExpanded(active ? null : index);
                 }}
               >
-                <span className="expand-gallery__index">0{index + 1}</span>
-                <span className="expand-gallery__title">{service.title}</span>
+                <span className="expand-gallery__head">
+                  <span className="expand-gallery__index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="expand-gallery__head-meta">
+                    {itemCount > 0 && (
+                      <span className="expand-gallery__count">
+                        {itemCount} {itemCount === 1 ? "item" : "items"}
+                      </span>
+                    )}
+                    {!desktop && (
+                      <span className="expand-gallery__toggle" aria-hidden="true">+</span>
+                    )}
+                  </span>
+                </span>
+                <span className={desktop && service.image ? "expand-gallery__split" : "expand-gallery__main"}>
+                  <span className="expand-gallery__main">
+                    <span className="expand-gallery__title">{service.title}</span>
+                    {desktop && hasExtra && (
+                      <span className="expand-gallery__extra" aria-hidden={!active}>
+                        <span className="expand-gallery__extra-inner">
+                          {service.summary && (
+                            <span className="expand-gallery__summary">{service.summary}</span>
+                          )}
+                          {Array.isArray(service.highlights) && service.highlights.length > 0 && (
+                            <span className="expand-gallery__highlights">
+                              {service.highlights.map((point) => (
+                                <span key={point} className="expand-gallery__highlight">
+                                  <span className="expand-gallery__highlight-mark" aria-hidden="true">→</span>
+                                  <span>{point}</span>
+                                </span>
+                              ))}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    )}
+                    {desktop && (
+                      <span
+                        className="expand-gallery__desc"
+                        aria-hidden={hovered !== null && !active}
+                      >
+                        {renderDescription ? renderDescription(service) : service.description}
+                      </span>
+                    )}
+                  </span>
+                  {desktop && service.image && (
+                    <span className="expand-gallery__media-wrap" aria-hidden={!active}>
+                      <span className="expand-gallery__media">
+                        <img
+                          src={service.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="expand-gallery__media-img"
+                        />
+                        {service.focusNote && (
+                          <span className="expand-gallery__media-caption">
+                            <span className="expand-gallery__media-label">Focus</span>
+                            <span className="expand-gallery__media-note">{service.focusNote}</span>
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  )}
+                </span>
                 {desktop && (
-                  <span
-                    className="expand-gallery__desc"
-                    aria-hidden={hovered !== null && !active}
-                  >
-                    {renderDescription ? renderDescription(service) : service.description}
+                  <span className="expand-gallery__foot" aria-hidden="true">
+                    <span className="expand-gallery__hint">Explore stack</span>
+                    <span className="expand-gallery__arrow">↗</span>
                   </span>
                 )}
               </button>
@@ -662,15 +734,47 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                       transition={transition}
                     >
                       <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+                        <div className="expand-gallery__divider mb-4" aria-hidden="true" />
+                        {service.image && (
+                          <div className="expand-gallery__media expand-gallery__media--mobile mb-4">
+                            <img
+                              src={service.image}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="expand-gallery__media-img"
+                            />
+                            {service.focusNote && (
+                              <span className="expand-gallery__media-caption">
+                                <span className="expand-gallery__media-label">Focus</span>
+                                <span className="expand-gallery__media-note">{service.focusNote}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
+                        {service.summary && (
+                          <p className="expand-gallery__summary expand-gallery__summary--mobile mb-3">{service.summary}</p>
+                        )}
+                        {Array.isArray(service.highlights) && service.highlights.length > 0 && (
+                          <ul className="expand-gallery__highlights mb-4">
+                            {service.highlights.map((point) => (
+                              <li key={point} className="expand-gallery__highlight">
+                                <span className="expand-gallery__highlight-mark" aria-hidden="true">→</span>
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         <div className="expand-gallery__desc expand-gallery__desc--mobile">
                           {renderDescription ? renderDescription(service) : service.description}
                         </div>
                         <button
                           type="button"
-                          className="expand-gallery__more mt-4 text-sm font-semibold underline underline-offset-4"
+                          className="expand-gallery__more mt-4"
                           onClick={(event) => openDetails(index, event)}
                         >
-                          View details
+                          <span>View details</span>
+                          <span aria-hidden="true">↗</span>
                         </button>
                       </div>
                     </galleryMotion.div>
@@ -685,7 +789,7 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
         <AnimatePresence>
           {open && (
             <galleryMotion.div
-              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/75 p-4"
+              className="fixed inset-0 z-[300] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}
               onClick={() => setSelected(null)}
             >
@@ -693,21 +797,64 @@ export function ExpandableGallery({ items, renderDescription, itemLabel = "item"
                 ref={dialogRef}
                 role="dialog" aria-modal="true" aria-labelledby={titleId}
                 data-accent={selected % 4}
-                className="expand-gallery__dialog w-full max-w-xl p-6 sm:p-8"
+                className="expand-gallery__dialog relative w-full max-w-2xl max-h-[90svh] overflow-y-auto overflow-x-hidden p-6 sm:p-8"
                 initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.92, opacity: 0 }} transition={fade}
                 onClick={(event) => event.stopPropagation()}
               >
-                <button type="button" className="expand-gallery__dialog-close ml-auto block text-sm" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
+                <span className="expand-gallery__topline" aria-hidden="true" />
+                <span className="expand-gallery__grid" aria-hidden="true" />
+                <div className="relative z-[2] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="expand-gallery__index">{String(selected + 1).padStart(2, "0")}</span>
+                    {Array.isArray(items[selected]?.items) && items[selected].items.length > 0 && (
+                      <span className="expand-gallery__count">
+                        {items[selected].items.length} {items[selected].items.length === 1 ? "item" : "items"}
+                      </span>
+                    )}
+                  </div>
+                  <button type="button" className="expand-gallery__dialog-close" onClick={() => setSelected(null)} aria-label={`Close ${itemLabel} details`}>Close ×</button>
+                </div>
                 <AnimatePresence mode="wait">
-                  <galleryMotion.div key={selected} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
-                    <h3 id={titleId} className="expand-gallery__title mt-4 text-2xl">{items[selected].title}</h3>
-                    <div className="expand-gallery__dialog-body mt-4">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</div>
+                  <galleryMotion.div key={selected} className="relative z-[2]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
+                    {items[selected]?.image && (
+                      <div className="expand-gallery__media expand-gallery__media--dialog mt-5">
+                        <img
+                          src={items[selected].image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="expand-gallery__media-img"
+                        />
+                        {items[selected]?.focusNote && (
+                          <span className="expand-gallery__media-caption">
+                            <span className="expand-gallery__media-label">Focus</span>
+                            <span className="expand-gallery__media-note">{items[selected].focusNote}</span>
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <h3 id={titleId} className="expand-gallery__title mt-5">{items[selected].title}</h3>
+                    {items[selected]?.summary && (
+                      <p className="expand-gallery__summary expand-gallery__summary--dialog mt-3">{items[selected].summary}</p>
+                    )}
+                    {Array.isArray(items[selected]?.highlights) && items[selected].highlights.length > 0 && (
+                      <ul className="expand-gallery__highlights expand-gallery__highlights--dialog mt-4">
+                        {items[selected].highlights.map((point) => (
+                          <li key={point} className="expand-gallery__highlight">
+                            <span className="expand-gallery__highlight-mark" aria-hidden="true">→</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="expand-gallery__divider mt-5" aria-hidden="true" />
+                    <div className="expand-gallery__dialog-body mt-5">{renderDescription ? renderDescription(items[selected]) : items[selected].description}</div>
                   </galleryMotion.div>
                 </AnimatePresence>
-                <div className="expand-gallery__dialog-nav relative mt-6 flex justify-between pt-4">
+                <div className="expand-gallery__dialog-nav relative z-[2] mt-7 flex items-center justify-between pt-5">
                   <ElasticDivider variant="border" position="top" />
-                  <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
-                  <button type="button" className="relative z-[2]" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>
+                  <button type="button" className="expand-gallery__nav-btn relative z-[2]" onClick={() => setSelected((i) => (i - 1 + items.length) % items.length)}>← Previous</button>
+                  <button type="button" className="expand-gallery__nav-btn relative z-[2]" onClick={() => setSelected((i) => (i + 1) % items.length)}>Next →</button>
                 </div>
               </galleryMotion.div>
             </galleryMotion.div>

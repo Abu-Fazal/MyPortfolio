@@ -187,13 +187,32 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="px-6 py-10 sm:px-8 md:py-14">
-        <div className="theme-card theme-card--feature mx-auto max-w-7xl p-6 sm:p-8 md:p-16">
+      <section className="px-6 py-12 sm:px-8 md:py-20">
+        <div
+          className="about-cta-stage mx-auto max-w-7xl px-6 py-12 sm:px-10 md:px-14 md:py-16"
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+            event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+          }}
+        >
+          <span className="about-cta-stage__grid" aria-hidden="true" />
+          <span className="about-cta-stage__spot" aria-hidden="true" />
           <div className="relative z-[2] grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-10">
             <div className="md:col-span-8">
-              <h2 className="theme-gradient-text font-serif text-5xl font-semibold leading-none md:font-sans md:text-6xl md:font-semibold md:uppercase">Have Something in Mind?</h2>
-              <p className="mt-5 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">Let's discuss your ideas and turn them into something meaningful.</p>
-              <p className="mt-4 font-code-sm uppercase tracking-wide text-text-muted"><span className="text-accent">●</span> Share your idea, goals and timeline to start the conversation</p>
+              <span className="about-cta-stage__badge">Start a Conversation</span>
+              <h2 className="theme-gradient-text mt-5 pb-[0.14em] font-serif text-4xl font-bold uppercase !leading-[1.12] tracking-tight md:font-sans md:text-5xl md:font-bold">
+                Have Something in Mind?
+              </h2>
+              <p className="mt-4 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-lg">
+                Let's discuss your ideas and turn them into something meaningful. Share your goals and timeline to get started.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="about-cta-stage__tag">Project Ideas</span>
+                <span className="about-cta-stage__tag">Collaborations</span>
+                <span className="about-cta-stage__tag">Teaching Enquiries</span>
+              </div>
             </div>
             <div className="flex flex-col gap-3 md:col-span-4">
               <ThemeCtaButton

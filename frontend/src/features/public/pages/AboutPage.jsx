@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useThemeStore } from "../../../shared/store/index.js";
@@ -21,21 +22,27 @@ const pillars = [
     title: "Full Stack Development",
     description: "Building end-to-end web applications with React, Node.js, Express, MongoDB and Mongoose, from responsive interfaces and REST APIs to database integration.",
     icon: "code",
-    outcome: "Full Stack & MERN"
+    outcome: "Full Stack & MERN",
+    image: "/pillar-01.png",
+    imageTone: "dark"
   },
   {
     number: "PILLAR_02",
     title: "Freelance Builder",
     description: "Working on freelance projects such as Sabr Studio and Jamia Academy, with a focus on planning, UI/UX, implementation, testing and deployment.",
     icon: "zap",
-    outcome: "Practical Delivery"
+    outcome: "Practical Delivery",
+    image: "/pillar-02.png",
+    imageTone: "light"
   },
   {
     number: "PILLAR_03",
     title: "Tech Educator",
     description: "Teaching computer fundamentals and web development at Jamia Academy, helping learners understand programming concepts and build practical web projects.",
     icon: "bookmark",
-    outcome: "Teaching & Learning"
+    outcome: "Teaching & Learning",
+    image: "/pillar-03.png",
+    imageTone: "dark"
   }
 ];
 
@@ -67,19 +74,25 @@ const growthAreas = [
     label: "CURRENT FOCUS",
     icon: "target",
     title: "Data Structures & Algorithms",
-    description: "Strengthening problem-solving fundamentals with regular DSA practice and clear, step-by-step reasoning."
+    description: "Strengthening problem-solving fundamentals with regular DSA practice and clear, step-by-step reasoning.",
+    image: "/growth-01.png",
+    imageTone: "dark"
   },
   {
     label: "EXPLORATION",
     icon: "layers",
     title: "System Design & Full-Stack",
-    description: "Learning how applications, APIs, databases and data flows work together while continuing to build full-stack projects."
+    description: "Learning how applications, APIs, databases and data flows work together while continuing to build full-stack projects.",
+    image: "/growth-02.png",
+    imageTone: "light"
   },
   {
     label: "LEARNING",
     icon: "sparkles",
     title: "Prompt Engineering & Teaching",
-    description: "Exploring AI-assisted development and AI tools while improving communication and teaching skills."
+    description: "Exploring AI-assisted development and AI tools while improving communication and teaching skills.",
+    image: "/growth-03.png",
+    imageTone: "dark"
   }
 ];
 
@@ -241,8 +254,11 @@ export default function AboutPage() {
               description={pillar.description}
               icon={<Icon name={pillar.icon} size={24} />}
               footer={pillar.outcome}
+              image={pillar.image}
+              imageTone={pillar.imageTone}
               theme={cardThemes[index % cardThemes.length]}
               variant="premium"
+              size="xl"
               showStatusDot={false}
             />
           ))}
@@ -264,19 +280,32 @@ export default function AboutPage() {
             <TiltCard>
               <div className="h-full">
                 <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
-                  <article className="theme-card h-full w-full rounded-[16px] p-space-lg">
-                    <div className="relative z-[2] mb-space-sm flex flex-col items-start justify-between gap-space-sm sm:flex-row">
-                      <div>
-                        <h3 className="theme-gradient-text font-headline-sm">Tech Educator / Web Development Instructor</h3>
-                        <div className="font-code-sm text-text-muted">Jamia Academy</div>
-                      </div>
-                      <div className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">DATES: TO CONFIRM</div>
+                  <article className="group relative h-full w-full overflow-hidden rounded-[16px] border border-white/15 bg-neutral-950 p-space-lg text-white shadow-[var(--card-shadow-feature)]">
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px]">
+                      <img
+                        src="/jamia-experience.png"
+                        alt=""
+                        className="block h-full w-full object-cover object-[78%_52%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        style={{
+                          WebkitMaskImage:
+                            "radial-gradient(circle at 96% 92%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4.5%, rgba(0,0,0,1) 8%)",
+                          maskImage:
+                            "radial-gradient(circle at 96% 92%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4.5%, rgba(0,0,0,1) 8%)"
+                        }}
+                        loading="lazy"
+                      />
                     </div>
-                    <p className="relative z-[2] mt-space-md font-body-md text-text-secondary">
+                    <div className="relative z-[2] mb-space-sm">
+                      <h3 className="!font-heading !text-[clamp(1.25rem,2vw,1.65rem)] !font-bold !leading-snug text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+                        Tech Educator / Web Development Instructor
+                      </h3>
+                      <div className="mt-1 font-code-sm uppercase tracking-wider text-sky-300 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">Jamia Academy</div>
+                    </div>
+                    <p className="relative z-[2] mt-space-md max-w-[52ch] font-body-md leading-relaxed text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                       I teach Basic and Advanced Computer Concepts, Web Development, HTML, CSS, JavaScript, and Practical Website Development at Jamia Academy. My focus is on clear explanations and practical website building.
                     </p>
                     <div className="relative z-[2] mt-space-lg flex flex-wrap gap-space-sm">
-                      {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded-full border border-border-subtle bg-surface-raised px-space-3 py-space-xs font-code-sm text-text">{item}</span>)}
+                      {["Basic Computer Concepts", "Advanced Computer Concepts", "Web Development", "HTML", "CSS", "JavaScript", "Practical Website Development"].map((item) => <span key={item} className="rounded-full border border-white/15 bg-white/10 px-space-3 py-space-xs font-code-sm text-white/90 backdrop-blur-sm">{item}</span>)}
                     </div>
                   </article>
                 </ElectricBorder>
@@ -300,16 +329,46 @@ export default function AboutPage() {
           className="skills-card-deck"
           bare
           renderItem={(group, index) => (
-            <Animated3DCard
-              title={group.title}
-              icon={<Icon name={group.icon} size={24} />}
-              items={group.items}
-              footer={`${group.items.length} Skills`}
-              theme={cardThemes[(index + 1) % cardThemes.length]}
-              variant="premium"
-              size="sm"
-              showStatusDot={false}
-            />
+            <article
+              data-tone={index % 4}
+              className="skill-showcase-card"
+              onPointerMove={(event) => {
+                if (event.pointerType === "touch") return;
+                const rect = event.currentTarget.getBoundingClientRect();
+                event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+                event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+              }}
+            >
+              <span aria-hidden="true" className="skill-showcase-card__spot" />
+              <div className="relative z-[2] flex items-center justify-between gap-space-3">
+                <span className="skill-showcase-card__icon" aria-hidden="true">
+                  <Icon name={group.icon} size={24} />
+                </span>
+                <span className="skill-showcase-card__index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="relative z-[2] flex flex-1 flex-col gap-space-4">
+                <h3 className="!font-heading !text-[clamp(1.25rem,1.8vw,1.5rem)] !font-bold !leading-snug !tracking-[-0.02em] text-text">
+                  {group.title}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li key={item} className="skill-showcase-card__pill">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="relative z-[2] flex flex-col gap-3">
+                <span aria-hidden="true" className="skill-showcase-card__divider" />
+                <div className="flex items-center justify-between">
+                  <span className="skill-showcase-card__count">
+                    {group.items.length} Skills
+                  </span>
+                </div>
+              </div>
+            </article>
           )}
         />
         <ElasticDivider variant="border" position="bottom" />
@@ -332,12 +391,26 @@ export default function AboutPage() {
             <TiltCard>
               <div className="h-full">
                 <ElectricBorder borderRadius={16} theme={borderTheme} className="flex h-full">
-                  <blockquote className="theme-card flex h-full w-full flex-col justify-between rounded-[16px] p-space-xl">
-                    <div className="relative z-[2] mb-space-lg font-code-sm tracking-widest text-accent">WORKING PHILOSOPHY</div>
-                    <p className="editorial-accent relative z-[2] mb-space-xl font-headline-md text-text">
+                  <blockquote className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[16px] border border-white/15 bg-neutral-950 p-space-xl text-white shadow-[var(--card-shadow-feature)]">
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px]">
+                      <img
+                        src="/philosophy.png"
+                        alt=""
+                        className="block h-full w-full object-cover object-[76%_52%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        style={{
+                          WebkitMaskImage:
+                            "radial-gradient(circle at 96% 92%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4.5%, rgba(0,0,0,1) 8%)",
+                          maskImage:
+                            "radial-gradient(circle at 96% 92%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 4.5%, rgba(0,0,0,1) 8%)"
+                        }}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="relative z-[2] mb-space-lg font-code-sm uppercase tracking-widest text-sky-300 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">WORKING PHILOSOPHY</div>
+                    <p className="editorial-accent relative z-[2] mb-space-xl max-w-[26ch] font-headline-md text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
                       “Understand deeply. Plan thoughtfully. Build intentionally. Test carefully. Deploy responsibly.”
                     </p>
-                    <footer className="relative z-[2] font-code-sm text-text-muted">— Abu Fazal</footer>
+                    <footer className="relative z-[2] font-code-sm text-white/80 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">— Abu Fazal</footer>
                   </blockquote>
                 </ElectricBorder>
               </div>
@@ -363,6 +436,8 @@ export default function AboutPage() {
               title={area.title}
               description={area.description}
               icon={<Icon name={area.icon} size={24} />}
+              image={area.image}
+              imageTone={area.imageTone}
               theme={cardThemes[(index + 2) % cardThemes.length]}
               variant="premium"
               size="xl"
@@ -374,21 +449,69 @@ export default function AboutPage() {
         <ElasticDivider variant="border" position="bottom" />
       </section>
       <section id="contact" className="mx-auto w-full max-w-7xl px-margin py-space-2xl text-center">
-        <div className="theme-card theme-card--feature mx-auto flex max-w-3xl flex-col items-center px-6 py-12 md:px-12 md:py-16">
-          <FlipTextReveal as="h2" mode="chars" duration={0.98} delay={0.16} ease="expo.out" className="relative z-[2] mb-space-md font-display-lg text-accent">
+        <div
+          className="about-cta-stage mx-auto flex max-w-5xl flex-col items-center px-6 py-14 sm:px-10 md:px-16 md:py-20"
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+            event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+          }}
+        >
+          <span aria-hidden="true" className="about-cta-stage__grid" />
+          <span aria-hidden="true" className="about-cta-stage__spot" />
+
+          <span className="about-cta-stage__badge relative z-[2] mb-space-md">
+            Open for Collaboration
+          </span>
+
+          <FlipTextReveal
+            as="h2"
+            mode="chars"
+            duration={0.98}
+            delay={0.16}
+            ease="expo.out"
+            className="theme-gradient-text relative z-[2] mb-space-md max-w-3xl pb-[0.12em] !font-heading !text-[clamp(2rem,4.6vw,3.5rem)] !font-bold !leading-[1.2] !tracking-[-0.03em]"
+          >
             Let's build something practical together.
           </FlipTextReveal>
-          <FlipTextReveal as="p" mode="words" duration={0.88} delay={0.28} ease="power4.out" className="relative z-[2] mb-space-xl font-body-lg text-text-secondary">
+
+          <FlipTextReveal
+            as="p"
+            mode="words"
+            duration={0.88}
+            delay={0.28}
+            ease="power4.out"
+            className="relative z-[2] mb-space-xl max-w-xl font-body-lg leading-relaxed text-text-secondary"
+          >
             Have a web project, freelance collaboration, or teaching enquiry? Let's connect and discuss the next steps.
           </FlipTextReveal>
-          <ThemeCtaButton
-            href="mailto:abufazal460@gmail.com"
-            variant="transparent"
-            size="lg"
-            label="abufazal460@gmail.com"
-            className="relative z-[2] w-full sm:w-auto"
-            data-no-reveal
-          />
+
+          <div className="relative z-[2] flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
+            <ThemeCtaButton
+              href="mailto:abufazal460@gmail.com"
+              variant="primary"
+              size="lg"
+              label="abufazal460@gmail.com"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
+            <ThemeCtaButton
+              as={Link}
+              to="/contact"
+              variant="inverse"
+              size="lg"
+              label="Start a Conversation"
+              className="w-full sm:w-auto"
+              data-no-reveal
+            />
+          </div>
+
+          <div className="relative z-[2] mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-border-subtle pt-6">
+            <span className="about-cta-stage__tag">Full-Stack Web Apps</span>
+            <span className="about-cta-stage__tag">Freelance Projects</span>
+            <span className="about-cta-stage__tag">Tech Education</span>
+          </div>
         </div>
       </section>
     </div>
