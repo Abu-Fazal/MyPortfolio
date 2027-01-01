@@ -1979,8 +1979,35 @@ export default function HomePage() {
       <section id="services" className="home-services" data-no-reveal>
         <div className="home-services__inner">
           <div className="home-services__intro">
-            <h2>What I Do</h2>
-            <p>I build digital products, websites and intelligent features, and help developers grow through practical technical education.</p>
+            <div className="services-intro-head">
+              <span className="intro-heading-eyebrow">
+                <span className="intro-heading-eyebrow__bar" aria-hidden="true" />
+                <span>Capabilities</span>
+              </span>
+              <h2 className="services-intro-title" data-no-split>
+                <span className="theme-gradient-text">What I Do</span>
+                <span className="text-accent">.</span>
+              </h2>
+              <span className="services-intro-rail" aria-hidden="true" />
+            </div>
+            <div
+              className="services-intro-card"
+              onPointerMove={handleJournalPointerMove}
+            >
+              <span className="services-intro-card__spot" aria-hidden="true" />
+              <p className="services-intro-copy relative z-[2]">
+                I build{" "}
+                <span className="services-intro-mark services-intro-mark--a">digital products</span>,{" "}
+                <span className="services-intro-mark services-intro-mark--b">websites</span> and{" "}
+                <span className="services-intro-mark services-intro-mark--c">intelligent features</span>, and help developers grow through{" "}
+                <span className="services-intro-mark services-intro-mark--a">practical technical education</span>.
+              </p>
+              <div className="relative z-[2] mt-4 flex flex-wrap gap-2">
+                <span className="intro-story-pill">Full-Stack Builds</span>
+                <span className="intro-story-pill">AI Integration</span>
+                <span className="intro-story-pill">Technical Mentorship</span>
+              </div>
+            </div>
           </div>
           <ScrollCardAccordion items={SERVICES} />
         </div>
@@ -2011,15 +2038,56 @@ export default function HomePage() {
             </div>
           </div>
           <div data-split-right className="home-bio__copy md:col-span-7">
-            <h2 data-split-item className="theme-gradient-text font-serif text-2xl font-semibold uppercase leading-tight md:text-3xl">
-              Driven by code, grounded in purpose.
+            <div data-split-item className="mb-3">
+              <span className="intro-heading-eyebrow">
+                <span className="intro-heading-eyebrow__bar" aria-hidden="true" />
+                <span>About Me</span>
+              </span>
+            </div>
+            <h2 data-split-item data-no-split className="bio-heading-title">
+              <span className="bio-heading-line">
+                Driven by{" "}
+                <span className="whitespace-nowrap">
+                  <span className="theme-gradient-text bio-heading-word">code</span>,
+                </span>
+              </span>
+              <span className="bio-heading-line">
+                grounded in{" "}
+                <span className="whitespace-nowrap">
+                  <span className="theme-gradient-text bio-heading-word bio-heading-title__accent">
+                    purpose
+                  </span>
+                  <span className="text-accent">.</span>
+                </span>
+              </span>
             </h2>
-            <p data-split-item className="mt-5 font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              My development journey began with HTML and CSS, then gradually moved toward frontend and full-stack development. I'm interested in understanding how applications, APIs, databases and data flows work together.
-            </p>
-            <p data-split-item className="mt-4 font-body-md leading-relaxed text-on-surface-variant md:text-base">
-              Alongside freelance development, I teach computer fundamentals and web development offline. I use AI-assisted development as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
-            </p>
+            <div
+              data-split-item
+              className="bio-story-card mt-5"
+              onPointerMove={handleJournalPointerMove}
+            >
+              <span className="bio-story-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="bio-story-lead">
+                  My development journey began with{" "}
+                  <span className="intro-story-key">HTML and CSS</span>, then gradually moved toward{" "}
+                  <span className="intro-story-key">frontend and full-stack development</span>. I'm interested in understanding how{" "}
+                  <span className="intro-story-key intro-story-key--accent">applications, APIs, databases and data flows</span>{" "}
+                  work together.
+                </p>
+                <div className="intro-story-divider" aria-hidden="true" />
+                <p className="intro-story-secondary">
+                  Alongside <span className="intro-story-key">freelance development</span>, I teach{" "}
+                  <span className="intro-story-key">computer fundamentals and web development</span> offline. I use{" "}
+                  <span className="intro-story-key">AI-assisted development</span> as part of my workflow, with a focus on planning, UI/UX, implementation, testing and deployment.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <span className="intro-story-pill">HTML → MERN</span>
+                  <span className="intro-story-pill">Freelance &amp; Teaching</span>
+                  <span className="intro-story-pill">AI-Assisted Workflow</span>
+                </div>
+              </div>
+            </div>
             <div data-split-item className="mt-6 w-fit">
               <ThemeCtaButton
                 as={Link}

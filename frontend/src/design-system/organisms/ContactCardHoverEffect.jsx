@@ -275,7 +275,23 @@ export function FaqAccordion({ items }) {
   return (
     <section id="faq" className="home-faq" data-no-reveal {...selectionAttributes({ text: "none", element: "none" })} aria-labelledby={`${id}-title`}>
       <div className="home-faq__inner">
-        <h2 id={`${id}-title`} className="home-faq__title">FAQ</h2>
+        <div className="home-faq__header">
+          <div className="home-faq__heading-wrap">
+            <span className="intro-heading-eyebrow">
+              <span className="intro-heading-eyebrow__bar" aria-hidden="true" />
+              <span>Common Questions</span>
+            </span>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 id={`${id}-title`} className="home-faq__title">FAQ</h2>
+              <span className="home-faq__count">{items.length} Questions</span>
+            </div>
+            <span className="home-faq__rail" aria-hidden="true" />
+          </div>
+          <p className="home-faq__subtitle">
+            Quick answers about services, workflow, technologies, timelines, and how to get started with a project.
+          </p>
+        </div>
+
         <div className="home-faq__items">
           {items.map((item, index) => {
             const open = openId === item.id;
@@ -285,14 +301,31 @@ export function FaqAccordion({ items }) {
               <div className="home-faq__item" key={item.id} data-open={open}>
                 <ElasticDivider />
                 <h3 className="home-faq__question">
-                  <button id={buttonId} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenId(open ? null : item.id)}>
-                    <span>{item.question}</span><span className="home-faq__icon" aria-hidden="true" />
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpenId(open ? null : item.id)}
+                  >
+                    <span>{item.question}</span>
+                    <span className="home-faq__icon" aria-hidden="true" />
                   </button>
                 </h3>
-                <div id={panelId} className="home-faq__answer" role="region" aria-labelledby={buttonId} aria-hidden={!open}>
-                  <div className="home-faq__answer-clip"><div className="home-faq__answer-text">
-                    {item.answer.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
-                  </div></div>
+                <div
+                  id={panelId}
+                  className="home-faq__answer"
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!open}
+                >
+                  <div className="home-faq__answer-clip">
+                    <div className="home-faq__answer-text">
+                      {item.answer.map((paragraph, paragraphIndex) => (
+                        <p key={paragraphIndex}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
