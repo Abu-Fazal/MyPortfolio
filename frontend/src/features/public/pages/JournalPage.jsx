@@ -848,28 +848,63 @@ export default function JournalPage() {
         </div>
       </section>
 
-      <section className="px-6 py-8 sm:px-8 md:py-12">
-        <div className="theme-card theme-card--feature mx-auto flex max-w-7xl flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
-          <div className="relative z-[2] max-w-xl">
-            <p className="mb-2 font-code-sm uppercase tracking-wider text-accent">Journal Updates</p>
-            <h2 className="theme-gradient-text font-serif text-lg font-semibold md:text-2xl">Get journal updates by email.</h2>
-            <p className="mt-2 font-body-md leading-relaxed text-text-secondary">Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.</p>
-          </div>
-          <div className="relative z-[2] w-full md:max-w-xl md:flex-1">
-            <form onSubmit={handleSubscribe} className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
-              <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
-              <input id="journal-newsletter-email" name="email" placeholder="Enter your email address" type="email" required className="h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none" />
-              <ThemeCtaButton
-                type="submit"
-                loading={newsletterSubmitting}
-                variant="primary"
-                size="md"
-                label="Subscribe"
-                className="w-full shrink-0 sm:w-auto"
-                data-no-reveal
-              />
-            </form>
-            {newsletterStatus ? <p role="status" className="mt-2 font-body-sm text-accent">{newsletterStatus}</p> : null}
+      <section className="px-6 py-10 sm:px-8 md:py-16">
+        <div
+          className="about-cta-stage mx-auto max-w-7xl px-6 py-10 sm:px-8 md:px-12 md:py-14"
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+            event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+          }}
+        >
+          <span className="about-cta-stage__grid" aria-hidden="true" />
+          <span className="about-cta-stage__spot" aria-hidden="true" />
+          <div className="relative z-[2] flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-12">
+            <div className="max-w-xl">
+              <span className="about-cta-stage__badge">Journal Updates</span>
+              <h2 className="theme-gradient-text mt-4 pb-[0.12em] font-serif text-2xl font-bold !leading-[1.2] tracking-tight sm:text-3xl">
+                Get journal updates by email.
+              </h2>
+              <p className="mt-3 font-body-md leading-relaxed text-text-secondary md:text-base">
+                Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="about-cta-stage__tag">Web Dev Notes</span>
+                <span className="about-cta-stage__tag">MERN Guides</span>
+                <span className="about-cta-stage__tag">AI Workflows</span>
+              </div>
+            </div>
+            <div className="w-full md:max-w-xl md:flex-1">
+              <form
+                onSubmit={handleSubscribe}
+                className="flex w-full flex-col gap-3 rounded-[18px] border border-outline-variant bg-surface p-2.5 sm:flex-row sm:items-center"
+              >
+                <label htmlFor="journal-newsletter-email" className="sr-only">Email address</label>
+                <input
+                  id="journal-newsletter-email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  type="email"
+                  required
+                  className="h-12 min-w-0 flex-1 rounded-[12px] border border-border-subtle bg-surface-raised px-4 font-body-md text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+                />
+                <ThemeCtaButton
+                  type="submit"
+                  loading={newsletterSubmitting}
+                  variant="primary"
+                  size="md"
+                  label="Subscribe"
+                  className="w-full shrink-0 sm:w-auto"
+                  data-no-reveal
+                />
+              </form>
+              {newsletterStatus ? (
+                <p role="status" className="mt-3 font-body-sm font-medium text-accent">
+                  {newsletterStatus}
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
       </section>

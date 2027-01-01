@@ -59,11 +59,18 @@ export function EnquiryForm({
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting }
   } = useForm({
     resolver: zodResolver(enquirySchema),
     defaultValues: { name: "", email: "", subject: resolvedDefaultSubject, message: "", phone: "", inquiryType: "Freelance Project", budget: "under5k" }
   });
+
+  React.useEffect(() => {
+    if (!showSubject && resolvedDefaultSubject) {
+      setValue("subject", resolvedDefaultSubject, { shouldValidate: false });
+    }
+  }, [showSubject, resolvedDefaultSubject, setValue]);
 
   const [submitted, setSubmitted] = React.useState(false);
   const [formError, setFormError] = React.useState("");

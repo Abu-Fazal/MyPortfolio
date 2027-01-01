@@ -170,6 +170,7 @@ export function ToolStack({
         {items.map((item) => (
           <div
             key={item.name}
+            data-tone={item.summary ? "summary" : item.tone || "default"}
             className={`tool-stack__card ${item.summary ? "tool-stack__card--summary" : ""}`.trim()}
           >
             {item.summary ? (

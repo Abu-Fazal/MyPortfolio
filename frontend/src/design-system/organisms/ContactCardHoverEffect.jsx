@@ -25,12 +25,55 @@ const wordVariation = (index, channel) => {
   return value - Math.floor(value);
 };
 
+const PRINCIPLE_NOTES = Object.freeze({
+  understand: "Map users, goals, and constraints before writing a single line of code.",
+  plan: "Structure architecture, flows, and milestones in clear reviewable steps.",
+  build: "Craft clean, responsive interfaces and reliable APIs with intention.",
+  test: "Verify edge cases, layouts, and interactions across devices carefully.",
+  deploy: "Ship cleanly with environment safety, performance, and polish."
+});
+
+function buildPrincipleGroups(text) {
+  const rawPhrases = String(text || "")
+    .split(/(?<=\.)\s+/)
+    .map((phrase) => phrase.trim())
+    .filter(Boolean);
+
+  let wordCursor = 0;
+  return rawPhrases.map((phrase, index) => {
+    const words = phrase.split(/\s+/).filter(Boolean);
+    const key = words[0]?.toLowerCase().replace(/[^a-z]/g, "") || String(index);
+    const start = wordCursor;
+    wordCursor += words.length;
+    return {
+      index,
+      num: String(index + 1).padStart(2, "0"),
+      phrase,
+      verb: words[0] || phrase,
+      detail: words.slice(1).join(" ").replace(/\.$/, ""),
+      note: PRINCIPLE_NOTES[key] || phrase,
+      words: words.map((word, offset) => ({
+        word,
+        isVerb: offset === 0,
+        globalIndex: start + offset
+      }))
+    };
+  });
+}
+
 export function ScrollWordText({ text }) {
   const sectionRef = useRef(null);
+  const stageRef = useRef(null);
   const wordsRef = useRef(null);
+  const [hoveredStep, setHoveredStep] = useState(null);
+  const [scrollStep, setScrollStep] = useState(0);
+  const groups = React.useMemo(() => buildPrincipleGroups(text), [text]);
+  const activeStep = hoveredStep !== null ? hoveredStep : scrollStep;
+  const activeGroup = groups[activeStep] || groups[0] || null;
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
+    const stage = stageRef.current;
     const words = Array.from(wordsRef.current?.querySelectorAll("[data-scroll-word]") || []);
     if (!section || !words.length) return undefined;
 
@@ -39,6 +82,7 @@ export function ScrollWordText({ text }) {
     let lastTime = 0;
     let visibility = null;
     let lastRendered = null;
+    let lastStep = -1;
     let width = window.innerWidth;
     let height = window.innerHeight;
     const variations = words.map((_, index) => ({
@@ -58,6 +102,17 @@ export function ScrollWordText({ text }) {
         smoothStep(0, 0.36, progress),
         1 - smoothStep(0.66, 1, progress)
       );
+      if (stage) {
+        const barProgress = motionPreference.matches ? 1 : clampUnit((progress - 0.08) / 0.78);
+        stage.style.setProperty("--scroll-progress", barProgress.toFixed(4));
+        if (groups.length > 0) {
+          const nextStep = Math.min(groups.length - 1, Math.floor(barProgress * groups.length));
+          if (nextStep !== lastStep) {
+            lastStep = nextStep;
+            setScrollStep(nextStep);
+          }
+        }
+      }
       // Skip all work immediately when off-screen and already settled.
       if ((bounds.bottom < -120 || bounds.top > height + 120) && visibility === target) {
         lastTime = 0;
@@ -106,21 +161,105 @@ export function ScrollWordText({ text }) {
         word.style.removeProperty("opacity");
       });
     };
-  }, [text]);
+  }, [text, groups.length]);
+
+  const handlePointerMove = (event) => {
+    if (event.pointerType === "touch" || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    stageRef.current.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    stageRef.current.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
 
   return (
     <section ref={sectionRef} className="scroll-word-text" data-no-reveal>
-      <div className="scroll-word-text__stage">
-        <p className="scroll-word-text__copy">
-          <span className="scroll-word-text__accessible">{text}</span>
-          <span ref={wordsRef} aria-hidden="true">
-            {text.split(/\s+/).map((word, index) => (
-              <React.Fragment key={`${index}-${word}`}>
-                {index > 0 && " "}<span className="scroll-word-text__word" data-scroll-word>{word}</span>
-              </React.Fragment>
-            ))}
+      <div
+        ref={stageRef}
+        className="scroll-word-text__stage"
+        data-has-focus={hoveredStep !== null ? "true" : "false"}
+        onPointerMove={handlePointerMove}
+        onMouseLeave={() => setHoveredStep(null)}
+      >
+        <span className="scroll-word-text__grid" aria-hidden="true" />
+        <span className="scroll-word-text__spot" aria-hidden="true" />
+
+        <div className="scroll-word-text__content">
+          <span className="scroll-word-text__eyebrow">
+            <span className="scroll-word-text__eyebrow-bar" aria-hidden="true" />
+            <span>Engineering Principles</span>
           </span>
-        </p>
+
+          <p className="scroll-word-text__copy">
+            <span className="scroll-word-text__accessible">{text}</span>
+            <span ref={wordsRef} aria-hidden="true">
+              {groups.map((group, groupIndex) => {
+                const isGroupFocused = hoveredStep === groupIndex;
+                return (
+                  <React.Fragment key={group.num}>
+                    {groupIndex > 0 && " "}
+                    <span
+                      className="scroll-word-text__phrase"
+                      data-focused={isGroupFocused ? "true" : "false"}
+                      onMouseEnter={() => setHoveredStep(groupIndex)}
+                      onFocus={() => setHoveredStep(groupIndex)}
+                      onClick={() => setHoveredStep(hoveredStep === groupIndex ? null : groupIndex)}
+                    >
+                      {group.words.map((item, wIdx) => (
+                        <React.Fragment key={`${group.num}-${wIdx}`}>
+                          {wIdx > 0 && " "}
+                          <span
+                            className={`scroll-word-text__word ${item.isVerb ? "scroll-word-text__word--verb" : "scroll-word-text__word--adverb"}`}
+                            data-scroll-word
+                          >
+                            {item.word}
+                          </span>
+                        </React.Fragment>
+                      ))}
+                    </span>
+                  </React.Fragment>
+                );
+              })}
+            </span>
+          </p>
+
+          {groups.length > 0 && (
+            <div className="scroll-word-text__dock">
+              <div className="scroll-word-text__steps" role="tablist" aria-label="Engineering principles">
+                {groups.map((group, index) => {
+                  const isActive = activeStep === index;
+                  return (
+                    <button
+                      key={group.num}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      data-active={isActive ? "true" : "false"}
+                      className="scroll-word-text__step"
+                      onMouseEnter={() => setHoveredStep(index)}
+                      onFocus={() => setHoveredStep(index)}
+                      onClick={() => setHoveredStep(index)}
+                    >
+                      <span className="scroll-word-text__step-num">{group.num}</span>
+                      <span className="scroll-word-text__step-verb">{group.verb}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeGroup && (
+                <div className="scroll-word-text__note" role="tabpanel" aria-live="polite">
+                  <span className="scroll-word-text__note-tag">
+                    {activeGroup.num} · {activeGroup.verb} {activeGroup.detail}
+                  </span>
+                  <span className="scroll-word-text__note-text">{activeGroup.note}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <span className="scroll-word-text__progress" aria-hidden="true">
+          <span className="scroll-word-text__progress-bar" />
+        </span>
       </div>
     </section>
   );
