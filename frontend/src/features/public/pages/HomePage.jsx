@@ -126,11 +126,11 @@ const TECH_LOGOS = [
 ];
 
 const SERVICES = [
-  { title: "Full Stack & MERN Development", description: "Building end-to-end web applications with React, Node.js, Express, MongoDB and Mongoose." },
-  { title: "Frontend & Responsive UI", description: "Creating responsive websites with clear interfaces, Tailwind CSS, Framer Motion and practical UI implementation." },
-  { title: "Backend APIs & Database Integration", description: "Developing REST APIs with Express.js and integrating MongoDB databases with Mongoose." },
-  { title: "AI-Assisted Development", description: "Using prompt engineering and AI-assisted coding tools as part of the development workflow." },
-  { title: "Technical Instruction", description: "Teaching computer fundamentals and web development, including HTML, CSS, JavaScript and practical website projects." }
+  { title: "Full Stack & MERN Development", description: "Building end-to-end web applications with React, Node.js, Express, MongoDB and Mongoose.", image: "/1.png" },
+  { title: "Frontend & Responsive UI", description: "Creating responsive websites with clear interfaces, Tailwind CSS, Framer Motion and practical UI implementation.", image: "/2.png" },
+  { title: "Backend APIs & Database Integration", description: "Developing REST APIs with Express.js and integrating MongoDB databases with Mongoose.", image: "/3.png" },
+  { title: "AI-Assisted Development", description: "Using prompt engineering and AI-assisted coding tools as part of the development workflow.", image: "/4.png" },
+  { title: "Technical Instruction", description: "Teaching computer fundamentals and web development, including HTML, CSS, JavaScript and practical website projects.", image: "/5.png" }
 ];
 
 const JOURNAL_ARTICLES = [

@@ -3759,6 +3759,39 @@ img[data-loading-image] {
 [data-theme="dark"] .service-accordion__graphic {
   mix-blend-mode: multiply;
 }
+.service-accordion__graphic--image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 34%, rgba(0, 0, 0, 1) 52%),
+    radial-gradient(circle at 95.8% 92.6%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4.2%, rgba(0, 0, 0, 1) 7.5%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 34%, rgba(0, 0, 0, 1) 52%),
+    radial-gradient(circle at 95.8% 92.6%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4.2%, rgba(0, 0, 0, 1) 7.5%);
+  mask-composite: intersect;
+}
+.service-accordion__graphic--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.dark .service-accordion__graphic--image,
+[data-theme="dark"] .service-accordion__graphic--image {
+  mix-blend-mode: normal;
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.55) 52%, rgba(0, 0, 0, 1) 66%),
+    radial-gradient(circle at 95.8% 92.6%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4.2%, rgba(0, 0, 0, 1) 7.5%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.55) 52%, rgba(0, 0, 0, 1) 66%),
+    radial-gradient(circle at 95.8% 92.6%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 4.2%, rgba(0, 0, 0, 1) 7.5%);
+  mask-composite: intersect;
+}
 .service-accordion__card[data-active="true"] { color: var(--inverse-on-surface); }
 .service-accordion__card[data-active="true"] .service-accordion__fill,
 .service-accordion__card[data-active="true"] .service-accordion__graphic { opacity: 1; }
@@ -3854,6 +3887,8 @@ img[data-loading-image] {
   .service-accordion__head { padding: var(--space-6); font-size: var(--text-h5); }
   .service-accordion__content { padding: 0 var(--space-6) var(--space-6); }
   .service-accordion__graphic { width: 75%; opacity: 0; }
+  .service-accordion__graphic--image { width: 100%; opacity: 0; }
+  .service-accordion__card[data-active="true"] .service-accordion__graphic--image { opacity: 0.42; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-accordion *, .service-accordion__card { transition: none !important; transform: none !important; }
@@ -4048,5 +4083,482 @@ html.lenis.lenis-smooth {
   .next-reveal-word {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Enhanced Skills & Technologies showcase cards (4 distinct theme hues + hover shine + cursor glow + upgraded icon badge) */
+.skill-showcase-card {
+  --sk-a1: var(--accent);
+  --sk-a2: var(--accent-2);
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 100%;
+  min-height: 248px;
+  padding: var(--space-6);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--sk-a1) 34%, var(--border-subtle));
+  background:
+    radial-gradient(95% 80% at 0% 0%, color-mix(in srgb, var(--sk-a1) 18%, transparent), transparent 60%),
+    radial-gradient(85% 75% at 100% 100%, color-mix(in srgb, var(--sk-a2) 15%, transparent), transparent 62%),
+    var(--surface);
+  color: var(--text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 36px -18px rgba(20, 20, 24, 0.14),
+    0 0 36px -22px color-mix(in srgb, var(--sk-a1) 45%, transparent);
+  transition:
+    transform 0.45s var(--ease-cuberto),
+    border-color 0.35s ease,
+    box-shadow 0.45s var(--ease-cuberto);
+}
+.dark .skill-showcase-card,
+[data-theme="dark"] .skill-showcase-card {
+  border-color: color-mix(in srgb, var(--sk-a1) 40%, rgba(255, 255, 255, 0.12));
+  background:
+    radial-gradient(95% 80% at 0% 0%, color-mix(in srgb, var(--sk-a1) 28%, transparent), transparent 60%),
+    radial-gradient(85% 75% at 100% 100%, color-mix(in srgb, var(--sk-a2) 24%, transparent), transparent 62%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 46px -20px rgba(0, 0, 0, 0.85),
+    0 0 44px -22px color-mix(in srgb, var(--sk-a1) 62%, transparent);
+}
+.skill-showcase-card[data-tone="0"] {
+  --sk-a1: var(--accent);
+  --sk-a2: var(--accent-2);
+}
+.skill-showcase-card[data-tone="1"] {
+  --sk-a1: var(--accent-2);
+  --sk-a2: var(--accent-3);
+}
+.skill-showcase-card[data-tone="2"] {
+  --sk-a1: var(--accent-3);
+  --sk-a2: var(--electric-core);
+}
+.skill-showcase-card[data-tone="3"] {
+  --sk-a1: var(--electric-core);
+  --sk-a2: var(--accent-3);
+}
+/* Top glowing accent hairline */
+.skill-showcase-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 4%, var(--sk-a1) 38%, var(--sk-a2) 66%, transparent 96%);
+  opacity: 0.78;
+  transition: opacity 0.35s ease;
+}
+/* Glossy diagonal shine sweep on hover */
+.skill-showcase-card::after {
+  content: "";
+  position: absolute;
+  inset: -25% -65%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 62%
+  );
+  transform: translateX(-65%);
+  opacity: 0;
+  transition: transform 0.85s var(--ease-cuberto), opacity 0.3s ease;
+}
+.dark .skill-showcase-card::after,
+[data-theme="dark"] .skill-showcase-card::after {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 62%
+  );
+}
+/* Pointer-following radial aura */
+.skill-showcase-card__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--sk-a1) 24%, transparent),
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+}
+.dark .skill-showcase-card__spot,
+[data-theme="dark"] .skill-showcase-card__spot {
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--sk-a1) 34%, transparent),
+    transparent 68%
+  );
+}
+.skill-showcase-card:hover,
+.skill-showcase-card:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--sk-a1) 74%, var(--border-subtle));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 26px 56px -18px rgba(20, 20, 24, 0.22),
+    0 0 54px -16px color-mix(in srgb, var(--sk-a1) 58%, transparent);
+}
+.dark .skill-showcase-card:hover,
+.dark .skill-showcase-card:focus-within,
+[data-theme="dark"] .skill-showcase-card:hover,
+[data-theme="dark"] .skill-showcase-card:focus-within {
+  border-color: color-mix(in srgb, var(--sk-a1) 82%, rgba(255, 255, 255, 0.18));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 28px 60px -18px rgba(0, 0, 0, 0.94),
+    0 0 60px -16px color-mix(in srgb, var(--sk-a1) 75%, transparent);
+}
+.skill-showcase-card:hover::before,
+.skill-showcase-card:focus-within::before {
+  opacity: 1;
+}
+.skill-showcase-card:hover::after {
+  transform: translateX(65%);
+  opacity: 0.9;
+}
+.skill-showcase-card:hover .skill-showcase-card__spot,
+.skill-showcase-card:focus-within .skill-showcase-card__spot {
+  opacity: 1;
+}
+/* Enhanced glossy jewel icon/logo badge with glowing halo ring */
+.skill-showcase-card__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--sk-a1) 62%, transparent);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sk-a1) 32%, var(--surface)) 0%,
+      color-mix(in srgb, var(--sk-a2) 20%, var(--surface)) 100%
+    );
+  color: var(--sk-a1);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--sk-a1) 12%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 color-mix(in srgb, var(--sk-a2) 22%, transparent),
+    0 12px 26px -10px color-mix(in srgb, var(--sk-a1) 65%, transparent);
+  transition: transform 0.42s var(--ease-cuberto-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.skill-showcase-card__icon svg {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--sk-a1) 45%, transparent));
+  transition: transform 0.35s var(--ease-cuberto-spring), filter 0.35s ease;
+}
+.dark .skill-showcase-card__icon,
+[data-theme="dark"] .skill-showcase-card__icon {
+  border-color: color-mix(in srgb, var(--sk-a1) 70%, rgba(255, 255, 255, 0.16));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sk-a1) 34%, transparent) 0%,
+      color-mix(in srgb, var(--sk-a2) 22%, transparent) 100%
+    ),
+    rgba(20, 19, 28, 0.85);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--sk-a1) 16%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 color-mix(in srgb, var(--sk-a2) 30%, transparent),
+    0 12px 30px -8px color-mix(in srgb, var(--sk-a1) 78%, transparent);
+}
+.skill-showcase-card:hover .skill-showcase-card__icon {
+  transform: scale(1.1) rotate(-4deg);
+  border-color: color-mix(in srgb, var(--sk-a1) 88%, rgba(255, 255, 255, 0.35));
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--sk-a1) 18%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    0 16px 34px -8px color-mix(in srgb, var(--sk-a1) 85%, transparent);
+}
+.skill-showcase-card:hover .skill-showcase-card__icon svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--sk-a1) 70%, transparent));
+}
+.skill-showcase-card__index {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sk-a1);
+  opacity: 0.85;
+}
+.skill-showcase-card__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--sk-a1) 24%, var(--border-subtle));
+  background: color-mix(in srgb, var(--sk-a1) 8%, var(--surface));
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  transition:
+    transform 0.25s var(--ease-cuberto-spring),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.dark .skill-showcase-card__pill,
+[data-theme="dark"] .skill-showcase-card__pill {
+  border-color: color-mix(in srgb, var(--sk-a1) 28%, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--sk-a1) 14%, rgba(255, 255, 255, 0.04));
+}
+.skill-showcase-card__pill:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--sk-a1) 72%, transparent);
+  background: color-mix(in srgb, var(--sk-a1) 20%, var(--surface));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--sk-a1) 70%, transparent);
+}
+.skill-showcase-card__divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sk-a1) 44%, transparent),
+    color-mix(in srgb, var(--sk-a2) 22%, transparent),
+    transparent
+  );
+}
+.skill-showcase-card__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--sk-a1) 40%, transparent);
+  background: color-mix(in srgb, var(--sk-a1) 14%, transparent);
+  color: var(--sk-a1);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-showcase-card,
+  .skill-showcase-card::after,
+  .skill-showcase-card__spot,
+  .skill-showcase-card__icon,
+  .skill-showcase-card__icon svg,
+  .skill-showcase-card__pill {
+    transition: none;
+  }
+  .skill-showcase-card:hover {
+    transform: none;
+  }
+}
+
+/* About page finale CTA showcase card (aurora glass + hover shine + cursor spotlight) */
+.about-cta-stage {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 32%, var(--border-subtle));
+  background:
+    radial-gradient(60% 70% at 15% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+    radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--accent-3) 22%, transparent), transparent 65%),
+    radial-gradient(70% 80% at 50% 100%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 24px 64px -24px rgba(20, 20, 24, 0.18),
+    0 0 60px -28px color-mix(in srgb, var(--accent-2) 48%, transparent);
+  transition:
+    transform 0.5s var(--ease-cuberto),
+    border-color 0.35s ease,
+    box-shadow 0.5s var(--ease-cuberto);
+}
+.dark .about-cta-stage,
+[data-theme="dark"] .about-cta-stage {
+  border-color: color-mix(in srgb, var(--accent-2) 42%, rgba(255, 255, 255, 0.14));
+  background:
+    radial-gradient(60% 70% at 15% 15%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 65%),
+    radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--accent-3) 34%, transparent), transparent 65%),
+    radial-gradient(70% 80% at 50% 100%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 32px 80px -24px rgba(0, 0, 0, 0.92),
+    0 0 80px -28px color-mix(in srgb, var(--accent-2) 65%, transparent);
+}
+/* Top signature gradient hairline */
+.about-cta-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    var(--accent) 30%,
+    var(--accent-2) 52%,
+    var(--accent-3) 74%,
+    transparent 94%
+  );
+  opacity: 0.9;
+}
+/* Diagonal satin shine sweep on hover */
+.about-cta-stage::after {
+  content: "";
+  position: absolute;
+  inset: -25% -60%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 62%
+  );
+  transform: translateX(-65%);
+  opacity: 0;
+  transition: transform 0.95s var(--ease-cuberto), opacity 0.35s ease;
+}
+.dark .about-cta-stage::after,
+[data-theme="dark"] .about-cta-stage::after {
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 62%
+  );
+}
+.about-cta-stage__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 24%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 90%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 90%);
+}
+.dark .about-cta-stage__grid,
+[data-theme="dark"] .about-cta-stage__grid {
+  opacity: 0.25;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+}
+.about-cta-stage__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    color-mix(in srgb, var(--accent-2) 10%, transparent) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.4s ease;
+}
+.dark .about-cta-stage__spot,
+[data-theme="dark"] .about-cta-stage__spot {
+  background: radial-gradient(
+    440px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 26%, transparent),
+    color-mix(in srgb, var(--accent-2) 16%, transparent) 42%,
+    transparent 72%
+  );
+}
+.about-cta-stage:hover,
+.about-cta-stage:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--border-subtle));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 32px 76px -22px rgba(20, 20, 24, 0.24),
+    0 0 76px -22px color-mix(in srgb, var(--accent) 52%, transparent);
+}
+.dark .about-cta-stage:hover,
+.dark .about-cta-stage:focus-within,
+[data-theme="dark"] .about-cta-stage:hover,
+[data-theme="dark"] .about-cta-stage:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 76%, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 38px 92px -22px rgba(0, 0, 0, 0.96),
+    0 0 92px -22px color-mix(in srgb, var(--accent) 68%, transparent);
+}
+.about-cta-stage:hover::after {
+  transform: translateX(65%);
+  opacity: 0.9;
+}
+.about-cta-stage:hover .about-cta-stage__spot,
+.about-cta-stage:focus-within .about-cta-stage__spot {
+  opacity: 1;
+}
+.about-cta-stage__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.about-cta-stage__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+}
+.dark .about-cta-stage__tag,
+[data-theme="dark"] .about-cta-stage__tag {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-cta-stage,
+  .about-cta-stage::after,
+  .about-cta-stage__spot {
+    transition: none;
+  }
+  .about-cta-stage:hover {
+    transform: none;
   }
 }

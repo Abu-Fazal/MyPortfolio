@@ -68,7 +68,8 @@ const TechText = ({
   const wakeRef = useRef(() => {});
 
   useEffect(() => {
-    settingsRef.current = {
+    const prev = settingsRef.current;
+    const next = {
       text,
       fontFamily,
       fontWeight,
@@ -97,7 +98,9 @@ const TechText = ({
       guides,
       themeGradient
     };
-    wakeRef.current();
+    settingsRef.current = next;
+    const changed = !prev || Object.keys(next).some(key => prev[key] !== next[key]);
+    if (changed) wakeRef.current();
   });
 
   useEffect(() => {
@@ -995,9 +998,10 @@ const TechText = ({
     });
     intersectionObserver.observe(container);
     const themeObserver = new MutationObserver(wake);
-    for (const node of [document.documentElement, document.body]) {
-      if (node) themeObserver.observe(node, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
-    }
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme']
+    });
     const schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
     schemeQuery?.addEventListener?.('change', wake);
     if (document.fonts) document.fonts.ready.then(fontsLoaded, fontsLoaded);
@@ -1043,74 +1047,188 @@ const TechText = ({
   );
 };
 
-export function ParticleHeading({ children, as: Tag = "h1", className = "relative font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:font-sans md:text-6xl md:font-semibold md:uppercase" }) {
+export function ParticleHeading({
+  children,
+  as: Tag = "h1",
+  className = "relative font-serif text-4xl font-bold leading-tight tracking-tight text-primary md:font-sans md:text-6xl md:font-semibold md:uppercase"
+}) {
   const headingRef = useRef(null);
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const labelText = typeof children === "string" || typeof children === "number" ? String(children) : "";
 
   useEffect(() => {
     const heading = headingRef.current;
     const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!heading || !context || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!heading || !canvas || typeof window === "undefined") return undefined;
 
-    const padding = 40;
+    const textContent = labelText || String(heading.textContent || "").trim();
+    if (!textContent) return undefined;
+
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+
+    if (reducedQuery.matches || mobileQuery.matches) {
+      setReady((prev) => (prev ? false : prev));
+      return undefined;
+    }
+
+    const context = canvas.getContext("2d");
+    if (!context) return undefined;
+
+    const padding = 36;
+    const maxParticles = 1600;
+    const repulseRadius = 85;
+    const repulseRadiusSq = repulseRadius * repulseRadius;
+    const scatterRadius = 110;
+    const scatterRadiusSq = scatterRadius * scatterRadius;
     let particles = [];
     let width = 0;
     let height = 0;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let lastFontKey = "";
     let color = "";
     let frame = 0;
+    let resizeTimer = 0;
     let lastTime = 0;
     let started = 0;
     let visible = true;
+    let hasBuilt = false;
+    let settled = false;
+    let mounted = true;
+    let lastMoveTime = 0;
     const pointer = { x: -1000, y: -1000, active: false };
+
+    function setReadySafe(next) {
+      setReady((prev) => (prev === next ? prev : next));
+    }
+
+    function drawStatic() {
+      if (!particles.length) return;
+      context.clearRect(0, 0, width, height);
+      context.fillStyle = color;
+      context.globalAlpha = 1;
+      context.beginPath();
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        context.rect(p.x - 1, p.y - 1, 2.25, 2.25);
+      }
+      context.fill();
+    }
 
     function draw(time) {
       frame = 0;
-      if (!visible) return;
+      if (!visible || !mounted || !particles.length) return;
       const dt = Math.min(2, Math.max(0.25, (time - (lastTime || time - 16)) / 16));
       lastTime = time;
-      const intro = Math.min(1, (time - started) / 1100);
-      let moving = intro < 1 || pointer.active;
+      const intro = Math.min(1, (time - started) / 900);
+      const spring = 0.065 * dt;
+      const damping = Math.pow(0.75, dt);
+      const px = pointer.x;
+      const py = pointer.y;
+      const repulse = pointer.active && time - lastMoveTime < 350;
+      let moving = intro < 1 || repulse;
+
       context.clearRect(0, 0, width, height);
       context.fillStyle = color;
-      for (const particle of particles) {
-        const dx = particle.x - pointer.x;
-        const dy = particle.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        if (pointer.active && distance < 85) {
-          const force = (1 - distance / 85) * 3;
-          particle.vx += (dx / (distance || 1)) * force;
-          particle.vy += (dy / (distance || 1)) * force;
+      context.globalAlpha = Math.min(1, Math.max(0.2, intro * 1.4));
+      context.beginPath();
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        if (repulse) {
+          const dx = p.x - px;
+          const dy = p.y - py;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < repulseRadiusSq) {
+            const dist = Math.sqrt(distSq) || 1;
+            const force = (1 - dist / repulseRadius) * 3;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
+          }
         }
-        particle.vx += (particle.tx - particle.x) * 0.055 * dt;
-        particle.vy += (particle.ty - particle.y) * 0.055 * dt;
-        particle.vx *= Math.pow(0.76, dt);
-        particle.vy *= Math.pow(0.76, dt);
-        particle.x += particle.vx * dt;
-        particle.y += particle.vy * dt;
-        if (Math.abs(particle.tx - particle.x) + Math.abs(particle.ty - particle.y) > 0.15) moving = true;
-        context.globalAlpha = Math.min(1, Math.max(0.15, intro * 1.5));
-        context.beginPath();
-        context.arc(particle.x, particle.y, 1.25, 0, Math.PI * 2);
-        context.fill();
+        p.vx = (p.vx + (p.tx - p.x) * spring) * damping;
+        p.vy = (p.vy + (p.ty - p.y) * spring) * damping;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        if (
+          !moving &&
+          Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) + Math.abs(p.vx) + Math.abs(p.vy) > 0.3
+        ) {
+          moving = true;
+        }
+        context.rect(p.x - 1, p.y - 1, 2.25, 2.25);
       }
+
+      context.fill();
       context.globalAlpha = 1;
-      if (moving) frame = requestAnimationFrame(draw);
+
+      if (moving) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        lastTime = 0;
+        settled = true;
+        // Snap settled particles cleanly to exact targets once idle.
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.x = p.tx;
+          p.y = p.ty;
+          p.vx = 0;
+          p.vy = 0;
+        }
+        drawStatic();
+      }
     }
 
     function wake() {
-      if (!frame && visible) frame = requestAnimationFrame(draw);
+      if (!frame && visible && mounted && particles.length) {
+        frame = requestAnimationFrame(draw);
+      }
     }
 
-    function rebuild() {
+    function updateColorOnly() {
+      if (!hasBuilt || !particles.length) return;
+      const nextColor = getComputedStyle(heading).color;
+      if (nextColor === color) return;
+      color = nextColor;
+      if (frame) return;
+      drawStatic();
+    }
+
+    function rebuild({ force = false, scatterOnBuild = false } = {}) {
+      if (!mounted) return;
+      if (reducedQuery.matches || mobileQuery.matches) {
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        particles = [];
+        hasBuilt = false;
+        canvas.width = 0;
+        canvas.height = 0;
+        setReadySafe(false);
+        return;
+      }
       const rect = heading.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const style = getComputedStyle(heading);
+      const fontKey = `${style.fontStyle}|${style.fontWeight}|${style.fontSize}|${style.fontFamily}|${style.letterSpacing}|${style.textTransform}`;
+      const sizeUnchanged = Math.abs(rect.width - lastWidth) < 2 && Math.abs(rect.height - lastHeight) < 2;
+
+      if (!force && hasBuilt && sizeUnchanged && fontKey === lastFontKey) {
+        updateColorOnly();
+        return;
+      }
+
+      lastWidth = rect.width;
+      lastHeight = rect.height;
+      lastFontKey = fontKey;
       color = style.color;
       width = Math.ceil(rect.width + padding * 2);
       height = Math.ceil(rect.height + padding * 2);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.ceil(width * ratio);
       canvas.height = Math.ceil(height * ratio);
       canvas.style.width = `${width}px`;
@@ -1125,7 +1243,7 @@ export function ParticleHeading({ children, as: Tag = "h1", className = "relativ
       ink.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       ink.textBaseline = "alphabetic";
       if ("letterSpacing" in ink) ink.letterSpacing = style.letterSpacing;
-      const text = style.textTransform === "uppercase" ? String(children).toUpperCase() : String(children);
+      const text = style.textTransform === "uppercase" ? textContent.toUpperCase() : textContent;
       const lines = [];
       let line = "";
       for (const word of text.split(" ")) {
@@ -1147,29 +1265,63 @@ export function ParticleHeading({ children, as: Tag = "h1", className = "relativ
       const pixels = ink.getImageData(0, 0, width, height).data;
       mask.width = 0;
       mask.height = 0;
-      particles = [];
-      const step = Math.max(2, Math.ceil(Math.sqrt(rect.width * rect.height / 12000)));
+
+      const nextPoints = [];
+      const step = Math.max(3, Math.ceil(Math.sqrt((rect.width * rect.height) / 5500)));
       for (let y = 0; y < height; y += step) {
+        const rowOffset = y * width;
         for (let x = 0; x < width; x += step) {
-          if (pixels[(y * width + x) * 4 + 3] < 100) continue;
-          particles.push({
-            tx: x, ty: y,
-            x: x + (Math.random() - 0.5) * 100,
-            y: y + (Math.random() - 0.5) * 80,
-            vx: 0, vy: 0
-          });
+          if (pixels[(rowOffset + x) * 4 + 3] < 110) continue;
+          nextPoints.push([x, y]);
         }
       }
-      started = performance.now();
-      setReady(particles.length > 0);
-      wake();
+
+      const stride = nextPoints.length > maxParticles ? Math.ceil(nextPoints.length / maxParticles) : 1;
+      const shouldScatter = scatterOnBuild && !hasBuilt;
+      particles = [];
+      for (let i = 0; i < nextPoints.length; i += stride) {
+        const [x, y] = nextPoints[i];
+        particles.push({
+          tx: x,
+          ty: y,
+          x: shouldScatter ? x + (Math.random() - 0.5) * 90 : x,
+          y: shouldScatter ? y + (Math.random() - 0.5) * 70 : y,
+          vx: 0,
+          vy: 0
+        });
+      }
+
+      hasBuilt = particles.length > 0;
+      settled = !shouldScatter;
+      setReadySafe(hasBuilt);
+
+      if (shouldScatter) {
+        started = performance.now();
+        lastTime = 0;
+        wake();
+      } else {
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        drawStatic();
+      }
+    }
+
+    function scheduleRebuild() {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => rebuild({ force: false, scatterOnBuild: false }), 160);
     }
 
     function move(event) {
+      if (event.pointerType === "touch") return;
       const rect = heading.getBoundingClientRect();
       pointer.x = event.clientX - rect.left + padding;
       pointer.y = event.clientY - rect.top + padding;
       pointer.active = true;
+      settled = false;
+      lastMoveTime = performance.now();
+      started = Math.min(started, lastMoveTime - 1000);
       wake();
     }
     function leave() {
@@ -1177,61 +1329,85 @@ export function ParticleHeading({ children, as: Tag = "h1", className = "relativ
       wake();
     }
     function scatter(event) {
+      if (event.pointerType === "touch") return;
       const rect = heading.getBoundingClientRect();
       const x = event.clientX - rect.left + padding;
       const y = event.clientY - rect.top + padding;
-      for (const particle of particles) {
-        const dx = particle.x - x;
-        const dy = particle.y - y;
-        const distance = Math.hypot(dx, dy) || 1;
-        if (distance < 110) {
-          const force = (1 - distance / 110) * 12;
-          particle.vx += (dx / distance) * force;
-          particle.vy += (dy / distance) * force;
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        const dx = p.x - x;
+        const dy = p.y - y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < scatterRadiusSq) {
+          const dist = Math.sqrt(distSq) || 1;
+          const force = (1 - dist / scatterRadius) * 11;
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
         }
       }
+      settled = false;
+      started = Math.min(started, performance.now() - 1000);
       wake();
     }
 
-    const resize = new ResizeObserver(rebuild);
+    const resize = new ResizeObserver(scheduleRebuild);
     resize.observe(heading);
-    const theme = new MutationObserver(rebuild);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
-    theme.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    const onMediaChange = () => rebuild({ force: true, scatterOnBuild: false });
+    mobileQuery.addEventListener?.("change", onMediaChange);
+    reducedQuery.addEventListener?.("change", onMediaChange);
+    const theme = new MutationObserver(updateColorOnly);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (!visible && frame) {
         cancelAnimationFrame(frame);
         frame = 0;
       }
-      if (visible) {
-        lastTime = 0;
-        wake();
+      if (visible && particles.length && !frame) {
+        if (settled) {
+          drawStatic();
+        } else {
+          lastTime = 0;
+          wake();
+        }
       }
     });
     intersection.observe(heading);
-    heading.addEventListener("pointermove", move);
-    heading.addEventListener("pointerleave", leave);
-    heading.addEventListener("pointerdown", scatter);
-    rebuild();
-    let mounted = true;
-    document.fonts?.ready.then(() => { if (mounted) rebuild(); });
+    heading.addEventListener("pointermove", move, { passive: true });
+    heading.addEventListener("pointerleave", leave, { passive: true });
+    heading.addEventListener("pointerdown", scatter, { passive: true });
+    rebuild({ force: true, scatterOnBuild: true });
+    document.fonts?.ready.then(() => {
+      if (mounted) rebuild({ force: false, scatterOnBuild: false });
+    });
+
     return () => {
       mounted = false;
+      window.clearTimeout(resizeTimer);
       resize.disconnect();
+      mobileQuery.removeEventListener?.("change", onMediaChange);
+      reducedQuery.removeEventListener?.("change", onMediaChange);
       theme.disconnect();
       intersection.disconnect();
       heading.removeEventListener("pointermove", move);
       heading.removeEventListener("pointerleave", leave);
       heading.removeEventListener("pointerdown", scatter);
       if (frame) cancelAnimationFrame(frame);
+      canvas.width = 0;
+      canvas.height = 0;
+      particles = [];
     };
-  }, [children]);
+  }, [labelText]);
 
   return (
     <Tag ref={headingRef} className={className}>
       <span className={ready ? "opacity-0" : ""}>{children}</span>
-      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute -left-10 -top-10" style={{ visibility: ready ? "visible" : "hidden" }} />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-9 -top-9"
+        style={{ visibility: ready ? "visible" : "hidden" }}
+      />
     </Tag>
   );
 }

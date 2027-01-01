@@ -279,9 +279,16 @@ const subscribeGalleryDesktop = (notify) => {
 };
 const isGalleryDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-function ServiceGraphic({ variant }) {
+function ServiceGraphic({ variant, image }) {
   const gradientId = `service-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const shapes = Array.from({ length: 8 }, (_, index) => index);
+  if (image) {
+    return (
+      <div className="service-accordion__graphic service-accordion__graphic--image" aria-hidden="true">
+        <img src={image} alt="" loading="lazy" decoding="async" />
+      </div>
+    );
+  }
   return (
     <svg className="service-accordion__graphic" viewBox="0 0 600 374" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -505,7 +512,7 @@ export function ScrollCardAccordion({ items }) {
                 data-active={isOpen ? "true" : "false"}
               >
                 <div className="service-accordion__fill" aria-hidden="true" />
-                <ServiceGraphic variant={index} />
+                <ServiceGraphic variant={index} image={item.image} />
                 <button
                   type="button"
                   data-no-cursor-ring=""
