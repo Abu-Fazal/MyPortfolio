@@ -1696,14 +1696,33 @@ function HomeProjectTransmission() {
   );
 }
 
-function SectionHeading({ eyebrow, title, action }) {
+function SectionHeading({ eyebrow, title, subtitle, tone = 0, meta, action }) {
   return (
-    <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between md:mb-10">
-      <div>
-        {eyebrow ? <p className="mb-2 font-code-sm uppercase tracking-widest text-accent">{eyebrow}</p> : null}
-        <h2 className="theme-gradient-text font-serif text-2xl font-semibold uppercase tracking-tight md:text-3xl">{title}</h2>
+    <div className="home-sec-header mb-8 flex flex-col items-start justify-between gap-5 sm:mb-10 md:flex-row md:items-end">
+      <div className="about-sec-head" data-tone={tone}>
+        {eyebrow ? (
+          <span className="about-sec-eyebrow">
+            <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+            <span>{eyebrow}</span>
+          </span>
+        ) : null}
+        <h2 data-no-split className="theme-gradient-text about-sec-title">
+          {title}
+        </h2>
+        <span className="about-sec-rail" aria-hidden="true" />
+        {subtitle ? <p className="home-sec-subtitle">{subtitle}</p> : null}
       </div>
-      {action}
+      {action || meta ? (
+        <div className="flex flex-wrap items-center gap-3">
+          {meta ? (
+            <span className="about-sec-meta" data-tone={tone}>
+              {meta.icon ? <Icon name={meta.icon} size={13} /> : null}
+              <span>{meta.label}</span>
+            </span>
+          ) : null}
+          {action}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -1949,9 +1968,24 @@ export default function HomePage() {
 
       <section id="work" className="home-showcase" data-no-reveal>
         <div className="home-showcase__inner">
-          <h2 className="home-showcase__heading">
-            Selected <span className="home-showcase__heading-accent">Case Studies</span>
-          </h2>
+          <div className="home-showcase__header">
+            <span className="about-hero-badge">
+              <span className="about-hero-badge__bar" aria-hidden="true" />
+              <span>01 · Featured Work</span>
+            </span>
+            <h2 className="home-showcase__heading" data-no-split>
+              Selected <span className="home-showcase__heading-accent">Case Studies</span>
+            </h2>
+            <span className="home-showcase__rail" aria-hidden="true" />
+            <p className="home-showcase__sub">
+              Real-world freelance websites and full-stack builds crafted with clean UI, responsive layouts, and practical architecture.
+            </p>
+            <div className="home-showcase__tags">
+              <span className="about-sec-pill" data-tone="0">{PROJECTS.length} Live Projects</span>
+              <span className="about-sec-pill" data-tone="1">Full-Stack &amp; MERN</span>
+              <span className="about-sec-pill" data-tone="2">Freelance Delivery</span>
+            </div>
+          </div>
           <HomeCaseStudies />
         </div>
       </section>
@@ -1961,7 +1995,13 @@ export default function HomePage() {
       <section id="skills" className="relative bg-surface-container-low px-6 py-14 sm:px-8 md:py-20">
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
-          <SectionHeading title="Skills & Technologies" />
+          <SectionHeading
+            eyebrow="02 · Technical Toolkit"
+            title="Skills & Technologies"
+            subtitle="Core languages, frameworks, databases, and AI-assisted tools I use to ship reliable web products."
+            tone={2}
+            meta={{ icon: "code", label: "20+ Tools · 4 Domains" }}
+          />
           <div className="home-toolstack" data-no-reveal>
             <ToolStack items={TOOL_STACK_ITEMS} label="Tech stack" />
           </div>
@@ -2108,8 +2148,10 @@ export default function HomePage() {
         <ElasticDivider variant="border" position="top" />
         <div className="mx-auto w-full max-w-[1600px]">
           <SectionHeading
-            eyebrow="Journal & Notes"
+            eyebrow="03 · Journal & Notes"
             title="Thoughts & Writings"
+            subtitle="Practical notes on web fundamentals, the MERN stack, and lessons from building real-world projects."
+            tone={1}
             action={
               <ThemeCtaButton
                 as={Link}

@@ -414,12 +414,21 @@ export function TestimonialCards({ testimonials }) {
 
   return (
     <section id="testimonials" className="home-testimonials" data-no-reveal aria-labelledby="testimonials-title">
-      <h2 ref={titleRef} id="testimonials-title" className="home-testimonials__title" aria-label="Trusted by clients">
-        {["Trusted", "by", "clients"].map((word) => (
-          <span className="home-testimonials__word" key={word} aria-hidden="true"><span>{word}</span></span>
-        ))}
-      </h2>
-      <p className="home-testimonials__note">Sample testimonials</p>
+      <div className="home-testimonials__header">
+        <span className="about-hero-badge">
+          <span className="about-hero-badge__bar" aria-hidden="true" />
+          <span>Client Feedback</span>
+        </span>
+        <h2 ref={titleRef} id="testimonials-title" className="home-testimonials__title" aria-label="Trusted by clients">
+          {["Trusted", "by", "clients"].map((word) => (
+            <span className="home-testimonials__word" key={word} aria-hidden="true"><span>{word}</span></span>
+          ))}
+        </h2>
+        <span className="home-testimonials__rail" aria-hidden="true" />
+        <p className="home-testimonials__sub">
+          Words from founders and project leads I have collaborated with across freelance builds and education.
+        </p>
+      </div>
       {testimonials?.length ? <div ref={cardsRef} className="home-testimonials__cards">
         {testimonials.map((item) => (
           <article className="home-testimonials__card" key={item.id}>

@@ -8,8 +8,13 @@ import { PlatformMatrix } from "../../../design-system/organisms/PlatformMatrix.
 
 const EMAIL = "abufazal460@gmail.com";
 const LOCATION = "Delhi, India";
-const DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=Delhi%2C+India";
-const MAP_EMBED_URL = "https://www.google.com/maps?q=Delhi%2C+India&output=embed";
+
+function handleContactCardPointerMove(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false);
@@ -61,11 +66,47 @@ export default function ContactPage() {
 
   return (
     <div className="about-page-bg w-full pt-16 text-text">
-      <section className="px-6 py-12 sm:px-8 md:py-16">
+      <section className="relative px-6 py-12 sm:px-8 md:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-8">
-            <ParticleHeading>Let's Work Together.</ParticleHeading>
-            <p className="mt-5 max-w-2xl font-body-lg leading-relaxed text-text-secondary">Have a project idea, business inquiry, collaboration opportunity, or just want to connect? I'd love to hear from you.</p>
+          <div className="about-hero-stage flex flex-col items-start md:col-span-8">
+            <div className="about-hero-eyebrow-row">
+              <span className="about-hero-badge">
+                <span className="about-hero-badge__bar" aria-hidden="true" />
+                <span>Direct Contact</span>
+              </span>
+              <span className="about-hero-loc-pill">
+                <Icon name="globe" size={12} />
+                <span>{LOCATION}</span>
+              </span>
+            </div>
+            <div className="about-hero-heading-wrap w-full">
+              <ParticleHeading className="relative font-serif text-3xl font-bold leading-tight tracking-tight text-primary sm:text-4xl md:font-sans md:text-5xl md:font-semibold md:uppercase lg:text-6xl">
+                Let's Work Together.
+              </ParticleHeading>
+              <span className="about-hero-heading-rail" aria-hidden="true" />
+            </div>
+            <div
+              data-tone="0"
+              className="about-sec-card mt-6 max-w-2xl"
+              onPointerMove={handleContactCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  Have a{" "}
+                  <span className="about-sec-mark about-sec-mark--a">project idea</span>,{" "}
+                  <span className="about-sec-mark about-sec-mark--b">business inquiry</span>,{" "}
+                  <span className="about-sec-mark about-sec-mark--c">collaboration opportunity</span>, or just want to connect? I'd love to hear from you.
+                </p>
+                <div className="about-sec-card__divider" aria-hidden="true" />
+                <div className="about-sec-pills">
+                  <span className="about-sec-pill" data-tone="0">Freelance Projects</span>
+                  <span className="about-sec-pill" data-tone="1">Collaborations</span>
+                  <span className="about-sec-pill" data-tone="2">Teaching Enquiries</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
             <ThemeCtaButton
@@ -113,20 +154,53 @@ export default function ContactPage() {
             </button>
           </div>
         </div>
+        <ElasticDivider variant="border" position="bottom" />
       </section>
 
       <section className="px-6 py-10 sm:px-8 md:py-14">
         <div className="mx-auto max-w-7xl">
-          <h2 className="theme-gradient-text mb-5 font-serif text-3xl font-semibold uppercase md:mb-6 md:font-sans md:text-3xl md:font-medium">Platform Matrix</h2>
+          <div className="home-sec-header mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-8">
+            <div className="about-sec-head" data-tone="1">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>01 · Direct Channels</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title">
+                Platform Matrix
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+              <p className="home-sec-subtitle">
+                Reach out through email, GitHub, LinkedIn, or social platforms — pick whichever channel works best for you.
+              </p>
+            </div>
+            <span className="about-sec-meta" data-tone="1">
+              <Icon name="mail" size={13} />
+              <span>Direct &amp; Social Links</span>
+            </span>
+          </div>
           <PlatformMatrix email={EMAIL} />
         </div>
       </section>
 
       <section id="contact-form" className="scroll-mt-20 px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto max-w-4xl">
-          <header className="mb-7 text-center md:mb-10">
-            <h2 className="theme-gradient-text font-serif text-3xl font-semibold uppercase md:font-sans md:text-4xl md:font-medium">Send a Message</h2>
-            <p className="mx-auto mt-3 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-base">Fill out the form below with your project details, timeline and requirements. I will review your message and reply by email.</p>
+          <header className="home-showcase__header mb-7 md:mb-10">
+            <span className="about-hero-badge">
+              <span className="about-hero-badge__bar" aria-hidden="true" />
+              <span>02 · Direct Enquiry</span>
+            </span>
+            <h2 className="home-showcase__heading" data-no-split>
+              Send a <span className="home-showcase__heading-accent">Message</span>
+            </h2>
+            <span className="home-showcase__rail" aria-hidden="true" />
+            <p className="home-showcase__sub">
+              Fill out the form below with your project details, timeline and requirements. I will review your message and reply by email.
+            </p>
+            <div className="home-showcase__tags">
+              <span className="about-sec-pill" data-tone="0">Project Scope</span>
+              <span className="about-sec-pill" data-tone="1">Clear Timeline</span>
+              <span className="about-sec-pill" data-tone="2">Direct Email Reply</span>
+            </div>
           </header>
           <div className="theme-card rounded-[24px] p-4 sm:p-6 md:p-8">
             <div className="relative z-[2]">
@@ -148,65 +222,27 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="px-6 py-10 sm:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-5 flex flex-col gap-2 md:mb-6 md:flex-row md:items-end md:justify-between">
-            <h2 className="theme-gradient-text font-serif text-3xl font-semibold uppercase md:font-sans md:text-3xl md:font-medium">Find Me Here</h2>
-            <p className="font-body-md text-text-secondary">Based in {LOCATION}. Remote collaboration can be arranged.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
-            <div className="theme-card order-2 rounded-[16px] p-5 lg:order-1 lg:col-span-4 lg:p-6">
-              <div className="relative z-[2]">
-              <div className="relative pb-4"><p className="font-code-sm uppercase tracking-wide text-text-muted">Location</p><h3 className="mt-1 font-serif text-lg text-text">{LOCATION}</h3><ElasticDivider variant="border" position="bottom" /></div>
-              <div className="relative py-4"><p className="font-code-sm uppercase tracking-wide text-text-muted">Timezone</p><p className="mt-1 font-body-md text-text">IST (UTC+5:30)</p><p className="mt-1 font-body-md text-text-secondary">Collaboration schedules can be agreed over email.</p><ElasticDivider variant="border" position="bottom" /></div>
-              <div className="py-4"><p className="font-code-sm uppercase tracking-wide text-text-muted">Enquiries</p><p className="mt-1 font-body-md text-text">Freelance projects, collaborations and teaching enquiries</p></div>
-              <ThemeCtaButton
-                href={DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="inverse"
-                size="sm"
-                pulse={false}
-                label="View Map"
-                className="w-full justify-between"
-                data-no-reveal
-              />
-              </div>
-            </div>
-            <div className="relative order-1 h-64 overflow-hidden rounded-[16px] border border-border-subtle bg-surface-raised shadow-[var(--card-shadow-std)] lg:order-2 lg:col-span-8 lg:h-full lg:min-h-[360px]">
-              <iframe
-                src={MAP_EMBED_URL}
-                title="Location map"
-                className="h-full w-full border-0"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="px-6 py-12 sm:px-8 md:py-20">
         <div
           className="about-cta-stage mx-auto max-w-7xl px-6 py-12 sm:px-10 md:px-14 md:py-16"
-          onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-            event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
-          }}
+          onPointerMove={handleContactCardPointerMove}
         >
           <span className="about-cta-stage__grid" aria-hidden="true" />
           <span className="about-cta-stage__spot" aria-hidden="true" />
           <div className="relative z-[2] grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-10">
             <div className="md:col-span-8">
-              <span className="about-cta-stage__badge">Start a Conversation</span>
-              <h2 className="theme-gradient-text mt-5 pb-[0.14em] font-serif text-4xl font-bold uppercase !leading-[1.12] tracking-tight md:font-sans md:text-5xl md:font-bold">
-                Have Something in Mind?
-              </h2>
-              <p className="mt-4 max-w-2xl font-body-md leading-relaxed text-text-secondary md:text-lg">
-                Let's discuss your ideas and turn them into something meaningful. Share your goals and timeline to get started.
+              <div className="about-sec-head" data-tone="0">
+                <span className="about-cta-stage__badge">03 · Start a Conversation</span>
+                <h2 data-no-split className="theme-gradient-text about-sec-title mt-4 pb-[0.14em]">
+                  Have Something in Mind?
+                </h2>
+                <span className="about-sec-rail" aria-hidden="true" />
+              </div>
+              <p className="about-sec-lead mt-4 max-w-2xl">
+                Let's discuss your{" "}
+                <span className="about-sec-mark about-sec-mark--a">ideas</span> and turn them into something{" "}
+                <span className="about-sec-mark about-sec-mark--b">meaningful</span>. Share your{" "}
+                <span className="about-sec-mark about-sec-mark--c">goals and timeline</span> to get started.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="about-cta-stage__tag">Project Ideas</span>

@@ -354,6 +354,13 @@ const FALLBACK_CATEGORIES = Array.from(
   }, new Map()).values()
 );
 
+function handleJournalCardPointerMove(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
+
 export default function JournalPage() {
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState("all");
@@ -525,11 +532,50 @@ export default function JournalPage() {
   return (
     <div className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-6 pt-12 sm:px-8 md:pb-6 md:pt-20">
-        <div className="mx-auto max-w-7xl">
-          <ParticleHeading>Thoughts, Insights &amp; Ideas</ParticleHeading>
-          <p className="mt-4 max-w-2xl font-body-lg leading-relaxed text-text-secondary md:mt-5">
-            Notes from my learning journey, web development fundamentals, the MERN stack, AI-assisted development and teaching web development at Jamia Academy.
-          </p>
+        <div className="about-hero-stage mx-auto max-w-7xl flex flex-col items-start">
+          <div className="about-hero-eyebrow-row">
+            <span className="about-hero-badge">
+              <span className="about-hero-badge__bar" aria-hidden="true" />
+              <span>Engineering Journal</span>
+            </span>
+            <span className="about-hero-loc-pill">
+              <Icon name="bookmark" size={12} />
+              <span>
+                {meta?.total > 0 ? meta.total : ARTICLES.length}{" "}
+                {(meta?.total > 0 ? meta.total : ARTICLES.length) === 1 ? "Article" : "Articles"}
+              </span>
+            </span>
+          </div>
+          <div className="about-hero-heading-wrap w-full">
+            <ParticleHeading className="relative font-serif text-3xl font-bold leading-tight tracking-tight text-primary sm:text-4xl md:font-sans md:text-5xl md:font-semibold md:uppercase lg:text-6xl">
+              Thoughts, Insights &amp; Ideas
+            </ParticleHeading>
+            <span className="about-hero-heading-rail" aria-hidden="true" />
+          </div>
+          <div
+            data-tone="0"
+            className="about-sec-card mt-6 max-w-3xl"
+            onPointerMove={handleJournalCardPointerMove}
+          >
+            <span className="about-sec-card__grid" aria-hidden="true" />
+            <span className="about-sec-card__spot" aria-hidden="true" />
+            <div className="relative z-[2]">
+              <p className="about-sec-lead">
+                Notes from my{" "}
+                <span className="about-sec-mark about-sec-mark--a">learning journey</span>,{" "}
+                <span className="about-sec-mark about-sec-mark--b">web development fundamentals</span>, the{" "}
+                <span className="about-sec-mark about-sec-mark--c">MERN stack</span>,{" "}
+                <span className="about-sec-mark about-sec-mark--a">AI-assisted development</span> and teaching web development at{" "}
+                <span className="about-sec-mark about-sec-mark--b">Jamia Academy</span>.
+              </p>
+              <div className="about-sec-card__divider" aria-hidden="true" />
+              <div className="about-sec-pills">
+                <span className="about-sec-pill" data-tone="0">MERN &amp; Web Dev</span>
+                <span className="about-sec-pill" data-tone="1">AI-Assisted Coding</span>
+                <span className="about-sec-pill" data-tone="2">Teaching Notes</span>
+              </div>
+            </div>
+          </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
@@ -537,6 +583,25 @@ export default function JournalPage() {
       {featuredArticle ? (
         <section className="px-6 pb-4 pt-8 sm:px-8 md:pb-8 md:pt-10" aria-labelledby="featured-article-title">
           <div className="mx-auto max-w-7xl">
+            <div className="home-sec-header mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="about-sec-head" data-tone="0">
+                <span className="about-sec-eyebrow">
+                  <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                  <span>01 · Featured Read</span>
+                </span>
+                <h2 data-no-split className="theme-gradient-text about-sec-title">
+                  Featured Story
+                </h2>
+                <span className="about-sec-rail" aria-hidden="true" />
+                <p className="home-sec-subtitle">
+                  Start with a highlighted article exploring practical engineering, full-stack systems, and teaching notes.
+                </p>
+              </div>
+              <span className="about-sec-meta" data-tone="0">
+                <Icon name="sparkles" size={13} />
+                <span>{featuredArticle.categoryName}</span>
+              </span>
+            </div>
             <article className="theme-card theme-card--feature group grid md:grid-cols-2">
               <Link
                 to={featuredArticle.href}
@@ -592,6 +657,28 @@ export default function JournalPage() {
       ) : null}
 
       <section className="relative px-6 py-4 sm:px-8 md:pb-8 md:pt-4">
+        <div className="home-sec-header mx-auto mb-6 flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="about-sec-head" data-tone="2">
+            <span className="about-sec-eyebrow">
+              <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+              <span>02 · Article Archive</span>
+            </span>
+            <h2 data-no-split className="theme-gradient-text about-sec-title">
+              Latest Articles &amp; Notes
+            </h2>
+            <span className="about-sec-rail" aria-hidden="true" />
+            <p className="home-sec-subtitle">
+              Filter by topic, search keywords, or sort chronologically to explore full-stack guides and study write-ups.
+            </p>
+          </div>
+          <span className="about-sec-meta" data-tone="2" role="status" aria-live="polite">
+            <Icon name="fileText" size={13} />
+            <span>
+              Showing {displayedItems.length} of {meta?.total ?? displayedItems.length}{" "}
+              {(meta?.total ?? displayedItems.length) === 1 ? "article" : "articles"}
+            </span>
+          </span>
+        </div>
         <div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div
             className="flex min-w-0 flex-wrap items-center gap-2"
@@ -780,22 +867,42 @@ export default function JournalPage() {
 
       <section className="px-6 py-8 sm:px-8 md:py-12" aria-labelledby="journal-resources-title">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-code-sm uppercase tracking-wide text-text-muted">
-                Learning Resources
-              </p>
+          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="about-sec-head" data-tone="1">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>03 · Learning Resources</span>
+              </span>
               <h2
                 id="journal-resources-title"
-                className="theme-gradient-text font-serif text-2xl font-semibold md:text-3xl"
+                data-no-split
+                className="theme-gradient-text about-sec-title"
               >
                 Books &amp; Notes
               </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
             </div>
-            <p className="max-w-xl font-body-md text-text-secondary">
-              Read free Books and Hinglish study notes online, or download their PDFs for offline
-              practice.
-            </p>
+            <div
+              data-tone="1"
+              className="about-sec-card lg:max-w-xl"
+              onPointerMove={handleJournalCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  Read free{" "}
+                  <span className="about-sec-mark about-sec-mark--a">Books</span> and{" "}
+                  <span className="about-sec-mark about-sec-mark--b">Hinglish study notes</span> online, or download their{" "}
+                  <span className="about-sec-mark about-sec-mark--c">PDFs</span> for offline practice.
+                </p>
+                <div className="about-sec-card__divider" aria-hidden="true" />
+                <div className="about-sec-pills">
+                  <span className="about-sec-pill" data-tone="1">Free Online Reading</span>
+                  <span className="about-sec-pill" data-tone="2">Offline PDFs</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 md:gap-6">
             <article className="theme-card flex flex-col gap-3 rounded-[16px] p-5 md:p-6">
@@ -851,23 +958,25 @@ export default function JournalPage() {
       <section className="px-6 py-10 sm:px-8 md:py-16">
         <div
           className="about-cta-stage mx-auto max-w-7xl px-6 py-10 sm:px-8 md:px-12 md:py-14"
-          onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-            event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
-          }}
+          onPointerMove={handleJournalCardPointerMove}
         >
           <span className="about-cta-stage__grid" aria-hidden="true" />
           <span className="about-cta-stage__spot" aria-hidden="true" />
           <div className="relative z-[2] flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-12">
             <div className="max-w-xl">
-              <span className="about-cta-stage__badge">Journal Updates</span>
-              <h2 className="theme-gradient-text mt-4 pb-[0.12em] font-serif text-2xl font-bold !leading-[1.2] tracking-tight sm:text-3xl">
-                Get journal updates by email.
-              </h2>
-              <p className="mt-3 font-body-md leading-relaxed text-text-secondary md:text-base">
-                Occasional notes on web development, the MERN stack, AI-assisted development and teaching. No spam.
+              <div className="about-sec-head" data-tone="0">
+                <span className="about-cta-stage__badge">04 · Journal Updates</span>
+                <h2 data-no-split className="theme-gradient-text about-sec-title mt-3 pb-[0.12em]">
+                  Get journal updates by email.
+                </h2>
+                <span className="about-sec-rail" aria-hidden="true" />
+              </div>
+              <p className="about-sec-lead mt-4">
+                Occasional notes on{" "}
+                <span className="about-sec-mark about-sec-mark--a">web development</span>, the{" "}
+                <span className="about-sec-mark about-sec-mark--b">MERN stack</span>,{" "}
+                <span className="about-sec-mark about-sec-mark--c">AI-assisted development</span> and teaching.{" "}
+                <span className="about-sec-mark about-sec-mark--a">No spam.</span>
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <span className="about-cta-stage__tag">Web Dev Notes</span>
