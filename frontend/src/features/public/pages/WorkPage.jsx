@@ -426,6 +426,13 @@ async function loadWorkProjects() {
   return items;
 }
 
+function handleWorkCardPointerMove(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
+
 export default function WorkPage() {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -496,11 +503,46 @@ export default function WorkPage() {
   return (
     <div className="about-page-bg w-full pt-16 text-text">
       <section className="relative px-6 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-12">
-        <div className="mx-auto max-w-7xl">
-          <ParticleHeading>Selected Works &amp; Case Studies</ParticleHeading>
-          <p className="mt-8 max-w-2xl font-body-md leading-relaxed text-text-secondary md:mt-6 md:text-base">
-            Freelance projects and web applications I have built, with live websites, source repositories, real screenshots, features and technology stacks.
-          </p>
+        <div className="about-hero-stage mx-auto max-w-7xl flex flex-col items-start">
+          <div className="about-hero-eyebrow-row">
+            <span className="about-hero-badge">
+              <span className="about-hero-badge__bar" aria-hidden="true" />
+              <span>Portfolio Archive</span>
+            </span>
+            <span className="about-hero-loc-pill">
+              <Icon name="layers" size={12} />
+              <span>{projects.length} {projects.length === 1 ? "Case Study" : "Case Studies"}</span>
+            </span>
+          </div>
+          <div className="about-hero-heading-wrap w-full">
+            <ParticleHeading className="relative font-serif text-3xl font-bold leading-tight tracking-tight text-primary sm:text-4xl md:font-sans md:text-5xl md:font-semibold md:uppercase lg:text-6xl">
+              Selected Works &amp; Case Studies
+            </ParticleHeading>
+            <span className="about-hero-heading-rail" aria-hidden="true" />
+          </div>
+          <div
+            data-tone="0"
+            className="about-sec-card mt-6 max-w-3xl"
+            onPointerMove={handleWorkCardPointerMove}
+          >
+            <span className="about-sec-card__grid" aria-hidden="true" />
+            <span className="about-sec-card__spot" aria-hidden="true" />
+            <div className="relative z-[2]">
+              <p className="about-sec-lead">
+                Freelance projects and{" "}
+                <span className="about-sec-mark about-sec-mark--a">web applications</span> I have built, with{" "}
+                <span className="about-sec-mark about-sec-mark--b">live websites</span>,{" "}
+                <span className="about-sec-mark about-sec-mark--c">source repositories</span>, real screenshots, features and{" "}
+                <span className="about-sec-mark about-sec-mark--a">technology stacks</span>.
+              </p>
+              <div className="about-sec-card__divider" aria-hidden="true" />
+              <div className="about-sec-pills">
+                <span className="about-sec-pill" data-tone="0">Live Deployments</span>
+                <span className="about-sec-pill" data-tone="1">Source Repositories</span>
+                <span className="about-sec-pill" data-tone="2">Full-Stack Craft</span>
+              </div>
+            </div>
+          </div>
         </div>
         <ElasticDivider variant="border" position="bottom" />
       </section>
@@ -510,12 +552,33 @@ export default function WorkPage() {
       <section className="relative px-6 py-8 sm:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-12 md:items-center md:gap-10">
           <div className="order-2 flex flex-col gap-3 md:order-1 md:col-span-7 md:gap-4">
-            <h2 className="theme-gradient-text font-sans text-2xl font-semibold leading-tight md:font-serif md:text-4xl md:font-normal">
-              Sabr Studio — Interior Design / Architecture / Retail Platform
-            </h2>
-            <p className="font-body-md leading-relaxed text-text-secondary md:text-base">
-              A freelance project for an interior design and architecture platform featuring project showcases, retail products and categories, cart and checkout, customer accounts, enquiry management and an admin dashboard.
-            </p>
+            <div className="about-sec-head" data-tone="0">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>01 · Featured Case Study</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title about-sec-title--split">
+                Sabr Studio — Interior Design / Architecture / Retail Platform
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+            </div>
+            <div
+              data-tone="0"
+              className="about-sec-card"
+              onPointerMove={handleWorkCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  A freelance project for an{" "}
+                  <span className="about-sec-mark about-sec-mark--a">interior design &amp; architecture</span> platform featuring{" "}
+                  <span className="about-sec-mark about-sec-mark--b">project showcases</span>, retail products and categories,{" "}
+                  <span className="about-sec-mark about-sec-mark--c">cart and checkout</span>, customer accounts, enquiry management and an{" "}
+                  <span className="about-sec-mark about-sec-mark--a">admin dashboard</span>.
+                </p>
+              </div>
+            </div>
             <div className="hidden flex-wrap gap-2 md:flex">
               {["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Razorpay"].map((tag) => <span key={tag} className="rounded-full border border-border-subtle bg-surface-raised px-3 py-1 font-code-sm text-text">{tag}</span>)}
             </div>
@@ -588,11 +651,26 @@ export default function WorkPage() {
 
       <section className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:gap-8">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="theme-gradient-text font-sans text-base font-semibold uppercase md:font-serif md:font-normal md:normal-case">All Projects</h2>
-            <span className="font-code-sm text-text-muted" role="status" aria-live="polite">
-              Showing {filteredProjects.length}
-              {hasActiveFilters ? ` of ${projects.length}` : ""} {projects.length === 1 ? "project" : "projects"}
+          <div className="home-sec-header flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="about-sec-head" data-tone="2">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>02 · Project Index</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title">
+                All Projects
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+              <p className="home-sec-subtitle">
+                Browse and filter projects by name or category to inspect live builds, features, and source code.
+              </p>
+            </div>
+            <span className="about-sec-meta" data-tone="2" role="status" aria-live="polite">
+              <Icon name="code" size={13} />
+              <span>
+                Showing {filteredProjects.length}
+                {hasActiveFilters ? ` of ${projects.length}` : ""} {projects.length === 1 ? "project" : "projects"}
+              </span>
             </span>
           </div>
 
@@ -678,9 +756,40 @@ export default function WorkPage() {
 
       <SplitScrollReveal className="relative px-6 py-12 sm:px-8 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <div data-split-left className="flex min-w-0 flex-1 flex-col gap-2 lg:max-w-2xl">
-            <h2 data-split-item className="theme-gradient-text font-heading text-2xl font-semibold tracking-tight md:text-3xl">From Idea to Live Website</h2>
-            <p data-split-item className="font-body-md leading-relaxed text-text-secondary">Every project moves through planning, UI implementation, development, testing and deployment. Open a case study to see the real features, technology stack, screenshots and live links.</p>
+          <div data-split-left className="flex min-w-0 flex-1 flex-col gap-5 lg:max-w-2xl">
+            <div data-split-item className="about-sec-head" data-tone="1">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>03 · Build Workflow</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title about-sec-title--split">
+                From Idea to Live Website
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+            </div>
+            <div
+              data-split-item
+              data-tone="1"
+              className="about-sec-card"
+              onPointerMove={handleWorkCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  Every project moves through{" "}
+                  <span className="about-sec-mark about-sec-mark--a">planning</span>,{" "}
+                  <span className="about-sec-mark about-sec-mark--b">UI implementation</span>, development, testing and{" "}
+                  <span className="about-sec-mark about-sec-mark--c">deployment</span>. Open a case study to see the real features, technology stack, screenshots and live links.
+                </p>
+                <div className="about-sec-card__divider" aria-hidden="true" />
+                <div className="about-sec-pills">
+                  <span className="about-sec-pill" data-tone="0">Plan First</span>
+                  <span className="about-sec-pill" data-tone="1">Build &amp; Test</span>
+                  <span className="about-sec-pill" data-tone="2">Deploy Live</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div data-split-right className="flex w-full min-w-0 flex-col gap-4 lg:w-auto lg:shrink-0 lg:flex-row lg:items-center">
             <dl data-split-item className="theme-card grid w-full min-w-0 gap-3 rounded-[16px] p-4 lg:w-auto lg:min-w-[300px]">
@@ -711,8 +820,32 @@ export default function WorkPage() {
 
       <section data-no-reveal className="px-6 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-5">
-          <h2 className="theme-gradient-text font-sans text-2xl font-semibold uppercase leading-tight md:max-w-3xl md:text-3xl">Let's build practical web experiences together.</h2>
-          <p className="max-w-3xl font-body-md leading-relaxed text-text-secondary">Have a project idea, collaboration, or teaching enquiry? Share your goals and timeline to discuss the next steps.</p>
+          <div className="about-sec-head" data-tone="0">
+            <span className="about-sec-eyebrow">
+              <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+              <span>04 · Start a Project</span>
+            </span>
+            <h2 data-no-split className="theme-gradient-text about-sec-title md:max-w-3xl">
+              Let's build practical web experiences together.
+            </h2>
+            <span className="about-sec-rail" aria-hidden="true" />
+          </div>
+          <div
+            data-tone="0"
+            className="about-sec-card max-w-3xl"
+            onPointerMove={handleWorkCardPointerMove}
+          >
+            <span className="about-sec-card__grid" aria-hidden="true" />
+            <span className="about-sec-card__spot" aria-hidden="true" />
+            <div className="relative z-[2]">
+              <p className="about-sec-lead">
+                Have a{" "}
+                <span className="about-sec-mark about-sec-mark--a">project idea</span>,{" "}
+                <span className="about-sec-mark about-sec-mark--b">collaboration</span>, or{" "}
+                <span className="about-sec-mark about-sec-mark--c">teaching enquiry</span>? Share your goals and timeline to discuss the next steps.
+              </p>
+            </div>
+          </div>
           <form onSubmit={handleContactSubmit} className="flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
             <label htmlFor="work-contact-email" className="sr-only">Your email address</label>
             <input id="work-contact-email" name="email" className="min-h-12 min-w-0 flex-1 rounded-[10px] border border-border-strong bg-surface px-4 text-text placeholder:text-text-muted focus:border-accent focus:outline-none" placeholder="Enter your email address" type="email" required />

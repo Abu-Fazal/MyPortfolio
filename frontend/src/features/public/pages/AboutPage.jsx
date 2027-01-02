@@ -13,6 +13,7 @@ import { FanCardDeck } from "../../../design-system/molecules/FanCardDeck.jsx";
 import { Animated3DCard } from "../../../design-system/molecules/Animated3DCard.jsx";
 import { ScrollCardDeck } from "../../../components/ui/card-hover-effect.jsx";
 import { Highlight } from "../../../components/ui/hero-highlight.jsx";
+import TrueFocus from "../../../components/ui/TrueFocus.jsx";
 import { ElectricBorder } from "../../../design-system/atoms/ElectricBorder.jsx";
 import { SplitScrollReveal } from "../../../design-system/atoms/SplitScrollReveal.jsx";
 
@@ -105,6 +106,13 @@ const HERO_IMAGES = {
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+function handleHeroCardPointerMove(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
+
 export default function AboutPage() {
   const theme = useThemeStore((state) => state.theme);
   const borderTheme = theme === "dark" ? "dark" : "light";
@@ -172,19 +180,84 @@ export default function AboutPage() {
   return (
     <div className="about-page-bg w-full pt-16 text-text">
       <PageSEO title="About Abu Fazal | Developer & Tech Educator" path="/about" structuredData={{ "@context": "https://schema.org", "@type": "ProfilePage", name: "About Abu Fazal", url: `${SITE_URL}/about`, mainEntity: PERSON }} />
-      <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl md:min-h-[572px] md:py-12">
-        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 lg:gap-20">
-          <div className="flex flex-col items-start">
-            <FlipTextReveal as="h1" mode="chars" duration={0.95} delay={0.18} stagger={0.022} ease="expo.out" triggerOnScroll={false} className="mb-8 font-headline-lg !leading-[1.05] text-accent md:mb-5 md:font-serif md:text-base md:!leading-[1.05]">
-              Full Stack Developer, Freelance Builder, and Tech Educator.
-            </FlipTextReveal>
-            <p data-no-split className="relative isolate font-body-lg text-text-secondary">
-              <Highlight lineByLine>
-                I'm Abu Fazal. I build web applications, work on freelance projects, and explore AI-assisted development
-              </Highlight>{" "}
-              to turn ideas into practical digital experiences. I also teach computer fundamentals and web development offline at Jamia Academy.
-            </p>
-            <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-6 md:w-auto md:gap-4">
+      <section className="about-hero-section relative mx-auto w-full px-4 py-8 sm:px-6 sm:py-10 md:min-h-[572px] md:px-10 md:py-12 lg:px-12 2xl:px-16">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14 lg:gap-20 2xl:gap-24">
+          <div className="about-hero-stage flex min-w-0 flex-col items-start">
+            <div className="about-hero-eyebrow-row">
+              <span className="about-hero-badge">
+                <span className="about-hero-badge__bar" aria-hidden="true" />
+                <span>About Abu Fazal</span>
+              </span>
+              <span className="about-hero-loc-pill">
+                <Icon name="globe" size={12} />
+                <span>Delhi, India</span>
+              </span>
+            </div>
+            <div className="about-hero-heading-wrap">
+              <h1 className="sr-only">
+                Full Stack Developer, Freelance Builder, Tech Educator.
+              </h1>
+              <div className="w-full" data-no-reveal>
+                <TrueFocus
+                  sentence="Full Stack Developer,|Freelance Builder,|Tech Educator."
+                  separator="|"
+                  focusStyle="brackets"
+                  easing="smooth"
+                  order="sequential"
+                  blurAmount={3.2}
+                  focusScale={1.03}
+                  unfocusedOpacity={0.56}
+                  borderColor="var(--accent)"
+                  glowColor="var(--accent-2)"
+                  cornerSize={13}
+                  borderWidth={2.5}
+                  frameGap={6}
+                  animationDuration={0.5}
+                  pauseBetweenAnimations={1.35}
+                  className="about-hero-true-focus"
+                  wordClassName="about-hero-true-focus__word theme-gradient-text"
+                />
+              </div>
+              <span className="about-hero-heading-rail" aria-hidden="true" />
+            </div>
+            <div
+              className="about-hero-card"
+              onPointerMove={handleHeroCardPointerMove}
+            >
+              <span className="about-hero-card__grid" aria-hidden="true" />
+              <span className="about-hero-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p data-no-split className="about-hero-lead relative isolate">
+                  <Highlight lineByLine>
+                    I'm Abu Fazal. I build web applications, work on freelance projects, and explore AI-assisted development
+                  </Highlight>{" "}
+                  to turn ideas into practical digital experiences. I also teach computer fundamentals and web development offline at{" "}
+                  <span className="about-hero-academy">Jamia Academy</span>.
+                </p>
+                <div className="about-hero-card__divider" aria-hidden="true" />
+                <div className="about-hero-chips">
+                  <span className="about-hero-chip" data-tone="0">
+                    <span className="about-hero-chip__icon" aria-hidden="true">
+                      <Icon name="code" size={13} />
+                    </span>
+                    <span>Full-Stack &amp; MERN</span>
+                  </span>
+                  <span className="about-hero-chip" data-tone="1">
+                    <span className="about-hero-chip__icon" aria-hidden="true">
+                      <Icon name="zap" size={13} />
+                    </span>
+                    <span>Freelance Delivery</span>
+                  </span>
+                  <span className="about-hero-chip" data-tone="2">
+                    <span className="about-hero-chip__icon" aria-hidden="true">
+                      <Icon name="bookmark" size={13} />
+                    </span>
+                    <span>Jamia Academy Educator</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-7 md:w-auto md:gap-4">
               <ThemeCtaButton
                 href="#contact"
                 variant="primary"
@@ -239,11 +312,27 @@ export default function AboutPage() {
 
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
-          <div>
-            <FlipTextReveal as="h2" mode="chars" duration={0.95} delay={0.16} ease="expo.out" className="font-headline-lg text-accent">
+          <div className="about-sec-head" data-tone="0">
+            <span className="about-sec-eyebrow">
+              <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+              <span>01 · Core Pillars</span>
+            </span>
+            <FlipTextReveal
+              as="h2"
+              mode="chars"
+              duration={0.95}
+              delay={0.16}
+              ease="expo.out"
+              className="theme-gradient-text about-sec-title"
+            >
               Who I Am &amp; Focus Areas
             </FlipTextReveal>
+            <span className="about-sec-rail" aria-hidden="true" />
           </div>
+          <span className="about-sec-meta" data-tone="0">
+            <Icon name="layers" size={13} />
+            <span>{pillars.length} Focus Pillars</span>
+          </span>
         </div>
         <FanCardDeck plain tilt={false}>
           {pillars.map((pillar, index) => (
@@ -268,13 +357,40 @@ export default function AboutPage() {
 
       <SplitScrollReveal className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-12">
-          <div data-split-left className="md:col-span-4">
-            <h2 data-split-item className="font-headline-lg text-accent">
-              Jamia Academy Experience
-            </h2>
-            <p data-split-item className="mt-space-md font-body-md text-text-secondary">
-              Teaching computer fundamentals and web development, helping learners understand programming concepts and build practical web projects.
-            </p>
+          <div data-split-left className="flex flex-col justify-center gap-5 md:col-span-4">
+            <div data-split-item className="about-sec-head" data-tone="1">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>02 · Teaching &amp; Mentorship</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title about-sec-title--split">
+                Jamia Academy Experience
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+            </div>
+            <div
+              data-split-item
+              data-tone="1"
+              className="about-sec-card"
+              onPointerMove={handleHeroCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  Teaching{" "}
+                  <span className="about-sec-mark about-sec-mark--a">computer fundamentals</span> and{" "}
+                  <span className="about-sec-mark about-sec-mark--b">web development</span>, helping learners understand{" "}
+                  <span className="about-sec-mark about-sec-mark--c">programming concepts</span> and build{" "}
+                  <span className="about-sec-mark about-sec-mark--a">practical web projects</span>.
+                </p>
+                <div className="about-sec-card__divider" aria-hidden="true" />
+                <div className="about-sec-pills">
+                  <span className="about-sec-pill" data-tone="1">Offline Classes</span>
+                  <span className="about-sec-pill" data-tone="2">Hands-on Projects</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div data-split-right className="h-full md:col-span-8">
             <TiltCard>
@@ -318,11 +434,27 @@ export default function AboutPage() {
 
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
-          <div>
-            <FlipTextReveal as="h2" mode="chars" duration={0.95} delay={0.16} ease="expo.out" className="font-headline-lg text-accent">
+          <div className="about-sec-head" data-tone="2">
+            <span className="about-sec-eyebrow">
+              <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+              <span>03 · Technical Toolkit</span>
+            </span>
+            <FlipTextReveal
+              as="h2"
+              mode="chars"
+              duration={0.95}
+              delay={0.16}
+              ease="expo.out"
+              className="theme-gradient-text about-sec-title"
+            >
               Skills &amp; Technologies
             </FlipTextReveal>
+            <span className="about-sec-rail" aria-hidden="true" />
           </div>
+          <span className="about-sec-meta" data-tone="2">
+            <Icon name="code" size={13} />
+            <span>{skillGroups.length} Skill Domains</span>
+          </span>
         </div>
         <ScrollCardDeck
           items={skillGroups}
@@ -376,16 +508,45 @@ export default function AboutPage() {
 
       <SplitScrollReveal className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="grid grid-cols-1 items-center gap-space-lg md:grid-cols-12">
-          <div data-split-left className="md:col-span-6">
-            <h2 data-split-item className="mb-space-md font-headline-lg text-accent">
-              Development Philosophy
-            </h2>
-            <p data-split-item className="mb-space-md font-body-lg text-text-secondary">
-              Great software starts with understanding the problem before writing code. I focus on planning, UI/UX, implementation, testing and deployment so each project stays practical and maintainable.
-            </p>
-            <p data-split-item className="font-body-md text-text-secondary">
-              I also use AI-assisted development as part of my workflow, while keeping decisions clear and verifying the result.
-            </p>
+          <div data-split-left className="flex flex-col gap-5 md:col-span-6">
+            <div data-split-item className="about-sec-head" data-tone="0">
+              <span className="about-sec-eyebrow">
+                <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+                <span>04 · Engineering Mindset</span>
+              </span>
+              <h2 data-no-split className="theme-gradient-text about-sec-title about-sec-title--split">
+                Development Philosophy
+              </h2>
+              <span className="about-sec-rail" aria-hidden="true" />
+            </div>
+            <div
+              data-split-item
+              data-tone="0"
+              className="about-sec-card"
+              onPointerMove={handleHeroCardPointerMove}
+            >
+              <span className="about-sec-card__grid" aria-hidden="true" />
+              <span className="about-sec-card__spot" aria-hidden="true" />
+              <div className="relative z-[2]">
+                <p className="about-sec-lead">
+                  Great software starts with{" "}
+                  <span className="about-sec-mark about-sec-mark--a">understanding the problem</span> before writing code. I focus on{" "}
+                  <span className="about-sec-mark about-sec-mark--b">planning, UI/UX, implementation, testing and deployment</span>{" "}
+                  so each project stays practical and maintainable.
+                </p>
+                <div className="about-sec-card__divider" aria-hidden="true" />
+                <p className="about-sec-secondary">
+                  I also use{" "}
+                  <span className="about-sec-mark about-sec-mark--c">AI-assisted development</span> as part of my workflow, while{" "}
+                  <span className="about-sec-mark about-sec-mark--a">keeping decisions clear and verifying the result</span>.
+                </p>
+                <div className="about-sec-pills mt-4">
+                  <span className="about-sec-pill" data-tone="0">Problem First</span>
+                  <span className="about-sec-pill" data-tone="1">Maintainable Craft</span>
+                  <span className="about-sec-pill" data-tone="2">Verified AI Workflow</span>
+                </div>
+              </div>
+            </div>
           </div>
           <div data-split-right className="h-full md:col-span-6">
             <TiltCard>
@@ -422,11 +583,27 @@ export default function AboutPage() {
 
       <section className="relative mx-auto w-full max-w-7xl px-margin py-space-xl">
         <div className="mb-space-xl flex flex-col items-start justify-between gap-space-md md:flex-row md:items-end">
-          <div>
-            <FlipTextReveal as="h2" mode="chars" duration={0.95} delay={0.16} ease="expo.out" className="font-headline-lg text-accent">
+          <div className="about-sec-head" data-tone="1">
+            <span className="about-sec-eyebrow">
+              <span className="about-sec-eyebrow__bar" aria-hidden="true" />
+              <span>05 · Continuous Evolution</span>
+            </span>
+            <FlipTextReveal
+              as="h2"
+              mode="chars"
+              duration={0.95}
+              delay={0.16}
+              ease="expo.out"
+              className="theme-gradient-text about-sec-title"
+            >
               Learning &amp; Growth
             </FlipTextReveal>
+            <span className="about-sec-rail" aria-hidden="true" />
           </div>
+          <span className="about-sec-meta" data-tone="1">
+            <Icon name="sparkles" size={13} />
+            <span>{growthAreas.length} Active Tracks</span>
+          </span>
         </div>
         <FanCardDeck plain tilt={false}>
           {growthAreas.map((area, index) => (
